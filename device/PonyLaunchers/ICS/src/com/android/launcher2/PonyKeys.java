@@ -395,7 +395,7 @@ final class PonyKeys {
         if (words.isEmpty()) return;
         try { a.startActivity(new Intent(Intent.ACTION_WEB_SEARCH).putExtra(android.app.SearchManager.QUERY, words)); }
         catch (android.content.ActivityNotFoundException e) {
-            a.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com/search?q=" + Uri.encode(words))));
+            a.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://duckduckgo.com/?q=" + Uri.encode(words))));
         }
     }
 

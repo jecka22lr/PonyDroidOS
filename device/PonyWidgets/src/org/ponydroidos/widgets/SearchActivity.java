@@ -101,7 +101,7 @@ public class SearchActivity extends Activity {
         try { startActivity(go); }
         catch (ActivityNotFoundException e) {
             if (!Intent.ACTION_WEB_SEARCH.equals(go.getAction())) return;
-            try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com/search?q=" + Uri.encode(go.getStringExtra(SearchManager.QUERY))))); }
+            try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://duckduckgo.com/?q=" + Uri.encode(go.getStringExtra(SearchManager.QUERY))))); }
             catch (ActivityNotFoundException none) { return; }
         }
         finish();
