@@ -1,59 +1,60 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="images/banner-dark.png">
-<img src="images/banner-light.png" alt="PonyDroidOS R, a new life for the KYF42 flip phone" width="750">
+<img src="images/banner-light.png" alt="PonyDroidOS R" width="750">
 </picture>
 </p>
 
-<p align="center">
-<b>Android 11 for the Kyocera GRATINA KYF42. All keys, no touch, lots of personality.</b><br><br>
-<a href="https://ko-fi.com/jecka22lr"><img src="https://img.shields.io/badge/Ko--fi-buy_Jecka_a_coffee-ff5e5b?logo=kofi&logoColor=white" alt="Support on Ko-fi"></a>
-</p>
+PonyDroidOS R is a custom ROM for the Kyocera GRATINA KYF42, an au flip phone from Japan. It is based on crDroid 11 (Android 11) and works entirely with the keypad.
 
-## Dress it up
+It is still in development and there is no download yet.
 
-**Kisekae** turns the whole phone into Android 1.6, 2.3, 4.4, or a garakei from 2005. Icons, home screen, lock screen, fonts, the lot. Or mix your own.
+[Support the project on Ko-fi](https://ko-fi.com/jecka22lr)
 
-<p align="center"><img src="images/icons.png" alt="App icons from Android 1.6, 2.3, 4.4 and 5.1, and garakei styles from 2005 and 2010" width="640"></p>
-<p align="center"><img src="images/apps.png" alt="Kisekae, its theme list, and Outer Lab" width="750"></p>
+## Features
 
-## The little screen on the lid
+- Kisekae: a theming app with themes based on Android 1.6 to 13 and on Japanese phones from 2005 and 2010. A theme changes the icons, status bar, lock screen, home screen and font.
+- Outer Lab: clocks, music, lyrics, timer, voice recorder and 14 games for the outer screen, controlled with the side key.
+- Pony Camera: camera and gallery made for the keypad, based on Open Camera. The outer screen can show the viewfinder.
+- Pony Pointer: a mouse pointer for apps that need touch, based on C9.
+- Tweaks: change what each key does, sound profiles, torch gesture.
 
-Clocks, lyrics, a timer, a recorder, 14 games. All with one side key.
+<p align="center"><img src="images/icons.png" alt="App icons of the 1.6, 2.3, 4.4, 5.1, 2005 and 2010 themes" width="640"></p>
+<p align="center"><img src="images/apps.png" alt="Kisekae, the theme list and Outer Lab" width="750"></p>
+<p align="center"><img src="images/subdisplay.png" alt="Outer screen clocks and charging screen" width="750"></p>
 
-<p align="center"><img src="images/subdisplay.png" alt="Nine screens for the outer display" width="750"></p>
+## Known issues
 
-## And also
+- VoLTE and VoWiFi don't work yet. Calls need a 3G or 2G network.
+- SELinux is permissive.
+- Automatic brightness doesn't work.
 
-- **Pony Camera**, with a mode dial on the d-pad and a viewfinder on the lid
-- **Pony Pointer**, a mouse for apps that expect a finger
-- **Tweaks**, to give every key the job you want
-- a torch you switch on by chopping the phone twice
+## Installation
 
-## Good to know
+Instructions will be added with the first release. Downloads will be on the Releases page of this repository.
 
-- **No VoLTE yet.** Calls need 3G or 2G, so in Japan and other places without them, calls won't work.
-- SELinux is permissive for now, which makes it less secure than the stock system.
-- No automatic brightness.
+If you have a KYF42, make a full dump of it now. The dump contains your IMEI and radio calibration, which can't be recovered from anywhere else.
 
-## Get it
+Kyocera's ringtones, wallpapers and stickers are not included. You can extract them from your own dump with the [ripper](ripper/).
 
-There's no download yet. It will show up under **Releases**, and only there.
+## Contributing
 
-**Until then: make a full dump of your phone while it works.** Your IMEI lives in there and nowhere else.
+- [Translating](TRANSLATING.md)
+- [Bug reports and code](CONTRIBUTING.md)
+- [Building](docs/BUILDING.md)
 
-Want Kyocera's ringtones and wallpapers back? They aren't ours to share, but the [ripper](ripper/) takes them from your own dump.
+## Credits
 
-## Join in
+- [crDroid](https://crdroid.net) and [LineageOS](https://lineageos.org)
+- Mark Harman: [Open Camera](https://opencamera.org.uk)
+- Austin Auyeung: [C9](https://github.com/austinauyeung/C9)
+- StarX-2401: kyf42-subdisplay
+- Coffixinie: pony artwork
 
-[Translate it](TRANSLATING.md) · [Report a bug or send a change](CONTRIBUTING.md) · [Build it](docs/BUILDING.md) · [Buy a coffee](https://ko-fi.com/jecka22lr)
+The full list is in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-## Thanks
+This project was made with AI assistance. It is not affiliated with Kyocera, KDDI or Google.
 
-[crDroid](https://crdroid.net) and [LineageOS](https://lineageos.org), Coffixinie for the pony art, Mark Harman for [Open Camera](https://opencamera.org.uk), Austin Auyeung for C9, StarX-2401 for kyf42-subdisplay, and everyone who bought a coffee. [Full credits](THIRD-PARTY-NOTICES.md).
+## License
 
-## Licence
-
-Ours is [GPL 3.0](LICENSE): do what you like, but keep it open. Closed versions aren't allowed. [What covers what](LICENSING.md).
-
-<sub>Made by Jecka with AI assistance, tested on a real phone. Not affiliated with Kyocera, KDDI or Google.</sub>
+GPL 3.0 or later for our own code. Third-party parts keep their own licenses. See [LICENSING.md](LICENSING.md).
