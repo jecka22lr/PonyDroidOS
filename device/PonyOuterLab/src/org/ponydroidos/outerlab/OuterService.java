@@ -687,14 +687,15 @@ public class OuterService extends Service implements SideKey.Listener {
             int sc = i.getIntExtra(android.os.BatteryManager.EXTRA_SCALE, 100);
             if (l >= 0 && sc > 0) PonyScenes.level = l * 100 / sc;
             PonyScenes.voltageMv = i.getIntExtra(android.os.BatteryManager.EXTRA_VOLTAGE, 0);
+            boolean plugged = i.getIntExtra(android.os.BatteryManager.EXTRA_PLUGGED, 0) != 0;
+            PonyScenes.charging = plugged;
             android.os.BatteryManager bm = getSystemService(android.os.BatteryManager.class);   // K7a
             if (bm != null) {
                 int ua = bm.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CURRENT_NOW);
                 if (ua != Integer.MIN_VALUE) PonyScenes.currentMa = Math.abs(ua) > 5000 ? ua / 1000 : ua;
-                PonyFaces.fullMs = bm.computeChargeTimeRemaining();
+                // Only the charging screen shows time to full; don't ask the health HAL while on battery
+                PonyFaces.fullMs = plugged ? bm.computeChargeTimeRemaining() : -1;
             }
-            boolean plugged = i.getIntExtra(android.os.BatteryManager.EXTRA_PLUGGED, 0) != 0;
-            PonyScenes.charging = plugged;
             if (!mPlugKnown) { mPlugKnown = true; mCharging = plugged; applyCharging(); }
         }
     };
