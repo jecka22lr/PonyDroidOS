@@ -657,7 +657,7 @@ new file mode 100644
 index 0000000000000000000000000000000000000000..97cd9677824702f1835c0631689004767c0e9652
 --- /dev/null
 +++ b/core/java/android/content/pm/PonyIcons.java
-@@ -0,0 +1,171 @@
+@@ -0,0 +1,178 @@
 +/*
 + * Copyright (C) 2026 PonyDroidOS
 + * SPDX-License-Identifier: GPL-3.0-or-later
@@ -707,6 +707,10 @@ index 0000000000000000000000000000000000000000..97cd9677824702f1835c063168900476
 +            {Intent.CATEGORY_APP_CALENDAR, "org.lineageos.etar"},
 +            {Intent.CATEGORY_APP_CALCULATOR, "com.android.calculator2"},
 +            {Intent.CATEGORY_APP_CONTACTS, "com.android.contacts"},
++    };
++    /** Music players that do not advertise CATEGORY_APP_MUSIC on a launcher activity. */
++    private static final String[][] PACKAGE_ROLES = {
++            {"com.sonarium.app", "com.crdroid.music"},
 +    };
 +    /** package -> role stand-in ("" = none), per process; apps rarely change role. */
 +    private static final HashMap<String, String> sRole = new HashMap<>();
@@ -817,6 +821,9 @@ index 0000000000000000000000000000000000000000..97cd9677824702f1835c063168900476
 +                    if (r[1].equals(pkg)) break;
 +                    final Intent i = new Intent(Intent.ACTION_MAIN).addCategory(r[0]).setPackage(pkg);
 +                    if (!pm.queryIntentActivities(i, 0).isEmpty()) { found = r[1]; break; }
++                }
++                if (found.isEmpty()) {
++                    for (String[] r : PACKAGE_ROLES) if (r[0].equals(pkg)) { found = r[1]; break; }
 +                }
 +                if (found.isEmpty()) {
 +                    final List<ResolveInfo> cam = pm.queryIntentActivities(
