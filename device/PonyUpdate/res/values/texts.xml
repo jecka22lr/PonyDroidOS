@@ -8,6 +8,7 @@
     <string name="github_answered">GitHub answered %1$s</string>
     <!-- 1 = t.getClass().getSimpleName() -->
     <string name="couldnt_reach_github">Couldn\'t reach GitHub (%1$s)</string>
+    <string name="bad_release_source">Release source must be owner/repo</string>
     <string name="system_updates">System updates</string>
     <string name="ponydroidos_update_available">PonyDroidOS update available</string>
     <!-- 1 = name -->

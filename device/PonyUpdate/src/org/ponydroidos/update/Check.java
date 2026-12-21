@@ -35,8 +35,11 @@ final class Check {
     static String run(Context c, boolean notify) {
         SharedPreferences p = prefs(c);
         String repo = p.getString("repo", DEFAULT_REPO);
+        if (repo != null) repo = repo.trim();
+        if (repo == null || !repo.matches("[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")) return tr(R.string.bad_release_source);
+        HttpURLConnection h = null;
         try {
-            HttpURLConnection h = (HttpURLConnection) new URL("https://api.github.com/repos/" + repo + "/releases/latest").openConnection();
+            h = (HttpURLConnection) new URL("https://api.github.com/repos/" + repo + "/releases/latest").openConnection();
             h.setConnectTimeout(10000); h.setReadTimeout(15000);
             h.setRequestProperty("Accept", "application/vnd.github+json");
             h.setRequestProperty("User-Agent", "PonyDroidOS-updater");
@@ -60,6 +63,7 @@ final class Check {
             if (newer && notify && !wasKnown) notifyNew(c, name);
             return null;
         } catch (Throwable t) { return tr(R.string.couldnt_reach_github, t.getClass().getSimpleName()); }
+        finally { if (h != null) h.disconnect(); }
     }
 
     static void notifyNew(Context c, String name) {
