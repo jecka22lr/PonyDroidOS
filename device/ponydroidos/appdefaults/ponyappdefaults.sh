@@ -13,14 +13,15 @@ for t in $D/*.xml; do
   dst=$dir/shared_prefs/${pkg}_preferences.xml
   [ -L "$dst" ] && continue
   uid=$(stat -c %u "$dir"); gid=$(stat -c %g "$dir")
-  if [ ! -e "$dst" ]; then
+  if [ ! -e "$dst" ] && [ ! -L "$dst" ]; then
     mkdir -p "$dir/shared_prefs" || continue
     [ -L "$dir/shared_prefs" ] && continue
     cp "$t" "$dst" || continue
+    [ -L "$dst" ] && continue
     chown -h "$uid:$gid" "$dir/shared_prefs" "$dst"
     chmod 771 "$dir/shared_prefs"; chmod 660 "$dst"
     restorecon -R "$dir/shared_prefs" 2>/dev/null
     log -t ponyappdefaults "$pkg: defaults written"
   fi
-  touch "$dir/.pony_defaults" && chown -h "$uid:$gid" "$dir/.pony_defaults"
+  [ -L "$dir/.pony_defaults" ] || { touch "$dir/.pony_defaults" && chown -h "$uid:$gid" "$dir/.pony_defaults"; }
 done

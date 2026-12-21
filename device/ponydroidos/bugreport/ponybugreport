@@ -3,15 +3,18 @@
 # (or internal storage if there's no card). Started by Tweaks via sys.ponydroidos.bugreport=1.
 # The logs can contain private data (numbers, names, app use): keep the work files and archive owner-only.
 umask 077
-TS=$(date +%Y%m%d-%H%M%S)
+TS=$(date +%Y%m%d-%H%M%S)-$$
 OUT=""
 for d in /storage/*; do
   case "$d" in /storage/emulated|/storage/self) continue;; esac
-  [ -d "$d" ] && [ -w "$d" ] && OUT="$d/PonyDroidOS" && break
+  [ -d "$d" ] && [ ! -L "$d" ] && [ -w "$d" ] && [ ! -L "$d/PonyDroidOS" ] && OUT="$d/PonyDroidOS" && break
 done
 [ -z "$OUT" ] && OUT=/data/media/0/PonyDroidOS
-W=/data/local/tmp/ponybug-$TS
-mkdir -p "$W" "$OUT"
+[ -L "$OUT" ] && { setprop sys.ponydroidos.bugreport.state "failed: symlinked $OUT"; setprop sys.ponydroidos.bugreport 0; exit 1; }
+W=$(mktemp -d /data/local/tmp/ponybug.XXXXXX) || exit 1
+chmod 700 "$W"
+mkdir -p "$OUT"
+[ -L "$OUT" ] && { rm -rf "$W"; setprop sys.ponydroidos.bugreport.state "failed: symlinked $OUT"; setprop sys.ponydroidos.bugreport 0; exit 1; }
 case "$OUT" in /data/media/*) chown 1023:1023 "$OUT"; chmod 0775 "$OUT" ;; esac   # K8n: apps can still write here
 setprop sys.ponydroidos.bugreport.state running
 logcat -d -b all -v threadtime > "$W/logcat.txt" 2>&1
@@ -28,12 +31,13 @@ dumpsys meminfo > "$W/dumpsys-meminfo.txt" 2>&1
 dumpsys window policy > "$W/window-policy.txt" 2>&1
 dumpsys activity processes > "$W/processes.txt" 2>&1
 ls /sys/class/thermal/ > /dev/null 2>&1 && for z in /sys/class/thermal/thermal_zone*; do echo "$(cat $z/type) $(cat $z/temp)"; done > "$W/thermal.txt" 2>&1
-if tar -czf "$OUT/bugreport-$TS.tar.gz" -C /data/local/tmp "ponybug-$TS" 2>/dev/null; then
-  chmod 600 "$OUT/bugreport-$TS.tar.gz"
-  case "$OUT" in /data/media/*) chown 1023:1023 "$OUT/bugreport-$TS.tar.gz" ;; esac
-  setprop sys.ponydroidos.bugreport.state "done:$OUT/bugreport-$TS.tar.gz"
+ARCHIVE="$OUT/bugreport-$TS.tar.gz"
+if [ ! -e "$ARCHIVE" ] && [ ! -L "$ARCHIVE" ] && tar -czf "$W/report.tar.gz" -C /data/local/tmp "${W##*/}" 2>/dev/null && mv "$W/report.tar.gz" "$ARCHIVE"; then
+  chmod 600 "$ARCHIVE"
+  case "$OUT" in /data/media/*) chown 1023:1023 "$ARCHIVE" ;; esac
+  setprop sys.ponydroidos.bugreport.state "done:$ARCHIVE"
 else
-  rm -f "$OUT/bugreport-$TS.tar.gz"
+  rm -f "$ARCHIVE"
   setprop sys.ponydroidos.bugreport.state "failed: could not write to $OUT (full?)"   # K8n
 fi
 rm -rf "$W"
