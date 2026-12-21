@@ -1,7 +1,6 @@
 package org.ponydroidos.outerlab;
 
 import android.graphics.Color;
-import android.util.Log;
 
 import java.io.File;
 

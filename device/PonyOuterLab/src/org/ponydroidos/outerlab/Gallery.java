@@ -16,7 +16,6 @@ import android.os.Looper;
 import android.os.SystemClock;
 import android.text.InputType;
 import android.util.TypedValue;
-import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
