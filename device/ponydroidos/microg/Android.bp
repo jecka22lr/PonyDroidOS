@@ -1,0 +1,26 @@
+// PonyDroidOS: microG in place of Google Play services.
+// Supply the signed APKs from https://github.com/microg/GmsCore/releases as
+// GmsCore.apk (com.google.android.gms-*.apk) and FakeStore.apk (com.android.vending-*.apk).
+// Both keep their own signatures and are privileged so the allowlist grants signature spoofing.
+
+android_app_import {
+    name: "GmsCore",
+    apk: "GmsCore.apk",
+    presigned: true,
+    privileged: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "FakeStore",
+    apk: "FakeStore.apk",
+    presigned: true,
+    privileged: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}

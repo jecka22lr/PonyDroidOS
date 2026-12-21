@@ -20,6 +20,8 @@ Home screens from Android 1.6 to 7.1: Android Open Source Project launchers (Apa
 
 Traditional T9 keyboard by sspanak (Apache License 2.0), unmodified.
 
+microG GmsCore and FakeStore by the microG project (Apache License 2.0), unmodified APKs supplied at build time; not included in this repository.
+
 Kernel: Linux (GPL 2.0), from ichigoleite-keitai-works' KYF42 kernel source, changed for PonyDroidOS. The exFAT driver is by Samsung and Park Ju Hyung (GPL 2.0).
 
 Pointer skins: Adwaita (GNOME), Breeze and Oxygen (KDE). Their licences are next to them in `device/ponydroidos/pointers`.

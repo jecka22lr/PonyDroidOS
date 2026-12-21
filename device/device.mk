@@ -536,6 +536,14 @@ PRODUCT_COPY_FILES += \
 # PonyDroidOS round 4e: preloaded C9 (fork) and TT9
 PRODUCT_PACKAGES += PonyC9 PonyTT9
 
+# PonyDroidOS: microG in place of Google Play services
+PONY_MICROG ?= true
+ifeq ($(PONY_MICROG),true)
+PRODUCT_PACKAGES += GmsCore FakeStore
+PRODUCT_COPY_FILES += \
+    device/kyocera/kyf42/ponydroidos/microg/privapp-permissions-microg.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-microg.xml
+endif
+
 # PonyDroidOS round 7: GPS daemon folders
 PRODUCT_COPY_FILES += \
     device/kyocera/kyf42/ponydroidos/ponydroidos-gps.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/ponydroidos-gps.rc

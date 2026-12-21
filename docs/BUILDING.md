@@ -12,6 +12,8 @@ You need Linux, about 250 GB of disk, 16 GB of RAM or more, and a **full dump of
    ```
 
 5. Build **Pony Camera** and **Pony Pointer** from their own repositories (`./gradlew assembleRelease`). Save the unsigned APKs as `device/ponydroidos/apps/PonyCamera.apk` and `C9.apk`. [Traditional T9](https://github.com/sspanak/tt9) goes next to them as `TT9.apk`.
+
+   For microG (the default instead of Google Play services), download the standard (not `-hw`) `com.google.android.gms-*.apk` and `com.android.vending-*.apk` from [microG releases](https://github.com/microg/GmsCore/releases) and save them as `device/ponydroidos/microg/GmsCore.apk` and `FakeStore.apk`. Build with `PONY_MICROG=false` to leave microG out.
 6. Copy `device/` to `~/crdroid/device/kyocera/kyf42`.
 7. Apply our changes to Android:
 
