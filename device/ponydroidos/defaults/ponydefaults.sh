@@ -38,3 +38,10 @@ if [ "$(settings get global ponydroidos_defaults_k9z)" != "1" ]; then
     settings put global ponydroidos_defaults_k9z 1
     log -t ponydroidos "defaults K9z applied (log buffers 512 KB)"
 fi
+
+# K11a: Outer Lab's own notification listener, so notifications and media-session lyrics work out of the box
+if [ "$(settings get global ponydroidos_defaults_k11a)" != "1" ]; then
+    cmd notification allow_listener org.ponydroidos.outerlab/org.ponydroidos.outerlab.OuterNotifListener 2>/dev/null
+    settings put global ponydroidos_defaults_k11a 1
+    log -t ponydroidos "defaults K11a applied (Outer Lab notification listener)"
+fi
