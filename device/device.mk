@@ -154,14 +154,7 @@ PRODUCT_COPY_FILES += \
 # Kernel
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := true
 
-# Keylayouts
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/keylayout/gpio-keys.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/gpio-keys.kl
-
 # Lights: Kyocera 32-bit stack from stock vendor (proprietary-files.txt)
-
-# LiveDisplay
-PRODUCT_PACKAGES +=
 
 # Media
 PRODUCT_COPY_FILES += \
@@ -383,10 +376,6 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     init.kyf42.rc
 
-# Bundled apps (prebuilts land on /product to keep /system lean)
-# TODO: add once the prebuilt APK modules exist under $(LOCAL_PATH)/apps
-# PRODUCT_PACKAGES += TT9 C9 KyLauncher GmsCore
-
 # Proprietary files: generic Qualcomm msm8937 64-bit set (TheMuppets, Motorola builds)
 # plus the Kyocera-only pieces extracted from the KYF42 itself
 $(call inherit-product, vendor/motorola/msm8937-common/msm8937-common-vendor.mk)
@@ -499,7 +488,7 @@ PRODUCT_PACKAGES += PonyWidgets   # K9j: our widgets
 # K9k: init plays the shutdown animation
 # K9o: the boot animation may set the media volume for its sound
 PRODUCT_COPY_FILES += device/kyocera/kyf42/ponydroidos/permissions/ponydroid-bootanim-perms.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/ponydroid-bootanim-perms.xml
-PRODUCT_PRODUCT_PROPERTIES += ro.init.shutdown_animation=true (system monitor)
+PRODUCT_PRODUCT_PROPERTIES += ro.init.shutdown_animation=true
 PRODUCT_COPY_FILES += \
     device/kyocera/kyf42/ponydroidos/permissions/privapp-permissions-ponycheckup.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-ponycheckup.xml
 # K8l: system-side one-time defaults
