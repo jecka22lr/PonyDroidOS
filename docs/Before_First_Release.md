@@ -13,3 +13,13 @@ Found on Dec 21 while preparing the public build. In order of how much trouble e
 9. **Never build public and private into the same output without cleaning.** Leftover files stay in the image. A public build needs `m installclean` first, then a check that nothing of Kyocera's is in it.
 10. **Fonts** with brand names (Google Sans, Samsung One, Nokia Pure): check or drop.
 11. **Commit email:** use GitHub's noreply address.
+12. **StarX-2401's permission.** Outer Lab builds on their kyf42-subdisplay, used with permission. Ask whether that covers publishing the source.
+
+## On the day
+
+1. Answer the open points above. Add `LICENSE`.
+2. Settings > General > Change visibility > Public, for PonyDroidOS, PonyCamera and PonyPointer.
+3. Settings > Security: switch on private vulnerability reporting. The conduct and security pages point there, and it only exists on public repositories.
+4. Settings > General > Features: tick Sponsorships, so the Ko-fi button shows.
+5. Settings > Branches: protect `main`.
+6. Rewrite "Get it" in the README and publish the release with checksums.

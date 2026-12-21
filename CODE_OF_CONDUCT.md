@@ -8,4 +8,4 @@
 - **What happens:** we edit or remove comments, lock threads and block people. Threats, doxxing and slurs get no warning first.
 - **Maintainers too.** Report a maintainer through the private contact, or to another maintainer. We keep reports and names confidential, and nobody is punished for an honest report.
 
-Private contact: **TO FILL IN**
+Private contact: **Security > Report a vulnerability** on this repository. Only the maintainers see it.
