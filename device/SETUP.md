@@ -3,11 +3,14 @@
 Device tree for the Kyocera GRATINA KYF42 (QM215, board FUJI05 rev10).
 Forked from moto-msm89xx/android_device_motorola_msm8937-common (lineage-18.1).
 
+For the full build steps and required stock files see [docs/BUILDING.md](../docs/BUILDING.md).
+
 ## 1. Put the device tree in place
 
+Copy `device/` from this repository to `~/crdroid/device/kyocera/kyf42`:
+
     mkdir -p ~/crdroid/device/kyocera
-    tar xzf device_kyocera_kyf42.tar.gz -C ~/crdroid/device/kyocera
-    mv ~/crdroid/device/kyocera/device_kyocera_kyf42 ~/crdroid/device/kyocera/kyf42
+    cp -a device ~/crdroid/device/kyocera/kyf42
 
 ## 2. Extra repos (local manifest)
 
@@ -42,9 +45,11 @@ vendor image so it can be completed (camera, sensors, outer display, audio).
 
 ## 5. Build
 
+Follow docs/BUILDING.md. In short, from the ROM source root:
+
     source build/envsetup.sh
-    lunch lineage_kyf42-userdebug
-    mka bacon
+    breakfast kyf42
+    KYF42_INLINE_KERNEL=true mka -j8 systemimage productimage bootimage
 
 ## Flashing (later, once it builds)
 
@@ -61,11 +66,11 @@ Keep kyf42_full.img: ky-edl can put the whole phone back.
 
 ## Notes
 
-- Kernel: prebuilt `prebuilt/Image.gz-dtb` (our arm64 port, patches 0001-0004),
-  dtbo is stock. `KYF42_INLINE_KERNEL=true` switches to building it from
-  `kernel/kyocera/kyf42` once that repo exists.
+- Kernel: built from `kernel/kyocera/kyf42` with `KYF42_INLINE_KERNEL=true`;
+  the patch in `patches/kernel_kyocera_kyf42.patch` is applied by
+  `tools/apply_patches.sh`.
 - Wi-Fi: prima is built into the kernel, the HAL writes "sta" to
   /sys/module/wlan/parameters/fwpath (no module).
 - Legacy system-as-root, exactly like stock (boot.img has no ramdisk).
-- SELinux is permissive for bring-up.
+- SELinux is permissive for bring-up; see `docs/KERNEL-SECURITY.md`.
 - Bottom key row = Back / Home / Recents (keylayout/gpio-keys.kl).
