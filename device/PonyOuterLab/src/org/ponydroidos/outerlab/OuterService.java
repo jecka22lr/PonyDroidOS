@@ -279,7 +279,6 @@ public class OuterService extends Service implements SideKey.Listener {
         applyPower();
 
         engine.onSceneChange = () -> mH.post(() -> { applyFlags(); updateWake(); });
-        mH.post(mBrightTick);
         mScene = mP.getInt("scene", 0);
         applyLed();
         if (mP.getBoolean("led_running", false)) led.start();
@@ -492,7 +491,7 @@ public class OuterService extends Service implements SideKey.Listener {
     void forceBrightness() { mLastBright = -2; applyBrightness(); }
 
     private final Runnable mBrightTick = new Runnable() {
-        @Override public void run() { applyBrightness(); mH.postDelayed(this, 60_000); }
+        @Override public void run() { applyBrightness(); if (engine.running()) mH.postDelayed(this, 60_000); }
     };
 
     // ------------------------------------------------------------ outer screen
@@ -503,6 +502,8 @@ public class OuterService extends Service implements SideKey.Listener {
         engine.start();
         if (!engine.running()) { log("start failed: " + engine.display.lastError); return; }
         mP.edit().putBoolean("outer_running", true).apply();
+        mH.removeCallbacks(mBrightTick);
+        mH.postDelayed(mBrightTick, 60_000);
         scheduleAuto();
         updateWake();
         log("outer started");
@@ -515,6 +516,7 @@ public class OuterService extends Service implements SideKey.Listener {
         engine.display.close();
         updateWake();
         mH.removeCallbacks(mAuto);
+        mH.removeCallbacks(mBrightTick);
         mP.edit().putBoolean("outer_running", false).apply();
         log("outer stopped");
     }
