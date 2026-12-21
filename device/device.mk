@@ -514,9 +514,9 @@ PRODUCT_PRODUCT_PROPERTIES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/ponydroidos/sounds/kyocera_shutter.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/pony/kyocera_shutter.ogg \
     $(LOCAL_PATH)/ponydroidos/sounds/kyocera_shutter_loud.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/pony/kyocera_shutter_loud.ogg
-endif
 PRODUCT_COPY_FILES += \
     device/kyocera/kyf42/PonyGpsTest/ponydroid-default-permissions.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/ponydroid-default-permissions.xml
+endif
 
 # PonyDroidOS boot animations
 $(call inherit-product, device/kyocera/kyf42/kyf42-bootanims.mk)   # K10h: honours PONY_PUBLIC
