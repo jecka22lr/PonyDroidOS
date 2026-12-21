@@ -1611,6 +1611,7 @@ public class OuterService extends Service implements SideKey.Listener {
             am.setStreamVolume(android.media.AudioManager.STREAM_ALARM, am.getStreamMaxVolume(android.media.AudioManager.STREAM_ALARM), 0);
             android.net.Uri u = android.media.RingtoneManager.getActualDefaultRingtoneUri(this, android.media.RingtoneManager.TYPE_ALARM);
             if (u == null) u = android.media.RingtoneManager.getActualDefaultRingtoneUri(this, android.media.RingtoneManager.TYPE_RINGTONE);
+            if (u == null) throw new IllegalStateException("no alarm or ringtone set");
             mFmpPlayer = new android.media.MediaPlayer();
             mFmpPlayer.setAudioAttributes(new android.media.AudioAttributes.Builder()
                     .setUsage(android.media.AudioAttributes.USAGE_ALARM)
@@ -1619,7 +1620,11 @@ public class OuterService extends Service implements SideKey.Listener {
             mFmpPlayer.setLooping(true);
             mFmpPlayer.prepare();
             mFmpPlayer.start();
-        } catch (Throwable e) { log("find my phone: " + e); }
+        } catch (Throwable e) {
+            log("find my phone: " + e);
+            try { if (mFmpPlayer != null) mFmpPlayer.release(); } catch (Throwable ignored) { }
+            mFmpPlayer = null;
+        }
         led.mode = Led.Mode.STROBE; led.c1 = 0xFFFFFF; led.start();
         if (!engine.running()) startOuter();
         if (mIdle) exitIdle(false);

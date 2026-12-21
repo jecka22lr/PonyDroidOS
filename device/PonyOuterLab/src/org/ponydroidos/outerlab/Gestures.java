@@ -80,6 +80,7 @@ final class Gestures implements SensorEventListener {
     private void silence() {
         try { c.getSystemService(android.telecom.TelecomManager.class).silenceRinger(); svc.log("gesture: face down, silenced"); }
         catch (Throwable t) { svc.log("gesture: silence failed " + t); }
+        restoreRing();
         ringing = false; update();
     }
 
