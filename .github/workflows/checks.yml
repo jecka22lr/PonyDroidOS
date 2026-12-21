@@ -15,10 +15,9 @@ jobs:
           git ls-files -z | while IFS= read -r -d '' f; do
             case "$f" in
               *.sh|*/ponybugreport)
-                case "$(head -n 1 "$f")" in
-                  *bash*) bash -n "$f" ;;
-                  *sh*) sh -n "$f" ;;
-                esac
+                if head -n 1 "$f" | grep -qE '^#!.*(sh|bash)'; then
+                  bash -n "$f"
+                fi
                 ;;
             esac
           done
