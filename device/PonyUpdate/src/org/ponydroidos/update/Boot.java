@@ -6,5 +6,7 @@ import android.content.Intent;
 
 /** Makes sure the daily check is scheduled after a boot (or a flash). */
 public class Boot extends BroadcastReceiver {
-    @Override public void onReceive(Context c, Intent i) { CheckJob.schedule(c); }
+    @Override public void onReceive(Context c, Intent i) {
+        if (Intent.ACTION_BOOT_COMPLETED.equals(i.getAction())) CheckJob.schedule(c);
+    }
 }
