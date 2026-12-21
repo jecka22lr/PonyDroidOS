@@ -197,5 +197,17 @@
     <!-- Torch.java -->
     <string name="press_any_key_to_turn_the_light">Press any key to turn the light off</string>
 
+    <!-- DNS settings -->
+    <string name="dns">DNS</string>
+    <string name="private_dns">Private DNS</string>
+    <string name="automatic">Automatic</string>
+    <string name="custom_hostname">Custom hostname…</string>
+    <string name="private_dns_hostname">Private DNS hostname</string>
+    <string name="private_dns_bad_hostname">Use a hostname such as dns.example.com</string>
+    <string name="vpn_split_dns">VPN split DNS</string>
+    <string name="private_dns_is_switched_off_while_a_vpn_is">Private DNS is switched off while a VPN is up, so the VPN app\'s own split DNS can answer its domains. Restored when the VPN closes.</string>
+    <string name="split_dns">Split DNS</string>
+    <string name="android_11_has_no_per_domain_resolver_use_a_vpn_app">Android 11 has no per-domain resolver of its own. Use a VPN app that does split DNS (for example Tailscale or WG Tunnel); this page keeps Private DNS out of its way.</string>
+
     <plurals name="app_count"><item quantity="one">%1$s app.</item><item quantity="other">%1$s apps.</item></plurals>
 </resources>

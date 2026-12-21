@@ -321,6 +321,63 @@ public class Main extends Activity {
             });
             disp.addPreference(dt2s);
 
+            // ---------------- DNS
+            PreferenceCategory dns = cat(root, tr(R.string.dns));
+            ListPreference pdns = new ListPreference(c);
+            pdns.setPersistent(false);
+            pdns.setTitle(tr(R.string.private_dns));
+            pdns.setEntries(new CharSequence[] {tr(R.string.t_off), tr(R.string.automatic), "Cloudflare", "Quad9", "AdGuard", tr(R.string.custom_hostname)});
+            pdns.setEntryValues(new CharSequence[] {"off", "opportunistic", "cloudflare-dns.com", "dns.quad9.net", "dns.adguard-dns.com", "custom"});
+            Runnable pdnsRefresh = () -> {
+                String mode = Settings.Global.getString(c.getContentResolver(), "private_dns_mode");
+                String spec = Settings.Global.getString(c.getContentResolver(), "private_dns_specifier");
+                if (mode == null) mode = "opportunistic";
+                String val = "off".equals(mode) ? "off"
+                        : "hostname".equals(mode) && spec != null && !spec.isEmpty() ? spec : "opportunistic";
+                int i = pdns.findIndexOfValue(val);
+                if (i >= 0) { pdns.setValue(val); pdns.setSummary(pdns.getEntries()[i]); }
+                else { pdns.setValue("custom"); pdns.setSummary(tr(R.string.custom_hostname) + ": " + spec); }
+            };
+            pdns.setOnPreferenceChangeListener((p, v) -> {
+                String val = v.toString();
+                if ("custom".equals(val)) {
+                    android.widget.EditText et = new android.widget.EditText(c);
+                    et.setSingleLine(true);
+                    et.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
+                    et.setHint("dns.example.com");
+                    new AlertDialog.Builder(c).setTitle(tr(R.string.private_dns_hostname)).setView(et)
+                            .setPositiveButton(android.R.string.ok, (d, w) -> {
+                                String host = et.getText().toString().trim();
+                                if (host.matches("[A-Za-z0-9.-]+")) {
+                                    Settings.Global.putString(c.getContentResolver(), "private_dns_mode", "hostname");
+                                    Settings.Global.putString(c.getContentResolver(), "private_dns_specifier", host);
+                                } else {
+                                    android.widget.Toast.makeText(c, tr(R.string.private_dns_bad_hostname), android.widget.Toast.LENGTH_SHORT).show();
+                                }
+                                refresh();
+                            }).setNegativeButton(android.R.string.cancel, null).show();
+                    return false;
+                }
+                if ("off".equals(val) || "opportunistic".equals(val)) {
+                    Settings.Global.putString(c.getContentResolver(), "private_dns_mode", val);
+                    Settings.Global.putString(c.getContentResolver(), "private_dns_specifier", "");
+                } else {
+                    Settings.Global.putString(c.getContentResolver(), "private_dns_mode", "hostname");
+                    Settings.Global.putString(c.getContentResolver(), "private_dns_specifier", val);
+                }
+                refresh();
+                return false;
+            });
+            mRefreshers.add(pdnsRefresh);
+            dns.addPreference(pdns);
+            dns.addPreference(ktBox(tr(R.string.vpn_split_dns), "pony_vpn_split_dns",
+                    tr(R.string.private_dns_is_switched_off_while_a_vpn_is), 1));
+            Preference dnsNote = new Preference(c);
+            dnsNote.setTitle(tr(R.string.split_dns));
+            dnsNote.setSummary(tr(R.string.android_11_has_no_per_domain_resolver_use_a_vpn_app));
+            dnsNote.setSelectable(false);
+            dns.addPreference(dnsNote);
+
             // ---------------- Battery & thermals
             PreferenceCategory bt = cat(root, tr(R.string.battery_thermals));
             Preference charge = new Preference(c);

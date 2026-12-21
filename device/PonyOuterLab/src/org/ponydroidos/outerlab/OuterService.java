@@ -184,6 +184,7 @@ public class OuterService extends Service implements SideKey.Listener {
         }
 
         mP = Lib.prefs(this);
+        vpnDnsStart();
         Lib.loadFonts();
         mWake = getSystemService(PowerManager.class).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "OuterLab:render");
         mWake.setReferenceCounted(false);
@@ -388,6 +389,67 @@ public class OuterService extends Service implements SideKey.Listener {
         updateWake();
     }
 
+    // PonyDroidOS: keep Private DNS out of the way while a VPN is up, so VPN-provided split DNS works
+    private static final String K_VPN_SPLIT = "pony_vpn_split_dns";
+    private android.net.ConnectivityManager mVpnCm;
+    private android.net.ConnectivityManager.NetworkCallback mVpnCb;
+    private boolean mVpnActive, mVpnDnsSaved;
+    private final android.database.ContentObserver mVpnDnsObs = new android.database.ContentObserver(mH) {
+        @Override public void onChange(boolean self) { vpnDns(mVpnActive); }
+    };
+
+    private void vpnDnsStart() {
+        try {
+            mVpnCm = getSystemService(android.net.ConnectivityManager.class);
+            if (mVpnCm == null) return;
+            mVpnCb = new android.net.ConnectivityManager.NetworkCallback() {
+                @Override public void onAvailable(android.net.Network n) { mVpnActive = true; vpnDns(true); }
+                @Override public void onLost(android.net.Network n) { mVpnActive = false; vpnDns(false); }
+            };
+            mVpnCm.registerNetworkCallback(new android.net.NetworkRequest.Builder()
+                    .addTransportType(android.net.NetworkCapabilities.TRANSPORT_VPN).build(), mVpnCb);
+            getContentResolver().registerContentObserver(android.provider.Settings.System.getUriFor(K_VPN_SPLIT), false, mVpnDnsObs);
+            if (mP.getBoolean("vpn_dns_saved", false)) mVpnDnsSaved = true;
+        } catch (Throwable e) { log("vpn dns: " + e); }
+    }
+
+    private void vpnDnsStop() {
+        try { if (mVpnCm != null && mVpnCb != null) mVpnCm.unregisterNetworkCallback(mVpnCb); } catch (Throwable ignored) { }
+        try { getContentResolver().unregisterContentObserver(mVpnDnsObs); } catch (Throwable ignored) { }
+        vpnDnsRestore();
+    }
+
+    private void vpnDns(boolean vpn) {
+        try {
+            boolean want = android.provider.Settings.System.getInt(getContentResolver(), K_VPN_SPLIT, 1) == 1;
+            if (!vpn || !want) {
+                if (mVpnDnsSaved) vpnDnsRestore();
+                return;
+            }
+            if (mVpnDnsSaved || mP.getBoolean("vpn_dns_saved", false)) { mVpnDnsSaved = true; return; }
+            android.content.ContentResolver cr = getContentResolver();
+            String mode = android.provider.Settings.Global.getString(cr, "private_dns_mode");
+            String spec = android.provider.Settings.Global.getString(cr, "private_dns_specifier");
+            mP.edit().putString("vpn_dns_mode", mode == null ? "opportunistic" : mode)
+                    .putString("vpn_dns_spec", spec == null ? "" : spec).putBoolean("vpn_dns_saved", true).apply();
+            mVpnDnsSaved = true;
+            android.provider.Settings.Global.putString(cr, "private_dns_mode", "off");
+            log("vpn dns: private DNS off while VPN is up");
+        } catch (Throwable e) { log("vpn dns: " + e); }
+    }
+
+    private void vpnDnsRestore() {
+        if (!mVpnDnsSaved) return;
+        mVpnDnsSaved = false;
+        try {
+            android.content.ContentResolver cr = getContentResolver();
+            android.provider.Settings.Global.putString(cr, "private_dns_mode", mP.getString("vpn_dns_mode", "opportunistic"));
+            android.provider.Settings.Global.putString(cr, "private_dns_specifier", mP.getString("vpn_dns_spec", ""));
+            mP.edit().remove("vpn_dns_mode").remove("vpn_dns_spec").remove("vpn_dns_saved").apply();
+            log("vpn dns: private DNS restored");
+        } catch (Throwable e) { log("vpn dns: " + e); }
+    }
+
     @Override
     public void onDestroy() {
         try { unregisterReceiver(mVfRx); } catch (IllegalArgumentException ignored) { }   // K8x
@@ -403,6 +465,7 @@ public class OuterService extends Service implements SideKey.Listener {
         fmpStop("stopping"); if (mFmpRx != null) { try { unregisterReceiver(mFmpRx); } catch (IllegalArgumentException ignored) { } mFmpRx = null; }   // K8q
         mH.removeCallbacksAndMessages(null);
         if (mHpCb != null) getSystemService(android.media.AudioManager.class).unregisterAudioDeviceCallback(mHpCb);   // K6d
+        vpnDnsStop();
         tiltOff();   // K7a
         mNow.stop();
         stopCallWatch();
