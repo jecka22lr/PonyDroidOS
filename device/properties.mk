@@ -1,7 +1,7 @@
 # Audio
 PRODUCT_PROPERTY_OVERRIDES += \
     audio.deep_buffer.media=true \
-    audio.offload.min.duration.secs=60 \
+    audio.offload.min.duration.secs=30 \
     audio.offload.video=true \
     persist.vendor.audio.dualmic.config=none \
     persist.vendor.audio.fluence.voicecall=true \
@@ -21,7 +21,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
     vendor.audio.offload.track.enable=true \
     vendor.audio.parser.ip.buffer.size=262144 \
     vendor.audio.pp.asphere.enabled=false \
-    vendor.audio.safx.pbe.enabled=true \
+    vendor.audio.safx.pbe.enabled=false \
+    vendor.audio.flac.sw.decoder.24bit=true \
+    vendor.audio.use.sw.alac.decoder=true \
+    vendor.audio.use.sw.ape.decoder=true \
     vendor.tunnel.audio.encode=false \
     vendor.voice.conc.fallbackpath=deep-buffer \
     vendor.voice.path.for.pcm.voip=false
