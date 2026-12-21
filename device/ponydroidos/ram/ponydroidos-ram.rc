@@ -12,6 +12,8 @@ on property:sys.boot_completed=1
 on property:vendor.post_boot.parsed=1
     write /proc/sys/vm/page-cluster 0
     write /sys/block/mmcblk0/queue/read_ahead_kb 128
+    # post_boot turns on resume-IRQ logging for the SoC id; every wakeup then writes a kernel line
+    write /sys/module/msm_show_resume_irq/parameters/debug_mask 0
 
 on boot
     # sunlight boost switch for the backlight (tweaks app writes it as system)
