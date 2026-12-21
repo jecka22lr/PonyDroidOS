@@ -11,6 +11,9 @@ while [ $i -lt 90 ]; do
     i=$((i+1)); sleep 2
 done
 [ -z "$DST" ] && { log -t kyf42_stickers "storage not ready, will retry next boot"; exit 0; }
-mkdir -p "$DST" && cp -r "$SRC/." "$DST/" \
+[ -L "$DST" ] && { log -t kyf42_stickers "refusing symlinked $DST"; exit 0; }
+mkdir -p "$DST" || exit 0
+[ -L "$DST" ] && { log -t kyf42_stickers "refusing symlinked $DST"; exit 0; }
+cp -r "$SRC/." "$DST/" \
     && setprop persist.vendor.kyf42.stickers 1 \
     && log -t kyf42_stickers "copied stickers to $DST"
