@@ -176,6 +176,8 @@ def install(out):
     if not adb: raise Fail('adb is not installed. Copy the folders to the phone by hand: READ ME.txt says where they go.')
     who = subprocess.run([adb, 'shell', 'getprop', 'ro.product.device'], capture_output=True, text=True)
     if who.returncode: raise Fail('No phone. Plug it in, turn on USB debugging and try again: ' + who.stderr.strip())
+    dev = who.stdout.strip()
+    if dev.lower() != 'kyf42': raise Fail(f'That phone says it is "{dev or "unknown"}", not a KYF42. Nothing was copied.')
     for d in ('Ringtones', 'Notifications', 'Alarms', 'Pictures', 'PonyDroidOS', 'Android'):
         if (out / d).is_dir() and subprocess.run([adb, 'push', str(out / d) + '/.', f'/sdcard/{d}/']).returncode: raise Fail(f'Copying {d} failed.')
     subprocess.run([adb, 'shell', 'content', 'call', '--uri', 'content://media', '--method', 'scan_volume', '--arg', 'external_primary'], capture_output=True)
