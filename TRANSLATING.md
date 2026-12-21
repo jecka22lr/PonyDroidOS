@@ -29,7 +29,7 @@ Not in here, on purpose:
 
 ## Setting up Weblate
 
-This needs a public repository and a libre licence first. Weblate then hosts public libre projects for free (the "Libre plan": 160,000 texts, counted once per language; we have about 1,800, so roughly 85 languages fit).
+This needs a public repository first. The licence is done (GPL 3.0). Weblate then hosts public libre projects for free (the "Libre plan": 160,000 texts, counted once per language; we have about 1,800, so roughly 85 languages fit).
 
 1. Make an account on hosted.weblate.org, start a project called PonyDroidOS and apply for the Libre plan.
 2. Add the first component by hand, with these settings:

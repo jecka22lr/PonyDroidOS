@@ -14,6 +14,8 @@
 
 **Translations** are welcome from people who speak the language. Say which lines you checked.
 
+**Licence:** what you send in goes under the same licence as the part you change, GPL 3.0 or later for our own work ([details](LICENSING.md)). You keep your copyright.
+
 ## Commits
 
 We use [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/): `<type>(<scope>): <subject>`. The scope is optional. Keep the subject short and in the present tense.

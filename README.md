@@ -52,4 +52,8 @@ Want Kyocera's ringtones and wallpapers back? They aren't ours to share, but the
 
 [crDroid](https://crdroid.net) and [LineageOS](https://lineageos.org), Coffixinie for the pony art, Mark Harman for [Open Camera](https://opencamera.org.uk), Austin Auyeung for C9, StarX-2401 for kyf42-subdisplay, and everyone who bought a coffee. [Full credits](THIRD-PARTY-NOTICES.md).
 
+## Licence
+
+Ours is [GPL 3.0](LICENSE): do what you like, but keep it open. Closed versions aren't allowed. [What covers what](LICENSING.md).
+
 <sub>Made by Jecka with AI assistance, tested on a real phone. Not affiliated with Kyocera, KDDI or Google.</sub>

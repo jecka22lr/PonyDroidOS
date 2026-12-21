@@ -654,13 +654,13 @@ index 9cd568fe2aafe156d9d13502cfae223f0cbccc0f..00850bc9ba5c02670f1af8c36403b74a
          }
 diff --git a/core/java/android/content/pm/PonyIcons.java b/core/java/android/content/pm/PonyIcons.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..ca6fd822ac798c44b85a89f218bf2e2d78bb2102
+index 0000000000000000000000000000000000000000..97cd9677824702f1835c0631689004767c0e9652
 --- /dev/null
 +++ b/core/java/android/content/pm/PonyIcons.java
 @@ -0,0 +1,171 @@
 +/*
 + * Copyright (C) 2026 PonyDroidOS
-+ * SPDX-License-Identifier: Apache-2.0
++ * SPDX-License-Identifier: GPL-3.0-or-later
 + */
 +package android.content.pm;
 +
@@ -1039,13 +1039,13 @@ index bc80dc9213bea16b58ac479a974c35ea8f5c9a90..f8364438f6fd9e63b398157d082d63a5
      }
 diff --git a/graphics/java/android/graphics/drawable/PonyFocusHighlight.java b/graphics/java/android/graphics/drawable/PonyFocusHighlight.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..2d8e5a9ab9961fb670b1abe250a914cc85de222c
+index 0000000000000000000000000000000000000000..cce02d8fe9fcdeaf1b3995376ad099159710b2e9
 --- /dev/null
 +++ b/graphics/java/android/graphics/drawable/PonyFocusHighlight.java
 @@ -0,0 +1,95 @@
 +/*
 + * Copyright (C) 2026 PonyDroidOS
-+ * SPDX-License-Identifier: Apache-2.0
++ * SPDX-License-Identifier: GPL-3.0-or-later
 + */
 +package android.graphics.drawable;
 +
@@ -18878,13 +18878,13 @@ index c5b1eef79a65e47b22916b92a747020d6fd3de81..2d65bab92dac2c1f3ac560185a92f6c7
          DisplayMetrics dm = res.getDisplayMetrics();
 diff --git a/packages/SystemUI/src/com/android/keyguard/clock/PonyClocks.java b/packages/SystemUI/src/com/android/keyguard/clock/PonyClocks.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..670fa024036ad4f900c324769d00746a3ed16156
+index 0000000000000000000000000000000000000000..7e4d1487daa3b421208b23f160b8675933d5d15f
 --- /dev/null
 +++ b/packages/SystemUI/src/com/android/keyguard/clock/PonyClocks.java
 @@ -0,0 +1,141 @@
 +/*
 + * Copyright (C) 2026 PonyDroidOS
-+ * SPDX-License-Identifier: Apache-2.0
++ * SPDX-License-Identifier: GPL-3.0-or-later
 + */
 +package com.android.keyguard.clock;
 +
@@ -19936,13 +19936,13 @@ index 0000000000000000000000000000000000000000..8aea13d92731cc02cb24d695ee925427
 +}
 diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/PonyLock.java b/packages/SystemUI/src/com/android/systemui/statusbar/PonyLock.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..e2976c259e309ba05a2f980c9369bfd514880e7b
+index 0000000000000000000000000000000000000000..a5de91f896c4ebae48d23953812070c17a5e9d53
 --- /dev/null
 +++ b/packages/SystemUI/src/com/android/systemui/statusbar/PonyLock.java
 @@ -0,0 +1,677 @@
 +/*
 + * Copyright (C) 2026 PonyDroidOS
-+ * SPDX-License-Identifier: Apache-2.0
++ * SPDX-License-Identifier: GPL-3.0-or-later
 + */
 +package com.android.systemui.statusbar;
 +
@@ -20750,13 +20750,13 @@ index 0000000000000000000000000000000000000000..d70c44d3ede5c5d43e0379bf754ad91d
 +}
 diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/PonyPanel.java b/packages/SystemUI/src/com/android/systemui/statusbar/PonyPanel.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..e58114ed7b56fa990fdb5457af1d5857f783ce20
+index 0000000000000000000000000000000000000000..6862b2c4fe8bc90fae82da2851857eff2dacb882
 --- /dev/null
 +++ b/packages/SystemUI/src/com/android/systemui/statusbar/PonyPanel.java
 @@ -0,0 +1,587 @@
 +/*
 + * Copyright (C) 2026 PonyDroidOS
-+ * SPDX-License-Identifier: Apache-2.0
++ * SPDX-License-Identifier: GPL-3.0-or-later
 + */
 +package com.android.systemui.statusbar;
 +
@@ -22112,13 +22112,13 @@ index 5c9d08b092fb5271f790f8acd4c08bc8476f0de2..3f68b05ae53235b1cd4a3ef85d37a238
          mBattery = findViewById(R.id.battery);
 diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/phone/PonyLockHost.java b/packages/SystemUI/src/com/android/systemui/statusbar/phone/PonyLockHost.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..5c27ec3abc1f56dc0c2cfc5ee0d1a6d193198277
+index 0000000000000000000000000000000000000000..a94c7e05782ea84c86ca21fc104abd327e4c0bbe
 --- /dev/null
 +++ b/packages/SystemUI/src/com/android/systemui/statusbar/phone/PonyLockHost.java
 @@ -0,0 +1,110 @@
 +/*
 + * Copyright (C) 2026 PonyDroidOS
-+ * SPDX-License-Identifier: Apache-2.0
++ * SPDX-License-Identifier: GPL-3.0-or-later
 + */
 +package com.android.systemui.statusbar.phone;
 +
@@ -22228,13 +22228,13 @@ index 0000000000000000000000000000000000000000..5c27ec3abc1f56dc0c2cfc5ee0d1a6d1
 +}
 diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/phone/PonyLockNotes.java b/packages/SystemUI/src/com/android/systemui/statusbar/phone/PonyLockNotes.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..43d41713bb5080e5832f874ce344cc4fab68a14e
+index 0000000000000000000000000000000000000000..fe4bf0d52854b182c30dc53dc78c322663b825dc
 --- /dev/null
 +++ b/packages/SystemUI/src/com/android/systemui/statusbar/phone/PonyLockNotes.java
 @@ -0,0 +1,110 @@
 +/*
 + * Copyright (C) 2026 PonyDroidOS
-+ * SPDX-License-Identifier: Apache-2.0
++ * SPDX-License-Identifier: GPL-3.0-or-later
 + */
 +package com.android.systemui.statusbar.phone;
 +

@@ -1,6 +1,6 @@
 /*
  * Copyright (C) 2026 PonyDroidOS
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * K10g: failsafe mode. Watches the boot; when it fails, saves the logs and takes the screen.
  * Static and self-contained: draws straight to fb0, needs neither SurfaceFlinger nor Java.

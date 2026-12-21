@@ -484,13 +484,13 @@ index 36ad2ce9746c7aa8ff94183c22def30724e054e2..8b9180f2931d030d7a44e77206527e24
      private void startListeningToPackageRemove() {
 diff --git a/src/com/android/settings/deviceinfo/firmwareversion/PonyDroidVersionPreferenceController.java b/src/com/android/settings/deviceinfo/firmwareversion/PonyDroidVersionPreferenceController.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..e40ba5413b8287572cad6962f9c74c2e578743f8
+index 0000000000000000000000000000000000000000..ac2e653c28a67880455acfad2631c125aa4b4409
 --- /dev/null
 +++ b/src/com/android/settings/deviceinfo/firmwareversion/PonyDroidVersionPreferenceController.java
 @@ -0,0 +1,39 @@
 +/*
 + * Copyright (C) 2026 PonyDroidOS
-+ * SPDX-License-Identifier: Apache-2.0
++ * SPDX-License-Identifier: GPL-3.0-or-later
 + */
 +package com.android.settings.deviceinfo.firmwareversion;
 +

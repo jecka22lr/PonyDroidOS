@@ -8,12 +8,12 @@ Found on Dec 21 while preparing the public build. In order of how much trouble e
 4. **SELinux is permissive.** Fine for us, weak for others. Make it enforcing, or say so clearly. The README draft says so.
 5. **Kyocera's files.** Out of public builds since K10h (`PONY_PUBLIC=true`). They're still in the device tree's folders and must stay out of the public repository. Vendor drivers are the usual grey area: most ROMs keep them in a separate repository, extracted with a script.
 6. **Kernel source.** GPL 2.0: publish the exact source of each kernel we ship.
-7. **Licence** for our own code, and `THIRD-PARTY-NOTICES.md`.
+7. ~~Licence~~ Done Dec 21: GPL 3.0 or later for our own work (Jecka: nothing closed), see `LICENSING.md`.
 8. **Installation guide**, tried by someone other than Jecka, with the full-dump step first.
 9. **Never build public and private into the same output without cleaning.** Leftover files stay in the image. A public build needs `m installclean` first, then a check that nothing of Kyocera's is in it.
 10. **Fonts** with brand names (Google Sans, Samsung One, Nokia Pure): check or drop.
 11. **Commit email:** use GitHub's noreply address.
-12. **StarX-2401's permission.** Outer Lab builds on their kyf42-subdisplay, used with permission. Ask whether that covers publishing the source.
+12. **StarX-2401's permission.** Outer Lab builds on their kyf42-subdisplay, used with permission. Ask whether that covers publishing the source, and doing so under GPL 3.0.
 
 ## On the day
 
