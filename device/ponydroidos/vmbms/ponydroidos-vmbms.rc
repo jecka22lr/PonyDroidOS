@@ -1,0 +1,14 @@
+# PonyDroidOS K6g: Qualcomm VM-BMS fuel gauge daemon (from stock). Without it the battery % never moves.
+on boot
+    chown root system /sys/class/power_supply/bms/current_now
+    chown root system /sys/class/power_supply/bms/voltage_ocv
+    chmod 0664 /sys/class/power_supply/bms/current_now
+    chmod 0664 /sys/class/power_supply/bms/voltage_ocv
+
+service vendor.vm_bms /vendor/bin/vm_bms
+    class main
+    user root
+    group system wakelock
+
+on charger
+    start vendor.vm_bms

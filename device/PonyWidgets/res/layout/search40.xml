@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <FrameLayout android:id="@+id/root" android:layout_width="match_parent" android:layout_height="48dp" android:layout_gravity="center_vertical"
+        android:background="@drawable/s40_plate" android:clickable="true" android:focusable="true">
+        <ImageView android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginLeft="10dp" android:scaleType="center" android:src="@drawable/s40_icon" />
+    </FrameLayout>
+</FrameLayout>

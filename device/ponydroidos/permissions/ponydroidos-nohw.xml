@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PonyDroidOS K10b: hardware the KYF42 does not have (sensor list: accelerometer only; one back camera; no NFC).
+     Common config declares these, so apps offered dead options and system_server started the face service. -->
+<permissions>
+    <unavailable-feature name="android.hardware.biometrics.face" />
+    <unavailable-feature name="android.hardware.sensor.light" />
+    <unavailable-feature name="android.hardware.sensor.proximity" />
+    <unavailable-feature name="android.hardware.sensor.compass" />
+    <unavailable-feature name="android.hardware.camera.front" />
+    <unavailable-feature name="android.software.nfc.beam" />
+    <unavailable-feature name="android.sofware.nfc.beam" />
+</permissions>

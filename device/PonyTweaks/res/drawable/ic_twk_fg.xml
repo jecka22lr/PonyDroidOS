@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tweaks: same panel tile as Outer Lab's FX icon, with "TWK" -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="1.15" android:scaleY="1.15" android:pivotX="54" android:pivotY="54">
+    <path android:strokeColor="#FF1A1A22" android:strokeWidth="3"
+        android:pathData="M25,44 h58 a2,2 0 0 1 2,2 v16 a2,2 0 0 1 -2,2 h-58 a2,2 0 0 1 -2,-2 v-16 a2,2 0 0 1 2,-2 z" />
+    <!-- T -->
+    <path android:fillColor="#FF1A1A22"
+        android:pathData="M37,48 h10 v2.4 h-3.7 v9.6 h-2.6 v-9.6 h-3.7 z" />
+    <!-- W -->
+    <path android:strokeColor="#FF1A1A22" android:strokeWidth="2.2" android:strokeLineJoin="miter"
+        android:pathData="M49,48 L51.6,60 L54,52 L56.4,60 L59,48" />
+    <!-- K -->
+    <path android:fillColor="#FF1A1A22" android:pathData="M61.5,48 h2.6 v12 h-2.6 z" />
+    <path android:strokeColor="#FF1A1A22" android:strokeWidth="2.4"
+        android:pathData="M70.5,48 L64.5,54.2 L70.5,60" />
+    </group>
+</vector>

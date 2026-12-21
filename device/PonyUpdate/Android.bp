@@ -1,0 +1,13 @@
+// PonyDroidOS K9d: System updates. Checks the PonyDroidOS releases on GitHub at most once a day (a scheduled job, only
+// with a network and a battery that isn't low) and posts a notification when a newer build is out. Nothing else runs.
+android_app {
+    name: "PonyUpdate",
+    srcs: [":pony-tr", "src/**/*.java"],
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.xml",
+    sdk_version: "current",
+    certificate: "platform",
+    optimize: {
+        enabled: false,
+    },
+}

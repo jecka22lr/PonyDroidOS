@@ -1,0 +1,10 @@
+# PonyDroidOS K4g: one-tap bug report (Tweaks sets the property)
+service ponybugreport /system/bin/sh /system/bin/ponybugreport
+    user root
+    group root sdcard_rw media_rw
+    oneshot
+    disabled
+    seclabel u:r:su:s0
+
+on property:sys.ponydroidos.bugreport=1
+    start ponybugreport

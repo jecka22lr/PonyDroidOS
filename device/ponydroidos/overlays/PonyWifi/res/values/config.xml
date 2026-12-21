@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- K10a: stock 20 40 80 160 s while not connected with the screen on, PNO 20 / 60 s with it off -->
+<resources>
+    <integer-array translatable="false" name="config_wifiDisconnectedScanIntervalScheduleSec">
+        <item>30</item>
+        <item>60</item>
+        <item>120</item>
+        <item>300</item>
+    </integer-array>
+    <integer translatable="false" name="config_wifiMovingPnoScanIntervalMillis">40000</integer>
+    <integer translatable="false" name="config_wifiStationaryPnoScanIntervalMillis">180000</integer>
+</resources>

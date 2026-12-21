@@ -1,0 +1,11 @@
+# PonyDroidOS: same service name as stock's lazy light HAL. This file sorts before
+# android.hardware.light@2.0-service-lazy.rc, so init takes this definition and ignores the
+# lazy one as a duplicate. Runs all the time instead of restarting every 10 seconds.
+service vendor.light-hal-2-0 /vendor/bin/hw/android.hardware.light@2.0-service.pony
+    interface android.hardware.light@2.0::ILight default
+    class hal
+    user system
+    group system
+    seclabel u:r:hal_light_default:s0
+    # shutting off lights while powering-off
+    shutdown critical

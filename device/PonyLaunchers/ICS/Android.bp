@@ -1,0 +1,14 @@
+// PonyDroidOS launcher round: the AOSP ICS launcher, ported to Android 11 (Apache 2.0, AOSP).
+android_app {
+    name: "PonyLauncherICS",
+    srcs: ["src/**/*.java"],
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.xml",
+    platform_apis: true,
+    certificate: "platform",
+    static_libs: ["android-common", "android-support-v13"],
+    optimize: {
+        enabled: false,
+    },
+    aaptflags: ["--auto-add-overlay", "--rename-manifest-package", "org.ponydroidos.launcher.ics"],
+}

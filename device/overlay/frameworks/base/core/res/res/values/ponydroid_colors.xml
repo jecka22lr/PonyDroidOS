@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PonyDroidOS: default accent (red velvet), still changeable in Settings -->
+<resources>
+    <color name="accent_device_default_light">#B3263A</color>
+    <color name="accent_device_default_dark">#B3263A</color>
+</resources>

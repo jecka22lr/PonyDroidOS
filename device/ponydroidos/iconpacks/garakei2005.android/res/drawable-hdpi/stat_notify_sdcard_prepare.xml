@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- K10a: Garakei 2005, drawn on the 11 x 11 grid -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24.00dp" android:height="24.00dp"
+    android:viewportWidth="11" android:viewportHeight="11">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M3,0h6v1h-6zM2,1h2v1h-2zM5,1h1v1h-1zM7,1h1v1h-1zM9,1h1v1h-1zM2,2h8v1h-8zM2,3h8v1h-8zM2,4h8v1h-8zM2,5h1v1h-1zM4,5h1v1h-1zM6,5h1v1h-1zM8,5h2v1h-2zM2,6h8v1h-8zM2,7h8v1h-8zM2,8h8v1h-8zM2,9h8v1h-8z" />
+</vector>

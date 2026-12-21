@@ -1,0 +1,12 @@
+# id|name|group|made by|x|y|hand x|hand y|flags
+kyocera|KYF42|Kyocera|The phone's own large pointer|1|2|28.5|8.5|
+kyocera_web|KYF42 browser|Kyocera|From the phone's own browser|1|1|9.5|4|pixel
+adwaita|Adwaita|Free desktops|GNOME|7|1|21|6|
+breeze|Breeze|Free desktops|KDE|8|5|30|5|
+breeze_light|Breeze Light|Free desktops|KDE|8|5|30|5|
+kde_classic|KDE Classic|Free desktops|KDE|1|1|0|1|pixel
+oxygen_black|Oxygen Black|Free desktops|KDE|6|1|14|2|
+oxygen_white|Oxygen White|Free desktops|KDE|6|1|14|2|
+oxygen_blue|Oxygen Blue|Free desktops|KDE|6|1|14|2|
+oxygen_yellow|Oxygen Yellow|Free desktops|KDE|6|1|14|2|
+oxygen_zion|Oxygen Zion|Free desktops|KDE|6|1|14|2|

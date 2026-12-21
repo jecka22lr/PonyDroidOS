@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PonyDroidOS: the English texts. Translations go through Weblate, not by hand. %1$s, %2$s are blanks: keep every one, in any order. -->
+<resources>
+
+    <!-- MainActivity.java -->
+    <string name="waiting_for_location_permission">Waiting for location permission...</string>
+    <string name="location_permission_denied">Location permission denied.</string>
+    <string name="location_is_off_turn_it_on_in">Location is OFF. Turn it on in Settings &gt; Location.</string>
+    <!-- 1 = e.getMessage() -->
+    <string name="securityexception">SecurityException: %1$s</string>
+    <string name="cold_start_assistance_data_cleared">Cold start: assistance data cleared.</string>
+    <!-- 1 = e.getMessage() -->
+    <string name="could_not_clear_aiding_data">Could not clear aiding data: %1$s</string>
+    <string name="hot_restart">Hot restart.</string>
+    <string name="location_turned_off">Location turned OFF.</string>
+    <string name="ponydroidos_gps_test">PonyDroidOS GPS Test</string>
+    <string name="running_ds" formatted="false">"Running   %ds"</string>
+    <string name="no_fix_yet">no fix yet</string>
+    <string name="sats_d_seen_d_used" formatted="false">"Sats      %d seen / %d used"</string>
+    <string name="c_n0_best_0f_used_avg_0f" formatted="false">"C/N0      best %.0f, used avg %.0f dB-Hz"</string>
+    <string name="lat_6f" formatted="false">"Lat       %.6f"</string>
+    <string name="lon_6f" formatted="false">"Lon       %.6f"</string>
+    <string name="accuracy_0f_m" formatted="false">"Accuracy  %.0f m"</string>
+    <string name="altitude_0f_m" formatted="false">"Altitude  %.0f m"</string>
+    <string name="speed_1f_km_h" formatted="false">"Speed     %.1f km/h"</string>
+    <string name="fix_age_ds" formatted="false">"Fix age   %ds"</string>
+    <string name="no_position_yet_go_outdoors_near_a">No position yet.\nGo outdoors / near a window.</string>
+    <string name="ok_5_cold_restart_0_hot_restart">"[OK/5] cold restart  [0] hot restart\n[Back] exit"</string>
+</resources>

@@ -1,0 +1,15 @@
+diff --git a/src/com/android/permissioncontroller/permission/ui/handheld/GrantPermissionsViewHandlerImpl.java b/src/com/android/permissioncontroller/permission/ui/handheld/GrantPermissionsViewHandlerImpl.java
+index 04a5f439a49ec042c31846a5f320e7cccbfc2890..3b02231ea04233777c95a92a54a4817f94a7987e 100644
+--- a/src/com/android/permissioncontroller/permission/ui/handheld/GrantPermissionsViewHandlerImpl.java
++++ b/src/com/android/permissioncontroller/permission/ui/handheld/GrantPermissionsViewHandlerImpl.java
+@@ -187,6 +187,10 @@ public class GrantPermissionsViewHandlerImpl implements GrantPermissionsViewHand
+         mRootView.setMinimumHeight(h);
+         mRootView.findViewById(R.id.grant_singleton).setOnClickListener(this); // Cancel dialog
+         mRootView.findViewById(R.id.grant_dialog).setOnClickListener(this); // Swallow click event
++        // PonyDroid: keypad - backdrop/dialog stay clickable but not focusable,
++        // so D-pad focus lands on the buttons instead of an invisible full-screen view
++        mRootView.findViewById(R.id.grant_singleton).setFocusable(false);
++        mRootView.findViewById(R.id.grant_dialog).setFocusable(false);
+ 
+         mMessageView = mRootView.findViewById(R.id.permission_message);
+         mDetailMessageView = mRootView.findViewById(R.id.detail_message);

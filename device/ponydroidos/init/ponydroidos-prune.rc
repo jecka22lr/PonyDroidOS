@@ -1,0 +1,14 @@
+# PonyDroidOS K10b: vendor daemons for hardware this phone lacks, stopped as soon as they start
+# (the vendor image is never reflashed, so they can't be removed there).
+#   ipacm, ipacm-diag: IPA offload manager; msm8937 has no IPA (/dev/ipa is a plain file). Tethering uses the normal path.
+#   port-bridge: modem diag port over USB.  atfwd: AT commands from a PC.  tui_comm: trusted UI for payment apps.
+on property:init.svc.vendor.ipacm=running
+    stop vendor.ipacm
+on property:init.svc.vendor.ipacm-diag=running
+    stop vendor.ipacm-diag
+on property:init.svc.vendor.port-bridge=running
+    stop vendor.port-bridge
+on property:init.svc.vendor.atfwd=running
+    stop vendor.atfwd
+on property:init.svc.tui_comm-1-0=running
+    stop tui_comm-1-0

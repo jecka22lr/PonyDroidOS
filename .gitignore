@@ -1,0 +1,8 @@
+__pycache__/
+*.apk
+*.img
+*.log
+*.pk8
+*.jks
+*.keystore
+adb_keys

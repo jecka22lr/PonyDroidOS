@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PonyDroidOS K7i: Kisekae. Android 11 enforces this list for priv-apps even when platform-signed. -->
+<permissions>
+    <privapp-permissions package="org.ponydroidos.setup">
+        <permission name="android.permission.CHANGE_OVERLAY_PACKAGES" />
+        <permission name="android.permission.REBOOT" />
+        <permission name="android.permission.WRITE_SECURE_SETTINGS" />
+    </privapp-permissions>
+</permissions>

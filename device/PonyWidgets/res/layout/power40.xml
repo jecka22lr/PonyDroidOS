@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:background="@drawable/p40_bg">
+    <LinearLayout android:id="@+id/btn_wifi" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"
+        android:background="@drawable/p40_btn_l" android:clickable="true" android:focusable="true" android:orientation="vertical" android:contentDescription="Wi-Fi">
+        <ImageView android:id="@+id/img_wifi" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:scaleType="center" android:src="@drawable/p40_wifi_off" />
+        <ImageView android:id="@+id/ind_wifi" android:layout_width="match_parent" android:layout_height="wrap_content" android:scaleType="fitXY" android:src="@drawable/p40_ind_off_l" />
+    </LinearLayout>
+    <ImageView android:layout_width="1dp" android:layout_height="match_parent" android:background="@drawable/p40_divider" />
+    <LinearLayout android:id="@+id/btn_bluetooth" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"
+        android:background="@drawable/p40_btn_c" android:clickable="true" android:focusable="true" android:orientation="vertical" android:contentDescription="Bluetooth">
+        <ImageView android:id="@+id/img_bluetooth" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:scaleType="center" android:src="@drawable/p40_bluetooth_off" />
+        <ImageView android:id="@+id/ind_bluetooth" android:layout_width="match_parent" android:layout_height="wrap_content" android:scaleType="fitXY" android:src="@drawable/p40_ind_off_c" />
+    </LinearLayout>
+    <ImageView android:layout_width="1dp" android:layout_height="match_parent" android:background="@drawable/p40_divider" />
+    <LinearLayout android:id="@+id/btn_gps" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"
+        android:background="@drawable/p40_btn_c" android:clickable="true" android:focusable="true" android:orientation="vertical" android:contentDescription="Location">
+        <ImageView android:id="@+id/img_gps" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:scaleType="center" android:src="@drawable/p40_gps_off" />
+        <ImageView android:id="@+id/ind_gps" android:layout_width="match_parent" android:layout_height="wrap_content" android:scaleType="fitXY" android:src="@drawable/p40_ind_off_c" />
+    </LinearLayout>
+    <ImageView android:layout_width="1dp" android:layout_height="match_parent" android:background="@drawable/p40_divider" />
+    <LinearLayout android:id="@+id/btn_sync" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"
+        android:background="@drawable/p40_btn_c" android:clickable="true" android:focusable="true" android:orientation="vertical" android:contentDescription="Sync">
+        <ImageView android:id="@+id/img_sync" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:scaleType="center" android:src="@drawable/p40_sync_off" />
+        <ImageView android:id="@+id/ind_sync" android:layout_width="match_parent" android:layout_height="wrap_content" android:scaleType="fitXY" android:src="@drawable/p40_ind_off_c" />
+    </LinearLayout>
+    <ImageView android:layout_width="1dp" android:layout_height="match_parent" android:background="@drawable/p40_divider" />
+    <LinearLayout android:id="@+id/btn_brightness" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"
+        android:background="@drawable/p40_btn_r" android:clickable="true" android:focusable="true" android:orientation="vertical" android:contentDescription="Brightness">
+        <ImageView android:id="@+id/img_brightness" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:scaleType="center" android:src="@drawable/p40_brightness_off" />
+        <ImageView android:id="@+id/ind_brightness" android:layout_width="match_parent" android:layout_height="wrap_content" android:scaleType="fitXY" android:src="@drawable/p40_ind_off_r" />
+    </LinearLayout>
+</LinearLayout>

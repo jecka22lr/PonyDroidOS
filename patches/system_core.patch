@@ -1,0 +1,41 @@
+diff --git a/init/property_service.cpp b/init/property_service.cpp
+index 2968007d819304ebf7034dae473fdb70a08e9eb6..4257b2aa2bbcd2fc11d332b55a8575e94a7dd8ff 100644
+--- a/init/property_service.cpp
++++ b/init/property_service.cpp
+@@ -1072,7 +1072,7 @@ static void ProcessKernelCmdline() {
+     }
+ }
+ 
+-static void SetSafetyNetProps() {
++[[maybe_unused]] static void SetSafetyNetProps() {
+     InitPropertySet("ro.boot.flash.locked", "1");
+     InitPropertySet("ro.boot.verifiedbootstate", "green");
+     InitPropertySet("ro.boot.veritymode", "enforcing");
+@@ -1111,7 +1111,8 @@ void PropertyInit() {
+     // androidboot cmdline arguments.
+     if (SPOOF_SAFETYNET) {
+         if (!IsRecoveryMode()) {
+-            SetSafetyNetProps();
++            // kyf42: keep real ro.debuggable for adb root
++            // SetSafetyNetProps();
+         }
+     }
+ 
+diff --git a/init/reboot.cpp b/init/reboot.cpp
+index 533e78a479a7f6043f2511b3626502fbd1562600..ab185850815962647789d7f5f19d0282a721364a 100644
+--- a/init/reboot.cpp
++++ b/init/reboot.cpp
+@@ -684,6 +684,13 @@ static void DoReboot(unsigned int cmd, const std::string& reason, const std::str
+             boot_anim->Start();
+             surface_flinger->SetShutdownCritical();
+             boot_anim->SetShutdownCritical();
++            // K9k: give the chosen shutdown animation time to play before services stop
++            if (!is_thermal_shutdown) {
++                std::string sel = android::base::GetProperty("persist.sys.ponydroid.shutdownanim", "ponydroid");
++                int ms = sel == "handshake" ? 4200 : sel == "kyocera" ? 2000 : 2800;
++                LOG(INFO) << "PonyDroidOS: shutdown animation " << sel << ", " << ms << " ms";
++                std::this_thread::sleep_for(std::chrono::milliseconds(ms));
++            }
+         }
+     }
+ 

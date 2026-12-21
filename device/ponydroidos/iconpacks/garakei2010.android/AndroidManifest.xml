@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.ponydroidos.icons.garakei2010.android">
+    <overlay android:targetPackage="android" android:category="org.ponydroidos.statusbar_icons" android:priority="1" />
+    <application android:label="Garakei 2010 icons (android)" android:hasCode="false" />
+</manifest>

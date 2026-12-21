@@ -1,0 +1,772 @@
+diff --git a/java/com/android/incallui/InCallActivity.java b/java/com/android/incallui/InCallActivity.java
+index 3ff1d269d0efe4a895df28aad74873df9e52790c..a2a237c7a157f496924ea090415be00cf3078cbe 100644
+--- a/java/com/android/incallui/InCallActivity.java
++++ b/java/com/android/incallui/InCallActivity.java
+@@ -463,6 +463,7 @@ public class InCallActivity extends TransactionSafeFragmentActivity
+   protected void onResume() {
+     Trace.beginSection("InCallActivity.onResume");
+     super.onResume();
++    ponyFocusGuard();   // PonyDroidOS K6b
+ 
+     if (!InCallPresenter.getInstance().isReadyForTearDown()) {
+       updateTaskDescription();
+@@ -692,6 +693,12 @@ public class InCallActivity extends TransactionSafeFragmentActivity
+ 
+   @Override
+   public boolean onKeyUp(int keyCode, KeyEvent event) {
++    if (ponyTones && ponyToneChar(keyCode) != 0) {   // PonyDroidOS K6b: tone ends when the key is let go
++      DialerCall tc = CallList.getInstance().getActiveOrBackgroundCall();
++      if (tc != null) TelecomAdapter.getInstance().stopDtmfTone(tc.getId());
++      return true;
++    }
++    if (ponyTones && keyCode == KeyEvent.KEYCODE_BACK) return true;
+     DialpadFragment dialpadFragment = getDialpadFragment();
+     if (dialpadFragment != null
+         && dialpadFragment.isVisible()
+@@ -709,6 +716,13 @@ public class InCallActivity extends TransactionSafeFragmentActivity
+ 
+   @Override
+   public boolean onKeyDown(int keyCode, KeyEvent event) {
++    if (!ponyNav && (keyCode == KeyEvent.KEYCODE_DPAD_UP || keyCode == KeyEvent.KEYCODE_DPAD_DOWN
++        || keyCode == KeyEvent.KEYCODE_DPAD_LEFT || keyCode == KeyEvent.KEYCODE_DPAD_RIGHT)) {   // PonyDroidOS K6b
++      ponyNav = true;
++      View f = ponyButtonsFocusable(getWindow().getDecorView(), true);
++      if (f != null) f.requestFocus();
++      return true;
++    }
+     switch (keyCode) {
+       case KeyEvent.KEYCODE_CALL:
+         if (!InCallPresenter.getInstance().handleCallKey()) {
+@@ -725,6 +739,15 @@ public class InCallActivity extends TransactionSafeFragmentActivity
+         // (2) "don't answer" if there's an incoming call.
+         // (See PhoneWindowManager for implementation details.)
+ 
++      case KeyEvent.KEYCODE_STAR: {   // PonyDroidOS K5g: hold * while ringing = decline and reply with a text
++        AnswerScreen ponyAnswer = getAnswerScreen();
++        if (ponyAnswer instanceof com.android.incallui.answer.impl.AnswerFragment) {
++          if (event.getRepeatCount() == 1) ((com.android.incallui.answer.impl.AnswerFragment) ponyAnswer).ponyReply();
++          return true;
++        }
++        break;
++      }
++
+       case KeyEvent.KEYCODE_CAMERA:
+         // Consume KEYCODE_CAMERA since it's easy to accidentally press the camera button.
+         return true;
+@@ -755,6 +778,8 @@ public class InCallActivity extends TransactionSafeFragmentActivity
+       default: // fall out
+     }
+ 
++    if (ponyCallKey(keyCode, event)) return true;   // PonyDroidOS K5h
++
+     // Pass other key events to DialpadFragment's "onDialerKeyDown" method in case the user types
+     // in DTMF (Dual-tone multi-frequency signaling) code.
+     DialpadFragment dialpadFragment = getDialpadFragment();
+@@ -767,6 +792,210 @@ public class InCallActivity extends TransactionSafeFragmentActivity
+     return super.onKeyDown(keyCode, event);
+   }
+ 
++  /** PonyDroidOS K5h/K6e: in a call, with the keypad closed: digits press the call buttons, 0 tones. */
++  private boolean ponyCallKey(int keyCode, KeyEvent event) {
++    if (getAnswerScreen() != null) return false;
++    if (ponyTones) {   // PonyDroidOS K6b: tone mode, no keypad drawn
++      if (keyCode == KeyEvent.KEYCODE_BACK) { if (event.getRepeatCount() == 0) ponyToneMode(false); return true; }
++      char ch = ponyToneChar(keyCode);
++      DialerCall tc = CallList.getInstance().getActiveOrBackgroundCall();
++      if (ch != 0 && tc != null) {
++        if (event.getRepeatCount() == 0) {
++          TelecomAdapter.getInstance().playDtmfTone(tc.getId(), ch);
++          ponyToneText.append(ch);
++          if (ponyToneView != null) ponyToneView.setText("Tones: " + ponyToneText + "     CLR to stop");
++        }
++        return true;
++      }
++      return false;
++    }
++    if (event.getRepeatCount() > 0) return false;
++    DialpadFragment dp = getDialpadFragment();
++    if (dp != null && dp.isVisible()) return false;   // keypad open: digits are tones
++    DialerCall call = CallList.getInstance().getActiveOrBackgroundCall();
++    if (call == null) return false;
++    // PonyDroidOS K6e: digits press the call buttons in the order they're drawn
++    if (keyCode == KeyEvent.KEYCODE_0) { ponyKeypad(); return true; }
++    if (keyCode >= KeyEvent.KEYCODE_1 && keyCode <= KeyEvent.KEYCODE_9) {
++      java.util.List<View> g = ponyGrid();
++      int i = keyCode - KeyEvent.KEYCODE_1;
++      if (i < g.size()) {
++        View b = g.get(i);
++        if (ponyIsKeypad(b)) ponyKeypad();
++        else if (b.isEnabled()) b.performClick();
++      }
++      return true;
++    }
++    return false;
++  }
++
++  private boolean ponyHideKeypads() {
++    return android.provider.Settings.System.getInt(getContentResolver(), "pony_hide_keypads", 1) == 1;
++  }
++
++  private void ponyKeypad() {
++    if (ponyHideKeypads()) ponyToneMode(true); else showDialpadFragment(true, true);
++  }
++
++  private static String ponyLabel(View v) {
++    if (v instanceof android.widget.TextView) return String.valueOf(((android.widget.TextView) v).getText());
++    if (v instanceof android.view.ViewGroup) {
++      android.view.ViewGroup g = (android.view.ViewGroup) v;
++      for (int i = 0; i < g.getChildCount(); i++) {
++        String t = ponyLabel(g.getChildAt(i));
++        if (!t.isEmpty()) return t;
++      }
++    }
++    return "";
++  }
++
++  private static boolean ponyIsKeypad(View b) {
++    return "Keypad".equalsIgnoreCase(ponyLabel(b).trim());
++  }
++
++  private static void ponyCollect(View v, java.util.List<View> out) {
++    if (!v.isShown()) return;
++    if ("CheckableLabeledButton".equals(v.getClass().getSimpleName())) { out.add(v); return; }
++    if (v instanceof android.view.ViewGroup) {
++      android.view.ViewGroup g = (android.view.ViewGroup) v;
++      for (int i = 0; i < g.getChildCount(); i++) ponyCollect(g.getChildAt(i), out);
++    }
++  }
++
++  /** Visible call buttons, top row first, left to right. */
++  private java.util.List<View> ponyGrid() {
++    java.util.List<View> out = new java.util.ArrayList<>();
++    ponyCollect(getWindow().getDecorView(), out);
++    final java.util.Map<View, int[]> pos = new java.util.HashMap<>();
++    for (View v : out) { int[] xy = new int[2]; v.getLocationOnScreen(xy); pos.put(v, xy); }
++    out.sort((a, b) -> {
++      int[] pa = pos.get(a), pb = pos.get(b);
++      if (Math.abs(pa[1] - pb[1]) > 24) return Integer.compare(pa[1], pb[1]);
++      return Integer.compare(pa[0], pb[0]);
++    });
++    return out;
++  }
++
++  /** The hint row says what the keys really do. */
++  private void ponyUpdateHint() {
++    View h = getWindow().getDecorView().findViewWithTag("pony_hint");
++    if (!(h instanceof android.widget.TextView)) return;
++    java.util.List<View> g = ponyGrid();
++    if (g.isEmpty()) return;
++    StringBuilder sb = new StringBuilder();
++    boolean keypad = false;
++    for (int i = 0; i < g.size() && i < 9; i++) {
++      String l = ponyLabel(g.get(i)).trim();
++      if (ponyIsKeypad(g.get(i))) { keypad = true; if (ponyHideKeypads()) l = "Tones"; }
++      else if (l.startsWith("Record")) l = "Record";
++      else if (l.startsWith("Stop rec")) l = "Stop rec.";
++      if (i > 0) sb.append(i % 3 == 0 ? "\n" : "   ");
++      sb.append(i + 1).append(' ').append(l);
++    }
++    if (!keypad) sb.append("   0 Tones");
++    String t = sb.toString();
++    if (!t.contentEquals(((android.widget.TextView) h).getText())) ((android.widget.TextView) h).setText(t);
++  }
++
++  private static boolean ponyOk(int k) {
++    return k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_ENTER || k == KeyEvent.KEYCODE_NUMPAD_ENTER;
++  }
++
++  @Override
++  public boolean dispatchKeyEvent(KeyEvent event) {
++    // K6e: OK on the Keypad button opens tone mode instead of the drawn keypad
++    View f = getCurrentFocus();
++    if (f != null && ponyOk(event.getKeyCode()) && ponyHideKeypads()) {
++      View c = f;
++      while (c != null && !"CheckableLabeledButton".equals(c.getClass().getSimpleName()))
++        c = c.getParent() instanceof View ? (View) c.getParent() : null;
++      if (c != null && ponyIsKeypad(c)) {
++        if (event.getAction() == KeyEvent.ACTION_UP) ponyKeypad();
++        return true;
++      }
++    }
++    return super.dispatchKeyEvent(event);
++  }
++
++  // ------------------------------------------------------------ PonyDroidOS K6b
++  private boolean ponyTones, ponyNav, ponyGuardAdded;
++  private android.widget.TextView ponyToneView;
++  private final StringBuilder ponyToneText = new StringBuilder();
++
++  private static char ponyToneChar(int keyCode) {
++    if (keyCode >= KeyEvent.KEYCODE_0 && keyCode <= KeyEvent.KEYCODE_9) return (char) ('0' + keyCode - KeyEvent.KEYCODE_0);
++    if (keyCode == KeyEvent.KEYCODE_STAR) return '*';
++    if (keyCode == KeyEvent.KEYCODE_POUND) return '#';
++    return 0;
++  }
++
++  private void ponyToneMode(boolean on) {
++    ponyTones = on;
++    if (on && ponyToneView == null) {
++      View root = findViewById(android.R.id.content);
++      if (root instanceof android.widget.FrameLayout) {
++        ponyToneView = new android.widget.TextView(this);
++        ponyToneView.setTextColor(0xFFFFFFFF);
++        ponyToneView.setTextSize(16);
++        ponyToneView.setGravity(android.view.Gravity.CENTER);
++        ponyToneView.setBackgroundColor(0x99000000);
++        int pad = (int) (8 * getResources().getDisplayMetrics().density);
++        ponyToneView.setPadding(pad, pad, pad, pad);
++        android.widget.FrameLayout.LayoutParams lp = new android.widget.FrameLayout.LayoutParams(
++            android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
++            android.view.Gravity.BOTTOM);
++        lp.bottomMargin = (int) (90 * getResources().getDisplayMetrics().density);
++        ((android.widget.FrameLayout) root).addView(ponyToneView, lp);
++      }
++    }
++    if (ponyToneView != null) {
++      if (on) { ponyToneText.setLength(0); ponyToneView.setText("Tones: type digits     CLR to stop"); }
++      ponyToneView.setVisibility(on ? View.VISIBLE : View.GONE);
++    }
++  }
++
++  /** Clicks the in-call button whose label (or description) contains one of the words. */
++  private boolean ponyClickLabel(String... words) {
++    java.util.ArrayList<View> out = new java.util.ArrayList<>();
++    for (String w : words) {
++      out.clear();
++      getWindow().getDecorView().findViewsWithText(out, w,
++          View.FIND_VIEWS_WITH_TEXT | View.FIND_VIEWS_WITH_CONTENT_DESCRIPTION);
++      for (View v : out) {
++        View c = v;
++        while (c != null && !c.isClickable()) c = c.getParent() instanceof View ? (View) c.getParent() : null;
++        if (c != null && c.isEnabled()) { c.performClick(); return true; }
++      }
++    }
++    return false;
++  }
++
++  /** Call buttons only take focus once the D-pad is used, so nothing is highlighted on its own. */
++  private void ponyFocusGuard() {
++    if (ponyGuardAdded) return;
++    ponyGuardAdded = true;
++    getWindow().getDecorView().getViewTreeObserver().addOnGlobalLayoutListener(() -> {
++      if (!ponyNav) ponyButtonsFocusable(getWindow().getDecorView(), false);
++      ponyUpdateHint();   // K6e
++    });
++  }
++
++  private static View ponyButtonsFocusable(View v, boolean on) {
++    View first = null;
++    if ("CheckableLabeledButton".equals(v.getClass().getSimpleName())) {
++      v.setFocusable(on);
++      if (v.isShown() && v.isEnabled()) first = v;
++    }
++    if (v instanceof android.view.ViewGroup) {
++      android.view.ViewGroup g = (android.view.ViewGroup) v;
++      for (int i = 0; i < g.getChildCount(); i++) {
++        View f = ponyButtonsFocusable(g.getChildAt(i), on);
++        if (first == null) first = f;
++      }
++    }
++    return first;
++  }
++
+   public boolean isInCallScreenAnimating() {
+     return false;
+   }
+diff --git a/java/com/android/incallui/InCallPresenter.java b/java/com/android/incallui/InCallPresenter.java
+index ec741278930bd135d7fb7056150998ba37b9bbeb..8f30619ca0afcb04c3e21de6d0ffd287bb40ff2b 100644
+--- a/java/com/android/incallui/InCallPresenter.java
++++ b/java/com/android/incallui/InCallPresenter.java
+@@ -984,6 +984,16 @@ public class InCallPresenter implements CallList.Listener, AudioModeProvider.Aud
+     }
+     Trace.endSection();
+     Trace.endSection();
++
++    // PonyDroidOS K5d2: keypad phone, always the full call screen (not a heads-up) unless turned off
++    if (inCallActivity == null
++        && android.provider.Settings.System.getInt(context.getContentResolver(), "pony_call_fullscreen", 1) == 1) {
++      try {
++        showInCall(false, false);
++      } catch (RuntimeException e) {
++        LogUtil.e("InCallPresenter.onIncomingCall", "full screen failed: " + e);
++      }
++    }
+   }
+ 
+   @Override
+diff --git a/java/com/android/incallui/StatusBarNotifier.java b/java/com/android/incallui/StatusBarNotifier.java
+index dbbd4cfed3ae0226bc5bab2a875c226fb0a05c7a..7e92f4b5ef80409699bc592bb610bdd8cc0aac92 100644
+--- a/java/com/android/incallui/StatusBarNotifier.java
++++ b/java/com/android/incallui/StatusBarNotifier.java
+@@ -297,7 +297,7 @@ public class StatusBarNotifier
+           .getConfigProvider()
+           .getBoolean("quiet_incoming_call_if_ui_showing", true)) {
+         notificationType =
+-            InCallPresenter.getInstance().isShowingInCallUi()
++            (InCallPresenter.getInstance().isShowingInCallUi() || ponyOwnScreen())   // K5f
+                 ? NOTIFICATION_INCOMING_CALL_QUIET
+                 : NOTIFICATION_INCOMING_CALL;
+       } else {
+@@ -1031,6 +1031,18 @@ public class StatusBarNotifier
+   }
+ 
+   /** Adds fullscreen intent to the builder. */
++  /** PonyDroidOS K5f: phone in use and unlocked = Dialer opens the call screen itself (K5d2), so no heads-up. */
++  private boolean ponyOwnScreen() {
++    try {
++      if (android.provider.Settings.System.getInt(context.getContentResolver(), "pony_call_fullscreen", 1) != 1) return false;
++      android.os.PowerManager pm = context.getSystemService(android.os.PowerManager.class);
++      android.app.KeyguardManager km = context.getSystemService(android.app.KeyguardManager.class);
++      return pm != null && pm.isInteractive() && km != null && !km.isKeyguardLocked();
++    } catch (RuntimeException e) {
++      return false;
++    }
++  }
++
+   private void configureFullScreenIntent(Notification.Builder builder, PendingIntent intent) {
+     // Ok, we actually want to launch the incoming call
+     // UI at this point (in addition to simply posting a notification
+diff --git a/java/com/android/incallui/ThemeColorManager.java b/java/com/android/incallui/ThemeColorManager.java
+index 1d4c287be89f827ac94a699ec0a3a77d2a92824e..51cdde156b342ac1e3f0a288346a2536172212ff 100644
+--- a/java/com/android/incallui/ThemeColorManager.java
++++ b/java/com/android/incallui/ThemeColorManager.java
+@@ -81,6 +81,17 @@ public class ThemeColorManager {
+       backgroundColorMiddle = context.getColor(R.color.incall_background_gradient_middle);
+       backgroundColorBottom = context.getColor(R.color.incall_background_gradient_bottom);
+       backgroundColorSolid = context.getColor(R.color.incall_background_multiwindow);
++      // PonyDroidOS K5d: black by default; pony_call_bg = 1 tints it with the system accent instead
++      highlightColor = PhoneAccount.NO_HIGHLIGHT_COLOR;
++      if (android.provider.Settings.System.getInt(context.getContentResolver(), "pony_call_bg", 0) == 1) {
++        android.content.res.TypedArray ta = new android.view.ContextThemeWrapper(context,
++            android.R.style.Theme_DeviceDefault).obtainStyledAttributes(new int[] {android.R.attr.colorAccent});
++        int acc = ta.getColor(0, Color.BLACK);
++        ta.recycle();
++        backgroundColorTop = applyAlpha(acc, backgroundColorTop);
++        backgroundColorMiddle = applyAlpha(Color.BLACK, backgroundColorMiddle);
++        backgroundColorBottom = applyAlpha(Color.BLACK, backgroundColorBottom);
++      }
+       if (highlightColor != PhoneAccount.NO_HIGHLIGHT_COLOR) {
+         // The default background gradient has a subtle alpha. We grab that alpha and apply it to
+         // the phone account color.
+diff --git a/java/com/android/incallui/answer/impl/AnswerFragment.java b/java/com/android/incallui/answer/impl/AnswerFragment.java
+index f1a67faafb6a66b26fecce70f26f13acdf2629e1..e87a6e123cec3619eb63dec6d627f3a2b74fe993 100644
+--- a/java/com/android/incallui/answer/impl/AnswerFragment.java
++++ b/java/com/android/incallui/answer/impl/AnswerFragment.java
+@@ -577,6 +577,8 @@ public class AnswerFragment extends Fragment
+       return;
+     }
+     contactGridManager.setPrimary(primaryInfo);
++    ponyInfo(primaryInfo.number());   // PonyDroidOS K5g
++    ponyExtras(primaryInfo);          // PonyDroidOS K5h
+     getAnswerMethod().setShowIncomingWillDisconnect(primaryInfo.answeringDisconnectsOngoingCall());
+     getAnswerMethod()
+         .setContactPhoto(
+@@ -835,6 +837,9 @@ public class AnswerFragment extends Fragment
+     super.onViewCreated(view, savedInstanceState);
+     createInCallScreenDelegate();
+     updateUI();
++    ponyNoFocus(view);   // PonyDroidOS K5d
++    ponyLayout(view);    // PonyDroidOS K5g
++    ponyLayout2();       // PonyDroidOS K5h
+ 
+     if (savedInstanceState == null || !savedInstanceState.getBoolean(STATE_HAS_ANIMATED_ENTRY)) {
+       ViewUtil.doOnGlobalLayout(view, this::animateEntry);
+@@ -902,6 +907,7 @@ public class AnswerFragment extends Fragment
+   @Override
+   public void onDestroyView() {
+     LogUtil.i("AnswerFragment.onDestroyView", null);
++    if (ponyTts != null) { ponyTts.stop(); ponyTts.shutdown(); ponyTts = null; }   // PonyDroidOS K5h
+     if (answerVideoCallScreen != null) {
+       answerVideoCallScreen = null;
+     }
+@@ -1082,6 +1088,251 @@ public class AnswerFragment extends Fragment
+     }
+   }
+ 
++  // ------------------------------------------------------------ PonyDroidOS K5g
++
++  private android.widget.TextView ponyInfoView, ponyStarHint;
++
++  /** Caller block centred (no swipe area to make room for), a hint beside the message icon. */
++  private void ponyLayout(View view) {
++    View grid = view.findViewById(R.id.incall_contact_grid);
++    if (grid instanceof android.widget.LinearLayout) {
++      android.widget.LinearLayout g = (android.widget.LinearLayout) grid;
++      g.setGravity(android.view.Gravity.CENTER);
++      View dc = view.findViewById(R.id.incall_data_container);
++      if (dc != null && dc.getLayoutParams() instanceof android.widget.LinearLayout.LayoutParams) {
++        android.widget.LinearLayout.LayoutParams lp = (android.widget.LinearLayout.LayoutParams) dc.getLayoutParams();
++        lp.weight = 0;
++        lp.height = ViewGroup.LayoutParams.WRAP_CONTENT;
++        dc.setLayoutParams(lp);
++      }
++      View last = g.getChildAt(g.getChildCount() - 1);
++      if (last instanceof android.widget.Space) {
++        last.getLayoutParams().height = (int) (56 * getResources().getDisplayMetrics().density);
++        last.requestLayout();
++      }
++      ponyInfoView = new android.widget.TextView(getContext());
++      ponyInfoView.setGravity(android.view.Gravity.CENTER);
++      ponyInfoView.setTextColor(0xCCFFFFFF);
++      ponyInfoView.setTextSize(15);
++      ponyInfoView.setVisibility(View.GONE);
++      View bottom = view.findViewById(R.id.contactgrid_bottom_row);
++      int at = bottom != null ? g.indexOfChild(bottom) + 1 : g.getChildCount() - 1;
++      g.addView(ponyInfoView, Math.max(0, at), new android.widget.LinearLayout.LayoutParams(
++          ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
++    }
++    if (secondaryButton != null && secondaryButton.getParent() instanceof android.widget.FrameLayout) {
++      float d = getResources().getDisplayMetrics().density;
++      ponyStarHint = new android.widget.TextView(getContext());
++      ponyStarHint.setText("Hold * to decline with a text");
++      ponyStarHint.setTextColor(0xCCFFFFFF);
++      ponyStarHint.setTextSize(13);
++      ponyStarHint.setGravity(android.view.Gravity.CENTER_VERTICAL);
++      android.widget.FrameLayout.LayoutParams lp = new android.widget.FrameLayout.LayoutParams(
++          ViewGroup.LayoutParams.WRAP_CONTENT, (int) (56 * d), android.view.Gravity.BOTTOM | android.view.Gravity.START);
++      lp.setMarginStart((int) (56 * d));
++      ((android.widget.FrameLayout) secondaryButton.getParent()).addView(ponyStarHint, lp);
++      ponyStarHint.setVisibility(secondaryButton.getVisibility() == View.VISIBLE ? View.VISIBLE : View.GONE);
++      secondaryButton.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
++        if (ponyStarHint != null) {
++          ponyStarHint.setVisibility(secondaryButton.getVisibility() == View.VISIBLE ? View.VISIBLE : View.GONE);
++        }
++      });
++    }
++  }
++
++  /** "Portugal · Mobile": where the number is from and what kind it is (offline, from libphonenumber). */
++  private void ponyInfo(String number) {
++    if (ponyInfoView == null) return;
++    String text = "";
++    try {
++      if (number != null && !number.isEmpty()) {
++        android.telephony.TelephonyManager tm = getContext().getSystemService(android.telephony.TelephonyManager.class);
++        String iso = tm != null ? tm.getNetworkCountryIso() : null;
++        if (iso == null || iso.isEmpty()) iso = tm != null ? tm.getSimCountryIso() : null;
++        if (iso == null || iso.isEmpty()) iso = java.util.Locale.getDefault().getCountry();
++        com.google.i18n.phonenumbers.PhoneNumberUtil u = com.google.i18n.phonenumbers.PhoneNumberUtil.getInstance();
++        com.google.i18n.phonenumbers.Phonenumber.PhoneNumber pn = u.parse(number, iso.toUpperCase(java.util.Locale.ROOT));
++        String where = com.google.i18n.phonenumbers.geocoding.PhoneNumberOfflineGeocoder.getInstance()
++            .getDescriptionForNumber(pn, java.util.Locale.getDefault());
++        if (where == null || where.isEmpty()) {
++          String rc = u.getRegionCodeForNumber(pn);
++          if (rc != null) where = new java.util.Locale("", rc).getDisplayCountry();
++        }
++        String kind;
++        switch (u.getNumberType(pn)) {
++          case MOBILE: kind = "Mobile"; break;
++          case FIXED_LINE: kind = "Landline"; break;
++          case FIXED_LINE_OR_MOBILE: kind = "Phone"; break;
++          case TOLL_FREE: kind = "Toll-free"; break;
++          case PREMIUM_RATE: kind = "Premium rate"; break;
++          case VOIP: kind = "Internet call"; break;
++          case SHARED_COST: kind = "Shared cost"; break;
++          default: kind = "";
++        }
++        if (where == null) where = "";
++        text = where.isEmpty() ? kind : kind.isEmpty() ? where : where + " · " + kind;
++      }
++    } catch (Exception e) {
++      text = "";
++    }
++    ponyInfoView.setText(text);
++    ponyInfoView.setVisibility(text.isEmpty() ? View.GONE : View.VISIBLE);
++    if (!text.isEmpty() && getView() != null) ponyHideDuplicate(getView().findViewById(R.id.incall_contact_grid), text);   // K6b
++  }
++
++  // ------------------------------------------------------------ PonyDroidOS K5h
++
++  private android.widget.TextView ponyChip, ponyHistory;
++  private android.speech.tts.TextToSpeech ponyTts;
++  private boolean ponySpeakQueued, ponyHistoryDone;
++
++  /** The chip and the history line go right under the region line. */
++  /** PonyDroidOS K6b: Dialer's own "Portugal" line goes when ours already says "Portugal · Mobile". */
++  private void ponyHideDuplicate(View v, String ours) {
++    if (v == null || v == ponyInfoView || v == ponyChip || v == ponyHistory || v.getId() == R.id.contactgrid_contact_name) return;
++    if (v instanceof android.widget.TextView) {
++      CharSequence t = ((android.widget.TextView) v).getText();
++      if (t != null && t.length() >= 3 && ours.startsWith(t.toString().trim())) v.setVisibility(View.GONE);
++      return;
++    }
++    if (v instanceof ViewGroup) {
++      ViewGroup g = (ViewGroup) v;
++      for (int i = 0; i < g.getChildCount(); i++) ponyHideDuplicate(g.getChildAt(i), ours);
++    }
++  }
++
++  private void ponyLayout2() {
++    if (ponyInfoView == null || !(ponyInfoView.getParent() instanceof android.widget.LinearLayout)) return;
++    android.widget.LinearLayout g = (android.widget.LinearLayout) ponyInfoView.getParent();
++    float d = getResources().getDisplayMetrics().density;
++    int at = g.indexOfChild(ponyInfoView) + 1;
++    ponyChip = new android.widget.TextView(getContext());
++    ponyChip.setTextColor(0xFFFFFFFF);
++    ponyChip.setTextSize(13);
++    ponyChip.setPadding((int) (10 * d), (int) (3 * d), (int) (10 * d), (int) (3 * d));
++    ponyChip.setVisibility(View.GONE);
++    android.widget.LinearLayout.LayoutParams clp = new android.widget.LinearLayout.LayoutParams(
++        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
++    clp.gravity = android.view.Gravity.CENTER_HORIZONTAL;
++    clp.topMargin = (int) (6 * d);
++    g.addView(ponyChip, at, clp);
++    ponyHistory = new android.widget.TextView(getContext());
++    ponyHistory.setGravity(android.view.Gravity.CENTER);
++    ponyHistory.setTextColor(0x99FFFFFF);
++    ponyHistory.setTextSize(13);
++    ponyHistory.setVisibility(View.GONE);
++    android.widget.LinearLayout.LayoutParams hlp = new android.widget.LinearLayout.LayoutParams(
++        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
++    hlp.topMargin = (int) (6 * d);
++    g.addView(ponyHistory, at + 1, hlp);
++  }
++
++  private void ponyExtras(PrimaryInfo pi) {
++    if (ponyChip == null || getContext() == null) return;
++    String number = pi.number();
++    // chip: possible spam (flagged, or a premium-rate number) or not in contacts
++    boolean premium = false;
++    try {
++      if (number != null && !number.isEmpty()) {
++        com.google.i18n.phonenumbers.PhoneNumberUtil u = com.google.i18n.phonenumbers.PhoneNumberUtil.getInstance();
++        android.telephony.TelephonyManager tm = getContext().getSystemService(android.telephony.TelephonyManager.class);
++        String iso = tm != null && !tm.getNetworkCountryIso().isEmpty() ? tm.getNetworkCountryIso() : java.util.Locale.getDefault().getCountry();
++        premium = u.getNumberType(u.parse(number, iso.toUpperCase(java.util.Locale.ROOT)))
++            == com.google.i18n.phonenumbers.PhoneNumberUtil.PhoneNumberType.PREMIUM_RATE;
++      }
++    } catch (Exception ignored) { }
++    String chip = pi.isSpam() || premium ? "Possible spam" : pi.nameIsNumber() || !pi.isLocalContact() ? "Not in contacts" : "";
++    if (chip.isEmpty()) ponyChip.setVisibility(View.GONE);
++    else {
++      android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
++      bg.setCornerRadius(12 * getResources().getDisplayMetrics().density);
++      bg.setColor(chip.startsWith("Possible") ? 0xFFC62828 : 0x66FFFFFF);
++      ponyChip.setBackground(bg);
++      ponyChip.setText(chip);
++      ponyChip.setVisibility(View.VISIBLE);
++    }
++    // history: last call and missed calls this week, read off the main thread
++    if (!ponyHistoryDone && number != null && !number.isEmpty()) {
++      ponyHistoryDone = true;
++      final android.content.Context ctx = getContext().getApplicationContext();
++      new Thread(() -> {
++        String line = ponyHistoryLine(ctx, number);
++        View v = getView();
++        if (v != null) v.post(() -> {
++          if (ponyHistory == null) return;
++          ponyHistory.setText(line);
++          ponyHistory.setVisibility(line.isEmpty() ? View.GONE : View.VISIBLE);
++        });
++      }, "pony-history").start();
++    }
++    // spoken name, a moment after ringing starts so the contact lookup has finished
++    if (!ponySpeakQueued && android.provider.Settings.System.getInt(
++        getContext().getContentResolver(), "pony_call_speak", 0) == 1 && getView() != null) {
++      ponySpeakQueued = true;
++      getView().postDelayed(this::ponySpeak, 1200);
++    }
++  }
++
++  private static String ponyHistoryLine(android.content.Context ctx, String number) {
++    android.database.Cursor c = null;
++    try {
++      String sel = "PHONE_NUMBERS_EQUAL(" + android.provider.CallLog.Calls.NUMBER + ", ?, 0)";
++      c = ctx.getContentResolver().query(android.provider.CallLog.Calls.CONTENT_URI,
++          new String[] {android.provider.CallLog.Calls.DATE, android.provider.CallLog.Calls.DURATION,
++              android.provider.CallLog.Calls.TYPE},
++          sel, new String[] {number}, android.provider.CallLog.Calls.DATE + " DESC");
++      if (c == null || !c.moveToFirst()) return "First call from this number";
++      long now = System.currentTimeMillis(), date = c.getLong(0), dur = c.getLong(1);
++      int type = c.getInt(2);
++      CharSequence ago = android.text.format.DateUtils.getRelativeTimeSpanString(date, now,
++          android.text.format.DateUtils.MINUTE_IN_MILLIS);
++      String last = type == android.provider.CallLog.Calls.MISSED_TYPE ? "Last call missed, " + ago
++          : "Last call " + ago + (dur >= 60 ? ", " + (dur / 60) + " min" : dur > 0 ? ", " + dur + " s" : "");
++      int missed = 0;
++      do {
++        if (c.getLong(0) < now - 7L * 24 * 3600 * 1000) break;
++        if (c.getInt(2) == android.provider.CallLog.Calls.MISSED_TYPE) missed++;
++      } while (c.moveToNext());
++      return missed > 1 ? last + "  ·  " + missed + " missed this week" : last;
++    } catch (Exception e) {
++      return "";
++    } finally {
++      if (c != null) c.close();
++    }
++  }
++
++  private void ponySpeak() {
++    if (getContext() == null || primaryInfo == null) return;
++    String say;
++    if (!primaryInfo.nameIsNumber() && primaryInfo.name() != null && !primaryInfo.name().isEmpty()) say = primaryInfo.name();
++    else if (primaryInfo.number() != null && !primaryInfo.number().isEmpty())
++      say = "Call from " + primaryInfo.number().replaceAll("(\\d)", "$1 ").trim();
++    else say = "Unknown caller";
++    final String text = say;
++    ponyTts = new android.speech.tts.TextToSpeech(getContext().getApplicationContext(), st -> {
++      if (st != android.speech.tts.TextToSpeech.SUCCESS || ponyTts == null) return;
++      ponyTts.setAudioAttributes(new android.media.AudioAttributes.Builder()
++          .setUsage(android.media.AudioAttributes.USAGE_NOTIFICATION_RINGTONE)
++          .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SPEECH).build());
++      ponyTts.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "pony-caller");
++    });
++  }
++
++  /** PonyDroidOS K5d: # on an incoming call opens reply-with-message. */
++  public boolean ponyReply() {
++    if (textResponses == null || textResponses.isEmpty() || getContext() == null) return false;
++    showMessageMenu();
++    return true;
++  }
++
++  /** PonyDroidOS K5d: nothing on the incoming screen takes focus (keys do the work). */
++  private static void ponyNoFocus(View v) {
++    v.setFocusable(false);
++    if (v instanceof ViewGroup) {
++      for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) ponyNoFocus(((ViewGroup) v).getChildAt(i));
++    }
++  }
++
+   private void showMessageMenu() {
+     LogUtil.i("AnswerFragment.showMessageMenu", "Show sms menu.");
+     if (getContext() == null || isDetached() || getChildFragmentManager().isDestroyed()) {
+diff --git a/java/com/android/incallui/answer/impl/SmsBottomSheetFragment.java b/java/com/android/incallui/answer/impl/SmsBottomSheetFragment.java
+index 6742e4a3612ed53c350323b97e42198da5cf8743..b85da3f0a3214a192a638ed7e1405356db26c158 100644
+--- a/java/com/android/incallui/answer/impl/SmsBottomSheetFragment.java
++++ b/java/com/android/incallui/answer/impl/SmsBottomSheetFragment.java
+@@ -68,6 +68,9 @@ public class SmsBottomSheetFragment extends BottomSheetDialogFragment {
+       }
+     }
+     layout.addView(newTextViewItem(null));
++    // PonyDroidOS K5f: keypad, every reply is focusable and the first one starts focused
++    for (int i = 0; i < layout.getChildCount(); i++) layout.getChildAt(i).setFocusable(true);
++    layout.post(() -> { if (layout.getChildCount() > 0) layout.getChildAt(0).requestFocus(); });
+     layout.setLayoutParams(new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
+     return layout;
+   }
+@@ -124,7 +127,7 @@ public class SmsBottomSheetFragment extends BottomSheetDialogFragment {
+ 
+   @Override
+   public int getTheme() {
+-    return R.style.Theme_Design_Light_BottomSheetDialog;
++    return R.style.Theme_Design_BottomSheetDialog;   // PonyDroidOS K5g: dark, like the rest
+   }
+ 
+   @Override
+diff --git a/java/com/android/incallui/answer/impl/answermethod/FlingUpDownMethod.java b/java/com/android/incallui/answer/impl/answermethod/FlingUpDownMethod.java
+index c1a782c0bdaf772cbf0eacd70678d3f9f87af66d..4b54f9fe8f5ad496821454d7c3cd58a0864fbab9 100644
+--- a/java/com/android/incallui/answer/impl/answermethod/FlingUpDownMethod.java
++++ b/java/com/android/incallui/answer/impl/answermethod/FlingUpDownMethod.java
+@@ -248,6 +248,11 @@ public class FlingUpDownMethod extends AnswerMethod implements OnProgressChanged
+         (ViewGroup) view.findViewById(R.id.hint_container),
+         contactPuckContainer,
+         swipeToAnswerText);
++    // PonyDroidOS K5d4: keypad phone, no answer button or swipe captions (Call / End keys do it)
++    contactPuckContainer.setVisibility(View.INVISIBLE);
++    swipeToAnswerText.setVisibility(View.INVISIBLE);
++    swipeToRejectText.setVisibility(View.INVISIBLE);
++    view.findViewById(R.id.hint_container).setVisibility(View.INVISIBLE);
+     Trace.endSection();
+     return view;
+   }
+@@ -370,12 +375,13 @@ public class FlingUpDownMethod extends AnswerMethod implements OnProgressChanged
+ 
+   @Override
+   public void setHintText(@Nullable CharSequence hintText) {
++    // PonyDroidOS K5d: keypad phone, say which keys do what instead of swipes
+     if (hintText == null) {
+-      swipeToAnswerText.setText(R.string.call_incoming_swipe_to_answer);
++      swipeToAnswerText.setText("Call key: answer    #: reply with a message");
+     } else {
+-      swipeToAnswerText.setText(hintText);
++      swipeToAnswerText.setText("Call key: " + hintText.toString().replaceFirst("(?i)^swipe up to ", ""));
+     }
+-    swipeToRejectText.setText(R.string.call_incoming_swipe_to_reject);
++    swipeToRejectText.setText("End key: decline");
+   }
+ 
+   @Override
+diff --git a/java/com/android/incallui/incall/impl/InCallFragment.java b/java/com/android/incallui/incall/impl/InCallFragment.java
+index cbf6e4361056cfb934a3bbc1fbeccc7c544d62fc..48fe1580fc409199f36d43fe76035782bc01233f 100644
+--- a/java/com/android/incallui/incall/impl/InCallFragment.java
++++ b/java/com/android/incallui/incall/impl/InCallFragment.java
+@@ -221,6 +221,9 @@ public class InCallFragment extends Fragment
+ 
+     endCallButton = view.findViewById(R.id.incall_end_call);
+     endCallButton.setOnClickListener(this);
++    // PonyDroidOS K5d: the End key hangs up; the button keeps its space, a hint takes its place
++    endCallButton.setVisibility(View.INVISIBLE);
++    // PonyDroidOS K5d4: no hint, the End key is obvious
+ 
+     if (ContextCompat.checkSelfPermission(getContext(), permission.READ_PHONE_STATE)
+         != PackageManager.PERMISSION_GRANTED) {
+@@ -259,10 +262,48 @@ public class InCallFragment extends Fragment
+     inCallScreenDelegate.onInCallScreenResumed();
+   }
+ 
++  /** PonyDroidOS K5h: big timer and HD icon; key hints for the first 5 calls (or always). */
++  private void ponyInCallExtras(View view) {
++    View t = view.findViewById(R.id.contactgrid_bottom_timer);
++    if (t instanceof android.widget.TextView) ((android.widget.TextView) t).setTextSize(28);
++    View hd = view.findViewById(R.id.contactgrid_hdIcon);
++    if (hd != null) { hd.setScaleX(1.5f); hd.setScaleY(1.5f); }
++    SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(view.getContext());
++    int n = sp.getInt("pony_hint_count", 0);
++    boolean always = android.provider.Settings.System.getInt(view.getContext().getContentResolver(),
++        "pony_call_hint_always", 0) == 1;
++    if ((always || n < 5) && endCallButton != null && endCallButton.getParent() instanceof android.widget.RelativeLayout) {
++      sp.edit().putInt("pony_hint_count", n + 1).apply();
++      android.widget.TextView hint = new android.widget.TextView(view.getContext());
++      hint.setText(" \n ");   // K6e: filled in from the buttons
++      hint.setGravity(android.view.Gravity.CENTER);
++      hint.setTextColor(0x99FFFFFF);
++      hint.setTextSize(13);
++      hint.setFocusable(false);
++      hint.setTag("pony_hint");   // K6e: InCallActivity writes the real key list here
++      android.widget.RelativeLayout.LayoutParams lp = new android.widget.RelativeLayout.LayoutParams(
++          ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
++      lp.addRule(android.widget.RelativeLayout.ALIGN_PARENT_BOTTOM);
++      lp.bottomMargin = (int) (40 * view.getResources().getDisplayMetrics().density);
++      ((android.widget.RelativeLayout) endCallButton.getParent()).addView(hint, lp);
++    }
++  }
++
++  /** PonyDroidOS K5d: everything but the call buttons stays out of the focus highlight. */
++  private static void ponyNoFocus(View v) {
++    if (v instanceof CheckableLabeledButton) return;
++    v.setFocusable(false);
++    if (v instanceof ViewGroup) {
++      for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) ponyNoFocus(((ViewGroup) v).getChildAt(i));
++    }
++  }
++
+   @Override
+   public void onViewCreated(@NonNull View view, @Nullable Bundle bundle) {
+     LogUtil.i("InCallFragment.onViewCreated", null);
+     super.onViewCreated(view, bundle);
++    ponyNoFocus(view);   // PonyDroidOS K5d: only the call buttons (added later) take focus
++    ponyInCallExtras(view);   // PonyDroidOS K5h
+     inCallScreenDelegate =
+         FragmentUtils.getParent(this, InCallScreenDelegateFactory.class).newInCallScreenDelegate();
+     Assert.isNotNull(inCallScreenDelegate);
+diff --git a/java/com/android/incallui/theme/res/values/colors.xml b/java/com/android/incallui/theme/res/values/colors.xml
+index 059fe59a9086b87f1267c51df1973ffb716b5ce6..6c0e5210f00df87419affab8c6b86a73593ae3e7 100644
+--- a/java/com/android/incallui/theme/res/values/colors.xml
++++ b/java/com/android/incallui/theme/res/values/colors.xml
+@@ -53,11 +53,11 @@
+     <item>#841F10</item>
+   </array>
+ 
+-  <color name="incall_background_gradient_top">#E91141BB</color>
+-  <color name="incall_background_gradient_middle">#E91141BB</color>
+-  <color name="incall_background_gradient_bottom">#CC229FEB</color>
++  <color name="incall_background_gradient_top">#B3000000</color>
++  <color name="incall_background_gradient_middle">#CC000000</color>
++  <color name="incall_background_gradient_bottom">#E6000000</color>
+ 
+-  <color name="incall_background_multiwindow">#E91141BB</color>
++  <color name="incall_background_multiwindow">#E6000000</color>
+ 
+   <color name="incall_background_gradient_spam_top">#E5A30B0B</color>
+   <color name="incall_background_gradient_spam_middle">#D6C01111</color>

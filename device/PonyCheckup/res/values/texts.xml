@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PonyDroidOS: the English texts. Translations go through Weblate, not by hand. %1$s, %2$s are blanks: keep every one, in any order. -->
+<resources>
+
+    <!-- CheckupActivity.java -->
+    <string name="reading">Reading</string>
+    <string name="not_enough_screen_off_time_on_battery">Not enough screen-off time on battery yet</string>
+    <!-- 1 = asleep; 2 = hm(real / 3_600_000.0) -->
+    <string name="asleep_of_with_the_screen_off_something">Asleep %1$s%% of %2$s with the screen off, something keeps waking it</string>
+    <!-- 1 = asleep; 2 = hm(real / 3_600_000.0) -->
+    <string name="asleep_of_with_the_screen_off">Asleep %1$s%% of %2$s with the screen off</string>
+    <string name="no_data_yet">No data yet</string>
+    <string name="brightness">Brightness</string>
+    <string name="the_backlight_is_the_biggest_drain_with" formatted="false">The backlight is the biggest drain with the screen on. Select to set 40%</string>
+    <string name="brightness_set_to_40" formatted="false">Brightness set to 40%</string>
+    <string name="keypad_light">Keypad light</string>
+    <!-- 1 = (to == null ? 5 : parseLong(to) / 1000) -->
+    <string name="on_with_a_key_press_off_after">On with a key press, off after %1$s s</string>
+    <string name="stays_lit_the_whole_time_the_screen">Stays lit the whole time the screen is on. Select to light it only on key presses</string>
+    <string name="keypad_light_key_presses_only">Keypad light: key presses only</string>
+    <string name="screen_timeout">Screen timeout</string>
+    <!-- 1 = hm(timeout / 3_600_000.0) -->
+    <string name="the_screen_stays_on_long_after_you">%1$s: the screen stays on long after you put the phone down. Select for 1 min</string>
+    <string name="screen_timeout_set_to_1_min">Screen timeout set to 1 min</string>
+    <string name="wi_fi_scanning">Wi-Fi scanning</string>
+    <string name="t_off">Off</string>
+    <string name="looks_for_networks_even_with_wi_fi">Looks for networks even with Wi-Fi off. Select to stop</string>
+    <string name="wi_fi_scanning_off">Wi-Fi scanning off</string>
+    <string name="bluetooth_scanning">Bluetooth scanning</string>
+    <string name="looks_for_devices_even_with_bluetooth_off">Looks for devices even with Bluetooth off. Select to stop</string>
+    <string name="bluetooth_scanning_off">Bluetooth scanning off</string>
+    <string name="checkup">Checkup</string>
+    <!-- 1 = a.avgMa; 2 = a.screenLeft() -->
+    <string name="ma_about_of_screen_on_left">%1$s mA, about %2$s of screen on left</string>
+    <!-- 1 = a.measuredSecs() -->
+    <string name="measuring_the_drain_s">Measuring the drain (%1$s s)</string>
+    <!-- 1 = a.pct; 2 = Math.min(5, a.measuredSecs() / 60) -->
+    <string name="now_average_of_the_last_min">%1$s%% now. Average of the last %2$s min</string>
+    <string name="keep_checkup_open_for_a_minute_the">Keep Checkup open for a minute: the battery gauge only updates about once a minute</string>
+    <string name="unplug_the_charger_to_measure_the_drain">Unplug the charger to measure the drain</string>
+    <string name="battery_drain">Battery drain</string>
+    <!-- 1 = a.avgMa -->
+    <string name="ma_on_average">%1$s mA on average</string>
+    <string name="details_and_how_its_measured">Details and how it\'s measured</string>
+    <string name="apps_using_the_cpu">Apps using the CPU</string>
+    <string name="everything_is_idle">Everything is idle</string>
+    <string name="keeping_the_phone_awake">Keeping the phone awake</string>
+    <string name="nothing_right_now">Nothing right now</string>
+    <!-- 1 = a.wake.size(); 2 = lw -->
+    <string name="held_for_over_10_min">%1$s held, %2$s for over 10 min</string>
+    <string name="quick_checks">Quick checks</string>
+    <string name="all_fine">All fine</string>
+    <string name="standby">Standby</string>
+    <string name="save_a_report">Save a report</string>
+    <string name="everything_above_as_a_text_file_in">Everything above as a text file in Download/PonyDroidOS</string>
+    <string name="refresh">Refresh</string>
+    <string name="read_everything_again">Read everything again</string>
+    <string name="battery">Battery</string>
+    <string name="right_now">Right now</string>
+    <string name="on_the_charger">On the charger</string>
+    <string name="average">Average</string>
+    <!-- 1 = a.avgMa; 2 = Math.min(5, a.measuredSecs() / 60) -->
+    <string name="ma_over_the_last_min">%1$s mA over the last %2$s min</string>
+    <!-- 1 = a.measuredSecs() -->
+    <string name="measuring_s">Measuring (%1$s s)</string>
+    <string name="unplug_to_measure">Unplug to measure</string>
+    <string name="screen_on_left">Screen on left</string>
+    <!-- 1 = a.screenLeft() -->
+    <string name="about_at_this_rate">About %1$s at this rate</string>
+    <string name="after_a_minute_on_battery">After a minute on battery</string>
+    <string name="how_its_measured">How it\'s measured</string>
+    <!-- 1 = BATTERY_MAH -->
+    <string name="the_battery_gauge_reports_the_current_about">The battery gauge reports the current about once a minute, so Checkup averages it over up to 5 minutes while it\'s open. Battery: %1$s mAh</string>
+    <string name="nothing_used_0_5_or_more_in" formatted="false">Nothing used 0.5% or more in the last few minutes</string>
+    <!-- 1 = c[0] -->
+    <string name="of_the_cpu_over_the_last_few">%1$s%% of the CPU over the last few minutes</string>
+    <string name="nothing">Nothing</string>
+    <string name="no_app_is_holding_the_phone_awake">No app is holding the phone awake right now</string>
+    <!-- 1 = w[1]; 2 = w[2] -->
+    <string name="for_over_10_minutes_worth_a_look">\"%1$s\" for %2$s. Over 10 minutes: worth a look</string>
+    <!-- 1 = w[1]; 2 = w[2] -->
+    <string name="t_for">\"%1$s\" for %2$s</string>
+    <string name="outer_screen">Outer screen</string>
+    <string name="outer_lab_power_use_pause_it_with">Outer Lab &gt; Power use: pause it with the lid open, still screens at 1 frame a second</string>
+    <!-- 1 = key -->
+    <string name="couldnt_change">Couldn\'t change %1$s</string>
+    <string name="android_system">Android system</string>
+    <string name="kernel">Kernel</string>
+    <string name="sensors">Sensors</string>
+    <string name="display">Display</string>
+    <string name="phone">Phone</string>
+    <!-- 1 = uid -->
+    <string name="uid">uid %1$s</string>
+    <string name="under_a_minute">under a minute</string>
+    <!-- 1 = (min / 60); 2 = (min % 60) -->
+    <string name="h_min">%1$s h %2$s min</string>
+
+    <!-- 1 = app name, 2 = percent, 3 = how many other apps -->
+    <plurals name="cpu_and_more"><item quantity="one">%1$s %2$s%%, and %3$s more</item><item quantity="other">%1$s %2$s%%, and %3$s more</item></plurals>
+    <plurals name="things_to_look_at"><item quantity="one">%1$s thing to look at</item><item quantity="other">%1$s things to look at</item></plurals>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- K9z: controls of Android 5.1 and 7.1. Art: Android Open Source Project, Apache License 2.0 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.ponydroidos.controls.a51">
+    <overlay android:targetPackage="android" android:category="org.ponydroidos.controls" android:priority="60" />
+    <application android:label="Android 5.1 and 7.1 buttons and dialogs" android:hasCode="false" />
+</manifest>

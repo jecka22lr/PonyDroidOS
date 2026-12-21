@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- K9z: controls of Android 3.2 and 4.0. Art: Android Open Source Project, Apache License 2.0 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.ponydroidos.controls.a40">
+    <overlay android:targetPackage="android" android:category="org.ponydroidos.controls" android:priority="60" />
+    <application android:label="Android 3.2 and 4.0 buttons and dialogs" android:hasCode="false" />
+</manifest>

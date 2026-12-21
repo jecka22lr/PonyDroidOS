@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PonyDroidOS: the English texts. Translations go through Weblate, not by hand. %1$s, %2$s are blanks: keep every one, in any order. -->
+<resources>
+
+    <!-- Main.java -->
+    <string name="top_left_key">Top-left key</string>
+    <string name="notifications">Notifications</string>
+    <string name="nothing">Nothing</string>
+    <string name="top_right_key">Top-right key</string>
+    <string name="quick_settings">Quick settings</string>
+    <string name="bottom_left_key">Bottom-left key</string>
+    <string name="brightness">Brightness</string>
+    <string name="bottom_right_key">Bottom-right key</string>
+    <string name="volume">Volume</string>
+    <string name="side_key_lid_open">Side key, lid open</string>
+    <string name="end">End</string>
+    <string name="power_menu">Power menu</string>
+    <string name="back">Back</string>
+    <string name="pointer">Pointer</string>
+    <string name="home">Home</string>
+    <string name="pointer_grid">Pointer grid</string>
+    <string name="recents">Recents</string>
+    <string name="sound_profiles">Sound profiles</string>
+    <string name="screenshot">Screenshot</string>
+    <string name="stealth_outer_screen_off">Stealth (outer screen off)</string>
+    <string name="sunlight_boost">Sunlight boost</string>
+    <string name="torch">Torch</string>
+    <string name="recent_apps">Recent apps</string>
+    <string name="last_app">Last app</string>
+    <string name="close_current_app">Close current app</string>
+    <string name="sleep">Sleep</string>
+    <string name="camera">Camera</string>
+    <string name="ringer_mode">Ringer mode</string>
+    <string name="clear_notifications">Clear notifications</string>
+    <string name="pointer_scroll_mode">Pointer scroll mode</string>
+    <string name="torch_gesture_chop_chop">Torch gesture (chop chop)</string>
+    <string name="custom_colour">Custom colour</string>
+    <string name="performance">Performance</string>
+    <string name="install_boost">Install boost</string>
+    <string name="while_apps_install_close_background_apps_and">While apps install, close background apps and run the CPU at full speed.</string>
+    <string name="performance_mode_for">Performance mode for</string>
+    <string name="opening_one_of_these_closes_background_apps">Opening one of these closes background apps and runs the CPU at full speed until you leave it.</string>
+    <string name="swap_size_from_next_boot">Swap size (from next boot)</string>
+    <string name="swap_to_storage_for_heavy_apps">Swap to storage for heavy apps</string>
+    <string name="when_a_performance_mode_app_opens_idle">When a performance-mode app opens, idle swapped memory moves to a 512 MB file on storage. From next boot.</string>
+    <string name="typing">Typing</string>
+    <string name="hide_on_screen_keypads">Hide on-screen keypads</string>
+    <string name="pin_lock_sim_pin_and_calls_use">PIN lock, SIM PIN and calls use the real keys: * deletes on the lock screen, 0 switches a call to tones.</string>
+    <string name="number_fields_without_the_keyboard_app">Number fields without the keyboard app</string>
+    <string name="pins_amounts_and_phone_numbers_take_the">PINs, amounts and phone numbers take the keys directly. CLR deletes, hold CLR clears.</string>
+    <string name="battery">Battery</string>
+    <string name="battery_care_stop_at_85" formatted="false">Battery care: stop at 85%</string>
+    <string name="kyoceras_charge_limit_kinder_to_a_battery">Kyocera\'s charge limit. Kinder to a battery that lives on the charger.</string>
+    <string name="keypad">Keypad</string>
+    <string name="keypad_light">Keypad light</string>
+    <string name="lights_the_keys_while_the_screen_is">Lights the keys while the screen is on. Off saves a little battery.</string>
+    <string name="help">Help</string>
+    <string name="make_a_bug_report">Make a bug report</string>
+    <!-- 1 = st.substring(5).replace("/storage/", "") -->
+    <string name="saved">Saved: %1$s</string>
+    <string name="couldnt_save_it_is_the_storage_full">Couldn\'t save it: is the storage full?</string>
+    <string name="collecting_logs_about_20_s">Collecting logs… (about 20 s)</string>
+    <string name="saves_logs_and_phone_state_to_the">Saves logs and phone state to the SD card for a bug report.</string>
+    <string name="credits">Credits</string>
+    <string name="the_people_and_projects_ponydroidos_builds_on">The people and projects PonyDroidOS builds on</string>
+    <string name="ponydroidos_r_is_built_on_crdroid_and">PonyDroidOS R is built on crDroid and LineageOS, on the Android Open Source Project.\n\nBoot screen silhouette: from character art by Coffixinie.\n\nOuter screen: builds on StarX-2401\'s kyf42-subdisplay, used with permission.\n\nApp and status bar icon packs: icons from the Android Open Source Project (Apache License 2.0). KYF42 pack: Kyocera\'s own menu icons from the phone\'s firmware. Garakei packs, and the KYF42 Music and Files icons, drawn for PonyDroidOS.\n\nSounds, wallpapers and stickers marked Kyocera come from the KYF42\'s own firmware.\n\nFonts: DSEG by keshikan, VT323 by Peter Hull, Silkscreen by Jason Kottke, DotGothic16 by Fontworks, Doto by Óliver Lalan (all SIL Open Font License); IPA fonts (IPA Font License); Go Mono by Bigelow &amp; Holmes (BSD licence); Droid Sans and Roboto (Apache License 2.0); the crDroid font collection.\n\nCamera and Gallery: a modified version of Open Camera by Mark Harman (GPL 3.0), changed for PonyDroidOS since December 2026. Not the official app: report problems to PonyDroidOS, not to Open Camera.\n\nPony Pointer: a modified version of C9 by Austin Auyeung (Apache License 2.0), changed for PonyDroidOS. Not the official app: report problems to PonyDroidOS.\n\nPointer skins: Adwaita by the GNOME Project (CC BY-SA 3.0), Breeze and Oxygen by KDE (licences in /system/media/ponydroidos/pointers), the Android Open Source Project, and the KYF42\'s own firmware.\n\nHome screens from Android 1.6 to 7.1: Android Open Source Project launchers (Apache License 2.0), changed for PonyDroidOS.\n\nTraditional T9 keyboard by sspanak, unmodified.</string>
+    <string name="ponydroidos_r">PonyDroidOS R</string>
+    <string name="kyocera_kyf42">Kyocera KYF42</string>
+    <string name="memory">Memory</string>
+    <string name="background_apps">Background apps</string>
+    <string name="apps_kept_in_the_background">Apps kept in the background</string>
+    <string name="swap_compression">Swap compression</string>
+    <string name="swap_compression_zram">Swap compression (zram)</string>
+    <string name="lz4_fastest_default">lz4 (fastest, default)</string>
+    <string name="zstd_packs_more_slower">zstd (packs more, slower)</string>
+    <string name="lzo_old_stock">lzo (old stock)</string>
+    <string name="display">Display</string>
+    <string name="sunlight_boost_level">Sunlight boost level</string>
+    <string name="t_18_ma_about_18_brighter" formatted="false">18 mA (about 18% brighter)</string>
+    <string name="t_20_ma_about_32_brighter" formatted="false">20 mA (about 32% brighter)</string>
+    <string name="t_20_ma_is_the_usual_rated_current">20 mA is the usual rated current for this kind of backlight LED, so it is fine for a while in sunlight, not as an everyday setting. It turns itself off when the screen goes off. More heat, more battery.</string>
+    <string name="brighter_than_normal_max_until_the_screen">Brighter than normal max until the screen goes off. Also a Quick Settings tile (Sunlight).</string>
+    <string name="focus_highlight">Focus highlight</string>
+    <string name="the_coloured_mark_on_whatever_the_d">The coloured mark on whatever the d-pad is on.</string>
+    <string name="highlight_colour">Highlight colour</string>
+    <string name="pony_red">Pony red</string>
+    <string name="blue">Blue</string>
+    <string name="green">Green</string>
+    <string name="orange">Orange</string>
+    <string name="purple">Purple</string>
+    <string name="yellow">Yellow</string>
+    <string name="white">White</string>
+    <string name="custom">Custom…</string>
+    <string name="double_tap_status_bar_to_sleep">Double-tap status bar to sleep</string>
+    <string name="off_by_default_too_easy_to_hit">Off by default: too easy to hit by accident on a small screen.</string>
+    <string name="battery_thermals">Battery &amp; thermals</string>
+    <string name="charge_limit">Charge limit</string>
+    <string name="stop_charging_at_a_level_you_pick">Stop charging at a level you pick (opens Smart charging).</string>
+    <string name="temperatures_now">Temperatures now</string>
+    <string name="warn_me_when_it_runs_hot">Warn me when it runs hot</string>
+    <string name="checks_every_15_minutes_at_most_one">Checks every 15 minutes. At most one warning an hour, with that hour\'s peak.</string>
+    <string name="warn_above_cpu">Warn above (CPU)</string>
+    <string name="report_every_thermal_reading">Report every thermal reading</string>
+    <string name="off_the_kernel_only_announces_trip_crossings">Off: the kernel only announces trip crossings (saves CPU). On: every reading, for monitoring apps that listen for thermal uevents.</string>
+    <string name="keys">Keys</string>
+    <string name="screenshot_hold_the_two_lower_keys_beside">Screenshot: hold the two lower keys beside the d-pad together.</string>
+    <!-- 1 = k[1] -->
+    <string name="press">%1$s (press)</string>
+    <!-- 1 = k[1] -->
+    <string name="hold">%1$s (hold)</string>
+    <string name="sounds">Sounds</string>
+    <string name="sound_effect_volume">Sound effect volume</string>
+    <!-- 1 = Settings.System.getInt(c.getContentResolver(), "pony_fx_volume", 70) -->
+    <string name="of_the_stream_below_lid_charger_and">%1$s%% of the stream below. Lid, charger and unlock sounds, key sounds later.</string>
+    <string name="volume_follows">Volume follows</string>
+    <string name="media_volume">Media volume</string>
+    <string name="ringer_volume">Ringer volume</string>
+    <string name="alarm_volume_silent_on_some_phones">Alarm volume (silent on some phones)</string>
+    <string name="mute_them_when">Mute them when</string>
+    <string name="never">Never</string>
+    <string name="ringer_is_on_silent">Ringer is on silent</string>
+    <string name="ringer_is_on_silent_or_vibrate">Ringer is on silent or vibrate</string>
+    <string name="lid_opened">Lid opened</string>
+    <string name="lid_closed">Lid closed</string>
+    <string name="charger_plugged_in">Charger plugged in</string>
+    <string name="charger_unplugged">Charger unplugged</string>
+    <string name="unlock">Unlock</string>
+    <string name="key_tones">Key tones</string>
+    <string name="only_while_typing">Only while typing</string>
+    <string name="always">Always</string>
+    <string name="retro_a_pitch_per_key">Retro: a pitch per key</string>
+    <string name="like_old_phones_only_for_the_retro">Like old phones. Only for the Retro beep.</string>
+    <string name="no_key_tones_in">No key tones in</string>
+    <string name="apps_where_key_tones_never_play_like">Apps where key tones never play, like games.</string>
+    <string name="kyocera_and_picked_sounds_use_the_volume">Kyocera and picked sounds use the volume above. Plug and unplug also follow Settings → Sound → Charging sounds, unlock follows Screen locking sound.</string>
+    <!-- 1 = builtin -->
+    <string name="t_default">Default (%1$s)</string>
+    <string name="open_an_app">Open an app…</string>
+    <!-- 1 = appLabel(cur.substring(4)) -->
+    <string name="opens">Opens %1$s</string>
+    <string name="open_which_app">Open which app?</string>
+    <string name="cancel">Cancel</string>
+    <string name="kyocera">Kyocera</string>
+    <string name="t_off">Off</string>
+    <string name="pick_a_sound_file">Pick a sound file…</string>
+    <string name="your_sound">Your sound</string>
+    <!-- 1 = e.getMessage() -->
+    <string name="couldnt_use_that_file">Couldn\'t use that file: %1$s</string>
+    <string name="android">Android</string>
+    <string name="android_follows_the_ringer">Android (follows the ringer)</string>
+    <string name="none_yet">None yet.</string>
+    <string name="key_tone_sound">Key tone sound</string>
+    <string name="retro_beep">Retro beep</string>
+    <string name="dont_show_again">Don\'t show again</string>
+    <string name="use_it">Use it</string>
+    <!-- 1 = bg; 2 = Sys.BG_RECOMMENDED -->
+    <string name="now_br_i_recommended_i">Now: %1$s&lt;br&gt;&lt;i&gt;Recommended: %2$s&lt;/i&gt;</string>
+    <!-- 1 = now -->
+    <string name="using">Using %1$s</string>
+    <!-- 1 = now; 2 = want -->
+    <string name="using_switches_to_after_a_restart">Using %1$s. Switches to %2$s after a restart.</string>
+    <string name="t_20_ma_about_32_brighter_2" formatted="false">20 mA (about 32%% brighter)</string>
+    <string name="t_18_ma_about_18_brighter_2" formatted="false">18 mA (about 18%% brighter)</string>
+    <!-- 1 = fmt(cpu); 2 = fmt(batt); 3 = fmt(board) -->
+    <string name="cpu_battery_board_tap_to_refresh">"CPU %1$s, battery %2$s, board %3$s  (tap to refresh)"</string>
+    <!-- 1 = lim -->
+    <string name="c_the_battery_warning_is_fixed_at">%1$s °C. The battery warning is fixed at 45 °C.</string>
+
+    <!-- SoundProfiles.java -->
+    <string name="loud">Loud</string>
+    <string name="normal">Normal</string>
+    <string name="vibrate">Vibrate</string>
+    <string name="silent">Silent</string>
+    <string name="muted">Muted</string>
+    <string name="ringtone_and_notifications_at_full_volume">Ringtone and notifications at full volume</string>
+    <string name="your_usual_volumes">Your usual volumes</string>
+    <string name="vibrate_only">Vibrate only</string>
+    <string name="no_ringtone_or_notification_sounds">No ringtone or notification sounds</string>
+    <string name="nothing_at_all_media_and_alarms_too">Nothing at all, media and alarms too</string>
+    <string name="sound_profile">Sound profile</string>
+    <!-- 1 = NAMES[to] -->
+    <string name="couldnt_switch_to">Couldn\'t switch to %1$s</string>
+
+    <!-- SunlightTile.java -->
+    <string name="sunlight">Sunlight</string>
+
+    <!-- ThermalJob.java -->
+    <string name="thermal_warnings">Thermal warnings</string>
+    <!-- 1 = cpu -->
+    <string name="cpu_reached_c">CPU reached %1$s °C</string>
+    <!-- 1 = batt -->
+    <string name="battery_reached_c">Battery reached %1$s °C</string>
+    <string name="phone_is_running_hot">Phone is running hot</string>
+    <!-- 1 = what; 2 = sp.getInt("peak_cpu", cpu); 3 = sp.getInt("peak_batt", batt) -->
+    <string name="peak_this_hour_cpu_c_battery_c">%1$s. Peak this hour: CPU %2$s °C, battery %3$s °C.</string>
+
+    <!-- Torch.java -->
+    <string name="press_any_key_to_turn_the_light">Press any key to turn the light off</string>
+
+    <plurals name="app_count"><item quantity="one">%1$s app.</item><item quantity="other">%1$s apps.</item></plurals>
+</resources>

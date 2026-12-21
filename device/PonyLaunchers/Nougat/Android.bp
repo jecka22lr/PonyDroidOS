@@ -1,0 +1,19 @@
+// PonyDroidOS launcher round: the AOSP Nougat launcher, ported to Android 11 (Apache 2.0, AOSP).
+android_app {
+    name: "PonyLauncherNougat",
+    srcs: ["src/**/*.java", "src_config/**/*.java", "protos/*.proto"],
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.xml",
+    platform_apis: true,
+    certificate: "platform",
+    static_libs: ["android-support-v4", "android-support-v7-recyclerview", "android-support-v7-palette"],
+    optimize: {
+        enabled: false,
+    },
+    aaptflags: ["--auto-add-overlay", "--rename-manifest-package", "org.ponydroidos.launcher.nougat"],
+    proto: {
+        type: "nano",
+        local_include_dirs: ["protos"],
+    },
+    additional_manifests: ["AndroidManifest-common.xml"],
+}

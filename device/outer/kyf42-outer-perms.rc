@@ -1,0 +1,9 @@
+service kyf42_outer_perms /vendor/bin/kyf42-outer-perms.sh
+    class late_start
+    user root
+    group root
+    oneshot
+    disabled
+
+on property:sys.boot_completed=1
+    start kyf42_outer_perms

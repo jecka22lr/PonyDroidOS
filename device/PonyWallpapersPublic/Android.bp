@@ -1,0 +1,8 @@
+android_app {
+    name: "PonyWallpapersPublic",
+    manifest: "AndroidManifest.xml",
+    resource_dirs: ["res"],
+    sdk_version: "current",
+    certificate: "platform",
+    product_specific: true,
+}

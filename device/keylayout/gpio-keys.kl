@@ -1,0 +1,12 @@
+# KYF42 gpio-keys (Kyocera DT: key_f1/key_f2/key_f3/key_side, board FUJI05)
+# The bottom row of three keys sends F5/F6/F7 from the kernel and acts as the navbar.
+# Long-press actions (brightness / volume / quick settings) are handled in the
+# framework key handler, not here.
+
+key 63    BACK          # bottom-left   (DT key_f1, GPIO 31)
+key 64    HOME          # bottom-middle (DT key_f2, GPIO 34)
+key 65    APP_SWITCH    # bottom-right  (DT key_f3, GPIO 35)
+
+# Side key (DT key_side, GPIO 61, code 254). Unbound by default; assignable in
+# the key settings (assistant candidate).
+key 254   F12

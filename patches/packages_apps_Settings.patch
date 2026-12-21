@@ -1,0 +1,655 @@
+diff --git a/res/drawable-nodpi/ponydroid_logo.png b/res/drawable-nodpi/ponydroid_logo.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..eb7bd24a2639bc9015f19fe21cd3d945a0200874
+GIT binary patch
+literal 7553
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/res/layout/crdroid_logo.xml b/res/layout/crdroid_logo.xml
+index 6d511e2e49bd4581182af4a288cd52cf36dac90f..719f02b6d5c51af58dc62622ed096f5c2efb10a0 100644
+--- a/res/layout/crdroid_logo.xml
++++ b/res/layout/crdroid_logo.xml
+@@ -24,7 +24,7 @@
+         android:layout_width="wrap_content"
+         android:layout_height="wrap_content"
+         android:layout_gravity="center"
+-        android:src="@drawable/crdroid"
++        android:src="@drawable/ponydroid_logo"
+         android:adjustViewBounds="true"
+         android:scaleType="centerInside" />
+ 
+diff --git a/res/values/ponydroid_strings.xml b/res/values/ponydroid_strings.xml
+new file mode 100644
+index 0000000000000000000000000000000000000000..63ad8af52afc73a4fa4555d59ebe7e088b774fd1
+--- /dev/null
++++ b/res/values/ponydroid_strings.xml
+@@ -0,0 +1,5 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="ponydroid_version">PonyDroidOS version</string>
++    <string name="ponydroid_version_summary">%1$s (based on crDroid %2$s)</string>
++</resources>
+diff --git a/res/xml/accessibility_settings.xml b/res/xml/accessibility_settings.xml
+index 004cfeda042ad580c1d747d051d2e8dfb112a529..0bf0ddfdc357a33fff17934bd764b63485a5880c 100644
+--- a/res/xml/accessibility_settings.xml
++++ b/res/xml/accessibility_settings.xml
+@@ -21,11 +21,6 @@
+     android:persistent="false"
+     android:title="@string/accessibility_settings">
+ 
+-    <Preference
+-            android:key="accesibility_animation"
+-            android:layout="@layout/accessibility_animation" 
+-            android:clickable="false"
+-            android:selectable="false" />
+ 
+     <PreferenceCategory
+         android:key="user_installed_services_category"
+diff --git a/res/xml/accounts_dashboard_settings.xml b/res/xml/accounts_dashboard_settings.xml
+index bb012194553f21517f6afe2c932053ba7cb1826d..1c7e6af35f6601e57b35890e279adee8e0193971 100644
+--- a/res/xml/accounts_dashboard_settings.xml
++++ b/res/xml/accounts_dashboard_settings.xml
+@@ -21,11 +21,6 @@
+     android:title="@string/account_dashboard_title"
+     settings:keywords="@string/keywords_accounts">
+ 
+-    <Preference
+-        android:key="account_animation"
+-        android:layout="@layout/account_animation" 
+-        android:clickable="false"
+-        android:selectable="false" />
+ 
+     <PreferenceCategory
+         android:key="dashboard_tile_placeholder"
+diff --git a/res/xml/app_and_notification.xml b/res/xml/app_and_notification.xml
+index 2802257de5e40d32dcbfa289906ec8de1acd9ed8..abba07eb97acb7c97e2dbc02de26d132dbcf2256 100644
+--- a/res/xml/app_and_notification.xml
++++ b/res/xml/app_and_notification.xml
+@@ -22,12 +22,6 @@
+     android:title="@string/app_and_notification_dashboard_title">
+     <!-- the initial count should include the dynamic tiles -->
+ 
+-   <Preference
+-        android:key="notification_animation"
+-        android:layout="@layout/notification_animation" 
+-        android:order="-999"
+-        android:clickable="false"
+-        android:selectable="false" />
+ 
+     <Preference
+         android:key="all_app_info"
+diff --git a/res/xml/connected_devices.xml b/res/xml/connected_devices.xml
+index 85f942004d2bd091ee791a7992813901985ccf62..6bf01fd0ca0b1ab5baf211f3f88acbf56b35652d 100644
+--- a/res/xml/connected_devices.xml
++++ b/res/xml/connected_devices.xml
+@@ -20,11 +20,6 @@
+     android:key="connected_devices_screen"
+     android:title="@string/connected_devices_dashboard_title">
+ 
+-    <Preference
+-        android:key="bluetooth_animation"
+-        android:layout="@layout/bluetooth_animation"
+-        android:clickable="false"
+-        android:selectable="false" />
+ 
+     <com.android.settings.slices.SlicePreference
+         android:key="bt_nearby_slice"
+diff --git a/res/xml/display_settings.xml b/res/xml/display_settings.xml
+index 8fcfe4a09e9c0d553cf52f42db9d60a7a00334ae..81fcd374cf8d597e7d8632576eb3d336333cd4ab 100644
+--- a/res/xml/display_settings.xml
++++ b/res/xml/display_settings.xml
+@@ -15,18 +15,22 @@
+ -->
+ 
+ <PreferenceScreen
++    xmlns:app="http://schemas.android.com/apk/res-auto"
+     xmlns:android="http://schemas.android.com/apk/res/android"
+     xmlns:lineage="http://schemas.android.com/apk/res/lineageos.platform"
+     xmlns:settings="http://schemas.android.com/apk/res-auto"
+     android:key="display_settings_screen"
+     android:title="@string/display_settings"
+     settings:keywords="@string/keywords_display">
++    <!-- PonyDroidOS K8c -->
++    <Preference
++        android:key="pony_kisekae"
++        android:title="Looks are set in Kisekae"
++        android:summary="Colours, fonts, icons, clock, battery, styles and animations">
++        <intent android:action="org.ponydroidos.setup.LOOK" />
++    </Preference>
++
+ 
+-   <Preference
+-        android:key="display_animation"
+-        android:layout="@layout/display_animation"
+-        android:clickable="false"
+-        android:selectable="false" />
+ 
+     <com.android.settingslib.RestrictedPreference
+         android:key="brightness"
+@@ -39,6 +43,7 @@
+ 
+     <com.android.settings.display.darkmode.DarkModePreference
+         android:key="dark_ui_mode"
++        app:isPreferenceVisible="false"
+         android:title="@string/dark_ui_mode"
+         android:fragment="com.android.settings.display.darkmode.DarkModeSettingsFragment"
+         android:widgetLayout="@null"
+@@ -66,6 +71,7 @@
+ 
+     <com.android.settingslib.RestrictedPreference
+         android:key="wallpaper"
++        app:isPreferenceVisible="false"
+         android:title="@string/wallpaper_settings_title"
+         settings:keywords="@string/keywords_display_wallpaper"
+         settings:useAdminDisabledSummary="true"
+@@ -208,6 +214,7 @@
+ 
+     <ListPreference
+         android:key="theme"
++        app:isPreferenceVisible="false"
+         android:title="@string/device_theme"
+         android:summary="@string/summary_placeholder" />
+ 
+diff --git a/res/xml/firmware_version.xml b/res/xml/firmware_version.xml
+index a5abedc922c3d44475d38c77d107a2bd5c73ba4f..7de4bcdcbb5916f87b592e0d51aa760b26f0436f 100644
+--- a/res/xml/firmware_version.xml
++++ b/res/xml/firmware_version.xml
+@@ -44,13 +44,13 @@
+         settings:searchable="false"
+         settings:controller="com.android.settings.deviceinfo.firmwareversion.FirmwareVersionDetailPreferenceController"/>
+ 
+-    <!-- Lineage version -->
++    <!-- PonyDroidOS version (replaces the crDroid/Lineage version row) -->
+     <Preference
+-        android:key="lineage_version"
+-        android:title="@*lineageos.platform:string/lineage_version"
++        android:key="ponydroid_version"
++        android:title="@string/ponydroid_version"
+         android:summary="@string/summary_placeholder"
+         settings:enableCopying="true"
+-        settings:controller="com.android.settings.deviceinfo.firmwareversion.LineageVersionDetailPreferenceController"/>
++        settings:controller="com.android.settings.deviceinfo.firmwareversion.PonyDroidVersionPreferenceController"/>
+ 
+     <!-- Lineage API version
+     <Preference
+diff --git a/res/xml/location_settings.xml b/res/xml/location_settings.xml
+index 93cea584eda10a98ba4ce185645d739f4820b774..70b5cd2cfeb4326036fa323cbb62cfdba773e667 100644
+--- a/res/xml/location_settings.xml
++++ b/res/xml/location_settings.xml
+@@ -21,11 +21,6 @@
+     android:title="@string/location_settings_title"
+     settings:keywords="@string/keywords_location">
+ 
+-    <Preference
+-        android:key="location_animation"
+-        android:layout="@layout/location_animation"
+-        android:clickable="false"
+-        android:selectable="false" />
+ 
+     <PreferenceCategory
+         android:key="recent_location_requests"
+diff --git a/res/xml/network_and_internet.xml b/res/xml/network_and_internet.xml
+index 8eb7ddfe1169b822e9dca2a3511e0394a8312a45..f6388d58d0e971f459ca42679a2bba5a1db6e209 100644
+--- a/res/xml/network_and_internet.xml
++++ b/res/xml/network_and_internet.xml
+@@ -20,12 +20,6 @@
+     android:key="network_and_internet_screen"
+     android:title="@string/network_dashboard_title">
+ 
+-    <Preference
+-        android:key="wifi_anim" 
+-        android:layout="@layout/wifi_animation"
+-        android:order="-999"
+-        android:clickable="false"
+-        android:selectable="false" />
+ 
+     <PreferenceCategory
+         android:key="multi_network_header"
+diff --git a/res/xml/privacy_dashboard_settings.xml b/res/xml/privacy_dashboard_settings.xml
+index d366cc4c930ae21c58d5f4e756b0e90428b28375..1050c2268c1c6e502aafb4da490d257d9e5affc9 100644
+--- a/res/xml/privacy_dashboard_settings.xml
++++ b/res/xml/privacy_dashboard_settings.xml
+@@ -21,11 +21,6 @@
+     android:key="privacy_dashboard_page"
+     android:title="@string/privacy_dashboard_title">
+ 
+-    <Preference
+-        android:key="privacy_animation"
+-        android:layout="@layout/privacy_animation"
+-        android:clickable="false"
+-        android:selectable="false" />
+ 
+     <!-- This preference isn't searchable, and user won't see title in this preference.
+          So, we just set empty text for title. -->
+diff --git a/res/xml/security_dashboard_settings.xml b/res/xml/security_dashboard_settings.xml
+index ffd4ffa799b7a9d0f900e19b9e7b528be7204cbc..aa722b85003f287e036901206760560b00c5b6e0 100644
+--- a/res/xml/security_dashboard_settings.xml
++++ b/res/xml/security_dashboard_settings.xml
+@@ -21,12 +21,6 @@
+     android:key="security_dashboard_page"
+     android:title="@string/security_settings_title">
+ 
+-    <Preference
+-        android:key="security_animation"
+-        android:layout="@layout/security_animation"
+-        android:order="-20"
+-        android:clickable="false"
+-        android:selectable="false" />
+ 
+     <!-- security_settings_status.xml -->
+     <PreferenceCategory
+diff --git a/res/xml/sound_settings.xml b/res/xml/sound_settings.xml
+index 33b43ec63fd0fa25a929e02729f9da93e6240696..a75850836f29936075cd235d8ce13de6e77c743f 100644
+--- a/res/xml/sound_settings.xml
++++ b/res/xml/sound_settings.xml
+@@ -21,12 +21,6 @@
+     android:key="sound_settings"
+     settings:keywords="@string/keywords_sounds">
+ 
+-   <Preference
+-        android:key="sound_animation"
+-        android:layout="@layout/sound_animation" 
+-        android:order="-999"
+-        android:clickable="false"
+-        android:selectable="false" />
+ 
+     <!-- Remote volume group -->
+     <PreferenceCategory
+diff --git a/res/xml/system_dashboard_fragment.xml b/res/xml/system_dashboard_fragment.xml
+index 1e6a40b9c0c0f22c65ab487e2bf4b00c52055bf3..b01220fc6236afbf28df2752d83026fbaa4ae17a 100644
+--- a/res/xml/system_dashboard_fragment.xml
++++ b/res/xml/system_dashboard_fragment.xml
+@@ -20,12 +20,6 @@
+     android:key="system_dashboard_screen"
+     android:title="@string/header_category_system">
+ 
+-    <Preference
+-        android:key="system_animation"
+-        android:order="-500"
+-        android:layout="@layout/system_animation"
+-        android:clickable="false"
+-        android:selectable="false" />
+ 
+     <Preference
+         android:key="language_input_settings"
+diff --git a/src/com/android/settings/applications/appinfo/AppButtonsPreferenceController.java b/src/com/android/settings/applications/appinfo/AppButtonsPreferenceController.java
+index 36ad2ce9746c7aa8ff94183c22def30724e054e2..8b9180f2931d030d7a44e77206527e246df5cbde 100644
+--- a/src/com/android/settings/applications/appinfo/AppButtonsPreferenceController.java
++++ b/src/com/android/settings/applications/appinfo/AppButtonsPreferenceController.java
+@@ -374,6 +374,40 @@ public class AppButtonsPreferenceController extends BasePreferenceController imp
+         }
+     }
+ 
++    // ------------------------------------------------------------ PonyDroidOS K6h: freeze
++    private boolean ponyFrozen() {
++        try {
++            return mPm.getApplicationEnabledSetting(mPackageName)
++                    == PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER;
++        } catch (IllegalArgumentException e) {
++            return false;
++        }
++    }
++
++    private void ponyUpdateFreeze() {
++        final boolean user = mAppEntry != null
++                && (mAppEntry.info.flags & ApplicationInfo.FLAG_SYSTEM) == 0
++                && !mActivity.getPackageName().equals(mPackageName);
++        mButtonsPref.setButton4Visible(user);
++        if (!user) return;
++        final boolean frozen = ponyFrozen();
++        mButtonsPref.setButton4Text(frozen ? R.string.enable_text : R.string.disable_text)
++                .setButton4Icon(frozen ? R.drawable.ic_settings_enable : R.drawable.ic_settings_disable);
++    }
++
++    private void ponyFreeze() {
++        final boolean frozen = ponyFrozen();
++        try {
++            mPm.setApplicationEnabledSetting(mPackageName, frozen
++                    ? PackageManager.COMPONENT_ENABLED_STATE_DEFAULT
++                    : PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER, 0);
++        } catch (RuntimeException e) {
++            Log.w(TAG, "freeze " + mPackageName + ": " + e);
++        }
++        ponyUpdateFreeze();
++        updateOpenButton();
++    }
++
+     @VisibleForTesting
+     void updateOpenButton() {
+         mAppLaunchIntent = mPm.getLaunchIntentForPackage(mPackageName);
+@@ -678,6 +712,7 @@ public class AppButtonsPreferenceController extends BasePreferenceController imp
+         updateOpenButton();
+         updateUninstallButton();
+         updateForceStopButton();
++        ponyUpdateFreeze();   // K6h
+ 
+         return true;
+     }
+@@ -694,7 +729,12 @@ public class AppButtonsPreferenceController extends BasePreferenceController imp
+                 .setButton3Text(R.string.force_stop)
+                 .setButton3Icon(R.drawable.ic_settings_force_stop)
+                 .setButton3OnClickListener(new ForceStopButtonListener())
+-                .setButton3Enabled(false);
++                .setButton3Enabled(false)
++                // PonyDroidOS K6h: freeze (disable) apps you installed, not only built-in ones
++                .setButton4Text(R.string.disable_text)
++                .setButton4Icon(R.drawable.ic_settings_disable)
++                .setButton4OnClickListener(v -> ponyFreeze())
++                .setButton4Visible(false);
+     }
+ 
+     private void startListeningToPackageRemove() {
+diff --git a/src/com/android/settings/deviceinfo/firmwareversion/PonyDroidVersionPreferenceController.java b/src/com/android/settings/deviceinfo/firmwareversion/PonyDroidVersionPreferenceController.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..e40ba5413b8287572cad6962f9c74c2e578743f8
+--- /dev/null
++++ b/src/com/android/settings/deviceinfo/firmwareversion/PonyDroidVersionPreferenceController.java
+@@ -0,0 +1,39 @@
++/*
++ * Copyright (C) 2026 PonyDroidOS
++ * SPDX-License-Identifier: Apache-2.0
++ */
++package com.android.settings.deviceinfo.firmwareversion;
++
++import android.content.Context;
++import android.os.SystemProperties;
++
++import com.android.settings.R;
++import com.android.settings.core.BasePreferenceController;
++
++import java.util.regex.Matcher;
++import java.util.regex.Pattern;
++
++/** Shows "R 1.0 (based on crDroid v7.39)" from ro.crdroid.display.version. */
++public class PonyDroidVersionPreferenceController extends BasePreferenceController {
++
++    public PonyDroidVersionPreferenceController(Context context, String key) {
++        super(context, key);
++    }
++
++    @Override
++    public int getAvailabilityStatus() {
++        return AVAILABLE;
++    }
++
++    @Override
++    public CharSequence getSummary() {
++        // e.g. PonyDroidOS-R-1.0-kyf42-crDroid-v7.39
++        final String v = SystemProperties.get("ro.crdroid.display.version", "");
++        String pony = "R";
++        final Matcher m = Pattern.compile("PonyDroidOS-R-([^-]+)").matcher(v);
++        if (m.find()) pony = "R " + m.group(1);
++        final int i = v.indexOf("crDroid-");
++        final String cr = i >= 0 ? v.substring(i + "crDroid-".length()) : "";
++        return cr.isEmpty() ? pony : mContext.getString(R.string.ponydroid_version_summary, pony, cr);
++    }
++}
+diff --git a/src/com/android/settings/homepage/SettingsHomepageActivity.java b/src/com/android/settings/homepage/SettingsHomepageActivity.java
+index a8426437f57cbd937ceef533570f99c0367b0b31..ac69efc9d8a132ace0c6794630f37a25a678512f 100644
+--- a/src/com/android/settings/homepage/SettingsHomepageActivity.java
++++ b/src/com/android/settings/homepage/SettingsHomepageActivity.java
+@@ -49,6 +49,24 @@ public class SettingsHomepageActivity extends FragmentActivity {
+                 View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
+ 
+         setHomepageContainerPaddingTop();
++        // PonyDroidOS: pinned search bar. With the keypad, focus scrolled rows up under the floating
++        // search bar (it overlaps the list by design). Pin it above the list instead: no overlap at all.
++        try {
++            final View bar = findViewById(R.id.search_bar);
++            final com.google.android.material.appbar.AppBarLayout.LayoutParams blp =
++                    (com.google.android.material.appbar.AppBarLayout.LayoutParams) bar.getLayoutParams();
++            blp.setScrollFlags(0);
++            bar.setLayoutParams(blp);
++            final View scroller = findViewById(R.id.main_content_scrollable_container);
++            final androidx.coordinatorlayout.widget.CoordinatorLayout.LayoutParams slp =
++                    (androidx.coordinatorlayout.widget.CoordinatorLayout.LayoutParams) scroller.getLayoutParams();
++            slp.setBehavior(new com.google.android.material.appbar.AppBarLayout.ScrollingViewBehavior());
++            scroller.setLayoutParams(slp);
++            findViewById(R.id.homepage_container).setPadding(0,
++                    getResources().getDimensionPixelSize(R.dimen.search_bar_margin), 0, 0);
++        } catch (RuntimeException e) {
++            android.util.Log.w("PonyDroidOS", "settings search bar pin failed", e);
++        }
+ 
+         final Toolbar toolbar = findViewById(R.id.search_action_bar);
+         FeatureFactory.getFactory(this).getSearchFeatureProvider()
+@@ -91,8 +109,7 @@ public class SettingsHomepageActivity extends FragmentActivity {
+         final int paddingTop = searchBarHeight + searchBarMargin * 2;
+         view.setPadding(0 /* left */, paddingTop, 0 /* right */, 0 /* bottom */);
+ 
+-        // Prevent inner RecyclerView gets focus and invokes scrolling.
+-        view.setFocusableInTouchMode(true);
+-        view.requestFocus();
++        // PonyDroidOS: keypad phone, so let the d-pad land on the rows themselves
++        view.setFocusable(false);
+     }
+ }
+diff --git a/src/com/android/settings/homepage/TopLevelSettings.java b/src/com/android/settings/homepage/TopLevelSettings.java
+index 0ae07c6d5a32c2e8faaba8d94f9f7200833437f6..2d0975879601e88a5b53a37dbb52adf2f17ca7a3 100644
+--- a/src/com/android/settings/homepage/TopLevelSettings.java
++++ b/src/com/android/settings/homepage/TopLevelSettings.java
+@@ -209,4 +209,21 @@ public class TopLevelSettings extends DashboardFragment implements
+             }
+         }
+     }
++
++    @Override
++    public void onViewCreated(android.view.View view, android.os.Bundle savedInstanceState) {
++        super.onViewCreated(view, savedInstanceState);
++        // PonyDroidOS K4c: start the d-pad on the first row, not on the list as a whole
++        final androidx.recyclerview.widget.RecyclerView ponyList = getListView();
++        if (ponyList != null) {
++            ponyList.setFocusable(false);
++            ponyList.post(() -> {
++                if (ponyList.findFocus() != null) return;
++                for (int i = 0; i < ponyList.getChildCount(); i++) {
++                    android.view.View ch = ponyList.getChildAt(i);
++                    if (ch.isFocusable() && ch.getVisibility() == android.view.View.VISIBLE) { ch.requestFocus(); break; }
++                }
++            });
++        }
++    }
+ }
+diff --git a/src/com/android/settings/password/ChooseLockGenericController.java b/src/com/android/settings/password/ChooseLockGenericController.java
+index 1bfdac9556976284624600c8590a734bf6223359..40aa38163e67b97fe2ea3712c82c562c4555e704 100644
+--- a/src/com/android/settings/password/ChooseLockGenericController.java
++++ b/src/com/android/settings/password/ChooseLockGenericController.java
+@@ -112,8 +112,9 @@ public class ChooseLockGenericController {
+                     && !managedProfile; // Swipe doesn't make sense for profiles.
+             case MANAGED:
+                 return mManagedPasswordProvider.isManagedPasswordChoosable();
+-            case PIN:
+             case PATTERN:
++                return false; // PonyDroidOS: a pattern is unworkable on a keypad
++            case PIN:
+             case PASSWORD:
+                 // Hide the secure lock screen options if the device doesn't support the secure lock
+                 // screen feature.
+diff --git a/src/com/android/settings/widget/MasterSwitchPreference.java b/src/com/android/settings/widget/MasterSwitchPreference.java
+index 7221035bb250f092446915ec36a861aa72834319..4a701ae98e62a89cf083b99cc6a0af7acaa175c8 100644
+--- a/src/com/android/settings/widget/MasterSwitchPreference.java
++++ b/src/com/android/settings/widget/MasterSwitchPreference.java
+@@ -91,6 +91,20 @@ public class MasterSwitchPreference extends RestrictedPreference {
+             });
+         }
+ 
++        // PonyDroidOS: keypad - centre toggles the switch, d-pad right opens the submenu
++        holder.itemView.setOnKeyListener((v, keyCode, event) -> {
++            final boolean centre = keyCode == android.view.KeyEvent.KEYCODE_DPAD_CENTER
++                    || keyCode == android.view.KeyEvent.KEYCODE_ENTER;
++            final boolean right = keyCode == android.view.KeyEvent.KEYCODE_DPAD_RIGHT;
++            if (!centre && !right) return false;
++            final View sw = v.findViewById(R.id.switchWidget);
++            if (sw == null || sw.getVisibility() != View.VISIBLE) return false;
++            if (event.getAction() == android.view.KeyEvent.ACTION_UP) {
++                if (centre) sw.performClick(); else v.performClick();
++            }
++            return true;
++        });
++
+         mSwitch = (Switch) holder.findViewById(R.id.switchWidget);
+         if (mSwitch != null) {
+             mSwitch.setContentDescription(getTitle());
+diff --git a/src/com/android/settings/widget/SwitchBar.java b/src/com/android/settings/widget/SwitchBar.java
+index de0d98b4a37d708a1c8a3611cf0db97bca1ef905..b07276cebca7994ee0ab342c8b06b1a274381bf4 100644
+--- a/src/com/android/settings/widget/SwitchBar.java
++++ b/src/com/android/settings/widget/SwitchBar.java
+@@ -171,6 +171,15 @@ public class SwitchBar extends LinearLayout implements CompoundButton.OnCheckedC
+         return getDelegatingView().performClick();
+     }
+ 
++    /** K10e: readable label on any bar colour (AMOLED black made the off bar near black under dark text) */
++    @Override
++    public void setBackgroundColor(int color) {
++        super.setBackgroundColor(color);
++        if (mTextView != null) {
++            mTextView.setTextColor(android.graphics.Color.luminance(color) > 0.45f ? 0xDE000000 : 0xFFFFFFFF);
++        }
++    }
++
+     public void setMetricsTag(String tag) {
+         mMetricsTag = tag;
+     }

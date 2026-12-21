@@ -1,0 +1,5 @@
+runtime_resource_overlay {
+    name: "PonyControlsA51",
+    certificate: "platform",
+    product_specific: true,
+}

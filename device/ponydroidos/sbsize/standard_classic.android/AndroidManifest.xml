@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.ponydroidos.sbsize.standard_classic.android">
+    <overlay android:targetPackage="android" android:category="org.ponydroidos.statusbar_size" android:priority="2" />
+    <application android:label="Standard status bar (classic)" android:hasCode="false" />
+</manifest>

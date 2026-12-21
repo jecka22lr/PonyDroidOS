@@ -1,0 +1,13 @@
+# PonyDroidOS K8k: user icon import, started by Kisekae (Load my icons)
+service ponyicons_import /system/bin/ponyicons.sh
+    class late_start
+    user root
+    group root
+    oneshot
+    disabled
+
+on post-fs-data
+    mkdir /data/ponyicons 0755 system system
+
+on property:sys.pony.icons.import=1
+    start ponyicons_import

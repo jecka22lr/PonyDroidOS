@@ -1,0 +1,324 @@
+diff --git a/res/drawable/ic_ponydroid_all_apps.xml b/res/drawable/ic_ponydroid_all_apps.xml
+new file mode 100644
+index 0000000000000000000000000000000000000000..6595b273220f328918a3e13e71b3c34346d69b63
+--- /dev/null
++++ b/res/drawable/ic_ponydroid_all_apps.xml
+@@ -0,0 +1,10 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- PonyDroidOS: app drawer button, in the style of the last stock Launcher3 one -->
++<vector xmlns:android="http://schemas.android.com/apk/res/android"
++    android:width="48dp" android:height="48dp"
++    android:viewportWidth="48" android:viewportHeight="48">
++    <path android:fillColor="#FFF5F5F5"
++        android:pathData="M24,2a22,22 0,1 1,0 44a22,22 0,1 1,0 -44z" />
++    <path android:fillColor="#FF616161"
++        android:pathData="M15,16a3,3 0,1 1,0 6a3,3 0,1 1,0 -6z M24,16a3,3 0,1 1,0 6a3,3 0,1 1,0 -6z M33,16a3,3 0,1 1,0 6a3,3 0,1 1,0 -6z M15,26a3,3 0,1 1,0 6a3,3 0,1 1,0 -6z M24,26a3,3 0,1 1,0 6a3,3 0,1 1,0 -6z M33,26a3,3 0,1 1,0 6a3,3 0,1 1,0 -6z" />
++</vector>
+diff --git a/res/values/ponydroid_strings.xml b/res/values/ponydroid_strings.xml
+new file mode 100644
+index 0000000000000000000000000000000000000000..c245b457eb1b50c838c213e75293844939fcd856
+--- /dev/null
++++ b/res/values/ponydroid_strings.xml
+@@ -0,0 +1,4 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="ponydroid_all_apps_button">Apps</string>
++</resources>
+diff --git a/res/xml/dw_hotseat_4.xml b/res/xml/dw_hotseat_4.xml
+index 200508ed85cb613aca4fd6591b81c46202c62b9c..f43a9c6eca8b8a6ad76f9836a4b9351560d502f8 100644
+--- a/res/xml/dw_hotseat_4.xml
++++ b/res/xml/dw_hotseat_4.xml
+@@ -1,71 +1,23 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<!-- Copyright (C) 2015 The Android Open Source Project
+-
+-     Licensed under the Apache License, Version 2.0 (the "License");
+-     you may not use this file except in compliance with the License.
+-     You may obtain a copy of the License at
+-
+-          http://www.apache.org/licenses/LICENSE-2.0
+-
+-     Unless required by applicable law or agreed to in writing, software
+-     distributed under the License is distributed on an "AS IS" BASIS,
+-     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-     See the License for the specific language governing permissions and
+-     limitations under the License.
+--->
+-
++<!-- Copyright (C) 2017 The Android Open Source Project, PonyDroidOS 2026
++     Licensed under the Apache License, Version 2.0 -->
++<!-- PonyDroidOS dock: Phone, Messages, [Apps button], Camera, Settings -->
+ <favorites xmlns:launcher="http://schemas.android.com/apk/res-auto/com.android.launcher3">
+-    <!-- Hotseat (We use the screen as the position of the item in the hotseat) -->
+-    <!-- Dialer, Messaging, Browser, Camera -->
+-    <resolve
+-        launcher:container="-101"
+-        launcher:screen="0"
+-        launcher:x="0"
+-        launcher:y="0" >
++    <resolve launcher:container="-101" launcher:screen="0" launcher:x="0" launcher:y="0">
+         <favorite launcher:uri="#Intent;action=android.intent.action.DIAL;end" />
+         <favorite launcher:uri="tel:123" />
+         <favorite launcher:uri="#Intent;action=android.intent.action.CALL_BUTTON;end" />
+     </resolve>
+-
+-    <resolve
+-        launcher:container="-101"
+-        launcher:screen="1"
+-        launcher:x="1"
+-        launcher:y="0" >
++    <resolve launcher:container="-101" launcher:screen="1" launcher:x="1" launcher:y="0">
+         <favorite launcher:uri="#Intent;action=android.intent.action.MAIN;category=android.intent.category.APP_MESSAGING;end" />
+         <favorite launcher:uri="sms:" />
+         <favorite launcher:uri="smsto:" />
+-        <favorite launcher:uri="mms:" />
+-        <favorite launcher:uri="mmsto:" />
+     </resolve>
+-
+-    <resolve
+-        launcher:container="-101"
+-        launcher:screen="2"
+-        launcher:x="2"
+-        launcher:y="0" >
+-        <favorite
+-            launcher:uri="#Intent;action=android.intent.action.MAIN;category=android.intent.category.APP_BROWSER;end" />
+-        <favorite launcher:uri="http://www.example.com/" />
++    <resolve launcher:container="-101" launcher:screen="3" launcher:x="3" launcher:y="0">
++        <favorite launcher:uri="#Intent;action=android.media.action.STILL_IMAGE_CAMERA;end" />
++        <favorite launcher:uri="#Intent;action=android.intent.action.CAMERA_BUTTON;end" />
+     </resolve>
+-
+-    <resolve
+-        launcher:container="-101"
+-        launcher:screen="3"
+-        launcher:x="3"
+-        launcher:y="0" >
+-        <favorite
+-            launcher:packageName="org.lineageos.snap"
+-            launcher:className="com.android.camera.CameraActivity" />
+-        <favorite
+-            launcher:packageName="com.android.camera2"
+-            launcher:className="com.android.camera.CameraActivity" />
+-        <favorite
+-            launcher:packageName="com.android.camera"
+-            launcher:className="com.android.camera.Camera" />
+-        <favorite
+-            launcher:packageName="com.oneplus.camera"
+-            launcher:className="com.oneplus.camera.OPCameraActivity" />
+-    </resolve>
+-
++    <favorite launcher:container="-101" launcher:screen="4" launcher:x="4" launcher:y="0"
++        launcher:packageName="com.android.settings"
++        launcher:className="com.android.settings.Settings" />
+ </favorites>
+diff --git a/src/com/android/launcher3/BubbleTextView.java b/src/com/android/launcher3/BubbleTextView.java
+index 2b7f582733e79945bae63dc3beb0fa0d5bd79726..090e4575b2a135fec12ad0f91835ac264a833b1d 100644
+--- a/src/com/android/launcher3/BubbleTextView.java
++++ b/src/com/android/launcher3/BubbleTextView.java
+@@ -300,6 +300,26 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
+         verifyHighRes();
+     }
+ 
++    /** K8m: Droid Sans under the icons with the 1.6 to 3.2 app icon packs (Roboto from 4.0 on is the default anyway),
++     *  only while Era app names is on. The launcher restarts on any pack change, so this is read once per pack. */
++    private static android.graphics.Typeface sPonyFont;
++    private static String sPonyKey;
++    static android.graphics.Typeface ponyEraFont(android.content.Context c) {
++        String v = android.provider.Settings.System.getString(c.getContentResolver(), "pony_app_icons");
++        String[] f = (v == null ? "system" : v).split("\\|");
++        String key = f[0] + (f.length > 2 ? "|" + f[2] : "");
++        if (!key.equals(sPonyKey)) {
++            sPonyKey = key;
++            sPonyFont = null;
++            boolean names = f.length < 3 || !"0".equals(f[2]);
++            if (names && f[0].matches("android(16|22|23|32)")) {
++                try { sPonyFont = android.graphics.Typeface.createFromFile("/system/fonts/DroidSans.ttf"); }
++                catch (Throwable ignored) { }
++            }
++        }
++        return sPonyFont;
++    }
++
+     private void applyIconAndLabel(ItemInfoWithIcon info) {
+         FastBitmapDrawable iconDrawable = newIcon(getContext(), info);
+         mDotParams.color = IconPalette.getMutedColor(info.bitmap.color, 0.54f);
+@@ -307,6 +327,8 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
+         setIcon(iconDrawable);
+         if (mShouldShowLabel) {
+             setText(info.title);
++            android.graphics.Typeface era = ponyEraFont(getContext());   // K8m: PonyDroidOS era label font
++            if (era != null) setTypeface(era);
+         }
+         setMaxLines(mMaxLines);
+         if (info.contentDescription != null) {
+diff --git a/src/com/android/launcher3/Hotseat.java b/src/com/android/launcher3/Hotseat.java
+index 51f38194608837175fda0825d1b7a05906ff965f..798da1e967dbaf7d891340fb7a08b42fcc2b556d 100644
+--- a/src/com/android/launcher3/Hotseat.java
++++ b/src/com/android/launcher3/Hotseat.java
+@@ -19,6 +19,9 @@ package com.android.launcher3;
+ import static com.android.launcher3.logging.LoggerUtils.newContainerTarget;
+ 
+ import android.content.Context;
++import android.content.res.TypedArray;
++import android.view.View;
++import android.widget.ImageView;
+ import android.graphics.Rect;
+ import android.util.AttributeSet;
+ import android.view.Gravity;
+@@ -40,6 +43,7 @@ public class Hotseat extends CellLayout implements LogContainerProvider, Insetta
+     private boolean mHasVerticalHotseat;
+     private Workspace mWorkspace;
+     private boolean mSendTouchToWorkspace;
++    private ImageView mAllAppsIcon; // PonyDroidOS
+ 
+     public Hotseat(Context context) {
+         this(context, null);
+@@ -76,6 +80,88 @@ public class Hotseat extends CellLayout implements LogContainerProvider, Insetta
+         } else {
+             setGridSize(idp.numHotseatIcons, 1);
+         }
++        addAllAppsButton();
++    }
++
++    @Override
++    protected void onLayout(boolean changed, int l, int t, int r, int b) {
++        super.onLayout(changed, l, t, r, b);
++        alignAllAppsIcon();
++    }
++
++    /** PonyDroidOS: line the Apps icon up with the real dock icons (top + their padding). */
++    private void alignAllAppsIcon() {
++        if (mAllAppsIcon == null) return;
++        final ShortcutAndWidgetContainer c = getShortcutsAndWidgets();
++        int top = -1;
++        for (int i = 0; i < c.getChildCount(); i++) {
++            final View v = c.getChildAt(i);
++            if (v instanceof BubbleTextView) {
++                top = v.getPaddingTop();
++                break;
++            }
++        }
++        if (top < 0) return;
++        final FrameLayout.LayoutParams lp =
++                (FrameLayout.LayoutParams) mAllAppsIcon.getLayoutParams();
++        if (lp.topMargin != top) {
++            lp.topMargin = top;
++            final ImageView icon = mAllAppsIcon;
++            post(() -> icon.setLayoutParams(lp));
++        }
++    }
++
++    /** PonyDroidOS: dock slot reserved for the Apps button (the middle one). */
++    public static int getAllAppsButtonRank(InvariantDeviceProfile idp) {
++        return idp.numHotseatIcons / 2;
++    }
++
++    /** PonyDroidOS: keypad-friendly app drawer button in the middle of the dock. */
++    private void addAllAppsButton() {
++        if (!(mActivity instanceof Launcher)) return;
++        final Launcher launcher = (Launcher) mActivity;
++        final DeviceProfile grid = launcher.getDeviceProfile();
++        final int rank = getAllAppsButtonRank(grid.inv);
++
++        // PonyDroidOS K8h: a real launcher icon (same view, size, padding and focus look as Phone or Camera),
++        // its graphic normalised by the same icon code as every other icon, so it lines up by itself.
++        final BubbleTextView button = (BubbleTextView) launcher.getLayoutInflater()
++                .inflate(R.layout.app_icon, this, false);
++        android.graphics.drawable.Drawable icon = getContext().getDrawable(R.drawable.ic_ponydroid_all_apps);
++        try {
++            final com.android.launcher3.icons.LauncherIcons li =
++                    com.android.launcher3.icons.LauncherIcons.obtain(getContext());
++            final com.android.launcher3.icons.BitmapInfo bi = li.createBadgedIconBitmap(
++                    icon, android.os.Process.myUserHandle(), android.os.Build.VERSION.SDK_INT);
++            li.recycle();
++            icon = new android.graphics.drawable.BitmapDrawable(getResources(), bi.icon);
++        } catch (Throwable t) {
++            // fall back to the plain vector
++        }
++        button.applyCompoundDrawables(icon);
++        button.setText(getContext().getString(R.string.ponydroid_all_apps_button));
++        button.setContentDescription(getContext().getString(R.string.ponydroid_all_apps_button));
++        button.setOnClickListener(v ->
++                launcher.getStateManager().goToState(LauncherState.ALL_APPS, true));
++        button.setOnLongClickListener(v -> true);
++        // K9g: the dock's focus indicator, like every icon gets in Launcher.createShortcut (it was invisible here)
++        button.setOnFocusChangeListener((v, has) -> {
++            if (launcher.getFocusHandler() != null) launcher.getFocusHandler().onFocusChange(v, has);
++        });
++
++        // Placeholder item so code walking the dock never sees a null tag
++        final ItemInfo tag = new ItemInfo();
++        tag.container = LauncherSettings.Favorites.CONTAINER_HOTSEAT;
++        tag.itemType = -1;
++        tag.screenId = rank;
++        tag.cellX = getCellXFromOrder(rank);
++        tag.cellY = getCellYFromOrder(rank);
++        button.setTag(tag);
++
++        final CellLayout.LayoutParams lp = new CellLayout.LayoutParams(
++                getCellXFromOrder(rank), getCellYFromOrder(rank), 1, 1);
++        lp.canReorder = false;
++        addViewToCellLayout(button, -1, View.generateViewId(), lp, true);
+     }
+ 
+     @Override
+diff --git a/src/com/android/launcher3/InvariantDeviceProfile.java b/src/com/android/launcher3/InvariantDeviceProfile.java
+index 33a1ef414bb0152875a4114f533af5454706a084..dbdc3bcfa5d051222e86a72787e0bc52ec085426 100644
+--- a/src/com/android/launcher3/InvariantDeviceProfile.java
++++ b/src/com/android/launcher3/InvariantDeviceProfile.java
+@@ -271,6 +271,8 @@ public class InvariantDeviceProfile implements OnSharedPreferenceChangeListener
+         numRows = closestProfile.numRows;
+         numColumns = closestProfile.numColumns;
+         numHotseatIcons = closestProfile.numHotseatIcons;
++        // PonyDroidOS: odd dock size so the Apps button sits in the middle
++        if (numHotseatIcons % 2 == 0) numHotseatIcons++;
+         dbFile = closestProfile.dbFile;
+         defaultLayoutId = closestProfile.defaultLayoutId;
+         demoModeLayoutId = closestProfile.demoModeLayoutId;
+diff --git a/src/com/android/launcher3/icons/IconProvider.java b/src/com/android/launcher3/icons/IconProvider.java
+index ab4edb9e13774b308d88f32cfae845b204ceb51e..7639fc0e723bd7de61dd2da9149c402915faf2aa 100644
+--- a/src/com/android/launcher3/icons/IconProvider.java
++++ b/src/com/android/launcher3/icons/IconProvider.java
+@@ -82,6 +82,10 @@ public class IconProvider {
+      * is used by caches to check for icon invalidation.
+      */
+     public String getSystemStateForPackage(String systemState, String packageName) {
++        // K8k: PonyDroidOS app icon pack is part of the cache key, so a new pack redraws every icon
++        String pony = android.provider.Settings.System.getString(mContext.getContentResolver(), "pony_app_icons");
++        systemState = systemState + SYSTEM_STATE_SEPARATOR + "pony:" + (pony == null ? "system" : pony)
++                + "@" + android.os.Build.TIME;   // K8l: PonyDroidOS a new build redraws every icon and name
+         if (mCalendar != null && mCalendar.getPackageName().equals(packageName)) {
+             return systemState + SYSTEM_STATE_SEPARATOR + getDay();
+         } else {
+diff --git a/src/com/android/launcher3/lineage/icon/LineageIconFactory.java b/src/com/android/launcher3/lineage/icon/LineageIconFactory.java
+index 25be8e5767c1d3390d69069c4c35817a1bde9dc5..02725c58c3e89809f00023fcc2cb70d1e280a7b3 100644
+--- a/src/com/android/launcher3/lineage/icon/LineageIconFactory.java
++++ b/src/com/android/launcher3/lineage/icon/LineageIconFactory.java
+@@ -70,7 +70,9 @@ public class LineageIconFactory extends BaseIconFactory {
+         float scale = 1f;
+ 
+         final boolean defaultIcons = mIconPackStore.isUsingSystemIcons();
+-        if (shrinkNonAdaptiveIcons && ATLEAST_OREO && defaultIcons) {
++        // K8k: PonyDroidOS pack icons are drawn as they are, like the era launchers did
++        final boolean pony = "android.content.pm.PonyIcons$Icon".equals(icon.getClass().getName());
++        if (shrinkNonAdaptiveIcons && ATLEAST_OREO && defaultIcons && !pony) {
+             if (mWrapperIcon == null) {
+                 mWrapperIcon = mContext.getDrawable(com.android.launcher3.icons.R.drawable.adaptive_icon_drawable_wrapper)
+                         .mutate();
+diff --git a/src/com/android/launcher3/model/LoaderCursor.java b/src/com/android/launcher3/model/LoaderCursor.java
+index aa3cc823433d54471773f67fa8ac088333a9a068..cce07ea6f1b8a2c97606764e42b8c35d943b4571 100644
+--- a/src/com/android/launcher3/model/LoaderCursor.java
++++ b/src/com/android/launcher3/model/LoaderCursor.java
+@@ -407,6 +407,12 @@ public class LoaderCursor extends CursorWrapper {
+                 return false;
+             }
+ 
++            if (item.screenId == com.android.launcher3.Hotseat.getAllAppsButtonRank(mIDP)) {
++                // PonyDroidOS: the middle dock slot is reserved for the Apps button
++                Log.e(TAG, "Hotseat slot " + item.screenId + " is reserved for the Apps button: " + item);
++                return false;
++            }
++
+             if (hotseatOccupancy != null) {
+                 if (hotseatOccupancy.cells[(int) item.screenId][0]) {
+                     Log.e(TAG, "Error loading shortcut into hotseat " + item

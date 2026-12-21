@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Classic status bar: own background, fixed icon tone, PNG icons keep their colours -->
+<resources>
+    <bool name="pony_statusbar_keep_colors">true</bool>
+    <integer name="pony_statusbar_tone">0</integer>
+    <drawable name="pony_statusbar_bg">#FF000000</drawable>
+</resources>

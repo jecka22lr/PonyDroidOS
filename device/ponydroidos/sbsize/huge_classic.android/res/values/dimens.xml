@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="status_bar_height_portrait">36dp</dimen>
+    <dimen name="status_bar_icon_size">33dp</dimen>
+    <dimen name="status_bar_system_icon_size">24dp</dimen>
+    <dimen name="status_bar_system_icon_intrinsic_size">27dp</dimen>
+</resources>

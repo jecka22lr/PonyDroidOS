@@ -1,0 +1,12 @@
+# PonyDroidOS: folders the Qualcomm location daemons expect. Without /dev/socket/location/xtra,
+# xtra-daemon exits at once ("bind socket error ... No such file or directory") and the GPS never
+# gets satellite predictions, so every start is a slow cold start.
+on post-fs-data
+    mkdir /data/vendor/location 0770 gps gps
+    mkdir /data/vendor/location/mq 0770 gps gps
+    mkdir /data/vendor/location/xtra 0770 gps gps
+    mkdir /data/vendor/location/xtwifi 0770 gps gps
+    mkdir /dev/socket/location 0770 gps gps
+    mkdir /dev/socket/location/mq 0770 gps gps
+    mkdir /dev/socket/location/xtra 0770 gps gps
+    mkdir /dev/socket/location/dgnss 0770 gps gps

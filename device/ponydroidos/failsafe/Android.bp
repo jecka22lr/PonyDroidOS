@@ -1,0 +1,8 @@
+cc_binary {
+    name: "ponyfailsafe",
+    srcs: ["ponyfailsafe.c"],
+    cflags: ["-Wall", "-Werror", "-Wno-unused-result"],
+    notice: "LICENSE-GoMono.txt",   // the baked font
+    static_executable: true,
+    init_rc: ["ponyfailsafe.rc"],
+}

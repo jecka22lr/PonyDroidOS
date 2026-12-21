@@ -1,0 +1,17 @@
+// PonyDroidOS: always-on light HAL. Stock ships the "lazy" one, which quits after ~10 s without
+// clients and is restarted right away, all day (a process, cgroup and uevents every 10 s).
+// Same passthrough path (vendor/lib/hw/android.hardware.light@2.0-impl.so, 32-bit, from stock).
+cc_binary {
+    name: "android.hardware.light@2.0-service.pony",
+    relative_install_path: "hw",
+    vendor: true,
+    compile_multilib: "32",
+    init_rc: ["android.hardware.light@2.0-service-alive.rc"],
+    srcs: ["service.cpp"],
+    shared_libs: [
+        "android.hardware.light@2.0",
+        "libhidlbase",
+        "liblog",
+        "libutils",
+    ],
+}

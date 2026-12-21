@@ -1,0 +1,25 @@
+# PonyDroidOS K10g: failsafe mode, see ponyfailsafe.c
+service ponyfailsafe /system/bin/ponyfailsafe
+    user root
+    group root
+    seclabel u:r:su:s0
+    disabled
+    oneshot
+
+service ponyfailsafe_test /system/bin/ponyfailsafe --test
+    user root
+    group root
+    seclabel u:r:su:s0
+    disabled
+    oneshot
+
+on early-fs
+    start ponyfailsafe
+
+# adb shell setprop debug.pony.failsafe screen   the screen, nothing is broken
+# adb shell setprop debug.pony.failsafe panic    a real kernel crash, to test the kept log
+on property:debug.pony.failsafe=screen
+    start ponyfailsafe_test
+
+on property:debug.pony.failsafe=panic
+    write /proc/sysrq-trigger c

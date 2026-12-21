@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AnalogClock xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:dial="@drawable/clock23_dial" android:hand_hour="@drawable/clock23_hour" android:hand_minute="@drawable/clock23_minute" />

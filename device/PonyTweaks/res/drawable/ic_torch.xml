@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- K10c: torch tile icon -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M6,2h12v4l-3,4.5V22H9V10.5L6,6z M8,4v1.4l3,4.5V20h2V9.9l3,-4.5V4z M11,12h2v3h-2z" />
+</vector>

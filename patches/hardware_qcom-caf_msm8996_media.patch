@@ -1,0 +1,13 @@
+diff --git a/mm-video-v4l2/vidc/vdec/Android.mk b/mm-video-v4l2/vidc/vdec/Android.mk
+index 09b368860f050c58818ad650bb2bb9d4fc68945e..6177d68a8bfe7062cec17afd86c160eccfc77cc8 100644
+--- a/mm-video-v4l2/vidc/vdec/Android.mk
++++ b/mm-video-v4l2/vidc/vdec/Android.mk
+@@ -159,6 +159,8 @@ LOCAL_SRC_FILES         += src/hevc_utils.cpp
+ LOCAL_STATIC_LIBRARIES  := libOmxVidcCommon
+ LOCAL_SRC_FILES         += src/omx_vdec_v4l2.cpp
+ 
++# PonyDroidOS: -Wswitch stays a warning (H264_LEVEL_UNKNOWN is outside the enum in our UAPI)
++LOCAL_CFLAGS += -Wno-error=switch
+ include $(BUILD_SHARED_LIBRARY)
+ 
+ 

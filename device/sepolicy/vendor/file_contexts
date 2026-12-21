@@ -1,0 +1,34 @@
+# Block devices
+/dev/block/platform/soc/7824900.sdhci/by-name/frp        u:object_r:frp_block_device:s0
+/dev/block/platform/soc/7824900.sdhci/by-name/metadata   u:object_r:metadata_block_device:s0
+
+# Camera
+/dev/laser                                               u:object_r:laser_device:s0
+
+# Capsense
+
+# Charge only mode
+/data/vendor/chargeonly(/.*)?                            u:object_r:chargeonly_data_file:s0
+
+# Fingerprint
+/data/fpc(/.*)?                                          u:object_r:fingerprint_data_file:s0
+/data/fpc/socket                                         u:object_r:fingerprint_socket:s0
+
+# Fsg
+/(vendor|system/vendor)/fsg                              u:object_r:fsg_firmware_file:s0
+
+# Init scripts
+
+# Input devices
+/(vendor|system/vendor)/usr/idc(/.*)?                    u:object_r:vendor_idc_file:s0
+/(vendor|system/vendor)/usr/keylayout(/.*)?              u:object_r:vendor_keylayout_file:s0
+
+# Lights
+/(vendor|system/vendor)/bin/hw/android\.hardware\.light@2\.0-service\.msm8937 u:object_r:hal_light_default_exec:s0
+
+# Radio
+/data/vendor/misc/cutback(/.*)?                          u:object_r:cutback_ipc_file:s0
+
+# KYF42 / Kyocera
+/dev/dnand_cdev                                          u:object_r:dnand_device:s0
+/sys/devices/virtual/keyptr/keyptr/onoff                 u:object_r:sysfs_keyptr:s0

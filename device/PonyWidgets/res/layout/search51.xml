@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:id="@+id/root" android:layout_width="match_parent" android:layout_height="48dp" android:layout_gravity="center_vertical" android:layout_marginLeft="6dp" android:layout_marginRight="6dp"
+        android:background="@drawable/s51_plate" android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:paddingLeft="14dp"
+        android:drawableLeft="@drawable/s51_icon" android:drawablePadding="14dp" android:text="@string/search" android:textSize="17sp" android:textColor="#ff757575" android:singleLine="true" />
+</FrameLayout>

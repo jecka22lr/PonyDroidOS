@@ -1,0 +1,67 @@
+diff --git a/config/common.mk b/config/common.mk
+index 3ab4e859488b5b76aa1e69bfbf67f3df3b9f89fa..1bfadddd184466aa0af53cb8023b05d05afcc92b 100644
+--- a/config/common.mk
++++ b/config/common.mk
+@@ -16,7 +16,8 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+     ro.com.google.clientidbase=$(PRODUCT_GMS_CLIENTID_BASE)
+ endif
+ 
+-ifneq ($(TARGET_BUILD_VARIANT),user)
++# K10h: PonyDroidOS public builds ask too
++ifneq ($(if $(filter true,$(PONY_PUBLIC)),user,$(TARGET_BUILD_VARIANT)),user)
+ # Disable ADB authentication
+ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += ro.adb.secure=0
+ else
+@@ -198,8 +199,10 @@ PRODUCT_VERSION_MINOR = 0
+ # Increase CR Version with each major release.
+ CR_VERSION := 7.39
+ 
+-LINEAGE_VERSION := crDroidAndroid-$(PRODUCT_VERSION_MAJOR).$(PRODUCT_VERSION_MINOR)-$(shell date +%Y%m%d)-$(LINEAGE_BUILD)-v$(CR_VERSION)
+-LINEAGE_DISPLAY_VERSION := crDroidAndroid-$(PRODUCT_VERSION_MAJOR).$(PRODUCT_VERSION_MINOR)-$(LINEAGE_BUILD)-v$(CR_VERSION)
++# PonyDroidOS R, based on crDroid
++PONYDROID_VERSION ?= 1.0
++LINEAGE_VERSION := PonyDroidOS-R-$(PONYDROID_VERSION)-$(shell date +%Y%m%d)-$(LINEAGE_BUILD)-crDroid-v$(CR_VERSION)
++LINEAGE_DISPLAY_VERSION := PonyDroidOS-R-$(PONYDROID_VERSION)-$(LINEAGE_BUILD)-crDroid-v$(CR_VERSION)
+ 
+ PRODUCT_EXTRA_RECOVERY_KEYS += \
+     vendor/lineage/build/target/product/security/lineage
+diff --git a/config/common_mobile.mk b/config/common_mobile.mk
+index d5c9faed079c2a4a053fe37f9dca01975149d6f3..987643bd247341abfcb551cd34ffd750b5833bca 100644
+--- a/config/common_mobile.mk
++++ b/config/common_mobile.mk
+@@ -3,8 +3,8 @@ $(call inherit-product, vendor/lineage/config/common.mk)
+ 
+ # Default notification/alarm sounds
+ PRODUCT_PRODUCT_PROPERTIES += \
+-    ro.config.notification_sound=Chime.ogg \
+-    ro.config.alarm_alert=Argon.ogg
++    ro.config.notification_sound?=Chime.ogg \
++    ro.config.alarm_alert?=Argon.ogg
+ 
+ # AOSP packages
+ PRODUCT_PACKAGES += \
+diff --git a/config/crdroid.mk b/config/crdroid.mk
+index b3a016445f6abe6f3dc09ae5da5c39cff623cf94..af6e5ced7db3ffa2dbae07ecd30167ec65362f96 100644
+--- a/config/crdroid.mk
++++ b/config/crdroid.mk
+@@ -40,7 +40,6 @@ PRODUCT_PACKAGES += \
+     ThemePicker \
+     OmniJaws \
+     OmniStyle \
+-    MatLog \
+     QuickAccessWallet \
+     StitchImage
+ 
+diff --git a/config/telephony.mk b/config/telephony.mk
+index b2c601aa8b11df7da892bcc7aae26d27abde6064..edc26570a7852e54a5311838d3f86ddac68a6d7c 100644
+--- a/config/telephony.mk
++++ b/config/telephony.mk
+@@ -19,7 +19,7 @@ PRODUCT_PACKAGES += \
+ 
+ # Default ringtone
+ PRODUCT_PRODUCT_PROPERTIES += \
+-    ro.config.ringtone=Orion.ogg
++    ro.config.ringtone?=Orion.ogg
+ 
+ # Tethering - allow without requiring a provisioning app
+ # (for devices that check this)

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- K9r: the one wallpaper picker, in our Gallery -->
+    <string name="wallpaper_picker_package" translatable="false">org.ponydroidos.camera</string>
+</resources>

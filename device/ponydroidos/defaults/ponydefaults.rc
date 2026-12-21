@@ -1,0 +1,10 @@
+# PonyDroidOS K8l: system-side one-time defaults
+service ponydefaults /system/bin/ponydefaults.sh
+    class late_start
+    user root
+    group root
+    oneshot
+    disabled
+
+on property:sys.boot_completed=1
+    start ponydefaults

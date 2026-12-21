@@ -1,0 +1,641 @@
+diff --git a/res/xml/charging_sounds_settings.xml b/res/xml/charging_sounds_settings.xml
+index 96d7266dac577bd35a34487de5bb4671f2b00b1c..8028c42f52271415ba4a97e9a2ea04cf01a8d9ce 100644
+--- a/res/xml/charging_sounds_settings.xml
++++ b/res/xml/charging_sounds_settings.xml
+@@ -14,7 +14,7 @@
+      See the License for the specific language governing permissions and
+      limitations under the License.
+ -->
+-<PreferenceScreen
++<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto"
+     xmlns:android="http://schemas.android.com/apk/res/android"
+     xmlns:lineage="http://schemas.android.com/apk/res/lineageos.platform"
+     android:key="charging_sounds_settings"
+@@ -34,6 +34,7 @@
+ 
+     <Preference
+         android:key="charging_sounds"
++        app:isPreferenceVisible="false"
+         android:title="@string/wired_charging_sounds_title"
+         android:dependency="charging_sounds_enabled"
+         android:persistent="false" />
+diff --git a/res/xml/crdroid_settings_button.xml b/res/xml/crdroid_settings_button.xml
+index 38e70ce7a880e6cefec43ff94c1361863cb6a7a2..75bc83a31b355df25cb640cfa1a619a0af26d249 100644
+--- a/res/xml/crdroid_settings_button.xml
++++ b/res/xml/crdroid_settings_button.xml
+@@ -14,11 +14,19 @@
+      See the License for the specific language governing permissions and
+      limitations under the License.
+ -->
+-<PreferenceScreen
++<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto"
+     xmlns:android="http://schemas.android.com/apk/res/android"
+     xmlns:lineage="http://schemas.android.com/apk/res/lineageos.platform"
+     android:key="button_settings"
+     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings">
++    <!-- PonyDroidOS K4a -->
++    <Preference
++        android:key="pony_key_actions"
++        android:title="Key actions"
++        android:summary="Back, Home, Recents and the keys around the d-pad: set in PonyDroidOS Tweaks → Keys">
++        <intent android:targetPackage="org.ponydroidos.tweaks" android:targetClass="org.ponydroidos.tweaks.Main" />
++    </Preference>
++
+ 
+     <com.crdroid.settings.preferences.SystemSettingSwitchPreference
+         android:key="hardware_keys_disable"
+@@ -95,6 +103,7 @@
+ 
+     <PreferenceCategory
+         android:key="home_key"
++        app:isPreferenceVisible="false"
+         android:title="@string/hardware_keys_home_key_title" >
+ 
+         <lineageos.preference.LineageSystemSettingSwitchPreference
+@@ -132,6 +141,7 @@
+ 
+     <PreferenceCategory
+         android:key="back_key"
++        app:isPreferenceVisible="false"
+         android:title="@string/hardware_keys_back_key_title" >
+ 
+         <lineageos.preference.LineageSystemSettingSwitchPreference
+@@ -159,6 +169,7 @@
+ 
+     <PreferenceCategory
+         android:key="menu_key"
++        app:isPreferenceVisible="false"
+         android:title="@string/hardware_keys_menu_key_title" >
+ 
+         <lineageos.preference.LineageSystemSettingSwitchPreference
+@@ -189,6 +200,7 @@
+ 
+     <PreferenceCategory
+         android:key="assist_key"
++        app:isPreferenceVisible="false"
+         android:title="@string/hardware_keys_assist_key_title" >
+ 
+         <lineageos.preference.LineageSystemSettingSwitchPreference
+@@ -219,6 +231,7 @@
+ 
+     <PreferenceCategory
+         android:key="app_switch_key"
++        app:isPreferenceVisible="false"
+         android:title="@string/hardware_keys_appswitch_key_title" >
+ 
+         <lineageos.preference.LineageSystemSettingSwitchPreference
+@@ -249,6 +262,7 @@
+ 
+     <PreferenceCategory
+         android:key="camera_key"
++        app:isPreferenceVisible="false"
+         android:title="@string/hardware_keys_camera_key_title">
+ 
+         <lineageos.preference.LineageSystemSettingSwitchPreference
+diff --git a/res/xml/crdroid_settings_lockscreen.xml b/res/xml/crdroid_settings_lockscreen.xml
+index cc5535396f7e7050895724b271933fe7174324a5..d5683d16e42c5c45a3983e7c9c26b3f5cf5f6dbe 100644
+--- a/res/xml/crdroid_settings_lockscreen.xml
++++ b/res/xml/crdroid_settings_lockscreen.xml
+@@ -15,6 +15,7 @@
+      limitations under the License.
+ -->
+ <PreferenceScreen
++    xmlns:app="http://schemas.android.com/apk/res-auto"
+     xmlns:android="http://schemas.android.com/apk/res/android"
+     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
+     xmlns:lineage="http://schemas.android.com/apk/res/lineageos.platform">
+@@ -101,6 +102,7 @@
+ 
+         <com.crdroid.settings.preferences.SystemSettingSeekBarPreference
+             android:key="lockscreen_blur"
++        app:isPreferenceVisible="false"
+             android:icon="@drawable/ic_blur"
+             android:title="@string/lockscreen_blur_title"
+             android:summary="@string/lockscreen_blur_summary"
+@@ -112,6 +114,7 @@
+ 
+         <Preference
+             android:key="lock_screen_weather"
++        app:isPreferenceVisible="false"
+             android:icon="@drawable/ic_weather"
+             android:title="@string/lock_screen_weather_title"
+             android:summary="@string/lock_screen_weather_summaryOn"
+@@ -156,6 +159,7 @@
+ 
+         <com.crdroid.settings.preferences.SystemSettingListPreference
+             android:key="lockscreen_charging_animation_style"
++        app:isPreferenceVisible="false"
+             android:icon="@drawable/ic_flash_outline"
+             android:title="@string/lockscreen_charging_animation_title"
+             android:entries="@array/lockscreen_charging_animation_entries"
+@@ -181,6 +185,7 @@
+     <!-- FOD customization options -->
+     <PreferenceCategory
+             android:key="fod_icon_picker_category"
++        app:isPreferenceVisible="false"
+             android:title="@string/fod_icon_picker_category_title" >
+ 
+             <Preference
+@@ -248,6 +253,7 @@
+ 
+     <PreferenceCategory
+         android:key="lockscreen_gestures_category"
++        app:isPreferenceVisible="false"
+         android:title="@string/gestures_title">
+ 
+         <!--<com.crdroid.settings.preferences.SecureSettingSwitchPreference
+diff --git a/res/xml/crdroid_settings_misc.xml b/res/xml/crdroid_settings_misc.xml
+index 4cd86fbc644b92006057252ab11aecf2c58efda5..4598dabaa7151da398d4ad45f588c9e95817a9b0 100644
+--- a/res/xml/crdroid_settings_misc.xml
++++ b/res/xml/crdroid_settings_misc.xml
+@@ -15,6 +15,7 @@
+      limitations under the License.
+ -->
+ <PreferenceScreen
++    xmlns:app="http://schemas.android.com/apk/res-auto"
+     xmlns:android="http://schemas.android.com/apk/res/android"
+     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings">
+ 
+@@ -164,6 +165,7 @@
+     <!-- Three-fingers-swipe to screenshot -->
+     <com.crdroid.settings.preferences.SystemSettingSwitchPreference
+         android:key="three_finger_gesture"
++        app:isPreferenceVisible="false"
+         android:icon="@drawable/ic_three_finger_gesture"
+         android:title="@string/three_finger_gesture"
+         android:summary="@string/three_finger_gesture_summary"
+@@ -188,6 +190,7 @@
+     <!-- Pocket Judge -->
+     <com.crdroid.settings.preferences.SystemSettingSwitchPreference
+         android:key="pocket_judge"
++        app:isPreferenceVisible="false"
+         android:icon="@drawable/ic_pocket"
+         android:title="@string/pocket_judge_title"
+         android:summary="@string/pocket_judge_summary"
+diff --git a/res/xml/crdroid_settings_navigation.xml b/res/xml/crdroid_settings_navigation.xml
+index 2885bd50a8c8148786d404d9088f560fc0dd46e4..18cd226e1292bd93a3113bfc4ea82b9f9592772c 100644
+--- a/res/xml/crdroid_settings_navigation.xml
++++ b/res/xml/crdroid_settings_navigation.xml
+@@ -15,12 +15,14 @@
+      limitations under the License.
+ -->
+ <PreferenceScreen
++    xmlns:app="http://schemas.android.com/apk/res-auto"
+     xmlns:android="http://schemas.android.com/apk/res/android"
+     xmlns:lineage="http://schemas.android.com/apk/res/lineageos.platform"
+     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings">
+ 
+     <SwitchPreference
+         android:key="navbar_visibility"
++        app:isPreferenceVisible="false"
+         android:icon="@drawable/ic_navbar"
+         android:title="@string/navbar_visibility"
+         android:summary="@string/navbar_visibility_summary" />
+@@ -102,6 +104,7 @@
+     <!-- Gestures -->
+     <PreferenceCategory
+         android:key="navbar_gestures_category"
++        app:isPreferenceVisible="false"
+         android:title="@string/gestures_title">
+ 
+         <!--<com.crdroid.settings.preferences.SecureSettingSwitchPreference
+diff --git a/res/xml/crdroid_settings_notifications.xml b/res/xml/crdroid_settings_notifications.xml
+index 75fe89786c6c1ca84e16dc93dbed8dbd6043b7eb..e13bf0f9e375e5f9b0faa7e437865a3f1f78792d 100644
+--- a/res/xml/crdroid_settings_notifications.xml
++++ b/res/xml/crdroid_settings_notifications.xml
+@@ -15,6 +15,7 @@
+      limitations under the License.
+ -->
+ <PreferenceScreen
++    xmlns:app="http://schemas.android.com/apk/res-auto"
+     xmlns:android="http://schemas.android.com/apk/res/android"
+     xmlns:lineage="http://schemas.android.com/apk/res/lineageos.platform"
+     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings">
+@@ -22,6 +23,7 @@
+     <!-- Alert Slider Notifications -->
+     <com.crdroid.settings.preferences.SystemSettingSwitchPreference
+         android:key="alert_slider_notifications"
++        app:isPreferenceVisible="false"
+         android:icon="@drawable/ic_light_switch"
+         android:title="@string/alert_slider_notifications_title"
+         android:summary="@string/alert_slider_notifications_summary"
+@@ -92,6 +94,7 @@
+     <!-- Notification background opacity -->
+     <com.crdroid.settings.preferences.SystemSettingSeekBarPreference
+         android:key="notification_bg_alpha"
++        app:isPreferenceVisible="false"
+         android:title="@string/notification_alpha_title"
+         android:icon="@drawable/ic_invert_colors"
+         android:defaultValue="255"
+diff --git a/res/xml/crdroid_settings_quicksettings.xml b/res/xml/crdroid_settings_quicksettings.xml
+index a15053e61395a8613e00ab7c30fc1e3ce1208ef3..6102b802c2673175f255f68ffc29a9b26a0b1b58 100644
+--- a/res/xml/crdroid_settings_quicksettings.xml
++++ b/res/xml/crdroid_settings_quicksettings.xml
+@@ -15,9 +15,18 @@
+      limitations under the License.
+ -->
+ <PreferenceScreen
++    xmlns:app="http://schemas.android.com/apk/res-auto"
+     xmlns:android="http://schemas.android.com/apk/res/android"
+     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
+     xmlns:lineage="http://schemas.android.com/apk/res/lineageos.platform">
++    <!-- PonyDroidOS K8c -->
++    <Preference
++        android:key="pony_kisekae"
++        android:title="Looks are set in Kisekae"
++        android:summary="Colours, fonts, icons, clock, battery, styles and animations">
++        <intent android:action="org.ponydroidos.setup.LOOK" />
++    </Preference>
++
+ 
+     <PreferenceCategory 
+          android:title="@string/qs_tiles_category">
+@@ -97,6 +106,7 @@
+ 
+         <com.crdroid.settings.preferences.SystemSettingSwitchPreference
+             android:key="qs_panel_bg_use_new_tint"
++        app:isPreferenceVisible="false"
+             android:title="@string/qs_bg_use_new_tint"
+             android:icon="@drawable/ic_invert_colors"
+             android:summary="@string/qs_bg_use_new_tint_summary"
+@@ -104,6 +114,7 @@
+ 
+         <com.crdroid.settings.preferences.SystemSettingSwitchPreference
+             android:key="qs_panel_icons_primary_color"
++        app:isPreferenceVisible="false"
+             android:icon="@drawable/ic_color_bucket"
+             android:title="@string/qs_icons_primary_color"
+             android:summary="@string/qs_icons_primary_color_summary"
+@@ -199,6 +210,7 @@
+         <!-- Custom header -->
+         <Preference
+             android:key="custom_header"
++        app:isPreferenceVisible="false"
+             android:icon="@drawable/ic_header"
+             android:fragment="com.crdroid.settings.fragments.quicksettings.CustomHeader"
+             android:title="@string/custom_header_title"
+@@ -207,6 +219,7 @@
+         <!-- QS status bar opacity -->
+         <com.crdroid.settings.preferences.SystemSettingSeekBarPreference
+             android:key="qs_sb_bg_alpha"
++        app:isPreferenceVisible="false"
+             android:title="@string/qs_sb_bg_alpha_title"
+             android:icon="@drawable/ic_invert_colors"
+             android:defaultValue="255"
+@@ -217,6 +230,7 @@
+         <!-- QS panel gradient below status bar -->
+         <com.crdroid.settings.preferences.SystemSettingSwitchPreference
+             android:key="qs_sb_bg_gradient"
++        app:isPreferenceVisible="false"
+             android:icon="@drawable/ic_invert_colors"
+             android:title="@string/qs_panel_gradient_title"
+             android:summary="@string/qs_panel_gradient_summary"
+@@ -225,6 +239,7 @@
+         <!-- QS panel opacity -->
+         <com.crdroid.settings.preferences.SystemSettingSeekBarPreference
+             android:key="qs_panel_bg_alpha"
++        app:isPreferenceVisible="false"
+             android:title="@string/qs_panel_alpha_title"
+             android:icon="@drawable/ic_invert_colors"
+             android:defaultValue="255"
+diff --git a/res/xml/crdroid_settings_sound.xml b/res/xml/crdroid_settings_sound.xml
+index a4a23523afbfab93efe988f7078258557757ad94..9ae0e02f0e725aac5f963c027b2f0619bec01216 100644
+--- a/res/xml/crdroid_settings_sound.xml
++++ b/res/xml/crdroid_settings_sound.xml
+@@ -15,6 +15,7 @@
+      limitations under the License.
+ -->
+ <PreferenceScreen
++    xmlns:app="http://schemas.android.com/apk/res-auto"
+     xmlns:android="http://schemas.android.com/apk/res/android"
+     xmlns:lineage="http://schemas.android.com/apk/res/lineageos.platform"
+     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings">
+@@ -22,6 +23,7 @@
+     <!-- Pulse -->
+     <Preference
+         android:key="pulse_settings"
++        app:isPreferenceVisible="false"
+         android:icon="@drawable/ic_pulse"
+         android:title="@string/pulse_settings"
+         android:summary="@string/pulse_settings_summary"
+@@ -30,6 +32,7 @@
+     <!-- Custom charging sounds -->
+     <PreferenceScreen
+         android:key="charging_sounds_settings"
++        app:isPreferenceVisible="false"
+         android:icon="@drawable/ic_charger"
+         android:title="@string/charging_sounds_settings_title"
+         android:summary="@string/charging_sounds_settings_summary"
+diff --git a/res/xml/crdroid_settings_statusbar.xml b/res/xml/crdroid_settings_statusbar.xml
+index 42ffdc23bb997e9bdced270eec2f8ff77978e401..a606965c04f6462af9af0bf51c36fa8bf5b86d24 100644
+--- a/res/xml/crdroid_settings_statusbar.xml
++++ b/res/xml/crdroid_settings_statusbar.xml
+@@ -15,9 +15,18 @@
+      limitations under the License.
+ -->
+ <PreferenceScreen
++    xmlns:app="http://schemas.android.com/apk/res-auto"
+     xmlns:android="http://schemas.android.com/apk/res/android"
+     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
+     xmlns:lineage="http://schemas.android.com/apk/res/lineageos.platform">
++    <!-- PonyDroidOS K8c -->
++    <Preference
++        android:key="pony_kisekae"
++        android:title="Looks are set in Kisekae"
++        android:summary="Colours, fonts, icons, clock, battery, styles and animations">
++        <intent android:action="org.ponydroidos.setup.LOOK" />
++    </Preference>
++
+ 
+     <!-- Status bar icons customizations -->
+     <PreferenceCategory
+@@ -33,6 +42,7 @@
+ 
+         <lineageos.preference.LineageSystemSettingListPreference
+             android:key="status_bar_clock"
++        app:isPreferenceVisible="false"
+             android:icon="@drawable/ic_clock"
+             android:title="@string/status_bar_clock_position_title"
+             android:summary="%s"
+@@ -43,6 +53,7 @@
+ 
+         <Preference
+             android:key="clock"
++        app:isPreferenceVisible="false"
+             android:icon="@drawable/ic_clock"
+             android:title="@string/status_bar_clock_title"
+             android:summary="@string/status_bar_clock_summary"
+@@ -165,6 +176,7 @@
+         <!-- Battery styles -->
+         <com.crdroid.settings.preferences.SystemSettingListPreference
+             android:key="status_bar_battery_style"
++        app:isPreferenceVisible="false"
+             android:icon="@drawable/ic_battery"
+             android:title="@string/status_bar_battery_style_title"
+             android:summary="%s"
+@@ -176,6 +188,7 @@
+         <!-- Battery percent -->
+         <com.crdroid.settings.preferences.SystemSettingListPreference
+             android:key="status_bar_show_battery_percent"
++        app:isPreferenceVisible="false"
+             android:icon="@drawable/ic_battery_alert"
+             android:title="@string/status_bar_battery_percentage_title"
+             android:entries="@array/status_bar_battery_percent_entries"
+@@ -196,6 +209,7 @@
+         <!-- Show battery percent when charging -->
+         <com.crdroid.settings.preferences.SystemSettingSwitchPreference
+             android:key="status_bar_battery_text_charging"
++        app:isPreferenceVisible="false"
+             android:icon="@drawable/ic_battery_charging"
+             android:title="@string/status_bar_battery_text_charging_title"
+             android:summary="@string/status_bar_battery_text_charging_summary"
+@@ -215,6 +229,7 @@
+         <!-- Battery bar -->
+         <PreferenceScreen
+             android:key="batterybar"
++        app:isPreferenceVisible="false"
+             android:icon="@drawable/ic_car_battery"
+             android:title="@string/battery_bar_title"
+             android:summary="@string/battery_bar_summary"
+@@ -281,6 +296,7 @@
+ 
+         <lineageos.preference.LineageSystemSettingSwitchPreference
+             android:key="double_tap_sleep_gesture"
++        app:isPreferenceVisible="false"
+             android:icon="@drawable/ic_double_tap"
+             android:title="@string/statusbar_doubletap_sleep_title"
+             android:summary="@string/statusbar_doubletap_sleep_summary"
+@@ -288,6 +304,7 @@
+ 
+         <lineageos.preference.LineageSystemSettingSwitchPreference
+             android:key="status_bar_brightness_control"
++        app:isPreferenceVisible="false"
+             android:icon="@drawable/ic_brightness_auto"
+             android:title="@string/status_bar_toggle_brightness"
+             android:summary="@string/status_bar_toggle_brightness_summary"
+@@ -295,6 +312,7 @@
+ 
+         <lineageos.preference.LineageSystemSettingListPreference
+             android:key="qs_quick_pulldown"
++        app:isPreferenceVisible="false"
+             android:icon="@drawable/ic_arrow_down"
+             android:title="@string/status_bar_quick_qs_pulldown_title"
+             android:entries="@array/status_bar_quick_qs_pulldown_entries"
+@@ -303,6 +321,7 @@
+ 
+         <com.crdroid.settings.preferences.SystemSettingListPreference
+             android:key="qs_smart_pulldown"
++        app:isPreferenceVisible="false"
+             android:icon="@drawable/ic_arrow_down"
+             android:title="@string/smart_pulldown_title"
+             android:entries="@array/smart_pulldown_entries"
+diff --git a/res/xml/crdroid_settings_ui.xml b/res/xml/crdroid_settings_ui.xml
+index 3d431edf9a98e1895f777054443a12324bbb1853..a86d17779632330ad95cc9fcfbb5f513709b96a6 100644
+--- a/res/xml/crdroid_settings_ui.xml
++++ b/res/xml/crdroid_settings_ui.xml
+@@ -15,13 +15,23 @@
+      limitations under the License.
+ -->
+ <PreferenceScreen
++    xmlns:app="http://schemas.android.com/apk/res-auto"
+     xmlns:android="http://schemas.android.com/apk/res/android"
+     xmlns:lineage="http://schemas.android.com/apk/res/lineageos.platform"
+     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings">
++    <!-- PonyDroidOS K8c -->
++    <Preference
++        android:key="pony_kisekae"
++        android:title="Looks are set in Kisekae"
++        android:summary="Colours, fonts, icons, clock, battery, styles and animations">
++        <intent android:action="org.ponydroidos.setup.LOOK" />
++    </Preference>
++
+ 
+     <!-- Ambient Display -->
+     <PreferenceScreen
+         android:key="doze_fragment"
++        app:isPreferenceVisible="false"
+         android:icon="@drawable/ic_ambient"
+         android:title="@string/doze_display_title"
+         android:summary="@string/doze_display_summary"
+@@ -46,6 +56,7 @@
+     <!-- Charging animation -->
+     <com.crdroid.settings.preferences.SystemSettingSwitchPreference
+         android:key="charging_animation"
++        app:isPreferenceVisible="false"
+         android:icon="@drawable/ic_battery_charging"
+         android:title="@string/charging_animation_title"
+         android:summary="@string/charging_animation_summary"
+@@ -54,6 +65,7 @@
+     <!-- Hide notch fill -->
+     <com.crdroid.settings.preferences.SystemSettingSwitchPreference
+         android:key="display_hide_notch"
++        app:isPreferenceVisible="false"
+         android:icon="@drawable/ic_cutout"
+         android:title="@string/display_hide_notch_title"
+         android:summary="@string/display_hide_notch_summary" />
+@@ -61,6 +73,7 @@
+     <!-- Display cutout options -->
+     <Preference
+         android:key="cutout_settings"
++        app:isPreferenceVisible="false"
+         android:icon="@drawable/ic_cutout"
+         android:title="@string/cutout_main"
+         android:summary="@string/cutout_main_summary"
+@@ -87,6 +100,7 @@
+     <!-- Rounded Corners -->
+     <PreferenceScreen
+         android:key="rounded_corners"
++        app:isPreferenceVisible="false"
+         android:icon="@drawable/ic_rounded_corner"
+         android:title="@string/corners_title"
+         android:summary="@string/corners_summary"
+@@ -95,6 +109,7 @@
+     <!-- Smart Pixels -->
+     <PreferenceScreen
+         android:key="smart_pixels"
++        app:isPreferenceVisible="false"
+         android:icon="@drawable/ic_smart_pixels"
+         android:title="@string/smart_pixels_title" 
+         android:summary="@string/smart_pixels_summary" 
+@@ -103,6 +118,7 @@
+     <!-- Switch Style -->
+     <com.crdroid.settings.preferences.SystemSettingListPreference
+         android:key="berry_switch_style"
++        app:isPreferenceVisible="false"
+         android:icon="@drawable/ic_toggle_switch"
+         android:title="@string/switch_style_title"
+         android:dialogTitle="@string/switch_style_title"
+@@ -113,6 +129,7 @@
+     <!-- Navbar Style -->
+     <com.crdroid.settings.preferences.SystemSettingListPreference
+         android:key="navbar_style"
++        app:isPreferenceVisible="false"
+         android:icon="@drawable/ic_toggle_navbar"
+         android:title="@string/navbar_style_title"
+         android:dialogTitle="@string/navbar_style_title"
+@@ -123,6 +140,7 @@
+     <!-- QS Tile Style -->
+     <com.crdroid.settings.preferences.SystemSettingListPreference
+         android:key="berry_qs_tile_style"
++        app:isPreferenceVisible="false"
+         android:icon="@drawable/ic_qs_tile"
+         android:title="@string/qs_tile_style_title"
+         android:dialogTitle="@string/qs_tile_style_title"
+@@ -133,6 +151,7 @@
+     <!-- Signal icon style -->
+     <Preference
+         android:key="android.theme.customization.signal_icon"
++        app:isPreferenceVisible="false"
+         android:icon="@drawable/ic_signal"
+         android:title="@string/signal_style_title"
+         android:summary="@string/signal_style_summary"
+@@ -141,6 +160,7 @@
+     <!-- Wifi icon style -->
+     <Preference
+         android:key="android.theme.customization.wifi_icon"
++        app:isPreferenceVisible="false"
+         android:icon="@drawable/ic_wifi"
+         android:title="@string/wifi_style_title"
+         android:summary="@string/wifi_style_summary"
+@@ -149,6 +169,7 @@
+     <!-- Screen off animation -->
+     <com.crdroid.settings.preferences.SystemSettingListPreference
+         android:key="screen_off_animation"
++        app:isPreferenceVisible="false"
+         android:icon="@drawable/ic_fullscreen_exit"
+         android:title="@string/screen_off_animation_title"
+         android:entries="@array/screen_off_animation_entries"
+@@ -158,6 +179,7 @@
+     <!-- Settings dashboard icon style -->
+     <com.crdroid.settings.preferences.SystemSettingListPreference
+         android:key="theming_settings_dashboard_icons"
++        app:isPreferenceVisible="false"
+         android:icon="@drawable/ic_settings_main"
+         android:title="@string/theming_settings_dashboard_icons_title"
+         android:entries="@array/theming_settings_dashboard_icons_entries"
+@@ -167,6 +189,7 @@
+     <!-- Weather -->
+     <PreferenceScreen
+         android:key="omnijaws_settings"
++        app:isPreferenceVisible="false"
+         android:icon="@drawable/ic_omnijaws"
+         android:title="@string/omnijaws_settings_title"
+         android:summary="@string/omnijaws_settings_summary"
+diff --git a/res/xml/stock_navbar_settings.xml b/res/xml/stock_navbar_settings.xml
+index 6ac449ce294314b4bf81542e07bf4aadbd9fc3f2..da467c4f07b710fd4068c68d5bde34023ebea9a8 100644
+--- a/res/xml/stock_navbar_settings.xml
++++ b/res/xml/stock_navbar_settings.xml
+@@ -14,10 +14,18 @@
+      See the License for the specific language governing permissions and
+      limitations under the License.
+ -->
+-<PreferenceScreen
++<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto"
+     xmlns:android="http://schemas.android.com/apk/res/android"
+     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
+     android:title="@string/navbar_settings_title">
++    <!-- PonyDroidOS K4a -->
++    <Preference
++        android:key="pony_key_actions"
++        android:title="Key actions"
++        android:summary="Back, Home, Recents and the keys around the d-pad: set in PonyDroidOS Tweaks → Keys">
++        <intent android:targetPackage="org.ponydroidos.tweaks" android:targetClass="org.ponydroidos.tweaks.Main" />
++    </Preference>
++
+ 
+     <Preference
+         android:key="gesture_system_navigation_input_summary"
+@@ -61,6 +69,7 @@
+ 
+      <ListPreference
+         android:key="navigation_back_long_press"
++        app:isPreferenceVisible="false"
+         android:dialogTitle="@string/navbar_back_long_press_title"
+         android:title="@string/navbar_back_long_press_title"
+         android:entries="@array/hardware_keys_action_entries"
+@@ -69,6 +78,7 @@
+ 
+     <ListPreference
+         android:key="navigation_home_long_press"
++        app:isPreferenceVisible="false"
+         android:dialogTitle="@string/navbar_home_long_press_title"
+         android:title="@string/navbar_home_long_press_title"
+         android:entries="@array/hardware_keys_action_entries"
+@@ -77,6 +87,7 @@
+ 
+      <ListPreference
+         android:key="navigation_home_double_tap"
++        app:isPreferenceVisible="false"
+         android:dialogTitle="@string/navbar_home_double_tap_title"
+         android:title="@string/navbar_home_double_tap_title"
+         android:entries="@array/hardware_keys_action_entries"
+@@ -85,6 +96,7 @@
+ 
+      <ListPreference
+         android:key="navigation_app_switch_long_press"
++        app:isPreferenceVisible="false"
+         android:dialogTitle="@string/navbar_app_switch_long_press_title"
+         android:title="@string/navbar_app_switch_long_press_title"
+         android:entries="@array/hardware_keys_action_entries"
+diff --git a/src/com/crdroid/settings/fragments/Buttons.java b/src/com/crdroid/settings/fragments/Buttons.java
+index 051d603b529a71b2d07ce39c30b3caf910b2cd8a..931f6b1ca5c12912a0f2cd68851c38952857c163 100644
+--- a/src/com/crdroid/settings/fragments/Buttons.java
++++ b/src/com/crdroid/settings/fragments/Buttons.java
+@@ -147,7 +147,7 @@ public class Buttons extends SettingsPreferenceFragment implements
+         final boolean hasAssistKey = DeviceUtils.hasAssistKey(getActivity());
+         final boolean hasAppSwitchKey = DeviceUtils.hasAppSwitchKey(getActivity());
+         final boolean hasCameraKey = DeviceUtils.hasCameraKey(getActivity());
+-        final boolean hasVolumeKeys = DeviceUtils.hasVolumeKeys(getActivity());
++        final boolean hasVolumeKeys = false;   // PonyDroidOS K6h: no volume keys on this phone
+ 
+         final boolean showHomeWake = DeviceUtils.canWakeUsingHomeKey(getActivity());
+         final boolean showBackWake = DeviceUtils.canWakeUsingBackKey(getActivity());
+@@ -642,7 +642,7 @@ public class Buttons extends SettingsPreferenceFragment implements
+ 
+                     keys.add(KEY_VOLUME_WAKE_SCREEN);
+ 
+-                    if (!DeviceUtils.hasVolumeKeys(context)) {
++                    if (true) {   // PonyDroidOS K6h: no volume keys
+                         keys.add(KEY_VOLUME_ANSWER_CALL);
+                         keys.add(KEY_VOLUME_MUSIC_CONTROLS);
+                         keys.add(KEY_VOLUME_KEY_CURSOR_CONTROL);

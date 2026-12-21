@@ -1,0 +1,26 @@
+diff --git a/gralloc/Android.mk b/gralloc/Android.mk
+index 73e403876d2479a293e0e02c6b742cf85a27b4f2..e5e947d527e84e4fd5d708695fe045938bd5225e 100644
+--- a/gralloc/Android.mk
++++ b/gralloc/Android.mk
+@@ -10,6 +10,8 @@ LOCAL_MODULE_RELATIVE_PATH    := hw
+ LOCAL_MODULE_TAGS             := optional
+ LOCAL_C_INCLUDES              := $(common_includes)
+ LOCAL_CFLAGS                  := $(common_flags) -DLOG_TAG=\"qdgralloc\" -Wall -Werror -Wno-enum-enum-conversion
++LOCAL_CFLAGS += -isystem $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/usr/include
++LOCAL_CFLAGS += -isystem $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/usr/include
+ LOCAL_SHARED_LIBRARIES        := $(common_libs) libqdMetaData libsync libgrallocutils \
+                                  android.hardware.graphics.common@1.1
+ ifeq ($(TARGET_KERNEL_VERSION), 4.14)
+diff --git a/sdm/libs/core/resource_default.cpp b/sdm/libs/core/resource_default.cpp
+index 93f6e8a845a8b1fcd39e898f09dce61cc709eea0..212ea547efa56417727357d18c526b80b01d7bfe 100644
+--- a/sdm/libs/core/resource_default.cpp
++++ b/sdm/libs/core/resource_default.cpp
+@@ -427,7 +427,7 @@ uint32_t ResourceDefault::GetPipe(HWBlockType hw_block_id, bool need_scale) {
+ 
+   // The default behavior is to assume RGB and VG pipes have scalars
+   if (!need_scale) {
+-    index = NextPipe(kPipeTypeDMA, hw_block_id);
++    index = num_pipe_;  /* kyf42: DMA pipe scans out with swapped halves on MDP 1.15, skip it */
+   }
+ 
+   if ((index >= num_pipe_) && (!need_scale || !hw_res_info_.has_non_scalar_rgb)) {

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PonyDroidOS: the English texts. Translations go through Weblate, not by hand. %1$s, %2$s are blanks: keep every one, in any order. -->
+<resources>
+
+    <!-- Check.java -->
+    <string name="no_releases_yet">No releases yet</string>
+    <!-- 1 = code -->
+    <string name="github_answered">GitHub answered %1$s</string>
+    <!-- 1 = t.getClass().getSimpleName() -->
+    <string name="couldnt_reach_github">Couldn\'t reach GitHub (%1$s)</string>
+    <string name="system_updates">System updates</string>
+    <string name="ponydroidos_update_available">PonyDroidOS update available</string>
+    <!-- 1 = name -->
+    <string name="see_whats_new">%1$s: see what\'s new</string>
+
+    <!-- UpdateActivity.java -->
+    <string name="this_phone">This phone</string>
+    <string name="ponydroidos_build">PonyDroidOS build</string>
+    <string name="updates">Updates</string>
+    <string name="latest_release">Latest release</string>
+    <string name="download">Download</string>
+    <string name="check_now">Check now</string>
+    <string name="how_to_install_an_update">How to install an update</string>
+    <string name="on_a_computer_the_sd_card_fastboot">On a computer: the SD card fastboot routine, then flash system and product</string>
+    <string name="installing_an_update">Installing an update</string>
+    <string name="t_1_download_the_update_on_a_computer">1. Download the update on a computer (or copy it from here).\n2. Battery out, the microSD card with the FASTBOOT file in, USB to the computer.\n3. Flash system and product with fastboot, then reboot.\n4. Take the card out before Android starts.\n\nYour apps and data stay.</string>
+    <string name="options">Options</string>
+    <string name="check_once_a_day">Check once a day</string>
+    <string name="only_with_a_network_and_a_battery">Only with a network and a battery that isn\'t low</string>
+    <string name="release_source_github">Release source (GitHub)</string>
+    <string name="no_release_found_yet">No release found yet</string>
+    <!-- 1 = (error != null ? error : "No release found yet"); 2 = when -->
+    <string name="last_checked">%1$s\nLast checked: %2$s</string>
+    <string name="newer_than_this_phone">(newer than this phone)</string>
+    <string name="you_have_it">(you have it)</string>
+    <!-- 1 = name + (p.getBoolean("newer", false) ? " (newer than this phone)" : " ; 2 = when -->
+    <string name="last_checked_centre_whats_new">%1$s\nLast checked: %2$s\nCentre: what\'s new</string>
+    <string name="opens_the_download_in_the_browser">Opens the download in the browser</string>
+    <string name="nothing_newer_to_download">Nothing newer to download</string>
+    <string name="checking">Checking...</string>
+    <string name="no_notes">No notes.</string>
+    <string name="open_on_github">Open on GitHub</string>
+</resources>

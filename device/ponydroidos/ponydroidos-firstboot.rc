@@ -1,0 +1,9 @@
+service ponydroidos_firstboot /vendor/bin/ponydroidos-firstboot.sh
+    class late_start
+    user root
+    group root
+    oneshot
+    disabled
+
+on property:sys.boot_completed=1
+    start ponydroidos_firstboot

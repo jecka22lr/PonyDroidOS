@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- KYF42 LineageOS/crDroid overlay -->
+<resources>
+    <!-- Hardware keys present: Back (1) + Home (2) + App switch (16) = 19.
+         Lets Lineage/crDroid key settings offer long-press actions on each. -->
+    <integer name="config_deviceHardwareKeys">19</integer>
+    <!-- Keys that can wake the phone: Back + Home + App switch -->
+    <integer name="config_deviceHardwareWakeKeys">19</integer>
+
+    <!-- Notification LED -->
+    <integer name="config_deviceLightCapabilities">255</integer>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.ponydroidos.sbsize.larger_classic.systemui">
+    <overlay android:targetPackage="com.android.systemui" android:category="org.ponydroidos.statusbar_size" android:priority="2" />
+    <application android:label="Larger status bar (classic)" android:hasCode="false" />
+</manifest>

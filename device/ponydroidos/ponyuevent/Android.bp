@@ -1,0 +1,5 @@
+cc_binary {
+    name: "ponyuevent",
+    srcs: ["ponyuevent.c"],
+    cflags: ["-Wall", "-Werror"],
+}

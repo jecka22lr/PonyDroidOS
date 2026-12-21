@@ -1,0 +1,10 @@
+# PonyDroidOS K6h: Qualcomm sensors daemon (from stock). The sensor HAL reaches the LIS3DH accelerometer through it;
+# without it Android sees no sensors at all.
+on post-fs-data
+    mkdir /mnt/vendor/persist/sensors 0775 system system
+    chown -R system system /mnt/vendor/persist/sensors
+
+service vendor.pony-sensors-qti /vendor/bin/sensors.qti
+    class core
+    user system
+    group system

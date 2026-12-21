@@ -1,0 +1,3 @@
+# PonyDroidOS K6h: Kyocera battery care (charging stops at 85%), switched from Tweaks
+on property:persist.vendor.batt_care.mode=*
+    write /sys/class/power_supply/battery/battery_care_mode ${persist.vendor.batt_care.mode}

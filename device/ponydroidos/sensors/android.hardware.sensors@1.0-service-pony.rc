@@ -1,0 +1,13 @@
+# PonyDroidOS K6k: same service name as stock's sensor HAL. This file sorts before
+# android.hardware.sensors@1.0-service.rc, so init takes this definition and ignores stock's as a duplicate.
+# The HAL asks the sensors daemon for the sensor list once, at start; so it only starts once the daemon is running.
+service vendor.sensors-hal-1-0 /vendor/bin/hw/android.hardware.sensors@1.0-service
+    class hal
+    user system
+    group system wakelock uhid input
+    capabilities BLOCK_SUSPEND
+    rlimit rtprio 10 10
+    disabled
+
+on property:init.svc.vendor.pony-sensors-qti=running
+    start vendor.sensors-hal-1-0

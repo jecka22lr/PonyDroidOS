@@ -1,0 +1,16 @@
+# PonyDroidOS round 12: thermals
+service thermal-engine /vendor/bin/thermal-engine
+    class main
+    user root
+    group root
+    socket thermal-send-client stream 0666 system system
+    socket thermal-recv-client stream 0660 system system
+    socket thermal-recv-passive-client stream 0666 system system
+    socket thermal-send-rule stream 0660 system system
+
+on post-fs-data
+    mkdir /data/vendor/thermal 0771 root system
+
+on boot
+    chown system system /sys/module/thermal_sys/parameters/pony_thermal_uevents
+    chmod 0664 /sys/module/thermal_sys/parameters/pony_thermal_uevents

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- K9o: the boot animation (uid graphics) sets the media volume for its sound from the sound profile, then puts it back -->
+<permissions>
+    <assign-permission name="android.permission.MODIFY_AUDIO_SETTINGS" uid="graphics" />
+</permissions>

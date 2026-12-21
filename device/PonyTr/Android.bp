@@ -1,0 +1,5 @@
+// PonyDroidOS K10h: translations helper shared by our apps
+filegroup {
+    name: "pony-tr",
+    srcs: ["Tr.java"],
+}

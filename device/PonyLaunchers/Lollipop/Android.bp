@@ -1,0 +1,18 @@
+// PonyDroidOS launcher round: the AOSP Lollipop launcher, ported to Android 11 (Apache 2.0, AOSP).
+android_app {
+    name: "PonyLauncherLollipop",
+    srcs: ["src/**/*.java", "WallpaperPicker/src/**/*.java", "protos/*.proto"],
+    resource_dirs: ["WallpaperPicker/res", "res"],
+    manifest: "AndroidManifest.xml",
+    platform_apis: true,
+    certificate: "platform",
+    static_libs: ["android-support-v13"],
+    optimize: {
+        enabled: false,
+    },
+    aaptflags: ["--auto-add-overlay", "--rename-manifest-package", "org.ponydroidos.launcher.lollipop"],
+    proto: {
+        type: "nano",
+        local_include_dirs: ["protos"],
+    },
+}

@@ -1,0 +1,6 @@
+# PMIC power-on key = End / hang-up on the KYF42
+key 116   ENDCALL
+# PMIC RESIN (reported as KEY_VOLUMEDOWN by the stock DT). TODO: identify the physical key.
+key 114   VOLUME_DOWN
+# PMIC RESIN actually reports KEY_NUMERIC_STAR on the KYF42 (getevent 2026-12-06)
+key 522   STAR

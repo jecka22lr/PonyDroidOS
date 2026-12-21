@@ -1,0 +1,97 @@
+diff --git a/src/com/android/documentsui/FocusManager.java b/src/com/android/documentsui/FocusManager.java
+index 9d9f4c75b2e79f0c3efff0cab56c351d7871e6b0..518ab628fdabd34f7760d2c8a0d4b3ce1bffa068 100644
+--- a/src/com/android/documentsui/FocusManager.java
++++ b/src/com/android/documentsui/FocusManager.java
+@@ -89,6 +89,14 @@ public final class FocusManager extends FocusDelegate<String> implements FocusHa
+         mSearchHelper = new TitleSearchHelper(color);
+     }
+ 
++    /** PonyDroidOS K6h: open the Locations drawer and put the focus in it (keypad phones). */
++    public boolean ponyFocusRoots() {
++        mDrawer.setOpen(true);
++        final boolean ok = mRootsFocuser.run();
++        mNavDrawerHasFocus = ok;
++        return ok;
++    }
++
+     @Override
+     public boolean advanceFocusArea() {
+         // This should only be called in pre-O devices.
+@@ -113,6 +121,10 @@ public final class FocusManager extends FocusDelegate<String> implements FocusHa
+ 
+     @Override
+     public boolean handleKey(DocumentHolder doc, int keyCode, KeyEvent event) {
++        // PonyDroidOS K6i: * and # are the keypad's Locations / Search keys, not type-to-find letters
++        if (keyCode == KeyEvent.KEYCODE_STAR || keyCode == KeyEvent.KEYCODE_POUND) {
++            return false;
++        }
+         // Search helper gets first crack, for doing type-to-focus.
+         if (mSearchHelper.handleKey(doc, keyCode, event)) {
+             return true;
+@@ -275,20 +287,13 @@ public final class FocusManager extends FocusDelegate<String> implements FocusHa
+             int currentPosition = mScope.view.getChildAdapterPosition(view);
+             // Left and right arrow keys only work in grid mode.
+             switch (keyCode) {
++                // PonyDroidOS K6i: step by position. A focus search lands on the icon's own
++                // preview button, which isn't a grid item, so left / right did nothing.
+                 case KeyEvent.KEYCODE_DPAD_LEFT:
+-                    if (currentPosition > 0) {
+-                        // Stop backward focus search at the first item, otherwise focus will wrap
+-                        // around to the last visible item.
+-                        searchDir = View.FOCUS_BACKWARD;
+-                    }
+-                    break;
++                    return currentPosition > 0 ? currentPosition - 1 : RecyclerView.NO_POSITION;
+                 case KeyEvent.KEYCODE_DPAD_RIGHT:
+-                    if (currentPosition < mScope.adapter.getItemCount() - 1) {
+-                        // Stop forward focus search at the last item, otherwise focus will wrap
+-                        // around to the first visible item.
+-                        searchDir = View.FOCUS_FORWARD;
+-                    }
+-                    break;
++                    return currentPosition < mScope.adapter.getItemCount() - 1
++                            ? currentPosition + 1 : RecyclerView.NO_POSITION;
+             }
+         }
+ 
+diff --git a/src/com/android/documentsui/NavigationViewManager.java b/src/com/android/documentsui/NavigationViewManager.java
+index 204971dce858566ed2c3e5bae9c4241c644020bf..b02e90fbefed46ed334283f114effdb20c455b87 100644
+--- a/src/com/android/documentsui/NavigationViewManager.java
++++ b/src/com/android/documentsui/NavigationViewManager.java
+@@ -165,6 +165,7 @@ public class NavigationViewManager {
+                     ? mEnv.getCurrentRoot().title : mState.stack.getTitle();
+             if (VERBOSE) Log.v(TAG, "New toolbar title is: " + title);
+             mToolbar.setTitle(title);
++            mToolbar.setSubtitle("* Locations   # Search");   // PonyDroidOS K6i: keypad hint
+             mBreadcrumb.show(true);
+             mBreadcrumb.postUpdate();
+         }
+diff --git a/src/com/android/documentsui/SharedInputHandler.java b/src/com/android/documentsui/SharedInputHandler.java
+index a70a805dd7715645da23ac86060d6e34a9079231..c395ac5fe8caa0a76c1dde7db6edb8cbd2ea6840 100644
+--- a/src/com/android/documentsui/SharedInputHandler.java
++++ b/src/com/android/documentsui/SharedInputHandler.java
+@@ -80,6 +80,24 @@ public class SharedInputHandler {
+                 mSearchExecutor.run();
+                 return true;
+ 
++            // PonyDroidOS K6h: keypad phones have no Tab key and the arrows stay in the file list.
++            // * opens / closes Locations, # searches.
++            case KeyEvent.KEYCODE_STAR:
++                if (!mDrawer.isPresent()) return false;
++                if (mDrawer.isOpen()) {
++                    mDrawer.setOpen(false);
++                    mFocusManager.focusDirectoryList();
++                } else if (mFocusManager instanceof FocusManager) {
++                    ((FocusManager) mFocusManager).ponyFocusRoots();
++                } else {
++                    mDrawer.setOpen(true);
++                }
++                return true;
++
++            case KeyEvent.KEYCODE_POUND:
++                mSearchExecutor.run();
++                return true;
++
+             default:
+                 // Instead of duplicating the switch-case in #isNavigationKeyCode, best just to
+                 // leave it here.

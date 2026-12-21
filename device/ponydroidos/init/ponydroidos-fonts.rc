@@ -1,0 +1,98 @@
+# PonyDroidOS K7i: system font choice (Kisekae). fonts.xml stays stock (Roboto); when the user picks
+# PonyMincho, fonts-pony.xml is bind-mounted over it before zygote reads it. load_bpf_programs runs
+# after persistent properties are loaded and before zygote-start, so the choice is visible here.
+on load_bpf_programs && property:persist.sys.pony.font=mincho
+    mount none /system/etc/fonts-pony.xml /system/etc/fonts.xml bind
+
+on load_bpf_programs && property:persist.sys.pony.font=droid
+    mount none /system/etc/fonts-droid.xml /system/etc/fonts.xml bind
+
+on load_bpf_programs && property:persist.sys.pony.font=roboto2011
+    mount none /system/etc/fonts-roboto2011.xml /system/etc/fonts.xml bind
+
+on load_bpf_programs && property:persist.sys.pony.font=cr-accuratist
+    mount none /system/etc/fonts-cr-accuratist.xml /system/etc/fonts.xml bind
+
+on load_bpf_programs && property:persist.sys.pony.font=cr-aclonica
+    mount none /system/etc/fonts-cr-aclonica.xml /system/etc/fonts.xml bind
+
+on load_bpf_programs && property:persist.sys.pony.font=cr-amarante
+    mount none /system/etc/fonts-cr-amarante.xml /system/etc/fonts.xml bind
+
+on load_bpf_programs && property:persist.sys.pony.font=cr-bariol
+    mount none /system/etc/fonts-cr-bariol.xml /system/etc/fonts.xml bind
+
+on load_bpf_programs && property:persist.sys.pony.font=cr-cagliostro
+    mount none /system/etc/fonts-cr-cagliostro.xml /system/etc/fonts.xml bind
+
+on load_bpf_programs && property:persist.sys.pony.font=cr-cocon
+    mount none /system/etc/fonts-cr-cocon.xml /system/etc/fonts.xml bind
+
+on load_bpf_programs && property:persist.sys.pony.font=cr-comfortaa
+    mount none /system/etc/fonts-cr-comfortaa.xml /system/etc/fonts.xml bind
+
+on load_bpf_programs && property:persist.sys.pony.font=cr-comicsans
+    mount none /system/etc/fonts-cr-comicsans.xml /system/etc/fonts.xml bind
+
+on load_bpf_programs && property:persist.sys.pony.font=cr-coolstory
+    mount none /system/etc/fonts-cr-coolstory.xml /system/etc/fonts.xml bind
+
+on load_bpf_programs && property:persist.sys.pony.font=cr-exotwo
+    mount none /system/etc/fonts-cr-exotwo.xml /system/etc/fonts.xml bind
+
+on load_bpf_programs && property:persist.sys.pony.font=cr-fifa2018
+    mount none /system/etc/fonts-cr-fifa2018.xml /system/etc/fonts.xml bind
+
+on load_bpf_programs && property:persist.sys.pony.font=cr-googlesans
+    mount none /system/etc/fonts-cr-googlesans.xml /system/etc/fonts.xml bind
+
+on load_bpf_programs && property:persist.sys.pony.font=cr-grandhotel
+    mount none /system/etc/fonts-cr-grandhotel.xml /system/etc/fonts.xml bind
+
+on load_bpf_programs && property:persist.sys.pony.font=cr-lgsmartgothic
+    mount none /system/etc/fonts-cr-lgsmartgothic.xml /system/etc/fonts.xml bind
+
+on load_bpf_programs && property:persist.sys.pony.font=cr-linotte
+    mount none /system/etc/fonts-cr-linotte.xml /system/etc/fonts.xml bind
+
+on load_bpf_programs && property:persist.sys.pony.font=cr-nokiapure
+    mount none /system/etc/fonts-cr-nokiapure.xml /system/etc/fonts.xml bind
+
+on load_bpf_programs && property:persist.sys.pony.font=cr-nunito
+    mount none /system/etc/fonts-cr-nunito.xml /system/etc/fonts.xml bind
+
+on load_bpf_programs && property:persist.sys.pony.font=cr-oswald
+    mount none /system/etc/fonts-cr-oswald.xml /system/etc/fonts.xml bind
+
+on load_bpf_programs && property:persist.sys.pony.font=cr-quando
+    mount none /system/etc/fonts-cr-quando.xml /system/etc/fonts.xml bind
+
+on load_bpf_programs && property:persist.sys.pony.font=cr-redressed
+    mount none /system/etc/fonts-cr-redressed.xml /system/etc/fonts.xml bind
+
+on load_bpf_programs && property:persist.sys.pony.font=cr-reemkufi
+    mount none /system/etc/fonts-cr-reemkufi.xml /system/etc/fonts.xml bind
+
+on load_bpf_programs && property:persist.sys.pony.font=cr-robotocondensed
+    mount none /system/etc/fonts-cr-robotocondensed.xml /system/etc/fonts.xml bind
+
+on load_bpf_programs && property:persist.sys.pony.font=cr-rosemary
+    mount none /system/etc/fonts-cr-rosemary.xml /system/etc/fonts.xml bind
+
+on load_bpf_programs && property:persist.sys.pony.font=cr-samsungone
+    mount none /system/etc/fonts-cr-samsungone.xml /system/etc/fonts.xml bind
+
+on load_bpf_programs && property:persist.sys.pony.font=cr-oneplusslate
+    mount none /system/etc/fonts-cr-oneplusslate.xml /system/etc/fonts.xml bind
+
+on load_bpf_programs && property:persist.sys.pony.font=cr-sonysketch
+    mount none /system/etc/fonts-cr-sonysketch.xml /system/etc/fonts.xml bind
+
+on load_bpf_programs && property:persist.sys.pony.font=cr-storopia
+    mount none /system/etc/fonts-cr-storopia.xml /system/etc/fonts.xml bind
+
+on load_bpf_programs && property:persist.sys.pony.font=cr-surfer
+    mount none /system/etc/fonts-cr-surfer.xml /system/etc/fonts.xml bind
+
+on load_bpf_programs && property:persist.sys.pony.font=cr-ubuntu
+    mount none /system/etc/fonts-cr-ubuntu.xml /system/etc/fonts.xml bind

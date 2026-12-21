@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- K9g: Stealth tile. Big "FX" cut by one diagonal line: effects off on the outer screen. The letters are clipped
+     around the line so it reads at 24 dp. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24"
+    android:tint="?android:attr/colorControlNormal">
+    <group>
+        <clip-path android:fillType="evenOdd"
+            android:pathData="M0,0 h24 v24 h-24 z M2.53,17.20 L22.53,9.60 L21.47,6.80 L1.47,14.40 z" />
+        <!-- F -->
+        <path android:fillColor="#FFFFFFFF"
+            android:pathData="M3.5,6 h7.5 v2.5 h-4.9 v2.6 h4.3 v2.5 h-4.3 v4.4 h-2.6 z" />
+        <!-- X -->
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2.7"
+            android:pathData="M13,6 L20.5,18 M20.5,6 L13,18" />
+    </group>
+    <!-- the cut -->
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeLineCap="round"
+        android:pathData="M2,15.8 L22,8.2" />
+</vector>

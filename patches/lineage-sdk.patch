@@ -1,0 +1,46 @@
+diff --git a/sdk/src/java/org/lineageos/internal/util/ActionUtils.java b/sdk/src/java/org/lineageos/internal/util/ActionUtils.java
+index 66cc7b0f7be94d6f4c103a257ed2d5c2ef427a8f..64001f5e52de3aa92ccb52ab8caeacf37731d032 100644
+--- a/sdk/src/java/org/lineageos/internal/util/ActionUtils.java
++++ b/sdk/src/java/org/lineageos/internal/util/ActionUtils.java
+@@ -71,8 +71,40 @@ public class ActionUtils {
+             return false;
+         }
+ 
++        // K10a: apps pinned in Recents (pony_keep_apps) stay running: End just goes home
++        final String keep = android.provider.Settings.Secure.getStringForUser(context.getContentResolver(),
++                "pony_keep_apps", userId);
++        if (keep != null && ("," + keep + ",").contains("," + packageName + ",")) {
++            return false;
++        }
++
++        // PonyDroidOS: close its task too, so persistent apps (which force-stop skips) still leave
++        final StackInfo focused = ActivityManager.getService().getFocusedStackInfo();
++        if (focused != null && focused.taskIds != null) {
++            for (int i = 0; i < focused.taskIds.length; i++) {
++                final String name = focused.taskNames != null && i < focused.taskNames.length
++                        ? focused.taskNames[i] : null;
++                if (name == null || name.startsWith(packageName + "/")) {
++                    try {
++                        atm.removeTask(focused.taskIds[i]);
++                    } catch (RuntimeException e) {
++                        Log.w(TAG, "Could not remove task " + focused.taskIds[i], e);
++                    }
++                }
++            }
++        }
++
++        // PonyDroidOS: persistent apps (C9, Outer Lab) are left running: closing the task is enough,
++        // and a force stop would also switch their accessibility service off
++        boolean ponyPersistent = false;
++        try {
++            ponyPersistent = (context.getPackageManager().getApplicationInfo(packageName, 0).flags
++                    & android.content.pm.ApplicationInfo.FLAG_PERSISTENT) != 0;
++        } catch (PackageManager.NameNotFoundException e) {
++            // gone already
++        }
+         final IActivityManager am = ActivityManagerNative.getDefault();
+-        am.forceStopPackage(packageName, UserHandle.USER_CURRENT);
++        if (!ponyPersistent) am.forceStopPackage(packageName, UserHandle.USER_CURRENT);
+ 
+         Toast.makeText(context, R.string.app_killed_message, Toast.LENGTH_SHORT).show();
+ 

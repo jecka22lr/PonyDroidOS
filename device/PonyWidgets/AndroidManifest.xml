@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.ponydroidos.widgets" android:versionCode="102">   <!-- K9y: higher than a test copy, or that one stays on top -->
+    <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="30" />
+    <!-- K9v: the list of monitor widgets goes to SystemUI through a secure setting -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+    <!-- K9y: the Search widgets -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <application android:name="org.ponydroidos.t.Tr" android:label="@string/pony_widgets" android:allowBackup="false" android:theme="@android:style/Theme.DeviceDefault">
+        <receiver android:name=".MonitorDark" android:label="@string/system_monitor_dark">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/monitor_dark" />
+        </receiver>
+        <receiver android:name=".MonitorLight" android:label="@string/system_monitor_light">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/monitor_light" />
+        </receiver>
+        <!-- K9y: the widgets of older Androids (make_widgets.py) -->
+        <receiver android:name=".Clock16" android:label="@string/analog_clock_1_6" android:icon="@drawable/preview_clock16">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/clock16" />
+        </receiver>
+        <receiver android:name=".ClockPlain" android:label="@string/plain_clock_1_6" android:icon="@drawable/preview_clockplain">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/clockplain" />
+        </receiver>
+        <receiver android:name=".ClockDroids" android:label="@string/droids_clock_1_6" android:icon="@drawable/preview_clockdroids">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/clockdroids" />
+        </receiver>
+        <receiver android:name=".ClockDroid" android:label="@string/droid_clock_1_6" android:icon="@drawable/preview_clockdroid">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/clockdroid" />
+        </receiver>
+        <receiver android:name=".ClockGoogly" android:label="@string/colourful_clock_1_6" android:icon="@drawable/preview_clockgoogly">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/clockgoogly" />
+        </receiver>
+        <receiver android:name=".Clock23" android:label="@string/analog_clock_2_3" android:icon="@drawable/preview_clock23">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/clock23" />
+        </receiver>
+        <receiver android:name=".Clock40" android:label="@string/analog_clock_4_0" android:icon="@drawable/preview_clock40">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/clock40" />
+        </receiver>
+        <receiver android:name=".Power16" android:label="@string/power_control_1_6" android:icon="@drawable/preview_power16">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/power16" />
+        </receiver>
+        <receiver android:name=".Power23" android:label="@string/power_control_2_3" android:icon="@drawable/preview_power23">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/power23" />
+        </receiver>
+        <receiver android:name=".Power40" android:label="@string/power_control_4_0" android:icon="@drawable/preview_power40">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/power40" />
+        </receiver>
+        <receiver android:name=".Search16" android:label="@string/search_1_6" android:icon="@drawable/preview_search16">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/search16" />
+        </receiver>
+        <receiver android:name=".Search23" android:label="@string/search_2_3" android:icon="@drawable/preview_search23">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/search23" />
+        </receiver>
+        <receiver android:name=".Search40" android:label="@string/search_4_0" android:icon="@drawable/preview_search40">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/search40" />
+        </receiver>
+        <receiver android:name=".Search51" android:label="@string/search_5_1" android:icon="@drawable/preview_search51">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/search51" />
+        </receiver>
+        <activity android:name=".SearchActivity" android:label="@string/search" android:theme="@android:style/Theme.DeviceDefault.Settings"
+            android:excludeFromRecents="true" android:taskAffinity="org.ponydroidos.widgets.search" />
+    </application>
+</manifest>

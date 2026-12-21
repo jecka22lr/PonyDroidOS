@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- K9z: controls of Android 1.6 and 2.2. Art: Android Open Source Project, Apache License 2.0 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.ponydroidos.controls.a22">
+    <overlay android:targetPackage="android" android:category="org.ponydroidos.controls" android:priority="60" />
+    <application android:label="Android 1.6 and 2.2 buttons and dialogs" android:hasCode="false" />
+</manifest>

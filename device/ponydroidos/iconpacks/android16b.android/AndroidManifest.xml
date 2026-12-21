@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icons from the Android Open Source Project (Android 16), Apache License 2.0 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.ponydroidos.icons.android16b.android">
+    <overlay android:targetPackage="android" android:category="org.ponydroidos.statusbar_icons" android:priority="1" />
+    <application android:label="Android 16 icons (android)" android:hasCode="false" />
+</manifest>

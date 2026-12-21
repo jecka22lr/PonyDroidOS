@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PonyDroidOS: the English texts. Translations go through Weblate, not by hand. %1$s, %2$s are blanks: keep every one, in any order. -->
+<resources>
+
+    <!-- SearchActivity.java -->
+    <string name="apps_contacts_web">Apps, contacts, web</string>
+    <string name="app">App</string>
+    <string name="contact">Contact</string>
+    <string name="search_the_web">Search the web</string>
+
+    <!-- AndroidManifest.xml -->
+    <string name="pony_widgets">Pony widgets</string>
+    <string name="system_monitor_dark">System monitor (dark)</string>
+    <string name="system_monitor_light">System monitor (light)</string>
+    <string name="analog_clock_1_6">Analog clock (1.6)</string>
+    <string name="plain_clock_1_6">Plain clock (1.6)</string>
+    <string name="droids_clock_1_6">Droids clock (1.6)</string>
+    <string name="droid_clock_1_6">Droid clock (1.6)</string>
+    <string name="colourful_clock_1_6">Colourful clock (1.6)</string>
+    <string name="analog_clock_2_3">Analog clock (2.3)</string>
+    <string name="analog_clock_4_0">Analog clock (4.0)</string>
+    <string name="power_control_1_6">Power control (1.6)</string>
+    <string name="power_control_2_3">Power control (2.3)</string>
+    <string name="power_control_4_0">Power control (4.0)</string>
+    <string name="search_1_6">Search (1.6)</string>
+    <string name="search_2_3">Search (2.3)</string>
+    <string name="search_4_0">Search (4.0)</string>
+    <string name="search_5_1">Search (5.1)</string>
+    <string name="search">Search</string>
+
+    <!-- monitor_dark.xml -->
+    <string name="ram_mb">RAM MB</string>
+    <string name="mb">-- MB</string>
+    <string name="cpu">CPU</string>
+    <string name="text" formatted="false">-- %</string>
+</resources>

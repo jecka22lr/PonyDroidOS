@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PonyDroidOS: our texts in this home. Translations go through Weblate. -->
+<resources>
+    <string name="pony_home_screen">Home screen</string>
+    <string name="pony_added">%1$s added to the Home screen</string>
+    <string name="pony_app">App</string>
+    <string name="pony_remove">Remove from the Home screen</string>
+    <string name="pony_place">Place it with the d-pad, OK to drop it here</string>
+    <string name="pony_moving">Move it with the d-pad, OK to drop, Back to undo</string>
+    <string name="pony_resizing">Right / down: bigger, left / up: smaller. OK keeps it, Back undoes</string>
+    <string name="pony_no_room">No room on that side</string>
+    <string name="pony_smallest">That\'s the smallest</string>
+    <string name="pony_move">Move</string>
+    <string name="pony_resize">Resize</string>
+    <string name="pony_put_in">Put in “%1$s”</string>
+    <string name="pony_new_folder">New folder with it</string>
+    <string name="pony_search_web">Search the web</string>
+    <string name="pony_search">Search</string>
+    <string name="pony_help_title">%1$s: keypad</string>
+    <string name="pony_help_widget">Hold OK on a widget: Resize too. The d-pad sets the size.</string>
+    <string name="pony_help">* opens and closes Apps (d-pad up reaches the Apps / Widgets tabs).\n\n# is the menu: Wallpaper, Manage apps, System settings.\n\nIn Apps, hold OK on an app to put it on the Home screen. In Widgets, hold OK on a widget to add it, then place it with the d-pad.\n\nOn the Home screen, hold OK on an app, folder or widget: Move, New folder, Put in a folder, Remove. While moving: the d-pad moves it (past the edge = next screen), OK drops it, Back puts it back.\n\n0 to 9 open the dialer with that number.</string>
+</resources>

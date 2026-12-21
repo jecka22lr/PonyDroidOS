@@ -1,0 +1,14 @@
+# PonyDroidOS K9g: Handshake boot animation on the outer screen
+service ponyouterboot /system/bin/sh /system/etc/ponyouterboot.sh
+    user root
+    group root graphics
+    seclabel u:r:shell:s0
+    oneshot
+    disabled
+
+# K9y: and the boot log, with any animation
+on property:init.svc.bootanim=running && property:persist.sys.ponydroid.bootlog=1
+    start ponyouterboot
+
+on property:init.svc.bootanim=running && property:persist.sys.ponydroid.bootanim=handshake
+    start ponyouterboot

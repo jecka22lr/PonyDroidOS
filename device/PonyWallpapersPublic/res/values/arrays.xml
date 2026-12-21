@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The classic Android wallpapers (AOSP, Apache 2.0), offered as partner wallpapers -->
+<resources>
+    <string-array name="partner_wallpapers" translatable="false">
+        <item>pony_android_12</item>
+        <item>pony_android_1x</item>
+        <item>pony_android_3x</item>
+        <item>pony_android_40</item>
+        <item>pony_android_44</item>
+        <item>pony_android_7</item>
+    </string-array>
+</resources>

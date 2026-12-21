@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- K10c: era toast text -->
+<resources>
+    <color name="toast_text">#FFFFFFFF</color>
+    <color name="pony_toast_bg">#FF2D2F31</color>
+</resources>

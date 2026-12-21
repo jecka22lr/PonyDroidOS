@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- KYF42 framework overlay (480x854 flip phone, keypad, no touchscreen) -->
+<resources>
+    <!-- Hardware keys only: the bottom row is Back / Home / Recents -->
+    <bool name="config_showNavigationBar">false</bool>
+
+    <!-- The lid: closing it sleeps the phone, opening it wakes it -->
+    <bool name="config_lidControlsSleep">true</bool>
+    <integer name="config_lidOpenRotation">-1</integer>
+    <integer name="config_lidKeyboardAccessibility">0</integer>
+    <integer name="config_lidNavigationAccessibility">0</integer>
+
+    <!-- Split screen exists but is off unless enabled in the KYF42 settings -->
+    <bool name="config_supportsMultiWindow">true</bool>
+    <bool name="config_supportsSplitScreenMultiWindow">true</bool>
+    <bool name="config_supportsMultiDisplay">false</bool>
+    <bool name="config_freeformWindowManagement">false</bool>
+
+    <!-- Brightness: stock Kyocera KYF42 values -->
+    <!-- K8l: no light sensor on our build (mLightSensor=null), so no auto-brightness toggle -->
+    <bool name="config_automatic_brightness_available">false</bool>
+    <integer name="config_screenBrightnessDim">1</integer>
+   <integer name="config_screenBrightnessSettingMaximum">255</integer>
+   <integer name="config_screenBrightnessDark">1</integer>
+   <integer name="config_screenBrightnessDoze">17</integer>
+   <integer-array name="config_autoBrightnessLevels">
+       <item>10</item><item>30</item><item>60</item><item>100</item>
+       <item>150</item><item>210</item><item>255</item>
+   </integer-array>
+   <integer-array name="config_autoBrightnessLcdBacklightValues">
+       <item>10</item><item>20</item><item>40</item><item>70</item>
+       <item>110</item><item>160</item><item>200</item><item>255</item>
+   </integer-array>
+
+    <!-- Notification LED -->
+    <bool name="config_intrusiveNotificationLed">true</bool>
+    <bool name="config_multiColorBatteryLed">true</bool>
+
+    <bool name="config_unplugTurnsOnScreen">true</bool>
+    <bool name="config_useDevInputEventForAudioJack">true</bool>
+
+    <!-- VoLTE: au is LTE-only, calls need IMS -->
+    <bool name="config_device_volte_available">true</bool>
+    <bool name="config_carrier_volte_available">true</bool>
+    <bool name="config_device_vt_available">false</bool>
+    <bool name="config_device_wfc_ims_available">false</bool>
+
+    <integer name="config_num_physical_slots">1</integer>
+    <bool name="config_enableWifiDisplay">false</bool>
+    <bool name="config_hotswapCapable">true</bool>
+    <!-- PonyDroidOS: dark theme by default -->
+    <integer name="config_defaultNightMode">2</integer>
+    <!-- PonyDroidOS: full brightness until your own setting is loaded (first lock screen after boot) -->
+    <!-- K8k2: PonyDroidOS default brightness 40%, the backlight is the biggest screen-on draw -->
+    <integer name="config_screenBrightnessSettingDefault">102</integer>
+    <item name="config_screenBrightnessSettingDefaultFloat" format="float" type="dimen">0.4</item>
+    <!-- PonyDroidOS round 10: slider bottom = dimmest hardware step -->
+    <integer name="config_screenBrightnessSettingMinimum">1</integer>
+    <item name="config_screenBrightnessSettingMinimumFloat" format="float" type="dimen">0.0039</item>
+    <!-- PonyDroidOS K2: smart charging = charge limit -->
+    <bool name="config_smartChargingAvailable">true</bool>
+    <string name="config_smartChargingSysfsNode">/sys/class/power_supply/battery/charging_enabled</string>
+    <string name="config_smartChargingSuspendValue">0</string>
+    <string name="config_smartChargingResumeValue">1</string>
+    <!-- PonyDroidOS K4c: no power key, every key is bindable in Tweaks -->
+    <bool name="config_cameraDoubleTapPowerGestureEnabled">false</bool>
+</resources>

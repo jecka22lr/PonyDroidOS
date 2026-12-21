@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="status_bar_battery_icon_height">15.17dp</dimen>
+    <dimen name="status_bar_battery_icon_width">9.1dp</dimen>
+    <dimen name="status_bar_clock_size">16.33sp</dimen>
+    <dimen name="status_bar_icon_drawing_size">18.67dp</dimen>
+    <dimen name="signal_icon_size">18.67dp</dimen>
+    <dimen name="battery_level_text_size">14sp</dimen>
+    <dimen name="status_bar_header_height_keyguard">28dp</dimen>
+</resources>

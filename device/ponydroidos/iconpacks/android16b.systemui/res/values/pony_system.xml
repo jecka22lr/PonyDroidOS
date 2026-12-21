@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- K9y: toasts and notification icons of the era -->
+<resources>
+    <bool name="pony_notification_keep_colors">true</bool>
+</resources>

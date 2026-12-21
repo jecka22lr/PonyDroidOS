@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PonyDroidOS Tweaks. Runs as system uid, so no privileged permission requests (no allowlist needed). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.ponydroidos.tweaks"
+    android:sharedUserId="android.uid.system">
+    <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="30" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <application android:name="org.ponydroidos.t.Tr" android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:theme="@android:style/Theme.DeviceDefault.Settings">
+        <activity android:name=".Main" android:label="@string/launcher_name" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".Egg" android:exported="false"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen" />
+        <service android:name=".SunlightTile"
+            android:label="@string/sunlight"
+            android:icon="@drawable/ic_sun"
+            android:exported="true"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <!-- K10a: only woken when tapped or when Tweaks changes the boost, not on every shade open -->
+            <meta-data android:name="android.service.quicksettings.ACTIVE_TILE" android:value="true" />
+        </service>
+        <service android:name=".ThermalJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+        <!-- K10c: the torch (white inner screen) and its tile -->
+        <activity android:name=".Torch" android:exported="true" android:label="@string/torch"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen"
+            android:launchMode="singleTask" android:excludeFromRecents="true" android:noHistory="true"
+            android:taskAffinity="org.ponydroidos.tweaks.torch" />
+        <service android:name=".TorchTile"
+            android:label="@string/torch"
+            android:icon="@drawable/ic_torch"
+            android:exported="true"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data android:name="android.service.quicksettings.ACTIVE_TILE" android:value="true" />
+        </service>
+        <!-- K8m: sound profiles, opened from a key -->
+        <activity android:name=".SoundProfiles" android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:excludeFromRecents="true" android:noHistory="true" android:taskAffinity="" />
+    </application>
+</manifest>

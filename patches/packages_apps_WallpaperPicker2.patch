@@ -1,0 +1,29 @@
+diff --git a/src/com/android/wallpaper/picker/ImagePreviewFragment.java b/src/com/android/wallpaper/picker/ImagePreviewFragment.java
+index 9ff7c9897a3cc82ecaf692c17a9d021f833e019e..2b71d2c23f0f7826f9b2fffdea5d4dbb43fcab23 100755
+--- a/src/com/android/wallpaper/picker/ImagePreviewFragment.java
++++ b/src/com/android/wallpaper/picker/ImagePreviewFragment.java
+@@ -439,8 +439,23 @@ public class ImagePreviewFragment extends PreviewFragment {
+ 
+     @Override
+     protected void setCurrentWallpaper(@Destination int destination) {
++        // K9q: the crop was in the preview card's pixels (smaller than the screen), so the saved picture was
++        // preview-sized and Android blew it up. Scale crop and zoom to the real screen, never past the picture's own pixels.
++        float ponyZoom = mFullResImageView.getScale();
++        Rect ponyCrop = calculateCropRect();
++        Point ponyScreen = ScreenSizeCalculator.getInstance().getScreenSize(
++                requireActivity().getWindowManager().getDefaultDisplay());
++        int ponySurf = Math.max(mWallpaperSurface.getMeasuredWidth(), mWallpaperSurface.getMeasuredHeight());
++        float k = ponySurf > 0 ? Math.max(ponyScreen.x, ponyScreen.y) / (float) ponySurf : 1f;
++        if (ponyZoom * k > 1f) k = Math.max(1f, 1f / ponyZoom);
++        if (k > 1f) {
++            ponyZoom *= k;
++            ponyCrop = new Rect(Math.round(ponyCrop.left * k), Math.round(ponyCrop.top * k),
++                    Math.round(ponyCrop.right * k), Math.round(ponyCrop.bottom * k));
++        }
++        android.util.Log.i("PonyWallpaper", "crop " + ponyCrop + " zoom " + ponyZoom + " (x" + k + ")");
+         mWallpaperSetter.setCurrentWallpaper(getActivity(), mWallpaper, mWallpaperAsset,
+-                destination, mFullResImageView.getScale(), calculateCropRect(),
++                destination, ponyZoom, ponyCrop,
+                 new SetWallpaperCallback() {
+                     @Override
+                     public void onSuccess(WallpaperInfo wallpaperInfo) {

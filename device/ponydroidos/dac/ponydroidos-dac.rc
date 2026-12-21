@@ -1,0 +1,3 @@
+# PonyDroidOS K6g: USB DAC hardware volume (AudioService sets sys.ponydroidos.dacvol = index/max/counter)
+on property:sys.ponydroidos.dacvol=*
+    exec_background u:r:shell:s0 root audio -- /system/bin/sh /system/etc/ponydac.sh ${sys.ponydroidos.dacvol}

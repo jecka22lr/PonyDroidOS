@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PonyDroidOS: the stock Kyocera KYF42 power profile (from the stock framework-res), so batterystats can
+     attribute drain. Values in mA. -->
+<device name="Android">
+    <item name="ambient.on">80.6</item>
+    <item name="screen.on">80.6</item>
+    <item name="screen.full">90.6</item>
+    <item name="wifi.on">0.9</item>
+    <item name="wifi.active">120</item>
+    <item name="wifi.scan">220</item>
+    <item name="audio">52</item>
+    <item name="video">83.7</item>
+    <item name="camera.avg">416.9</item>
+    <item name="camera.flashlight">0</item>
+    <array name="gps.signalqualitybased">
+        <value>10</value>
+        <value>10</value>
+    </array>
+    <item name="gps.on">60</item>
+    <item name="radio.active">150</item>
+    <item name="radio.scanning">70</item>
+    <array name="radio.on">
+        <value>10</value>
+        <value>2</value>
+        <value>2</value>
+        <value>2</value>
+        <value>2</value>
+    </array>
+    <item name="bluetooth.controller.idle">1.5</item>
+    <item name="bluetooth.controller.rx">54</item>
+    <item name="bluetooth.controller.tx">54</item>
+    <item name="bluetooth.controller.voltage">1300</item>
+    <item name="modem.controller.sleep">0</item>
+    <item name="modem.controller.idle">3.1</item>
+    <item name="modem.controller.rx">275</item>
+    <item name="modem.controller.tx">275</item>
+    <item name="modem.controller.voltage">1290</item>
+    <item name="wifi.controller.idle">0.6</item>
+    <item name="wifi.controller.rx">130</item>
+    <item name="wifi.controller.tx">178</item>
+    <item name="wifi.controller.voltage">1300</item>
+    <array name="cpu.core_speeds.cluster0">
+        <value>960000</value>
+        <value>1094400</value>
+        <value>1209600</value>
+    </array>
+    <item name="cpu.idle">2.4</item>
+    <array name="cpu.core_power.cluster0">
+        <value>218</value>
+        <value>280</value>
+        <value>402</value>
+    </array>
+    <array name="cpu.clusters.cores">
+        <value>4</value>
+    </array>
+    <item name="battery.capacity">1500</item>
+</device>

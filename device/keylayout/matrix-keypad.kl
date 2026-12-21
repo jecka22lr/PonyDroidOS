@@ -1,0 +1,33 @@
+# KYF42 keypad matrix (Kyocera DT gpio-matrix-keypad, board FUJI05).
+# The kernel reports the digits as KEY_NUMERIC_* (0x200..0x20b).
+
+key 512   0 WAKE
+key 513   1 WAKE
+key 514   2 WAKE
+key 515   3 WAKE
+key 516   4 WAKE
+key 517   5 WAKE
+key 518   6 WAKE
+key 519   7 WAKE
+key 520   8 WAKE
+key 521   9 WAKE
+key 522   STAR WAKE
+key 523   POUND WAKE
+
+key 103   DPAD_UP WAKE
+key 108   DPAD_DOWN WAKE
+key 105   DPAD_LEFT WAKE
+key 106   DPAD_RIGHT WAKE
+key 28    DPAD_CENTER WAKE
+
+key 169   CALL          # call / send key WAKE
+key 355   DEL           # KEY_CLEAR: "clear" key, acts as backspace WAKE
+
+# Keys around the d-pad (F1-F4). Free for remapping (mail / browser / camera ...).
+key 59    F1 WAKE
+key 60    F2 WAKE
+key 61    F3 WAKE
+key 62    F4 WAKE
+
+# TODO: Kyocera-specific codes 0x266-0x269 (614-617) on rows 5-8. Map once the
+# stock keylayout from /vendor/usr/keylayout is pulled.

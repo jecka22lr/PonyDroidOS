@@ -1,0 +1,29 @@
+# PonyDroidOS K7h: full CPU clocks while booting and for 90 s after, then back to normal
+on early-boot
+    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq 1209600
+    write /sys/devices/system/cpu/cpu1/cpufreq/scaling_min_freq 1209600
+    write /sys/devices/system/cpu/cpu2/cpufreq/scaling_min_freq 1209600
+    write /sys/devices/system/cpu/cpu3/cpufreq/scaling_min_freq 1209600
+
+# ...and keep them there 90 s past boot completed, while the launcher, widgets, media scan and
+# first app starts settle; then back to the normal 960 MHz minimum.
+# K8n: leaves the minimum alone if performance mode is on for the app in front by then (no $ here: init expands it)
+service pony_bootboost_end /system/bin/sh -c "sleep 90; getprop sys.ponydroidos.perf_on | grep -qx 1 && exit 0; echo 960000 > /sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq; echo 960000 > /sys/devices/system/cpu/cpu1/cpufreq/scaling_min_freq; echo 960000 > /sys/devices/system/cpu/cpu2/cpufreq/scaling_min_freq; echo 960000 > /sys/devices/system/cpu/cpu3/cpufreq/scaling_min_freq"
+    user root
+    group root
+    seclabel u:r:su:s0
+    oneshot
+    disabled
+
+on property:sys.boot_completed=1
+    start pony_bootboost_end
+
+# PonyDroidOS K7h: a one-core cpuset for the outer screen's render thread while the lid is closed
+# (the stock background cpuset here spans all four cores, so it pinned nothing). cpu0 takes the
+# wake-up interrupts anyway, so cpus 1-3 can stay power-collapsed.
+on boot
+    mkdir /dev/cpuset/pony_outer 0775 system system
+    write /dev/cpuset/pony_outer/cpus 0
+    write /dev/cpuset/pony_outer/mems 0
+    chown system system /dev/cpuset/pony_outer/tasks
+    chmod 0664 /dev/cpuset/pony_outer/tasks

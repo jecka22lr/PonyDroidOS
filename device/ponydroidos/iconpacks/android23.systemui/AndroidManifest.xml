@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icons from the Android Open Source Project (Android 2.3 Gingerbread), Apache License 2.0 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.ponydroidos.icons.android23.systemui">
+    <overlay android:targetPackage="com.android.systemui" android:category="org.ponydroidos.statusbar_icons" android:priority="1" />
+    <application android:label="Android 2.3 Gingerbread icons (systemui)" android:hasCode="false" />
+</manifest>

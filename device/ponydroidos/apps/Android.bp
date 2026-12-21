@@ -1,0 +1,29 @@
+// PonyDroidOS: preloaded apps
+
+// K8v: PonyDroidOS Camera + Gallery (our Open Camera fork, GPL-3.0, Mark Harman); replaces Snap and the stock Gallery
+android_app_import {
+    name: "PonyCamera",
+    apk: "PonyCamera.apk",
+    certificate: "platform",
+    overrides: ["Snap", "Gallery2", "Camera2",   // K9b: AOSP Camera out too
+        // K9r: our Gallery has the one wallpaper picker
+        "ThemePicker", "WallpaperPicker2", "WallpaperCropper", "LiveWallpapersPicker"],
+}
+android_app_import {
+    name: "PonyC9",
+    apk: "C9.apk",
+    // our fork: platform signature = INJECT_EVENTS + draw over apps, persistent as a system app
+    certificate: "platform",
+    // Android 11 uncompresses embedded native libs of imported apps by itself
+}
+
+android_app_import {
+    name: "PonyTT9",
+    apk: "TT9.apk",
+    // keeps its own signature so updates from TT9's releases still install over it
+    presigned: true,
+    // PonyDroidOS: no preopt, or Soong uncompresses the dex, the APK changes and its signature breaks
+    dex_preopt: {
+        enabled: false,
+    },
+}
