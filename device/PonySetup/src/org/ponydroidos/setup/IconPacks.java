@@ -122,10 +122,11 @@ final class IconPacks {
             Map<String, Boolean> pkgDone = new HashMap<>();
             for (ResolveInfo r : c.getPackageManager().queryIntentActivities(main, PackageManager.MATCH_ALL)) {
                 String p = r.activityInfo.packageName, cls = r.activityInfo.name;
+                String pf = fileName(p), cf = fileName(cls);
                 String exact = f.get(p + "/" + cls), any = f.get(p);
-                if (exact != null && save(pack, exact, new File(tmp, cls + ".png"))) n++;   // per activity
-                if (!pkgDone.containsKey(p) && (any != null || exact != null)
-                        && save(pack, exact != null ? exact : any, new File(tmp, p + ".png"))) { pkgDone.put(p, true); n++; }
+                if (cf != null && exact != null && save(pack, exact, new File(tmp, cf + ".png"))) n++;   // per activity
+                if (pf != null && !pkgDone.containsKey(p) && (any != null || exact != null)
+                        && save(pack, exact != null ? exact : any, new File(tmp, pf + ".png"))) { pkgDone.put(p, true); n++; }
             }
             if (n == 0) { wipe(tmp); return 0; }
             wipe(out);
@@ -140,6 +141,16 @@ final class IconPacks {
         }
         Log.i(TAG, packPkg + ": " + n + " icons");
         return n;
+    }
+
+    /** Component names become file names under /data/ponyicons; reject anything that is not a plain name. */
+    private static String fileName(String s) {
+        if (s == null || s.isEmpty() || s.length() > 200 || s.contains("..")) return null;
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            if (!(ch >= 'a' && ch <= 'z' || ch >= 'A' && ch <= 'Z' || ch >= '0' && ch <= '9' || ch == '.' || ch == '_' || ch == '$')) return null;
+        }
+        return s;
     }
 
     private static boolean save(Context pack, String name, File to) {
