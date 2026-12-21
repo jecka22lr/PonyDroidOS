@@ -23,12 +23,13 @@ done
 n=0
 for d in "$SRC"/*/; do
     p=$(basename "$d")
-    case "$p" in *[!a-z0-9_]*|"") continue ;; esac
-    if [ -f "$d/labels.txt" ] && [ "$(stat -c %s "$d/labels.txt")" -le 65536 ]; then   # K8l: era names
+    # x_* is Kisekae's namespace for third-party icon packs; the user import must not replace those
+    case "$p" in *[!a-z0-9_]*|""|x_*) continue ;; esac
+    if [ -f "$d/labels.txt" ] && [ ! -L "$d/labels.txt" ] && [ "$(stat -c %s "$d/labels.txt")" -le 65536 ]; then   # K8l: era names
         mkdir -p "$DST/$p"; cp "$d/labels.txt" "$DST/$p/labels.txt" && n=$((n + 1))
     fi
     for f in "$d"*.png; do
-        [ -f "$f" ] || continue
+        [ -f "$f" ] && [ ! -L "$f" ] || continue
         b=$(basename "$f")
         case "$b" in *[!A-Za-z0-9_.]*) continue ;; esac
         [ "$(stat -c %s "$f")" -le 1048576 ] || continue
