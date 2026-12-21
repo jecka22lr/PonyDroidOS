@@ -62,12 +62,13 @@ final class PonyMotion {
     /** Called whenever the lid, panel, resting state or prefs change (OuterService.updateWake). */
     void update() {
         boolean running = svc.engine.running(), closed = svc.pmLidClosed(), resting = svc.pmResting();
+        boolean restingClosed = resting && closed;
         long now = SystemClock.elapsedRealtime();
-        if (resting && !lastResting && closed) {   // K7g: the window starts when the outer screen goes dark
+        if (restingClosed && !lastResting) {   // K7g: the window starts when the outer screen goes dark with the lid closed
             long win = Math.max(1, p.getInt("tapwake_min", 2)) * 60_000L;
             armedUntil = now + win; h.postDelayed(this::update, win + 100);
         }
-        lastResting = resting;
+        lastResting = restingClosed;
 
         boolean wantTilt = running && closed && resting && p.getBoolean("peek", true) && tilt != null;
         if (wantTilt != tiltOn) {
