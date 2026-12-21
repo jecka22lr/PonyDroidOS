@@ -32,7 +32,7 @@ service vendor.kmsglog /system/bin/logcat -b main -b system -b crash -v brief -f
     disabled
 
 on post-fs-data
-    mkdir /cache/kylog 0777 root root
+    mkdir /cache/kylog 0700 root root
     rm /cache/kylog/logcat.txt
     rm /cache/kylog/logcat.txt.1
     rm /cache/kylog/logcat.txt.2
