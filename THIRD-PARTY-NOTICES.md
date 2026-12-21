@@ -22,7 +22,7 @@ Traditional T9 keyboard by sspanak (Apache License 2.0), unmodified.
 
 microG GmsCore and FakeStore by the microG project (Apache License 2.0), unmodified APKs supplied at build time; not included in this repository.
 
-Sonarium by Sonarium Labs (GNU Affero General Public License 3.0): separate music player, not included in this repository. Outer Lab reads the lyrics Sonarium publishes in its MediaSession extras; no Sonarium code is bundled.
+Sonarium Music Player (GNU Affero General Public License 3.0): separate music player, not included in this repository. Outer Lab reads the lyrics Sonarium Music Player publishes in its MediaSession extras; no Sonarium code is bundled.
 
 Kernel: Linux (GPL 2.0), from ichigoleite-keitai-works' KYF42 kernel source, changed for PonyDroidOS. The exFAT driver is by Samsung and Park Ju Hyung (GPL 2.0).
 
