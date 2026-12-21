@@ -5,6 +5,8 @@
 # The DAC's own "Playback Volume" control does the attenuation: max = 0 dB, 1 = about -52 dB, 0 = hardware mute.
 # On success sys.ponydroidos.dac_ok=1, which is what lets AudioService drop its software gain to unity.
 A="$1"; I=${A%%/*}; R=${A#*/}; M=${R%%/*}
+# A newer volume request may have replaced this one while we were queued.
+[ "$(getprop sys.ponydroidos.dacvol)" = "$A" ] || exit 0
 fail() { setprop sys.ponydroidos.dac_ok 0; log -t ponydac "$*"; exit 0; }
 N=; U=
 AS=${PONY_ASOUND:-/proc/asound}
