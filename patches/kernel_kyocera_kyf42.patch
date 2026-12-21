@@ -450,7 +450,7 @@ index 70fd13fb1ba2f2008f44658d20672879eb8e58a6..bc63c54d51d29655638ffe2c10141aa9
 +		return -EINVAL;
 +	v &= 0xFFFFFF;
 +	/* blink_work takes control_lock itself, so cancel it before locking */
-+	if (pony_rgb_last == 0 && v)
++	if (v)
 +		cancel_delayed_work_sync(&data->blink_work);
 +	mutex_lock(&data->control_lock);
 +	if (pony_rgb_last == 0 && v)	/* stop Kyocera's engine patterns */
@@ -672,13 +672,13 @@ index c908150c268df049a33d0139b6c0e7bb585858d6..96d65bd72a1f9ea24995c854577b8f0b
 +	static unsigned long pony_lasts[64];
 +	unsigned long *last = &pony_lasts[tz->id & 63];
 +	if (!pony_thermal_uevents && !tz->notify_event && trip >= 0 &&
-+	    tz->ops->get_trip_temp && !tz->ops->get_trip_temp(tz, trip, &trip_temp) &&
++	    tz->ops && tz->ops->get_trip_temp && !tz->ops->get_trip_temp(tz, trip, &trip_temp) &&
 +	    (tz->temperature >= trip_temp) == (tz->last_temperature >= trip_temp)) {
 +		if (*last && time_before(jiffies, *last + 15 * HZ))
 +			return 0;
 +	}
 +	if (!pony_thermal_uevents)
-+		*last = jiffies ? jiffies : 1;
++		*last = jiffies;
  
  	mutex_lock(&tz->lock);
  	thermal_prop[0] = kasprintf(GFP_KERNEL, "NAME=%s", tz->type);

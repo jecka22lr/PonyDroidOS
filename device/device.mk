@@ -563,6 +563,10 @@ ifneq ($(PONY_PUBLIC),true)
 PRODUCT_PACKAGES += ponyuevent
 endif
 PRODUCT_PACKAGES += ponyfailsafe   # K10g: failsafe mode
+# kernel hardening sysctls for the old 4.9 tree
+PRODUCT_COPY_FILES += \
+    device/kyocera/kyf42/ponydroidos/init/ponydroidos-hardening.sh:$(TARGET_COPY_OUT_SYSTEM)/bin/ponydroidos-hardening.sh \
+    device/kyocera/kyf42/ponydroidos/init/ponydroidos-hardening.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/ponydroidos-hardening.rc
 # K10g: pointer skins for Pony Pointer
 PRODUCT_COPY_FILES += $(foreach f,$(filter-out $(if $(filter true,$(PONY_PUBLIC)),%/kyocera.png %/kyocera_hand.png %/kyocera_web.png %/kyocera_web_hand.png %/skins.txt),$(wildcard device/kyocera/kyf42/ponydroidos/pointers/*)),$(f):$(TARGET_COPY_OUT_SYSTEM)/media/ponydroidos/pointers/$(notdir $(f)))
 # lmkd runs on PSI now; per-app memory cgroups only cost slab and per-CPU counters

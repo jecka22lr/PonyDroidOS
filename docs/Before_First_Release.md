@@ -14,6 +14,8 @@ Found on Dec 21 while preparing the public build. In order of how much trouble e
 10. **Fonts** with brand names (Google Sans, Samsung One, Nokia Pure): check or drop.
 11. **Commit email:** use GitHub's noreply address.
 12. **StarX-2401's permission.** Outer Lab builds on their kyf42-subdisplay, used with permission. Ask whether that covers publishing the source, and doing so under GPL 3.0.
+13. **Build `user`, not `userdebug`.** `device/SETUP.md` currently says `userdebug`, which leaves adb root and `ro.debuggable=1` on. Use a `user` build for releases.
+14. **microG APKs.** Check that GmsCore.apk and FakeStore.apk come from the official microG release and match its checksums before shipping them in `/product/priv-app`. See `docs/KERNEL-SECURITY.md`.
 
 ## On the day
 
