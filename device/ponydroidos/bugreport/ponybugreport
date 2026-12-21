@@ -1,6 +1,8 @@
 #!/system/bin/sh
 # PonyDroidOS bug report: everything we usually ask for over adb, in one file on the SD card
 # (or internal storage if there's no card). Started by Tweaks via sys.ponydroidos.bugreport=1.
+# The logs can contain private data (numbers, names, app use): keep the work files and archive owner-only.
+umask 077
 TS=$(date +%Y%m%d-%H%M%S)
 OUT=""
 for d in /storage/*; do
@@ -27,6 +29,7 @@ dumpsys window policy > "$W/window-policy.txt" 2>&1
 dumpsys activity processes > "$W/processes.txt" 2>&1
 ls /sys/class/thermal/ > /dev/null 2>&1 && for z in /sys/class/thermal/thermal_zone*; do echo "$(cat $z/type) $(cat $z/temp)"; done > "$W/thermal.txt" 2>&1
 if tar -czf "$OUT/bugreport-$TS.tar.gz" -C /data/local/tmp "ponybug-$TS" 2>/dev/null; then
+  chmod 600 "$OUT/bugreport-$TS.tar.gz"
   case "$OUT" in /data/media/*) chown 1023:1023 "$OUT/bugreport-$TS.tar.gz" ;; esac
   setprop sys.ponydroidos.bugreport.state "done:$OUT/bugreport-$TS.tar.gz"
 else
