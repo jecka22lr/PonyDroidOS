@@ -1288,7 +1288,9 @@ final class Looks {
             }
             if (bestName == null) return null;
             android.graphics.BitmapFactory.Options op = new android.graphics.BitmapFactory.Options(); op.inSampleSize = 4;
-            return android.graphics.BitmapFactory.decodeStream(z.getInputStream(z.getEntry(bestName)), null, op);
+            try (java.io.InputStream in = z.getInputStream(z.getEntry(bestName))) {
+                return android.graphics.BitmapFactory.decodeStream(in, null, op);
+            }
         } catch (Throwable t) { return null; }
     }
 

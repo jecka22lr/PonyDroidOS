@@ -117,6 +117,8 @@ public class MainActivity extends Activity implements LocationListener {
             lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000, 0, this, Looper.getMainLooper());
         } catch (SecurityException e) {
             note = tr(R.string.securityexception, e.getMessage());
+            running = false;
+            return;
         }
         running = true;
         startMs = SystemClock.elapsedRealtime();

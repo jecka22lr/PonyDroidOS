@@ -30,7 +30,9 @@ public class ThermalJob extends JobService {
         SharedPreferences sp = Sys.prefs(this);
         long now = System.currentTimeMillis();
         int cpu = Sys.cpuMaxC(), batt = Sys.batteryC();
-        int cpuLimit = Integer.parseInt(sp.getString("therm_cpu", "80")), battLimit = 45;
+        int cpuLimit;
+        try { cpuLimit = Integer.parseInt(sp.getString("therm_cpu", "80")); } catch (NumberFormatException e) { cpuLimit = 80; }
+        int battLimit = 45;
         // rolling peak for the current hour
         if (now - sp.getLong("peak_start", 0) > 3600_000L) {
             sp.edit().putLong("peak_start", now).putInt("peak_cpu", cpu).putInt("peak_batt", batt).apply();

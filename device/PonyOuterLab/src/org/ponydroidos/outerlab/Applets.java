@@ -387,7 +387,7 @@ final class Applets {
             c.drawText(String.valueOf(n), 32, 22, p);
             Scenes.text(p, Lib.font("Silkscreen.ttf"), 8);
             c.drawText("STEPS TODAY", 32, 32, p);
-            int goal = svc.prefs().getInt("steps_goal", 6000);
+            int goal = Math.max(1, svc.prefs().getInt("steps_goal", 6000));
             p.setColor(Color.WHITE);
             c.drawRect(96, 30, 126, 31, p);
             c.drawRect(96, 28, 96 + 30 * Math.min(1f, n / (float) goal), 33, p);
