@@ -2,7 +2,8 @@
 // with a network and a battery that isn't low) and posts a notification when a newer build is out. Nothing else runs.
 android_app {
     name: "PonyUpdate",
-    srcs: [":pony-tr", "src/**/*.java"],
+    srcs: [":pony-tr", ":pony-look", "src/**/*.java"],
+    static_libs: ["pony-look-res"],
     resource_dirs: ["res"],
     manifest: "AndroidManifest.xml",
     sdk_version: "current",

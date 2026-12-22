@@ -1,7 +1,8 @@
 // PonyDroidOS K8l: Pony Checkup, an on-device battery and health check. Nothing runs unless it's open.
 android_app {
     name: "PonyCheckup",
-    srcs: [":pony-tr", "src/**/*.java"],
+    srcs: [":pony-tr", ":pony-look", "src/**/*.java"],
+    static_libs: ["pony-look-res"],
     resource_dirs: ["res"],
     manifest: "AndroidManifest.xml",
     sdk_version: "current",

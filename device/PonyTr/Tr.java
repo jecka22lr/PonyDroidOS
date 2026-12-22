@@ -5,7 +5,7 @@ import android.content.Context;
 import android.content.res.Configuration;
 
 /** PonyDroidOS: every text a person reads comes from res/values/strings.xml through here. English is the source, translations sit next to it. */
-public final class Tr extends Application {
+public class Tr extends Application {
     private static Context sApp;
     private String mLocale;
 

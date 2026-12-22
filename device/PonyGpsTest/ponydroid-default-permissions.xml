@@ -15,4 +15,16 @@
     <exception package="org.ponydroidos.widgets">
         <permission name="android.permission.READ_CONTACTS" fixed="false" />
     </exception>
+    <!-- K10q: Recorder (recordings of Outer Lab too), Calendar, Clock (own alarm sounds) -->
+    <exception package="org.ponydroidos.recorder">
+        <permission name="android.permission.RECORD_AUDIO" fixed="false" />
+        <permission name="android.permission.READ_EXTERNAL_STORAGE" fixed="false" />
+    </exception>
+    <exception package="org.ponydroidos.calendar">
+        <permission name="android.permission.READ_CALENDAR" fixed="false" />
+        <permission name="android.permission.WRITE_CALENDAR" fixed="false" />
+    </exception>
+    <exception package="org.ponydroidos.clock">
+        <permission name="android.permission.READ_EXTERNAL_STORAGE" fixed="false" />
+    </exception>
 </exceptions>
