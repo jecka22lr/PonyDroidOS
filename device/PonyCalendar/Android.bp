@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// PonyDroidOS: Calendar. A keypad calendar on Android's own calendar storage (CalendarProvider): month, agenda and day
+// screens, an editor typed with the number keys, reminders as notifications (EVENT_REMINDER, no service), .ics import.
+// Replaces Etar.
+android_app {
+    name: "PonyCalendar",
+    srcs: [":pony-tr", ":pony-look", "src/**/*.java"],
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.xml",
+    sdk_version: "current",
+    certificate: "platform",
+    overrides: ["Etar"],
+    static_libs: ["pony-look-res"],
+    optimize: {
+        proguard_flags: ["-keep class org.ponydroidos.look.LookApp"],
+    },
+}

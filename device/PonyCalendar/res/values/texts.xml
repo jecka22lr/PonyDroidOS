@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="app_name">Calendar</string>
+    <string name="month">Month</string>
+    <string name="agenda">Agenda</string>
+    <string name="new_event">New event</string>
+    <string name="go_to_date">Go to date</string>
+    <string name="import_ics">Import .ics file</string>
+    <string name="calendars">Calendars</string>
+    <string name="settings">Settings</string>
+    <!-- jobs of keys, in the bar at the bottom: keep them short -->
+    <string name="k_menu">Menu</string>
+    <string name="k_open">Open</string>
+    <string name="k_new">New</string>
+    <string name="k_more">More</string>
+    <string name="k_show">Show/hide</string>
+    <string name="k_type">Type</string>
+    <string name="k_change">Change</string>
+    <string name="k_switch">Switch</string>
+    <string name="k_choose">Choose</string>
+    <string name="keys">Keys</string>
+    <string name="keys_month">D-pad: move the day\nOK: open the day\n1 and 3: month before and after\n7 and 9: year before and after\n5: agenda\n0: new event on this day\n#: today\n*: menu</string>
+    <string name="keys_agenda">Up and down: events\nLeft and right: day before and after\nOK: open the event\n0: new event\n#: back to today\n*: menu</string>
+    <string name="keys_day">Up and down: events\nLeft and right: day before and after\nOK: open the event\n0: new event\n#: today\n*: menu</string>
+    <!-- %1$s is a day, e.g. Monday 21 December -->
+    <string name="today_is">Today, %1$s</string>
+    <string name="tomorrow_is">Tomorrow, %1$s</string>
+    <string name="all_day">All day</string>
+    <!-- Until 10:00 -->
+    <string name="until">Until %1$s</string>
+    <!-- part of a repeat rule: until 31 December -->
+    <string name="until_date">until %1$s</string>
+    <string name="repeats">Repeats</string>
+    <string name="no_title">(No title)</string>
+    <string name="no_events_hint">No events. Press 0 to add one.</string>
+    <string name="more_events">%1$s more. OK shows the day.</string>
+    <string name="need_permission">Calendar needs access to your calendars.</string>
+    <string name="agenda_empty">No events coming up. Press 0 to add one.</string>
+    <string name="type_date">Type the date with the number keys.</string>
+    <string name="go">Go</string>
+    <string name="not_a_date">That is not a date</string>
+    <string name="not_a_time">That is not a time</string>
+    <string name="no_file_picker">No app to pick files</string>
+
+    <string name="event">Event</string>
+    <string name="event_gone">This event no longer exists</string>
+    <string name="read_only">This calendar can\'t be changed here</string>
+    <string name="location">Location</string>
+    <string name="notes">Notes</string>
+    <string name="reminder">Reminder</string>
+    <string name="calendar">Calendar</string>
+    <string name="repeat">Repeat</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="share">Share</string>
+    <string name="change_which">Change which?</string>
+    <string name="delete_which">Delete which?</string>
+    <string name="only_this">Only this one</string>
+    <string name="all_events">All events in the series</string>
+    <string name="delete_q">Delete this event?</string>
+    <string name="deleted">Deleted</string>
+
+    <string name="edit_event">Edit event</string>
+    <string name="edit_one">Edit this one</string>
+    <string name="title">Title</string>
+    <string name="starts">Starts</string>
+    <string name="start_time">Start time</string>
+    <string name="ends">Ends</string>
+    <string name="end_time">End time</string>
+    <string name="save">Save</string>
+    <string name="discard">Discard</string>
+    <string name="keep_editing">Keep editing</string>
+    <string name="save_q">Save changes?</string>
+    <string name="saved">Saved</string>
+    <string name="save_failed">Could not save</string>
+    <string name="ends_before">It ends before it starts</string>
+    <string name="help_date">Type the date with the number keys, or use left and right</string>
+    <string name="help_time">Type the time (930 is 9:30, 2145 is 21:45), or use left and right. # adds 12 hours</string>
+    <string name="help_toggle">OK switches it</string>
+    <string name="help_choose">OK to choose</string>
+    <string name="help_text">Type with the keypad</string>
+    <string name="help_save">OK saves. * has the same.</string>
+    <string name="help_calendar_fixed">An event can\'t move to another calendar</string>
+    <string name="n_reminders">%1$s reminders</string>
+    <string name="phone_calendar">Phone</string>
+    <string name="phone_calendar_new">Phone (new)</string>
+
+    <string name="r_none">Does not repeat</string>
+    <string name="r_daily">Every day</string>
+    <string name="r_weekdays">Every weekday (Monday to Friday)</string>
+    <string name="r_weekly">Every week on %1$s</string>
+    <string name="r_2weeks">Every 2 weeks on %1$s</string>
+    <string name="r_monthly">Every month on day %1$s</string>
+    <string name="r_yearly">Every year</string>
+    <string name="r_custom">Repeats</string>
+    <!-- Every week, Every 3 days -->
+    <string name="every">Every %1$s</string>
+    <string name="u_day">day</string>
+    <string name="u_days">%1$s days</string>
+    <string name="u_week">week</string>
+    <string name="u_weeks">%1$s weeks</string>
+    <string name="u_month">month</string>
+    <string name="u_months">%1$s months</string>
+    <string name="u_year">year</string>
+    <string name="u_years">%1$s years</string>
+    <string name="on_days">on %1$s</string>
+    <string name="times">%1$s times</string>
+
+    <string name="rem_none">No reminder</string>
+    <string name="rem_at_start">When it starts</string>
+    <string name="rem_minute">1 minute before</string>
+    <string name="rem_minutes">%1$s minutes before</string>
+    <string name="rem_hour">1 hour before</string>
+    <string name="rem_hours">%1$s hours before</string>
+    <string name="rem_day">1 day before</string>
+    <string name="rem_days">%1$s days before</string>
+    <string name="rem_week">1 week before</string>
+    <string name="rem_weeks">%1$s weeks before</string>
+    <string name="rem_day_midnight">On the day at 0:00</string>
+    <!-- %1$s is a time like 9:00 -->
+    <string name="rem_day_before">The day before at %1$s</string>
+    <string name="rem_days_before">%1$s days before at %2$s</string>
+
+    <string name="channel_reminders">Event reminders</string>
+    <string name="snooze">Snooze</string>
+    <string name="dismiss">Dismiss</string>
+
+    <string name="import_title">Import events</string>
+    <string name="reading">Reading the file…</string>
+    <string name="import_unreadable">This file can\'t be read.</string>
+    <string name="import_none">No events in %1$s.</string>
+    <string name="import_found">%1$s events in %2$s.</string>
+    <string name="add_to">Add to</string>
+    <string name="import_go">Import</string>
+    <string name="importing">Importing…</string>
+    <string name="imported">Added %1$s events</string>
+    <string name="imported_skipped">Added %1$s events, %2$s were already there</string>
+
+    <string name="no_calendars">No calendars yet. * makes one on the phone.</string>
+    <string name="on_phone">On this phone</string>
+    <string name="new_phone_calendar">New phone calendar</string>
+    <string name="use_for_new">Use for new events</string>
+    <string name="rename">Rename</string>
+    <string name="name">Name</string>
+    <string name="delete_cal_q">Delete %1$s?</string>
+    <string name="delete_cal_msg">Its %1$s events are deleted too. This can\'t be undone.</string>
+
+    <string name="s_start">Opens with</string>
+    <string name="s_week_start">Week starts on</string>
+    <string name="s_auto">Language default</string>
+    <string name="s_sat">Saturday</string>
+    <string name="s_sun">Sunday</string>
+    <string name="s_mon">Monday</string>
+    <string name="s_week_numbers">Week numbers</string>
+    <string name="s_length">New events last</string>
+    <string name="n_min">%1$s minutes</string>
+    <string name="one_hour">1 hour</string>
+    <string name="two_hours">2 hours</string>
+    <string name="s_rem_default">Reminder for new events</string>
+    <string name="s_rem_allday">Reminder for new all-day events</string>
+    <string name="s_snooze">Snooze for</string>
+    <string name="s_sound">Reminder sound and vibration</string>
+    <string name="s_sound_sum">Android\'s notification settings</string>
+    <string name="s_calendars_sum">Which calendars show, phone calendars</string>
+    <string name="s_about">About</string>
+    <string name="s_about_sum">PonyDroidOS Calendar. Events are kept in Android\'s own calendar storage. Online calendars need a sync app such as DAVx5 or ICSx5. GPL 3.</string>
+</resources>
