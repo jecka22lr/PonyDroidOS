@@ -24,13 +24,9 @@ android_app_import {
     // Android 11 uncompresses embedded native libs of imported apps by itself
 }
 
+// K10r: our version of Traditional T9 (Apache 2.0), source in our own repository
 android_app_import {
-    name: "PonyTT9",
-    apk: "TT9.apk",
-    // keeps its own signature so updates from TT9's releases still install over it
-    presigned: true,
-    // PonyDroidOS: no preopt, or Soong uncompresses the dex, the APK changes and its signature breaks
-    dex_preopt: {
-        enabled: false,
-    },
+    name: "EquestrianT9",
+    apk: "EquestrianT9.apk",
+    certificate: "platform",
 }

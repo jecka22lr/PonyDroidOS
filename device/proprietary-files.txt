@@ -165,12 +165,6 @@ vendor/lib/hw/lights.msm8937.so
 vendor/lib/hw/kc_lights.default.so
 vendor/etc/init/init.kc.leds.rc
 
-# Vibrator: Kyocera driver. 32-bit bridge.
-vendor/bin/hw/android.hardware.vibrator@1.0-service
-vendor/etc/init/android.hardware.vibrator@1.0-service.rc
-vendor/lib/hw/android.hardware.vibrator@1.0-impl.so
-vendor/lib/hw/vibrator.default.so
-vendor/etc/init/init.kc.vibrator.rc
 
 # Outer display (128x36 OLED): Kyocera HAL, 32-bit bridge until our own service replaces it.
 vendor/bin/hw/vendor.kyocera.hardware.subdisplay@1.0-service

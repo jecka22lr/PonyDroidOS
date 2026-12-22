@@ -7,6 +7,10 @@
     <!-- The lid: closing it sleeps the phone, opening it wakes it -->
     <bool name="config_lidControlsSleep">true</bool>
     <integer name="config_lidOpenRotation">-1</integer>
+    <!-- K10w: full strength is the usual one here -->
+    <integer name="config_defaultHapticFeedbackIntensity">3</integer>
+    <integer name="config_defaultNotificationVibrationIntensity">3</integer>
+    <integer name="config_defaultRingVibrationIntensity">3</integer>
     <integer name="config_lidKeyboardAccessibility">0</integer>
     <integer name="config_lidNavigationAccessibility">0</integer>
 

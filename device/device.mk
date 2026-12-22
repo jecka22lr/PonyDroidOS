@@ -310,7 +310,8 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.usb@1.0-service.basic
 
-# Vibrator: Kyocera 32-bit stack from stock vendor (proprietary-files.txt)
+# K10w: vibration with strength
+PRODUCT_PACKAGES += android.hardware.vibrator@1.0-service.pony PonyVibration
 
 # Wifi
 PRODUCT_PACKAGES += \
@@ -486,6 +487,9 @@ PRODUCT_PACKAGES += PonyCheckup
 PRODUCT_PACKAGES += PonyUpdate   # K9d: System updates
 PRODUCT_PACKAGES += PonyCalculator   # K10o: replaces ExactCalculator
 PRODUCT_PACKAGES += PonyClock PonyCalendar PonyRecorder   # K10q: replace DeskClock, Etar and Recorder
+PRODUCT_PACKAGES += PonyFiles PonyReader   # K10t: Files replaces DocumentsUI, Reader shows documents
+PRODUCT_PACKAGES += PonyContacts   # K10u: replaces Contacts
+PRODUCT_PACKAGES += PonyMessages PonyPhone PonyMusic   # K10v: replace Messaging, the Dialer except its call screen, and Music
 PRODUCT_PACKAGES += PonyLauncherKitKat PonyLauncherDonut   # K9f: era launchers
 PRODUCT_PACKAGES += PonyLauncherGingerbread PonyLauncherICS PonyLauncherLollipop PonyLauncherNougat   # K9h: the other era homes
 PRODUCT_PACKAGES += PonyWidgets   # K9j: our widgets
@@ -539,7 +543,7 @@ PRODUCT_COPY_FILES += \
     device/kyocera/kyf42/ponydroidos/ponydroidos-firstboot.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/ponydroidos-firstboot.rc
 
 # PonyDroidOS round 4e: preloaded C9 (fork) and TT9
-PRODUCT_PACKAGES += PonyC9 PonyTT9
+PRODUCT_PACKAGES += PonyC9 EquestrianT9   # K10r: our keyboard
 
 # PonyDroidOS round 7: GPS daemon folders
 PRODUCT_COPY_FILES += \
@@ -552,7 +556,7 @@ PRODUCT_PACKAGES += android.hardware.light@2.0-service.pony
 PRODUCT_COPY_FILES += $(LOCAL_PATH)/ponydroidos/ram/ponydroidos-ram.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/ponydroidos-ram.rc
 
 # PonyDroidOS round 9: fully compile the apps that never stop running
-PRODUCT_DEXPREOPT_SPEED_APPS += SystemUI Launcher3QuickStep TeleService Settings PonyOuterLab PonyC9
+PRODUCT_DEXPREOPT_SPEED_APPS += SystemUI Launcher3QuickStep TeleService Settings PonyOuterLab PonyC9 PonyPhone PonyMessages
 PRODUCT_PROPERTY_OVERRIDES += dalvik.vm.madvise-random=true
 
 # PonyDroidOS round 11
@@ -846,3 +850,4 @@ PRODUCT_COPY_FILES += \
 
 # K10a: Wi-Fi scans less while not connected
 PRODUCT_PACKAGES += PonyWifiOverlay
+PRODUCT_PACKAGES += PonyGetApps   # K10v: a page of the first setup, and an app

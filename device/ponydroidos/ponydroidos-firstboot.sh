@@ -20,10 +20,10 @@ if [ "$(settings get global ponydroidos_defaults_v2)" != "1" ]; then
     esac
     settings put secure accessibility_enabled 1
     appops set org.ponydroidos.c9 SYSTEM_ALERT_WINDOW allow
-    ime enable io.github.sspanak.tt9/.ime.TraditionalT9
-    ime set io.github.sspanak.tt9/.ime.TraditionalT9
+    ime enable org.ponydroidos.equestrian/.EquestrianT9
+    ime set org.ponydroidos.equestrian/.EquestrianT9
     settings put global ponydroidos_defaults_v2 1
-    log -t ponydroidos "first-boot defaults v2 applied (C9 cursor on, TT9 keyboard)"
+    log -t ponydroidos "first-boot defaults v2 applied (C9 cursor on, EquestrianT9 keyboard)"
 fi
 
 # ponydroidos keeper: every boot. The built-in cursor and keyboard come back if something
@@ -40,12 +40,24 @@ if [ "$(getprop persist.sys.ponydroidos.keep_c9)" != "false" ] && pm path org.po
     [ "$(settings get secure accessibility_enabled)" = "1" ] || settings put secure accessibility_enabled 1
     appops set org.ponydroidos.c9 SYSTEM_ALERT_WINDOW allow
 fi
-if [ "$(getprop persist.sys.ponydroidos.keep_tt9)" != "false" ] && pm path io.github.sspanak.tt9 >/dev/null 2>&1; then
-    tt9=io.github.sspanak.tt9/.ime.TraditionalT9
+if [ "$(getprop persist.sys.ponydroidos.keep_tt9)" != "false" ] && pm path org.ponydroidos.equestrian >/dev/null 2>&1; then
+    tt9=org.ponydroidos.equestrian/.EquestrianT9
+    # K10x: Android lists the keyboard only after the unlock and drops it as the default before that
+    for i in $(seq 60); do ime list -a -s | grep -q "^$tt9" && break; sleep 2; done
+    sleep 2
     cur="$(settings get secure default_input_method)"
+    # K10r: once, for phones that had Traditional T9: Android falls back to its touch keyboard when the old one is gone
+    if [ "$(settings get global ponydroidos_defaults_k10r)" != "1" ]; then
+        case "$cur" in io.github.sspanak.tt9/*|com.android.inputmethod.latin/*) cur="" ;; esac
+        settings put global ponydroidos_defaults_k10r 1
+    fi
     if [ -z "$cur" ] || [ "$cur" = "null" ] || ! pm path "${cur%%/*}" >/dev/null 2>&1; then
-        ime enable $tt9
-        ime set $tt9
-        log -t ponydroidos "keeper: keyboard was missing, TT9 set"
+        for i in 1 2 3 4 5; do
+            ime enable $tt9
+            ime set $tt9
+            [ "$(settings get secure default_input_method)" = "$tt9" ] && break
+            sleep 3
+        done
+        log -t ponydroidos "keeper: keyboard was missing, now $(settings get secure default_input_method)"
     fi
 fi

@@ -27,4 +27,20 @@
     <exception package="org.ponydroidos.clock">
         <permission name="android.permission.READ_EXTERNAL_STORAGE" fixed="false" />
     </exception>
+    <!-- K10v: Music, and the call screen: fixed, so that losing the phone role takes nothing from it -->
+    <exception package="org.ponydroidos.music">
+        <permission name="android.permission.READ_EXTERNAL_STORAGE" fixed="false" />
+        <permission name="android.permission.WRITE_EXTERNAL_STORAGE" fixed="false" />
+    </exception>
+    <exception package="com.android.dialer">
+        <permission name="android.permission.READ_PHONE_STATE" fixed="true" />
+        <permission name="android.permission.CALL_PHONE" fixed="true" />
+        <permission name="android.permission.READ_CALL_LOG" fixed="true" />
+        <permission name="android.permission.WRITE_CALL_LOG" fixed="true" />
+        <permission name="android.permission.READ_CONTACTS" fixed="true" />
+        <permission name="android.permission.WRITE_CONTACTS" fixed="true" />
+        <permission name="android.permission.GET_ACCOUNTS" fixed="true" />
+        <permission name="android.permission.RECORD_AUDIO" fixed="true" />
+        <permission name="com.android.voicemail.permission.ADD_VOICEMAIL" fixed="true" />
+    </exception>
 </exceptions>
