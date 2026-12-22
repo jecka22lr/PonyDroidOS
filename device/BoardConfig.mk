@@ -228,7 +228,11 @@ BOARD_SYSTEMIMAGE_SQUASHFS_COMPRESSOR_OPT := -Xhc
 # Bring-up: if init dies, warm-reboot into recovery so pstore keeps the log
 BOARD_KERNEL_CMDLINE += androidboot.init_fatal_reboot_target=recovery
 BOARD_KERNEL_CMDLINE += rootfstype=squashfs
+ifeq ($(PONY_PUBLIC),true)   # K10o: no boot log on the cache partition in public builds
+BOARD_KERNEL_CMDLINE += log_buf_len=1M
+else
 BOARD_KERNEL_CMDLINE += kyf42_bootlog=1 printk.devkmsg=on log_buf_len=1M
+endif
 # K10g: kernel log kept across a crash, in the part of Kyocera's reserved memory its own logger leaves alone
 BOARD_KERNEL_CMDLINE += ramoops.mem_address=0xbff00000 ramoops.mem_size=0x80000 ramoops.record_size=0x20000
 BOARD_KERNEL_CMDLINE += ramoops.console_size=0x40000 ramoops.pmsg_size=0x10000 ramoops.ecc=1

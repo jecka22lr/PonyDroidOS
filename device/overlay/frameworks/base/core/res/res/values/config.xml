@@ -43,7 +43,7 @@
     <bool name="config_device_volte_available">true</bool>
     <bool name="config_carrier_volte_available">true</bool>
     <bool name="config_device_vt_available">false</bool>
-    <bool name="config_device_wfc_ims_available">false</bool>
+    <bool name="config_device_wfc_ims_available">true</bool>
 
     <integer name="config_num_physical_slots">1</integer>
     <bool name="config_enableWifiDisplay">false</bool>

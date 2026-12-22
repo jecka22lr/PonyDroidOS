@@ -13,6 +13,8 @@
 PONY_PUBLIC ?= true
 ifeq ($(PONY_PUBLIC),true)
 PRODUCT_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay-public
+else
+PRODUCT_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay-private   # K10o: Kyocera's art, never in public builds
 endif
 PRODUCT_PACKAGE_OVERLAYS += \
     $(LOCAL_PATH)/overlay \
@@ -482,6 +484,8 @@ $(call inherit-product, device/kyocera/kyf42/kyf42-appicons.mk)   # K8k: app ico
 # K8l: Pony Checkup
 PRODUCT_PACKAGES += PonyCheckup
 PRODUCT_PACKAGES += PonyUpdate   # K9d: System updates
+PRODUCT_PACKAGES += PonyCalculator   # K10o: replaces ExactCalculator
+PRODUCT_PACKAGES += PonyClock PonyCalendar PonyRecorder   # K10q: replace DeskClock, Etar and Recorder
 PRODUCT_PACKAGES += PonyLauncherKitKat PonyLauncherDonut   # K9f: era launchers
 PRODUCT_PACKAGES += PonyLauncherGingerbread PonyLauncherICS PonyLauncherLollipop PonyLauncherNougat   # K9h: the other era homes
 PRODUCT_PACKAGES += PonyWidgets   # K9j: our widgets
@@ -514,9 +518,10 @@ PRODUCT_PRODUCT_PROPERTIES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/ponydroidos/sounds/kyocera_shutter.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/pony/kyocera_shutter.ogg \
     $(LOCAL_PATH)/ponydroidos/sounds/kyocera_shutter_loud.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/pony/kyocera_shutter_loud.ogg
+endif
+# in public builds too: Pony Camera and the widgets get their permissions from this file
 PRODUCT_COPY_FILES += \
     device/kyocera/kyf42/PonyGpsTest/ponydroid-default-permissions.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/ponydroid-default-permissions.xml
-endif
 
 # PonyDroidOS boot animations
 $(call inherit-product, device/kyocera/kyf42/kyf42-bootanims.mk)   # K10h: honours PONY_PUBLIC
@@ -535,14 +540,6 @@ PRODUCT_COPY_FILES += \
 
 # PonyDroidOS round 4e: preloaded C9 (fork) and TT9
 PRODUCT_PACKAGES += PonyC9 PonyTT9
-
-# PonyDroidOS: microG in place of Google Play services
-PONY_MICROG ?= true
-ifeq ($(PONY_MICROG),true)
-PRODUCT_PACKAGES += GmsCore FakeStore
-PRODUCT_COPY_FILES += \
-    device/kyocera/kyf42/ponydroidos/microg/privapp-permissions-microg.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-microg.xml
-endif
 
 # PonyDroidOS round 7: GPS daemon folders
 PRODUCT_COPY_FILES += \
@@ -563,10 +560,6 @@ ifneq ($(PONY_PUBLIC),true)
 PRODUCT_PACKAGES += ponyuevent
 endif
 PRODUCT_PACKAGES += ponyfailsafe   # K10g: failsafe mode
-# kernel hardening sysctls for the old 4.9 tree
-PRODUCT_COPY_FILES += \
-    device/kyocera/kyf42/ponydroidos/init/ponydroidos-hardening.sh:$(TARGET_COPY_OUT_SYSTEM)/bin/ponydroidos-hardening.sh \
-    device/kyocera/kyf42/ponydroidos/init/ponydroidos-hardening.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/ponydroidos-hardening.rc
 # K10g: pointer skins for Pony Pointer
 PRODUCT_COPY_FILES += $(foreach f,$(filter-out $(if $(filter true,$(PONY_PUBLIC)),%/kyocera.png %/kyocera_hand.png %/kyocera_web.png %/kyocera_web_hand.png %/skins.txt),$(wildcard device/kyocera/kyf42/ponydroidos/pointers/*)),$(f):$(TARGET_COPY_OUT_SYSTEM)/media/ponydroidos/pointers/$(notdir $(f)))
 # lmkd runs on PSI now; per-app memory cgroups only cost slab and per-CPU counters

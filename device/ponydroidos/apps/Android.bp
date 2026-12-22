@@ -9,6 +9,13 @@ android_app_import {
         // K9r: our Gallery has the one wallpaper picker
         "ThemePicker", "WallpaperPicker2", "WallpaperCropper", "LiveWallpapersPicker"],
 }
+// K10q: our version of Dimowner's Audio Recorder (Apache 2.0), source in our own repository
+android_app_import {
+    name: "PonyRecorder",
+    apk: "PonyRecorder.apk",
+    certificate: "platform",
+    overrides: ["Recorder"],
+}
 android_app_import {
     name: "PonyC9",
     apk: "C9.apk",

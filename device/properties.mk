@@ -156,12 +156,14 @@ PRODUCT_ODM_PROPERTIES += \
     ro.vendor.qti.va_odm.support=1
 
 # RIL
+# K10o: these logs show phone numbers, so public builds have them off
+PONY_NO_IMS_LOGS := $(if $(filter true,$(PONY_PUBLIC)),1,0)
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.vendor.ims.dropset_feature=0 \
-    persist.vendor.ims.disableADBLogs=1 \
-    persist.vendor.ims.disableDebugDataPathLogs=1 \
-    persist.vendor.ims.disableDebugLogs=1 \
-    persist.vendor.ims.disableIMSLogs=1 \
+    persist.vendor.ims.disableADBLogs=$(PONY_NO_IMS_LOGS) \
+    persist.vendor.ims.disableDebugDataPathLogs=$(PONY_NO_IMS_LOGS) \
+    persist.vendor.ims.disableDebugLogs=$(PONY_NO_IMS_LOGS) \
+    persist.vendor.ims.disableIMSLogs=$(PONY_NO_IMS_LOGS) \
     persist.vendor.ims.disableQXDMLogs=1 \
     persist.vendor.ims.vt.enableadb=0 \
     persist.vendor.radio.0x9e_not_callname=1 \

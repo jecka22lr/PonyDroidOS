@@ -68,8 +68,6 @@ on late-fs
 on post-fs
     # Stock does this; qseecomd needs to lock memory for its listener buffers
     setrlimit 8 67108864 67108864
-    # start vendor.kmsglog
-    # start vendor.kmsglog
     start vendor.qseecomd
     wait_for_prop vendor.sys.listeners.registered true
     write /dev/ipa 1

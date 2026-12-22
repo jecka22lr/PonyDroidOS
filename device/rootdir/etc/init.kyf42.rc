@@ -21,48 +21,12 @@ on early-boot
     chown wifi wifi /sys/module/wlan/parameters/fwpath
     chmod 0660 /sys/module/wlan/parameters/fwpath
 
-# Bring-up: mirror logcat into the kernel log so kyf42_bootlog captures it
-on property:init.svc.logd=running
-    # start vendor.kmsglog
-
-service vendor.kmsglog /system/bin/logcat -b main -b system -b crash -v brief -f /dev/kmsg *:I
-    user root
-    group root log
-    seclabel u:r:shell:s0
-    disabled
-
-on post-fs-data
-    mkdir /cache/kylog 0700 root root
-    rm /cache/kylog/logcat.txt
-    rm /cache/kylog/logcat.txt.1
-    rm /cache/kylog/logcat.txt.2
-    rm /cache/kylog/logcat.txt.3
-    # start vendor.cachelog
-
-service vendor.cachelog /system/bin/logcat -b main -b system -b crash -b events -v threadtime -f /cache/kylog/logcat.txt adsprpcd:S *:V
-    user root
-    group root log
-    seclabel u:r:shell:s0
-    disabled
-    oneshot
-
 # USB: enable configfs gadget and auto-detect the UDC name
 on boot
     setprop sys.usb.configfs 1
     start vendor.usbudc
 
 service vendor.usbudc /vendor/bin/sh -c "setprop vendor.usb.controller $$(ls /sys/class/udc)"
-    user root
-    group root
-    seclabel u:r:shell:s0
-    disabled
-    oneshot
-
-# Bring-up diagnostics: snapshot system state 150 s after boot into /cache/kylog
-on boot
-    # start vendor.kydiag
-
-service vendor.kydiag /system/bin/sh -c "sleep 90; /system/bin/settings put global stay_on_while_plugged_in 7; /system/bin/settings put system screen_off_timeout 1800000; /system/bin/input keyevent WAKEUP; sleep 15; cd /cache/kylog; /system/bin/screencap -p shot.png; /system/bin/getprop > props.txt; /system/bin/dmesg > dmesg.txt; ls -la /config/usb_gadget/g1 /config/usb_gadget/g1/configs/b.1 > usb.txt 2>&1; cat /config/usb_gadget/g1/UDC >> usb.txt 2>&1; /system/bin/dumpsys SurfaceFlinger > sf.txt 2>&1; /system/bin/dumpsys display > display.txt 2>&1; /system/bin/dumpsys power > power.txt 2>&1; cat /sys/class/graphics/fb0/msm_fb_panel_status /sys/class/graphics/fb0/show_blank_event > fb.txt 2>&1; /system/bin/ps -A > ps.txt; sync; sleep 60; /system/bin/dmesg > dmesg2.txt; /system/bin/getprop sys.boot_completed > bootdone.txt; sync"
     user root
     group root
     seclabel u:r:shell:s0
