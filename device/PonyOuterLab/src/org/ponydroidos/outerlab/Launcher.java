@@ -38,30 +38,36 @@ final class Launcher {
     /** One entry in a menu: an applet, a folder (another menu) or Back. */
     abstract static class Item {
         final String id, label, jp;
+        /** One entry, with its name and its Japanese name. */
         Item(String id, String label, String jp) { this.id = id; this.label = label; this.jp = jp; }
         /** One line of extra info for the Maximalist style. */
         String info() { return ""; }
     }
 
+    /** The entry that goes back. */
     static final class Back extends Item { Back() { super("back", "Back", "戻る"); } }
 
     /** An applet: a full-screen scene. Hold always goes back; tap is the applet's own. */
     abstract static class Applet extends Item {
         OuterService svc;
+        /** An applet with its names. */
         Applet(String id, String label, String jp) { super(id, label, jp); }
         abstract Scenes.Scene open(OuterService svc);
         /** Called when the applet leaves the screen (hold or the launcher closing). */
         void close() { }
     }
 
+    /** A folder of entries. */
     static final class Folder extends Item {
         final List<Item> items = new ArrayList<>();
+        static boolean back;   // K10v: with an entry to go back. The hold bar does it anyway
+        /** Makes a folder with an entry to go back, where that is wanted. */
         Folder(String id, String label, String jp, Item... kids) {
             super(id, label, jp);
             for (Item k : kids) items.add(k);
-            items.add(new Back());
+            if (back || items.isEmpty()) items.add(new Back());
         }
-        @Override String info() { return (items.size() - 1) + " inside"; }
+        @Override String info() { int n = 0; for (Item i : items) if (!(i instanceof Back)) n++; return n + " inside"; }
     }
 
     // ================================================================ the menu scene
@@ -70,6 +76,7 @@ final class Launcher {
         int idx; long movedAt = -1; int dir = 1;
         boolean moveStarts;
         long firstMs = -1;   // when this menu was (last) put on screen
+        /** Back on the screen: slide in again from the start. */
         void reshow() { firstMs = -1; }   // the slide starts on the next frame drawn, not at the last (maybe 1 s old) one
         long lastMs;
 
@@ -80,10 +87,14 @@ final class Launcher {
             prettyFont = Typeface.create("sans-serif-light", Typeface.NORMAL);
         }
 
+        /** The entry in the middle. */
         Item cur() { return folder.items.get(idx); }
+        /** How many entries there are. */
         int count() { return folder.items.size(); }
 
-        @Override void onTap() { idx = (idx + 1) % count(); dir = 1; moveStarts = true; }
+        @Override void onTap() { step(1); }
+        /** K10v: also the other way, by tilting. */
+        void step(int by) { idx = ((idx + by) % count() + count()) % count(); dir = by; moveStarts = true; }
         @Override boolean ownsTap() { return true; }
         @Override boolean ownsDoubleTap() { return true; }
         @Override void onDoubleTap() { }
@@ -98,6 +109,7 @@ final class Launcher {
         @Override int fps() { return 0; }   // the engine's full rate; still() drops it to 1 fps once settled
         boolean hasGif() { return Icons.custom(cur().id) instanceof Movie; }
 
+        /** Draws the menu in the chosen style. */
         @Override void draw(Canvas c, Paint p, long ms) {
             lastMs = ms;
             if (firstMs < 0) firstMs = ms;
@@ -117,11 +129,21 @@ final class Launcher {
                 case 11: bigIcon(c, p); break;
                 default: s1(c, p);
             }
+            if (style == 0 || style == 8) line(c, p);   // the others show it already
+        }
+
+        /** K10v: how far along the menu this is. */
+        void line(Canvas c, Paint p) {
+            float w = W / (float) count(), from = idx - dir; if (from < 0) from = count() - 1; if (from >= count()) from = 0;
+            float x = (from + (idx - from) * eased()) * w;
+            p.reset(); p.setColor(Color.BLACK); c.drawRect(0, H - 1, W, H, p); p.setColor(Color.WHITE); c.drawRect(Math.round(x), H - 1, Math.round(x + w), H, p);
         }
 
         // ---------------------------------------------------------------- styles
         Item at(int d) { return folder.items.get(((idx + d) % count() + count()) % count()); }
+        /** The name in capitals. */
         String upper(Item i) { return i.label.toUpperCase(Locale.ROOT); }
+        /** Where we are, like 2/7. */
         String page() { return (idx + 1) + "/" + count(); }
 
         /** Carousel: every icon glides one slot along; pos 0 is the centre, +-1 the dotted neighbours. */
@@ -143,6 +165,7 @@ final class Launcher {
             label(c, p, upper(cur()), font, size, W / 2f, base, spaced);
         }
 
+        /** Style: a row of icons sliding by. */
         void s1(Canvas c, Paint p) {
             carousel(c, p, new float[]{-20, 21, W / 2f, W - 21, W + 20}, new float[]{5, 5, 0, 5, 5},
                     new float[]{14, 14, 24, 14, 14}, true);
@@ -153,9 +176,10 @@ final class Launcher {
             arrow(c, p, W - 8, H / 2f - 6, false);
             p.setColor(Color.BLACK);
             c.drawRect(9, 25, W - 9, H, p);   // the label's strip
-            slidingLabel(c, p, 12, H - 1, false);
+            slidingLabel(c, p, 12, H - 2, false);
         }
 
+        /** Style: like the menu of an old Japanese phone, also with Japanese names. */
         void garakei(Canvas c, Paint p, boolean jp) {
             Typeface tf = jp ? jpFont : font;
             p.setColor(Color.WHITE);
@@ -178,8 +202,10 @@ final class Launcher {
             }
         }
 
+        /** The Japanese name of the folder. */
         String folderJp() { return folder.id.equals("root") ? "メニュー" : folder.jp; }
 
+        /** Style: a rounded frame with the name beside it. */
         void modern(Canvas c, Paint p) {
             outline(c, p, new RectF(1, 1, 34, 34), 7);
             Icons.draw(c, p, cur().id, 5, 5, 26, false);
@@ -189,6 +215,7 @@ final class Launcher {
             c.drawText((idx + 1) + " / " + count(), 40, 33, p);
         }
 
+        /** Style: a double frame. */
         void retro(Canvas c, Paint p) {
             p.setColor(Color.WHITE);
             p.setStyle(Paint.Style.STROKE);
@@ -206,6 +233,7 @@ final class Launcher {
             Icons.draw(c, p, cur().id, W - 23, 10, 16, false);
         }
 
+        /** Style: rounded tiles. */
         void ios(Canvas c, Paint p) {
             float t = eased();
             for (int d = -2; d <= 2; d++) {   // rounded tiles on a strip, the centre one big
@@ -221,6 +249,7 @@ final class Launcher {
             dots(c, W - 6 - count() * 4, H - 4, p);
         }
 
+        /** Style: thin corners. */
         void holo(Canvas c, Paint p) {
             p.setColor(Color.WHITE);
             p.setStrokeWidth(1);
@@ -236,6 +265,7 @@ final class Launcher {
             c.drawText(page(), 41, 34, p);
         }
 
+        /** Style: a shaded icon with pretty text. */
         void aero(Canvas c, Paint p) {
             Icons.drawShaded(c, cur().id, 1, 1, 34);
             Scenes.text(p, prettyFont, 17);
@@ -244,6 +274,7 @@ final class Launcher {
             c.drawText((idx + 1) + " of " + count(), 40, 33, p);
         }
 
+        /** Style: big letters. */
         void sleek(Canvas c, Paint p) {
             Scenes.text(p, bigFont, 16);
             String t = upper(cur());
@@ -258,11 +289,13 @@ final class Launcher {
             c.drawText(">", W - 8, 23, p);
         }
 
+        /** Style: only the name. */
         void minimal(Canvas c, Paint p) {
             label(c, p, cur().label.toLowerCase(Locale.ROOT), bigFont, 16, W / 2f, 24, false);
             dots(c, W / 2f - count() * 2, H - 4, p);
         }
 
+        /** Style: as much as fits. */
         void maximal(Canvas c, Paint p) {
             Scenes.text(p, font, 8);
             c.drawText(new SimpleDateFormat("HH:mm", Locale.ROOT).format(new Date()), 1, 8, p);
@@ -314,6 +347,7 @@ final class Launcher {
             c.drawPath(a, p);
         }
 
+        /** A round frame. */
         void outline(Canvas c, Paint p, RectF r, float rad) {
             p.reset();
             p.setColor(Color.WHITE);
@@ -323,6 +357,7 @@ final class Launcher {
             p.setStyle(Paint.Style.FILL);
         }
 
+        /** Dots that show where we are. */
         void dots(Canvas c, float x, float y, Paint p) {
             p.setColor(Color.WHITE);
             for (int i = 0; i < count(); i++) {
@@ -331,6 +366,7 @@ final class Launcher {
             }
         }
 
+        /** A name in the middle, a little wider set if asked. */
         void label(Canvas c, Paint p, String t, Typeface tf, float size, float cx, float base, boolean spaced) {
             Scenes.text(p, tf, size);
             if (spaced) p.setLetterSpacing(0.15f);
@@ -339,6 +375,7 @@ final class Launcher {
             p.setLetterSpacing(0);
         }
 
+        /** Cuts a text to fit. */
         static String fit(Paint p, String t, float w) {
             if (p.measureText(t) <= w) return t;
             while (t.length() > 1 && p.measureText(t + "…") > w) t = t.substring(0, t.length() - 1);
@@ -392,6 +429,7 @@ final class Launcher {
         }
         private static final java.util.HashMap<String, Bitmap> sShapes = new java.util.HashMap<>();
 
+        /** Draws the user's own icon. */
         static void drawCustom(Canvas c, Object o, float x, float y, float s) {
             if (o instanceof Bitmap) { c.drawBitmap((Bitmap) o, null, new RectF(x, y, x + s, y + s), null); return; }
             Movie m = (Movie) o;
@@ -450,6 +488,10 @@ final class Launcher {
                     p.setStyle(fill); c.drawRect(10, 0, 14, 3, p); c.drawRect(18, 4, 21, 6, p);
                     p.setStyle(stroke); c.drawCircle(12, 13, 9, p);
                     p.setStyle(fill); c.drawRect(11, 7, 13, 14, p);
+                    break;
+                case "all":   // K10v: nine dots
+                    p.setStyle(fill);
+                    for (int i = 0; i < 9; i++) c.drawRect(3 + i % 3 * 7, 3 + i / 3 * 7, 7 + i % 3 * 7, 7 + i / 3 * 7, p);
                     break;
                 case "glance":   // four tiles
                     p.setStyle(fill); c.drawRect(2, 2, 11, 11, p); c.drawRect(13, 2, 22, 11, p);

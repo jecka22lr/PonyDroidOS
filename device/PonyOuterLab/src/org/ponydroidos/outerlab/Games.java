@@ -22,6 +22,7 @@ import java.util.Random;
  */
 final class Games {
     static final int W = Scenes.W, H = Scenes.H;
+    /** The small font. */
     static Typeface small() { return Lib.font("Silkscreen.ttf"); }
 
     /** One game: drawn and played inside the Games scene. */
@@ -29,16 +30,19 @@ final class Games {
         final String id, name; final boolean lowerIsBetter;
         boolean over, kept, won; int score; String result = "";   // K8r: kept = the best was saved for this round
         Random r = new Random();
+        /** A game with its name and whether less is better, as with times. */
         Game(String id, String name, boolean lowerIsBetter) { this.id = id; this.name = name; this.lowerIsBetter = lowerIsBetter; }
         abstract void reset();
         abstract void tap(long ms);
         /** K8r: stop any looping sound (left the game, or it ended). */
         void quiet() { }
         abstract void step(Canvas c, Paint p, long ms, float dt);
+        /** The best result so far. */
         String best(SharedPreferences sp) {
             int b = sp.getInt("best_" + id, -1);
             return b < 0 ? "-" : lowerIsBetter ? fmt(b) : String.valueOf(b);
         }
+        /** A result in words. */
         String fmt(int v) { return String.valueOf(v); }
     }
 
@@ -81,6 +85,7 @@ final class Games {
         static android.media.SoundPool pool; static int[] ids; static OuterService svc; static android.media.AudioManager am;
 
         static int users;   // the launcher and the Games scene share one pool; it goes when both have let go
+        /** Loads the sounds, once for everybody who uses them. */
         static synchronized void open(OuterService s) {
             users++;
             if (pool != null) return;
@@ -103,6 +108,7 @@ final class Games {
             } catch (Throwable e) { s.log("sfx engine: " + e); }
         }
 
+        /** Whether sounds are wanted: not in silent or vibrate. */
         static boolean allowed() {
             return svc.prefs().getBoolean("game_sounds", true)
                     && (am == null || am.getRingerMode() == android.media.AudioManager.RINGER_MODE_NORMAL);
@@ -113,7 +119,9 @@ final class Games {
             if (pool == null || ids == null || ids[k] == 0 || !allowed()) return 0;
             return pool.play(ids[k], vol, vol, 0, -1, 1f);
         }
+        /** Changes how fast a sound plays, for the engine. */
         static synchronized void rate(int stream, float r) { if (pool != null && stream != 0) pool.setRate(stream, Math.max(0.5f, Math.min(2f, r))); }
+        /** Stops a sound. */
         static synchronized void stop(int stream) { if (pool != null && stream != 0) pool.stop(stream); }
 
         /** The engine: a calm, rounded hum at 147 Hz (8 soft harmonics, so a phone speaker that can't play the low
@@ -135,6 +143,7 @@ final class Games {
             return b.array();
         }
 
+        /** Lets go of the sounds when nobody uses them any more. */
         static synchronized void release() {
             if (users > 0) users--;
             if (users == 0 && pool != null) { pool.release(); pool = null; }
@@ -147,6 +156,7 @@ final class Games {
             pool.play(ids[k], 0.5f, 0.5f, 1, 0, 1f);
         }
 
+        /** Plays a sound. */
         static synchronized void play(int k) {
             if (pool == null || ids == null || ids[k] == 0) return;
             if (!allowed()) return;
@@ -188,12 +198,14 @@ final class Games {
                 new CaveCopter(), new Lander()};
     }
 
+    /** The games. */
     static final class Applet extends Launcher.Applet {
         Applet() { super("games", "Games", "ゲーム"); }
         @Override String info() { return "14 games"; }
         @Override Scenes.Scene open(OuterService svc) { return new GamesScene(svc); }
     }
 
+    /** The list of games, and the one being played. */
     static final class GamesScene extends Scenes.Scene implements Applets.HoldAware, Applets.Closer {
         final OuterService svc;
         final Game[] games = all();
@@ -218,6 +230,8 @@ final class Games {
             for (int i = 0; i < games.length; i++) if (games[i].id.equals(id)) { idx = i; playing = games[i]; playing.reset(); playing.over = false; playing.kept = false; playing.won = false; }
         }
 
+        @Override public String holdName() { return playing != null || idx == games.length ? null : "PLAY"; }
+
         /** Hold: play the game in the list, or back to the list from a game. Back in the list: leave Games. */
         @Override public boolean onHold() {
             if (playing != null) { playing.quiet(); playing = null; return true; }
@@ -227,6 +241,7 @@ final class Games {
             return true;
         }
 
+        /** Moves the game along and draws it, or draws the list. */
         @Override void draw(Canvas c, Paint p, long ms) {
             float dt = last < 0 ? 0 : Math.min(0.1f, (ms - last) / 1000f);
             last = ms;
@@ -270,6 +285,7 @@ final class Games {
             return false;
         }
 
+        /** Draws the list with the best results. */
         void list(Canvas c, Paint p) {   // the mockup's list: header with the count, the game, its best
             p.reset(); p.setColor(Color.WHITE);
             c.drawRect(0, 0, W, 11, p);
@@ -289,6 +305,7 @@ final class Games {
     static final class Floaty extends Game {
         float y, v; float[] gx = new float[3], gy = new float[3]; boolean[] passed = new boolean[3];
         static final int GAP = 9;   // K8r: half the gap (was 7, with a sprite 12 px tall)
+        /** Fly between the pipes: a tap goes up. */
         Floaty() { super("floaty", "FLOATY", false); }
         @Override void reset() {
             y = H / 2f; v = 0; score = 0;
@@ -325,6 +342,7 @@ final class Games {
     // ================================================================ Stacker: tap to drop, overhang is cut off
     static final class Stacker extends Game {
         float bx, bw, dir, lx, lw; int layers;
+        /** Stack the blocks: a tap drops one. */
         Stacker() { super("stacker", "STACKER", false); }
         @Override void reset() { lx = 34; lw = 60; bw = 60; bx = 0; dir = 1; layers = 0; score = 0; }
         @Override void tap(long ms) {
@@ -353,6 +371,7 @@ final class Games {
     // ================================================================ Stop at 10.00: the clock hides after 3 s
     static final class Stop10 extends Game {
         long start = -1; long stoppedAt = -1; boolean hid;
+        /** Stop the clock at exactly ten seconds, without seeing it. */
         Stop10() { super("stop10", "STOP AT 10.00", true); }
         @Override String fmt(int v) { return String.format(Locale.ROOT, "%.2f", v / 100f); }
         @Override void reset() { start = -1; stoppedAt = -1; score = -1; hid = false; }
@@ -380,6 +399,7 @@ final class Games {
     // ================================================================ Quick draw: press when ! shows, not before
     static final class QuickDraw extends Game {
         long start = -1, goAt; boolean went;
+        /** Tap as soon as it says so, not before. */
         QuickDraw() { super("quickdraw", "QUICK DRAW", true); }
         @Override String fmt(int v) { return String.format(Locale.ROOT, "%.3f S", v / 1000f); }
         @Override void reset() { start = -1; score = -1; went = false; }
@@ -390,6 +410,7 @@ final class Games {
             score = (int) (ms - goAt);
             result = String.format(Locale.ROOT, "%.3f S", score / 1000f);
         }
+        /** A small cat. */
         static void cat(Canvas c, Paint p, float x, float y, boolean flip) {   // a little blocky cat, 10x9
             int[] rows = {0b1000000001, 0b1100000011, 0b1111111111, 0b1101111011, 0b1111111111, 0b1111001111, 0b0111111110, 0b0110000110, 0b0110000110};
             for (int r = 0; r < rows.length; r++) for (int k = 0; k < 10; k++)
@@ -413,6 +434,7 @@ final class Games {
     static final class Flip extends Game {
         boolean top; float sw;   // sw: 0 floor .. 1 ceiling, animating
         float[] ox = new float[4]; boolean[] oTop = new boolean[4]; boolean[] passed = new boolean[4];
+        /** Run on the floor or the ceiling: a tap changes sides. */
         Flip() { super("flip", "FLIP", false); }
         @Override void reset() {
             top = false; sw = 0; score = 0;
@@ -446,6 +468,7 @@ final class Games {
     // ================================================================ Fishing: tap the moment the float dips
     static final class Fishing extends Game {
         long biteAt, biteUntil, nextAt; int strikes; long flashUntil; String flash = "";
+        /** Tap when a fish bites. */
         Fishing() { super("fishing", "FISHING", false); }
         @Override void reset() { score = 0; strikes = 0; biteAt = -1; nextAt = -1; flash = ""; }
         @Override void tap(long ms) {
@@ -480,6 +503,7 @@ final class Games {
     // ================================================================ Jump rope: faster every 10 jumps
     static final class JumpRope extends Game {
         float phase, jumpT = -1; float speed;
+        /** Tap to jump over the rope. */
         JumpRope() { super("jumprope", "JUMP ROPE", false); }
         @Override void reset() { phase = 0; jumpT = -1; score = 0; speed = 0.9f; }
         @Override void tap(long ms) { if (!over && jumpT < 0) { jumpT = 0; Sfx.play(Sfx.JUMP); } }
@@ -513,10 +537,13 @@ final class Games {
     // ================================================================ the 3D tilt games
     /** A tilt game: steering comes from the accelerometer, -1 (left) .. 1 (right). */
     abstract static class Tilt extends Game {
+        /** A game that is steered by tilting. */
         Tilt(String id, String name, boolean lower) { super(id, name, lower); }
         /** The sensor isn't running (lid open, or not started yet): the values sit at their resting defaults. */
         static boolean off() { return PonyWater.gx == 0f && PonyWater.gy == 1f; }
+        /** How far the phone is tilted, from -1 to 1. */
         static float steer() { return Math.max(-1f, Math.min(1f, PonyWater.gx * 1.6f)); }   // ~35 degrees = full lock
+        /** Keeps a value between two others. */
         static float clamp(float v, float a, float b) { return Math.max(a, Math.min(b, v)); }
     }
 
@@ -526,6 +553,7 @@ final class Games {
         float pos, speed, px, curve, target, nextBend, brakeT, scenery;
         float[] cz = new float[3], cx = new float[3];
         int engine; float engineRate = -1;   // K8r: the engine hum's stream and its last pitch
+        /** Road racer: tilt to steer, tap to brake. */
         Racer() { super("racer", "ROAD RACER", false); }
         @Override void quiet() { Sfx.stop(engine); engine = 0; engineRate = -1; }
         @Override void reset() {
@@ -600,6 +628,7 @@ final class Games {
         static final int N = 6;
         float rot, dist, jumpT = -1, speed;
         float[] oz = new float[N], oa = new float[N];
+        /** Through the tube: tilt to turn, tap to jump. */
         Tube() { super("tube", "TUBE", false); }
         @Override void reset() {
             rot = 0; dist = 0; jumpT = -1; speed = 6; score = 0;
@@ -653,11 +682,13 @@ final class Games {
         static final int N = 4;
         float ax, ay, gy0, t, boostT, ground;
         float[] rx = new float[N], ry = new float[N], rz = new float[N];
+        /** Fly through the rings: tilt to steer, tap to go faster. */
         RingFlyer() { super("rings", "RING FLYER", false); }
         @Override void reset() {
             ax = 0; ay = 0; gy0 = Float.NaN; t = 45; boostT = 0; ground = 0; score = 0;
             for (int i = 0; i < N; i++) place(i, 6 + i * 5);
         }
+        /** Puts a ring somewhere further on. */
         void place(int i, float z) { rz[i] = z; rx[i] = (r.nextFloat() - .5f) * 1.6f; ry[i] = (r.nextFloat() - .5f) * 1.0f; }
         @Override void tap(long ms) { if (!over) { boostT = 1f; Sfx.play(Sfx.BOOST); } }
         @Override void step(Canvas c, Paint p, long ms, float dt) {
@@ -708,6 +739,7 @@ final class Games {
         boolean[][] wallE = new boolean[M][M], wallS = new boolean[M][M]; boolean[][] seen = new boolean[M][M];
         int x, y, dir, sx, sy; float t, bumpT; boolean centred = true;
         static final int[] DX = {0, 1, 0, -1}, DY = {-1, 0, 1, 0};
+        /** Find the way out: tilt to turn, tap to walk. */
         Maze() { super("maze", "MAZE", true); }
         @Override String fmt(int v) { return String.format(Locale.ROOT, "%.1fs", v / 10f); }
         @Override void reset() {
@@ -729,10 +761,12 @@ final class Games {
             x = 0; y = 0; dir = 1; t = 0; bumpT = 0; centred = true; score = 0;
             sx = M - 1; sy = M - 1; seen[0][0] = true;
         }
+        /** Takes away a wall. */
         void open(int cx, int cy, int d) {
             if (d == 0) wallS[cx][cy - 1] = false; else if (d == 2) wallS[cx][cy] = false;
             else if (d == 1) wallE[cx][cy] = false; else wallE[cx - 1][cy] = false;
         }
+        /** Whether there is a wall on that side. */
         boolean wall(int cx, int cy, int d) {
             int nx = cx + DX[d], ny = cy + DY[d];
             if (nx < 0 || ny < 0 || nx >= M || ny >= M) return true;
@@ -779,6 +813,7 @@ final class Games {
             c.drawText("NESW".substring(dir, dir + 1), 89, 9, p);
             String ts = String.valueOf((int) t); c.drawText(ts, mx - 2 - p.measureText(ts), H - 2, p);
         }
+        /** A star. */
         static void star(Canvas c, Paint p, float x, float y, float r, long ms) {
             r = Math.max(1.5f, r) * (1 + 0.15f * (float) Math.sin(ms / 150.0));
             p.setStyle(Paint.Style.STROKE);
@@ -792,12 +827,15 @@ final class Games {
         static final int HITX = 18; static final float PXB = 34;   // pixels per beat
         final java.util.ArrayList<double[]> notes = new java.util.ArrayList<>();   // {beat, 0 waiting / 1 hit / 2 missed}
         double beat, genUpTo, lastNote; long lastUp; float bpm; int lives, combo, hits, nextBeat; String judge = ""; long judgeUntil;
+        /** Tap on the beat. */
         BeatTap() { super("beattap", "BEAT TAP", false); }
         @Override void reset() {
             notes.clear(); beat = 0; genUpTo = 4; lastNote = -9; lastUp = -1; bpm = 96;
             lives = 3; combo = 0; hits = 0; nextBeat = 0; score = 0; judge = "";
         }
+        /** Which beat it is now, by the clock and not by the pictures, so it stays exact. */
         double now() { return beat + (lastUp < 0 ? 0 : (android.os.SystemClock.uptimeMillis() - lastUp) * bpm / 60000.0); }
+        /** Shows how good the tap was. */
         void say(String j) { judge = j; judgeUntil = android.os.SystemClock.uptimeMillis() + 500; }
         @Override void tap(long ms) {
             if (over) return;
@@ -858,6 +896,7 @@ final class Games {
         float[] top = new float[COLS], bot = new float[COLS]; float scroll, y, vy, mid, gap, pillarAt = -1, pillarY;
         boolean up; float dist; int smoke, ticked;
         static final int PH = 4;   // K8t: block height (was 6, right in the middle)
+        /** Helicopter in a cave: a tap changes between up and down. */
         CaveCopter() { super("copter", "CAVE COPTER", false); }
         @Override void reset() {
             mid = H / 2f; gap = 30; scroll = 0; dist = 0; y = H / 2f; vy = 0; up = false; score = 0; pillarAt = -1; ticked = 0;
@@ -914,8 +953,10 @@ final class Games {
     static final class Lander extends Tilt {
         float x, y, vx, vy, fuel, burnT, padX, padW; int level; float[] ground = new float[W + 1]; long landedAt;
         static final float SAFE_VY = 13, SAFE_VX = 12;   // K8t: touchdown limits, shown on screen as SLOW / FAST
+        /** Land softly on the pad: tilt to drift, tap to burn. */
         Lander() { super("lander", "LANDER", false); }
         @Override void reset() { level = 0; score = 0; next(); }
+        /** The next level, with a smaller pad. */
         void next() {
             vx = 0; vy = 0; fuel = 100; burnT = 0; landedAt = -1; y = 4;
             padW = Math.max(10, 24 - level * 2); padX = 6 + r.nextInt((int) (W - padW - 12));

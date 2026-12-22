@@ -181,7 +181,7 @@
     <string name="back_to_the_normal_screen_after_n">Back to the normal screen after N s without a key</string>
     <string name="click_sounds_only_with_the_ringer_on">Click sounds (only with the ringer on Normal)</string>
     <string name="open_the_launcher_now">Open the launcher now</string>
-    <string name="side_key_tap_next_hold_open_hold">Side key: tap = next, hold = open, hold in an applet = back. Your own icons: a PNG or GIF named after the item in /sdcard/PonyDroidOS/outer/icons/ (faces, music, timer, glance, steps, event, nightstand, beer, led, blinkies, back).</string>
+    <string name="side_key_tap_next_hold_open_hold">Side key: tap = next. Hold it and a bar at the bottom fills up: let go and it does what the lit field says, keep holding for the second one. Your own icons: a PNG or GIF named after the item in /sdcard/PonyDroidOS/outer/icons/ (faces, music, timer, torch, camera, video, recorder, games, weather, findphone, all, steps, event, nightstand, beer, led, blinkies, back).</string>
     <string name="game_sounds_only_with_the_ringer_on">Game sounds (only with the ringer on Normal)</string>
     <string name="face_down_silences_a_ringing_call">Face down silences a ringing call</string>
     <string name="picking_the_phone_up_makes_the_ring">Picking the phone up makes the ring quieter</string>
@@ -356,4 +356,13 @@
     <string name="gallery">Gallery</string>
     <string name="media_output">Media output</string>
     <string name="outer_lab_notifications">Outer Lab notifications</string>
+    <string name="ln_first">The first menu, up to six</string>
+    <string name="ln_full">No more than %1$s. Untick one first.</string>
+    <string name="ln_hold">Hold bar</string>
+    <string name="ln_elastic">Elastic</string>
+    <string name="ln_smooth">Smooth</string>
+    <string name="ln_blocks">Blocks</string>
+    <string name="ln_plain">No animation</string>
+    <string name="ln_back">An entry to go back in every menu</string>
+    <string name="ln_tilt">Tilt left and right to move through the launcher</string>
 </resources>

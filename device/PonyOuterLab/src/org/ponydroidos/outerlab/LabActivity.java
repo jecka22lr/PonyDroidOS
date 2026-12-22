@@ -50,11 +50,13 @@ public class LabActivity extends Activity {
     private final List<String> mEditKeys = new ArrayList<>();
     private boolean mLoadingSlot, mBuilding;
 
+    /** Does something with the service, if it runs. */
     private static void with(Consumer<OuterService> f) {
         OuterService s = OuterService.instance;
         if (s != null) f.accept(s);
     }
 
+    /** Starts the service if needed and builds the screen. */
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -67,9 +69,12 @@ public class LabActivity extends Activity {
         ponyCategories();   // K9e: Kisekae-style categories
     }
 
+    /** Keeps the preview up to date while on the screen. */
     @Override protected void onResume() { super.onResume(); mH.removeCallbacks(mTick); mH.post(mTick); }
+    /** Off the screen: stops that. */
     @Override protected void onPause() { mH.removeCallbacks(mTick); super.onPause(); }
 
+    /** Lets go of the log. */
     @Override
     protected void onDestroy() {
         with(s -> s.onLog = null);
@@ -79,15 +84,18 @@ public class LabActivity extends Activity {
 
     // ------------------------------------------------------------------ UI helpers
 
+    /** Screen pixels for a size that is the same on every screen. */
     private int dp(int v) {
         return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, getResources().getDisplayMetrics());
     }
 
+    /** Opens the gallery for one kind of thing. */
     private void gallery(int cat) {   // K7a
         saveEdits();
         startActivity(new android.content.Intent(this, Gallery.class).putExtra(Gallery.EXTRA, cat));
     }
 
+    /** Adds a heading. */
     private void header(String t) {
         TextView v = new TextView(this);
         v.setText(t);
@@ -115,6 +123,7 @@ public class LabActivity extends Activity {
     private final java.util.LinkedHashMap<String, LinearLayout> mCatBoxes = new java.util.LinkedHashMap<>();
     private String mCatOpen;
 
+    /** The accent colour. */
     private int ponyAccent() {
         android.content.res.TypedArray a = getTheme().obtainStyledAttributes(new int[]{android.R.attr.colorAccent});
         int c = a.getColor(0, 0xffB3263A); a.recycle(); return c;
@@ -186,11 +195,13 @@ public class LabActivity extends Activity {
         if (cat == null && !mCatRows.isEmpty()) mCatRows.get(0).requestFocus();
     }
 
+    /** Back closes a category first. */
     @Override public void onBackPressed() {
         if (mCatOpen != null) { ponyOpenCat(null); return; }   // K9e: back to the categories first
         super.onBackPressed();
     }
 
+    /** Adds a small text. */
     private TextView small(String t) {
         TextView v = new TextView(this);
         v.setText(t);
@@ -199,6 +210,7 @@ public class LabActivity extends Activity {
         return v;
     }
 
+    /** Adds a button. */
     private Button button(String t, View.OnClickListener l) {
         Button b = new Button(this);
         b.setText(t);
@@ -208,6 +220,21 @@ public class LabActivity extends Activity {
         return b;
     }
 
+    /** K10v: which applets are on the launcher's first menu, in the order they are ticked. */
+    private void firstMenu() {
+        Launcher.Item[] all = Applets.every(); java.util.List<String> on = new java.util.ArrayList<>(java.util.Arrays.asList(mP.getString("ln_first", Applets.FIRST).split(","))); on.removeIf(String::isEmpty);
+        ArrayAdapter<Launcher.Item> a = new ArrayAdapter<Launcher.Item>(this, android.R.layout.simple_list_item_1, all) {
+            @Override public View getView(int i, View v, ViewGroup g) { TextView t = (TextView) super.getView(i, v, g); int n = on.indexOf(all[i].id); t.setText((n < 0 ? "–  " : n + 1 + "  ") + all[i].label); return t; }
+        };
+        android.app.AlertDialog d = new android.app.AlertDialog.Builder(this).setTitle(tr(R.string.ln_first)).setAdapter(a, null).setPositiveButton(android.R.string.ok, null).create();
+        d.getListView().setOnItemClickListener((l, v, i, id) -> {
+            if (!on.remove(all[i].id)) { if (on.size() >= Applets.MOST) { android.widget.Toast.makeText(this, tr(R.string.ln_full, Applets.MOST), android.widget.Toast.LENGTH_SHORT).show(); return; } on.add(all[i].id); }
+            mP.edit().putString("ln_first", android.text.TextUtils.join(",", on)).apply(); a.notifyDataSetChanged();
+        });
+        d.show();
+    }
+
+    /** Puts things beside each other. */
     private void row(View... vs) {
         LinearLayout r = new LinearLayout(this);
         for (View v : vs) {
@@ -217,6 +244,7 @@ public class LabActivity extends Activity {
         mRoot.addView(r);
     }
 
+    /** Adds a list to choose from. */
     private Spinner spinner(String label, String[] items, int sel, Consumer<Integer> onSel) {
         small(label);
         Spinner s = new Spinner(this, Spinner.MODE_DIALOG);
@@ -255,10 +283,12 @@ public class LabActivity extends Activity {
                 .show();
     }
 
+    /** Adds such a list for a setting. */
     private Spinner spinnerPref(String label, String key, String[] items, int def, Runnable after) {
         return spinner(label, items, mP.getInt(key, def), p -> { mP.edit().putInt(key, p).apply(); after.run(); });
     }
 
+    /** Adds a text field for a setting. */
     private void editPref(String label, String key, String def) {
         small(label);
         EditText e = new EditText(this);
@@ -276,6 +306,7 @@ public class LabActivity extends Activity {
     private String mBrowseKey;
     private EditText mBrowseField;
 
+    /** Asks for a file for a field. */
     private void ponyBrowse(String key, EditText field) {
         mBrowseKey = key;
         mBrowseField = field;
@@ -285,6 +316,7 @@ public class LabActivity extends Activity {
         catch (android.content.ActivityNotFoundException x) { android.widget.Toast.makeText(this, tr(R.string.no_file_browser), android.widget.Toast.LENGTH_SHORT).show(); }
     }
 
+    /** The file or contact that was picked. */
     @Override protected void onActivityResult(int req, int res, android.content.Intent data) {
         super.onActivityResult(req, res, data);
         if (req == 4343) { ponyContactPicked(res, data); return; }   // K5h
@@ -319,13 +351,16 @@ public class LabActivity extends Activity {
             0xFF6000, 0xFF4080, 0x8020FF, 0xB3263A};
     private LinearLayout mCledBox;
 
+    /** The place of a colour in our list. */
     private static int ponyColourIndex(int c) {
         for (int i = 0; i < PONY_COLOURS.length; i++) if (PONY_COLOURS[i] == c) return i;
         return 0;
     }
 
+    /** The name of a colour. */
     private static String ponyColourName(int c) { return PONY_COLOUR_NAMES[ponyColourIndex(c)]; }
 
+    /** Adds a tick for one of Android's settings. */
     private void sysCheck(String label, String key, int def) {
         CheckBox c = new CheckBox(this);
         c.setText(label);
@@ -334,6 +369,7 @@ public class LabActivity extends Activity {
         mRoot.addView(c);
     }
 
+    /** Shows the contacts that have a colour of their own. */
     private void buildCled() {
         if (mCledBox == null) return;
         mCledBox.removeAllViews();
@@ -355,6 +391,7 @@ public class LabActivity extends Activity {
         }
     }
 
+    /** Adds a picked contact to those. */
     private void ponyContactPicked(int res, android.content.Intent data) {
         if (res != RESULT_OK || data == null || data.getData() == null) return;
         String number = null, name = null;
@@ -374,6 +411,7 @@ public class LabActivity extends Activity {
                 .show();
     }
 
+    /** Stores what was typed. */
     private void saveEdits() {
         SharedPreferences.Editor ed = mP.edit();
         for (int i = 0; i < mEdits.size(); i++) ed.putString(mEditKeys.get(i), mEdits.get(i).getText().toString());
@@ -385,6 +423,7 @@ public class LabActivity extends Activity {
         ed.apply();
     }
 
+    /** Adds a slider. */
     private SeekBar seek(String label, int min, int max, int value, Consumer<Integer> onChange) {
         TextView l = small(label + ": " + value);
         SeekBar s = new SeekBar(this);
@@ -427,10 +466,12 @@ public class LabActivity extends Activity {
         return e;
     }
 
+    /** Adds a slider for a setting. */
     private SeekBar seekPref(String label, String key, int min, int max, int def, Runnable after) {
         return seek(label, min, max, mP.getInt(key, def), p -> { mP.edit().putInt(key, p).apply(); after.run(); });
     }
 
+    /** Adds a tick for a setting. */
     private CheckBox checkPref(String label, String key, boolean def, Runnable after) {
         CheckBox c = new CheckBox(this);
         c.setText(label);
@@ -482,6 +523,7 @@ public class LabActivity extends Activity {
         mRoot.addView(c);
     }
 
+    /** The names of a kind of choice. */
     private static String[] names(Enum<?>[] es) {
         String[] r = new String[es.length];
         for (int i = 0; i < es.length; i++) r[i] = es[i].name();
@@ -500,6 +542,7 @@ public class LabActivity extends Activity {
 
     // ------------------------------------------------------------------ UI
 
+    /** Builds all settings. */
     private void buildUi() {
         ScrollView sv = new ScrollView(this);
         mRoot = new LinearLayout(this);
@@ -656,6 +699,9 @@ public class LabActivity extends Activity {
             mP.edit().putString("ln_font", i == 0 ? "" : Lib.fontNames.get(i - 1)).apply();
             with(s -> { if (s.mNav != null && s.mNav.active()) s.mNav.open(); });
         });
+        button(tr(R.string.ln_first), v -> firstMenu());   // K10v
+        spinnerPref(tr(R.string.ln_hold), "ln_hold", new String[]{tr(R.string.ln_elastic), tr(R.string.ln_smooth), tr(R.string.ln_blocks), tr(R.string.ln_plain)}, 0, NOTHING);
+        checkPref(tr(R.string.ln_back), "ln_back", false, NOTHING);
         numPref(tr(R.string.back_to_the_normal_screen_after_n), "ln_timeout", 3, 30, 8, NOTHING);
         checkPref(tr(R.string.click_sounds_only_with_the_ringer_on), "ln_sounds", true, NOTHING);   // K8r: launcher clicks
         button(tr(R.string.open_the_launcher_now), v -> with(s -> s.nav().open()));
@@ -664,6 +710,7 @@ public class LabActivity extends Activity {
         checkPref(tr(R.string.game_sounds_only_with_the_ringer_on), "game_sounds", true, NOTHING);
         header(tr(R.string.experimental));   // K10o: everything that uses the motion sensor, off by default
         small(tr(R.string.experimental_motion_note));
+        checkPref(tr(R.string.ln_tilt), "ln_tilt", false, NOTHING);   // K10v
         checkPref(tr(R.string.raise_to_peek_picking_the_phone_up), "peek", false, () -> with(OuterService::pmRefresh));
         spinnerPref(tr(R.string.shake), "shake", PonyMotion.SHAKE, 0, () -> with(OuterService::pmRefresh));
         spinnerPref(tr(R.string.double_tap_the_lid_to_wake), "tapwake", PonyMotion.TAPWAKE, 0, () -> with(OuterService::pmRefresh));
@@ -878,6 +925,7 @@ public class LabActivity extends Activity {
 
     // ------------------------------------------------------------------ rotation
 
+    /** Shows the order of the screens and keeps the highlight in its place. */
     private void buildRotation(int focusId, String focusWhich) {
         mRotBox.removeAllViews();
         List<Integer> order = Lib.screens(mP);
@@ -919,6 +967,7 @@ public class LabActivity extends Activity {
         if (toFocus != null) toFocus.requestFocus();
     }
 
+    /** Takes a screen out of the order. */
     private void removeScreen(List<Integer> order, int at, int id) {
         order.remove(at);
         List<Integer> on = Lib.ints(mP.getString("rot_on", Lib.DEFAULT_ROT));
@@ -929,6 +978,7 @@ public class LabActivity extends Activity {
         with(s -> { if (s.scene() == id) s.nextInRotation(); });
     }
 
+    /** Asks which screen to add. */
     private void addScreen() {
         List<Integer> order = Lib.screens(mP);
         List<Integer> ids = new ArrayList<>();
@@ -952,6 +1002,7 @@ public class LabActivity extends Activity {
                 .show();
     }
 
+    /** Moves a screen up or down. */
     private void move(List<Integer> order, int at, int dir, int id, String which) {
         int to = at + dir;
         if (to < 0 || to >= order.size()) return;
@@ -963,12 +1014,15 @@ public class LabActivity extends Activity {
 
     // ------------------------------------------------------------------ LED colour slots
 
+    /** The setting of the chosen LED colour. */
     private String slotKey() { return "c" + (mLedSlot.getSelectedItemPosition() + 1); }
 
+    /** What that colour is at first. */
     private int slotDefault() {
         return new int[] {0xB3263A, 0x2040FF, 0x20FF60}[mLedSlot.getSelectedItemPosition()];
     }
 
+    /** Puts the colour on the sliders. */
     private void loadSlot() {
         int c = mP.getInt(slotKey(), slotDefault());
         mLoadingSlot = true;
@@ -979,6 +1033,7 @@ public class LabActivity extends Activity {
         updateSwatch();
     }
 
+    /** Stores the colour on the sliders. */
     private void storeSlot() {
         if (mLoadingSlot || mLedSlot == null) return;
         mP.edit().putInt(slotKey(), (mR.getProgress() << 16) | (mG.getProgress() << 8) | mB.getProgress()).apply();
@@ -986,6 +1041,7 @@ public class LabActivity extends Activity {
         mLedR.run();
     }
 
+    /** Shows the colour. */
     private void updateSwatch() {
         if (mSwatch != null && mLedSlot != null) mSwatch.setBackgroundColor(0xff000000 | mP.getInt(slotKey(), slotDefault()));
     }
@@ -1016,6 +1072,7 @@ public class LabActivity extends Activity {
         }
     };
 
+    /** Shows the last lines of the log. */
     private void showLog() {
         OuterService s = OuterService.instance;
         if (s == null || mKeyLog == null) return;

@@ -15,11 +15,14 @@ import java.nio.file.Files;
  * and the main screen off. Detects tap, double tap and hold.
  */
 final class SideKey {
+    /** What the key can do. */
     interface Listener {
         void onRaw(boolean down);
         void onTap();
         void onDoubleTap();
         void onHold();
+        /** K10v: in the launcher a hold counts when the key is let go, by how long it was. */
+        default void onHeld(long ms) { onHold(); }
         /** Any other event from gpio-keys (lid switch hunting). */
         default void onOther(int type, int code, int value) { }
     }
@@ -36,11 +39,13 @@ final class SideKey {
     static volatile android.os.PowerManager.WakeLock evLock;
     private volatile boolean mRun;
     private long mLastUp;
-    private boolean mPendingTap, mHoldFired;
+    private boolean mPendingTap, mHoldFired, mStaged;
     String device = "?";
 
+    /** Reads the side key straight from the kernel, as Android doesn't pass it on with the lid closed. */
     SideKey(Listener l) { mL = l; }
 
+    /** Finds the kernel's file for it. */
     static String findNode() {
         File[] evs = new File("/sys/class/input").listFiles((d, n) -> n.startsWith("event"));
         if (evs == null) return null;
@@ -53,6 +58,7 @@ final class SideKey {
         return null;
     }
 
+    /** Starts reading. */
     void start() {
         if (mRun) return;
         device = findNode();
@@ -63,6 +69,7 @@ final class SideKey {
         mThread.start();
     }
 
+    /** Stops reading. */
     void stop() { mRun = false; if (mThread != null) mThread.interrupt(); }
 
     private final Runnable mTapTimeout = () -> {
@@ -70,6 +77,7 @@ final class SideKey {
     };
     private final Runnable mHoldTimeout = () -> { mHoldFired = true; SideKey.this.mL.onHold(); };
 
+    /** Waits for the key; costs nothing while nobody presses it. */
     private void loop() {
         // 64-bit process: struct input_event = 16 (timeval) + 2 + 2 + 4 = 24 bytes
         final int sz = 24;
@@ -102,11 +110,13 @@ final class SideKey {
 
     private long mDownAt;
 
+    /** Turns presses into tap, double tap and hold. */
     private void handle(boolean down, long now) {
         mL.onRaw(down);
         if (down) {
             mDownAt = now;
             mHoldFired = false;
+            mStaged = noDouble;
             if (mPendingTap && now - mLastUp < doubleMs) {
                 // second press of a double tap: never let it turn into a hold
                 mPendingTap = false;
@@ -116,9 +126,10 @@ final class SideKey {
                 mHoldFired = true;   // swallow the release
                 return;
             }
-            mMain.postDelayed(mHoldTimeout, holdMs);
+            if (!mStaged) mMain.postDelayed(mHoldTimeout, holdMs);
         } else {
             mMain.removeCallbacks(mHoldTimeout);
+            if (mStaged && now - mDownAt >= holdMs) { mL.onHeld(now - mDownAt); return; }   // K10v
             if (!mHoldFired && now - mDownAt >= holdMs) {   // held long enough by the kernel's clock
                 mHoldFired = true;
                 mL.onHold();

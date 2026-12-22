@@ -54,8 +54,10 @@ public class OuterService extends Service implements SideKey.Listener {
     private boolean mCharging, mChargeShown, mPlugKnown, mDeclined;
     private final java.util.Set<String> mAcl = new java.util.HashSet<>();
     private SharedPreferences mP;
+    /** Our settings. */
     SharedPreferences prefs() { return mP; }   // K8l: the launcher
     Applets.Nav mNav;
+    /** The launcher, made when it is first used. */
     Applets.Nav nav() { if (mNav == null) mNav = new Applets.Nav(this, mH); return mNav; }
     /** The launcher takes the side key unless a call or a notification is on screen. */
     boolean launcherKey() { return mNav != null && mNav.active() && engine.overlay() == null && !engine.showingQueued(); }
@@ -69,8 +71,11 @@ public class OuterService extends Service implements SideKey.Listener {
     private final BroadcastReceiver mChopRx = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent i) { if (mGest != null) mGest.armChop(); }
     };
+    /** The torch gesture was made. */
     void gestureTorch() { toggleTorch(); log("gesture: torch"); }   // Outer Lab's own torch toggle
+    /** Switches the torch, for the launcher. */
     void torchToggle() { toggleTorch(); }   // K9i: the launcher's Torch
+    /** Whether the torch is on. */
     boolean torchOn() { return mTorch; }
 
     /** K9a: a new outer screen picture from the camera's gallery: saved, put in the rotation, shown now. */
@@ -153,11 +158,13 @@ public class OuterService extends Service implements SideKey.Listener {
     private int mPresses;
     private long mWakeUntil;
 
+    /** Just after waking up, the key only wakes and does nothing else. */
     private boolean waking() { return android.os.SystemClock.uptimeMillis() < mWakeUntil; }
     private int mScene;
     final List<String> log = new ArrayList<>();
     volatile Runnable onLog;
 
+    /** Starts the service; Android keeps it running. */
     static void start(Context c) {
         try { c.startService(new Intent(c, OuterService.class)); }   // persistent: no foreground needed
         catch (IllegalStateException e) { c.startForegroundService(new Intent(c, OuterService.class)); }
@@ -165,6 +172,7 @@ public class OuterService extends Service implements SideKey.Listener {
 
     @Override public IBinder onBind(Intent i) { return null; }
 
+    /** Gets everything ready: screen, key, light, and what we listen to. */
     @Override
     public void onCreate() {
         super.onCreate();
@@ -307,6 +315,7 @@ public class OuterService extends Service implements SideKey.Listener {
     /** K10i: a Kyocera sound: the user's import (Kisekae > Kyocera files), else the ROM's. */
     static String stock(String kc) { String f = "/data/ponystock/ui/" + kc; return new java.io.File(f).exists() ? f : "/system/media/audio/ui/" + kc; }
 
+    /** Plays the sound for opening or closing the lid. */
     private void playLidSound(boolean open) {
         String v = android.provider.Settings.System.getString(getContentResolver(),
                 open ? "pony_lid_sound_open" : "pony_lid_sound_close");
@@ -371,6 +380,7 @@ public class OuterService extends Service implements SideKey.Listener {
         }
     }
 
+    /** Stealth: outer screen and light stay dark, with calls or notifications let through if wanted. */
     void applyStealth() {
         boolean on = mP.getBoolean("stealth", false), was = OuterDisplay.stealth;
         OuterDisplay.stealthCalls = mP.getBoolean("stealth_calls", false);
@@ -404,6 +414,7 @@ public class OuterService extends Service implements SideKey.Listener {
         @Override public void onChange(boolean self) { vpnDns(); }
     };
 
+    /** Starts looking for a VPN. */
     private void vpnDnsStart() {
         try {
             getContentResolver().registerContentObserver(android.provider.Settings.System.getUriFor(K_VPN_SPLIT), false, mVpnDnsObs);
@@ -415,12 +426,14 @@ public class OuterService extends Service implements SideKey.Listener {
         mH.postDelayed(this::vpnDns, 3000);   // K10l: the phone went off with a VPN up and none came back: restore
     }
 
+    /** Stops that and puts the server back. */
     private void vpnDnsStop() {
         try { mVpnCm.unregisterNetworkCallback(mVpnCb); } catch (Throwable ignored) { }
         try { getContentResolver().unregisterContentObserver(mVpnDnsObs); } catch (Throwable ignored) { }
         mVpns.clear(); vpnDns();
     }
 
+    /** Switches the private DNS server off while a VPN is up, and back on after. */
     private void vpnDns() {
         try {
             android.content.ContentResolver cr = getContentResolver();
@@ -439,6 +452,7 @@ public class OuterService extends Service implements SideKey.Listener {
         } catch (Throwable e) { log("vpn dns: " + e); }
     }
 
+    /** Lets go of everything. */
     @Override
     public void onDestroy() {
         try { unregisterReceiver(mVfRx); } catch (IllegalArgumentException ignored) { }   // K8x
@@ -489,10 +503,12 @@ public class OuterService extends Service implements SideKey.Listener {
     // PonyDroidOS K8d: paused music leaves the rotation after a user-set time (Never, right away, 1-30 min)
     private long mPausedAt;
     private static final long[] NP_HIDE_MS = {-1, 0, 60_000, 300_000, 900_000, 1_800_000};
+    /** After how long a paused song goes away. */
     long npHideMs() {
         int i = mP.getInt("np_hide_min", mP.getBoolean("np_hide", false) ? 1 : 3);
         return NP_HIDE_MS[Math.max(0, Math.min(NP_HIDE_MS.length - 1, i))];
     }
+    /** Whether it has. */
     boolean npHidden() {
         long ms = npHideMs();
         return !NowPlaying.playing && ms >= 0 && android.os.SystemClock.elapsedRealtime() - mPausedAt >= ms;
@@ -501,12 +517,14 @@ public class OuterService extends Service implements SideKey.Listener {
         boolean music = mScene == Lib.NOW_PLAYING || mScene == Lib.LYRICS;
         if (music && npHidden()) { log("paused music hidden"); nextInRotation(); }
     };
+    /** Plans when it goes away. */
     void npHideRefresh() {
         mH.removeCallbacks(mNpHide);
         long ms = npHideMs();
         if (!NowPlaying.playing && ms >= 0) mH.postDelayed(mNpHide, Math.max(0, mPausedAt + ms - android.os.SystemClock.elapsedRealtime()));
     }
 
+    /** Pretends that a song plays, to try the settings. */
     void testTrack() {
         if (!engine.running()) startOuter();
         mLyrSwitched = false;
@@ -518,6 +536,7 @@ public class OuterService extends Service implements SideKey.Listener {
 
     private int mLastBright = -2;
 
+    /** Whether it is night, for the darker screen. */
     private boolean night() {
         if (!mP.getBoolean("night_dim", false)) return false;
         int h = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY);
@@ -527,9 +546,12 @@ public class OuterService extends Service implements SideKey.Listener {
 
     /** Day or night brightness to the kernel node; checked every minute for the night switch. */
     private volatile boolean mTorchPanel;   // K9x: torch: the panel at full brightness, night or not
+    /** The torch wants the panel at full brightness. */
     void torchPanel(boolean on) { mTorchPanel = on; applyBrightness(); }
+    /** How long ago the last key in the launcher was. */
     long launcherIdleMs() { return mNav == null ? Long.MAX_VALUE : android.os.SystemClock.uptimeMillis() - mNav.lastKey; }
 
+    /** Sets the brightness for now. */
     void applyBrightness() {
         int b = mTorchPanel ? 255 : Math.max(1, night() ? mP.getInt("night_bright", 20) : mP.getInt("panel_bright", 86));
         if (b == mLastBright) return;
@@ -540,6 +562,7 @@ public class OuterService extends Service implements SideKey.Listener {
         log("brightness " + b + (night() ? " (night)" : ""));
     }
 
+    /** Sets it even if it seems to be right. */
     void forceBrightness() { mLastBright = -2; applyBrightness(); }
 
     private final Runnable mBrightTick = new Runnable() {
@@ -548,6 +571,7 @@ public class OuterService extends Service implements SideKey.Listener {
 
     // ------------------------------------------------------------ outer screen
 
+    /** Outer screen on. */
     void startOuter() {
         applyFlags();
         if (mChargeShown) engine.setResting(liveFluid()); else applyScene();   // K5e
@@ -561,6 +585,7 @@ public class OuterService extends Service implements SideKey.Listener {
         log("outer started");
     }
 
+    /** Outer screen off. */
     void stopOuter() {
         engine.stop();
         engine.clearQueue();
@@ -573,6 +598,7 @@ public class OuterService extends Service implements SideKey.Listener {
         log("outer stopped");
     }
 
+    /** Switches only the panel. */
     void setPanel(boolean on) {
         engine.display.setPower(on);
         ledFollowPanel(on);
@@ -581,6 +607,7 @@ public class OuterService extends Service implements SideKey.Listener {
         updateWake();
     }
 
+    /** Turns the picture the right way up. */
     void applyFlags() { applyFlags(false); }
 
     /** force = also apply a pending flip (mode changes). Orientation-free scenes keep their flip until then. */
@@ -594,10 +621,13 @@ public class OuterService extends Service implements SideKey.Listener {
         if (!mIdle) engine.targetFps = mP.getInt("fps", 30);
     }
 
+    /** The font the user picked. */
     Typeface font() { return Lib.font(mP.getString("font", "Default")); }
 
+    /** The screen that is shown. */
     int scene() { return mScene; }
 
+    /** Shows the chosen screen. */
     void applyScene() {
         if (mNav != null && mNav.active()) { engine.setResting(mNav.top()); return; }   // K8l: the launcher stays up
         Engine.defaultSpeedIdx = new int[]{4, 5, 0, 1, 2, 3}[Math.max(0, Math.min(5, mP.getInt("anim_speed", 2)))];   // K7h
@@ -649,6 +679,7 @@ public class OuterService extends Service implements SideKey.Listener {
         engine.setResting(s);
     }
 
+    /** Goes to a screen. */
     void gotoScene(int id) {
         mScene = id;
         mP.edit().putInt("scene", id).apply();
@@ -666,18 +697,21 @@ public class OuterService extends Service implements SideKey.Listener {
 
     // ------------------------------------------------------------ PonyDroidOS K5e: transitions, charging, call ended, BT
 
+    /** How one screen makes place for another. */
     void applyTransition() {
         engine.trMode = mP.getInt("tr_mode", 1);
         engine.trMs = mP.getInt("tr_ms", 250);
         engine.trCharge = mP.getBoolean("tr_charge", false);   // K5f
     }
 
+    /** The screen shown while charging. */
     private Scenes.Scene liveFluid() {   // K7a: the charging screen picked in the gallery
         Scenes.Scene s = PonyFaces.liveCharge(mP, mP.getInt("chg_live", 0), font());
         if (PonyWater.isLiquid(s)) tiltOn();
         return s;
     }
 
+    /** What is shown when plugged in or out, or null. */
     private Scenes.Scene plugScene(boolean in) {
         int m = mP.getInt(in ? "chg_in_mode" : "chg_out_mode", 0);
         long ms = mP.getInt("chg_sec", 4) * 1000L;
@@ -694,6 +728,7 @@ public class OuterService extends Service implements SideKey.Listener {
         return new PonyWater.Water(in ? 1 : 2, ms, mP.getInt("chg_dir", 0) == 0, mP.getBoolean("chg_outline", true), font());
     }
 
+    /** What is shown after a call, or null. */
     private Scenes.Scene callEndedScene(String title, String bottom) {
         int m = mP.getInt("ce_mode", 0);
         long ms = mP.getInt("ce_sec", 3) * 1000L;
@@ -702,6 +737,7 @@ public class OuterService extends Service implements SideKey.Listener {
         return new PonyScenes.CallEnded(title, bottom, font(), ms);
     }
 
+    /** Shows something for a while. */
     private void showEvent(Scenes.Scene s) {
         if (s == null) return;
         if (!engine.running()) startOuter();
@@ -709,7 +745,9 @@ public class OuterService extends Service implements SideKey.Listener {
         engine.enqueue(s);
     }
 
+    /** Tries it, for the settings. */
     void testPlug(boolean in) { showEvent(plugScene(in)); log("test: " + (in ? "plug in" : "unplug")); }
+    /** Tries it, for the settings. */
     void testCallEnded() { showEvent(callEndedScene("Call ended", "1:23")); log("test: call ended"); }
 
     /** Charging screen on while plugged in (if wanted), the normal screen otherwise. */
@@ -719,6 +757,7 @@ public class OuterService extends Service implements SideKey.Listener {
         else if (mChargeShown) { mChargeShown = false; if (!mIdle && engine.running()) applyScene(); }
     }
 
+    /** The charger was plugged in or out. */
     private void onPlug(boolean in) {
         mCharging = in;
         PonyScenes.charging = in;
@@ -765,6 +804,7 @@ public class OuterService extends Service implements SideKey.Listener {
                 android.os.SystemClock.elapsedRealtime() + min * 60_000L, mBtPi);
     }
 
+    /** Whether Bluetooth is being used. */
     private boolean btBusy(android.bluetooth.BluetoothAdapter a) {
         if (!mAcl.isEmpty() || a.isDiscovering()) return true;
         for (int prof : new int[] {android.bluetooth.BluetoothProfile.A2DP, android.bluetooth.BluetoothProfile.HEADSET,
@@ -856,6 +896,10 @@ public class OuterService extends Service implements SideKey.Listener {
         if (mTiltOn) { mH.removeCallbacks(mTiltCheck); mH.postDelayed(mTiltCheck, 3000); log("tilt on"); }
     }
 
+    /** K10v: which way the outer screen's right side is from the phone's, for tilting through the launcher. */
+    float tiltSign() { float sx = -1f; if (engine.display.flip180) sx = -sx; return sx; }
+
+    /** Tilt sensor off. */
     void tiltOff() {
         if (!mTiltOn) return;
         mTiltOn = false;
@@ -880,6 +924,7 @@ public class OuterService extends Service implements SideKey.Listener {
     private final java.util.HashSet<Integer> mHpIds = new java.util.HashSet<>();
     private android.media.AudioDeviceCallback mHpCb;
 
+    /** Whether it is something with headphones. */
     static boolean isHp(android.media.AudioDeviceInfo d) {
         if (!d.isSink()) return false;
         switch (d.getType()) {
@@ -893,6 +938,7 @@ public class OuterService extends Service implements SideKey.Listener {
         return false;
     }
 
+    /** Whether headphones are in. */
     static boolean hpConnected(Context c) {
         for (android.media.AudioDeviceInfo d : c.getSystemService(android.media.AudioManager.class)
                 .getDevices(android.media.AudioManager.GET_DEVICES_OUTPUTS)) if (isHp(d)) return true;
@@ -911,6 +957,7 @@ public class OuterService extends Service implements SideKey.Listener {
         }
     }
 
+    /** Which ones are in already when we start. */
     private void hpInit() {
         android.media.AudioManager am = getSystemService(android.media.AudioManager.class);
         for (android.media.AudioDeviceInfo d : am.getDevices(android.media.AudioManager.GET_DEVICES_OUTPUTS))
@@ -927,6 +974,7 @@ public class OuterService extends Service implements SideKey.Listener {
         am.registerAudioDeviceCallback(mHpCb, mH);
     }
 
+    /** Headphones went in or out: card, sound and key tones. */
     private void hpPlug(android.media.AudioDeviceInfo d, boolean in) {
         android.content.ContentResolver cr = getContentResolver();
         String label = hpLabel(d);
@@ -972,6 +1020,7 @@ public class OuterService extends Service implements SideKey.Listener {
     private final BroadcastReceiver mByeRx = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent i) { ponyBye(); }
     };
+    /** Shows the goodbye while the phone shuts down. */
     private void ponyBye() {
         String sel = "";
         try { sel = (String) Class.forName("android.os.SystemProperties").getMethod("get", String.class, String.class)
@@ -994,6 +1043,7 @@ public class OuterService extends Service implements SideKey.Listener {
         }, "outer-bye").start();
     }
 
+    /** Sets a system property. */
     static void sysprop(String k, String v) {
         try { Class.forName("android.os.SystemProperties").getMethod("set", String.class, String.class).invoke(null, k, v); }
         catch (Exception e) { OuterService s = instance; if (s != null) s.log("setprop " + k + ": " + e); }
@@ -1078,6 +1128,7 @@ public class OuterService extends Service implements SideKey.Listener {
         return d.length() > 9 ? d.substring(d.length() - 9) : d;
     }
 
+    /** Blinks for a call, in the colour of the contact. */
     private void ringLed(String number) {
         if (!mP.getBoolean("call_led", true) || mRingLed) return;
         int col = mP.getInt("cled_" + digits9(number), mP.getInt("call_led_c", 0xFFFFFF));
@@ -1092,6 +1143,7 @@ public class OuterService extends Service implements SideKey.Listener {
         updateWake();
     }
 
+    /** Ends that and brings back the effect from before. */
     private void ringLedOff() {
         if (!mRingLed) return;
         mRingLed = false;
@@ -1139,6 +1191,7 @@ public class OuterService extends Service implements SideKey.Listener {
         }
     }
 
+    /** Switches the torch. */
     private void toggleTorch() {
         try {
             android.hardware.camera2.CameraManager cm = getSystemService(android.hardware.camera2.CameraManager.class);
@@ -1185,6 +1238,7 @@ public class OuterService extends Service implements SideKey.Listener {
         mTickSet = true;
     }
 
+    /** Cancels the next wake-up for the clock. */
     private void cancelTick() {
         if (!mTickSet) return;
         mAlarm.cancel(mTickPi);
@@ -1220,11 +1274,13 @@ public class OuterService extends Service implements SideKey.Listener {
         updateWake();
     }
 
+    /** Whether the screen may rest now. */
     private boolean idleAllowed() {
         int when = mP.getInt("idle_when", 0);   // 0 lid closed, 1 lid open, 2 always
         return when == 2 || (when == 0 && !lidOpen()) || (when == 1 && lidOpen());
     }
 
+    /** Nothing happened for a while: goes to the resting screen. */
     private void enterIdle() {
         int mode = mP.getInt("idle_mode", 3);
         if (mode == 0 || mIdle || !engine.running()) return;
@@ -1255,6 +1311,7 @@ public class OuterService extends Service implements SideKey.Listener {
         updateWake();
     }
 
+    /** Leaves the resting screen. */
     private void exitIdle(boolean restoreScene) {
         mIdle = false;
         if (!engine.display.powered() && !mLidOff) { engine.display.setPower(true); ledFollowPanel(true); }
@@ -1268,14 +1325,17 @@ public class OuterService extends Service implements SideKey.Listener {
 
     // ------------------------------------------------------------ rotation
 
+    /** The screens in their order. */
     List<Integer> order() {
         List<Integer> o = Lib.screens(mP);
         if (o.isEmpty()) o.add(0);   // never leave the panel without a screen: the clock
         return o;
     }
 
+    /** Whether a screen is part of the round. */
     boolean inRotation(int id) { return Lib.ints(mP.getString("rot_on", Lib.DEFAULT_ROT)).contains(id); }
 
+    /** Whether it has something to show now; without music there is no point in the lyrics. */
     private boolean eligible(int id) {
         if (!inRotation(id)) return false;
         boolean music = id == Lib.NOW_PLAYING || id == Lib.LYRICS;
@@ -1285,6 +1345,7 @@ public class OuterService extends Service implements SideKey.Listener {
         return true;
     }
 
+    /** The next screen. */
     void nextInRotation() {
         if (mNav != null && mNav.active()) return;   // K8l: no auto-advance under the launcher
         if (mChargeShown && !mIdle) { mChargeShown = false; applyScene(); log("charging screen left"); return; }   // K5e
@@ -1300,6 +1361,7 @@ public class OuterService extends Service implements SideKey.Listener {
         scheduleAuto();
     }
 
+    /** The screen before. */
     void prevInRotation() {
         if (mChargeShown && !mIdle) { mChargeShown = false; applyScene(); log("charging screen left"); return; }   // K5e
         List<Integer> o = order();
@@ -1316,6 +1378,7 @@ public class OuterService extends Service implements SideKey.Listener {
 
     private final Runnable mAuto = this::nextInRotation;
 
+    /** Plans the next change, if they change by themselves. */
     void scheduleAuto() {
         mH.removeCallbacks(mAuto);
         int sec = mP.getInt("auto_sec", 0);
@@ -1329,6 +1392,7 @@ public class OuterService extends Service implements SideKey.Listener {
         @Override public void dismiss(String key) { OuterNotifListener.dismiss(key); log("dismissed " + key); }
     };
 
+    /** The list of notifications as a screen. */
     private Scenes.Scene notifList(Typeface tf, int speed) {
         Scenes.Scene end = null;
         switch (mP.getInt("nl_end", 1)) {
@@ -1350,6 +1414,7 @@ public class OuterService extends Service implements SideKey.Listener {
         return l;
     }
 
+    /** Pretends that notifications came, to try the settings. */
     void testNotification(int count) {
         Drawable icon = getApplicationInfo().loadIcon(getPackageManager());
         String title = mP.getString("n_title", "Rarity");
@@ -1359,6 +1424,7 @@ public class OuterService extends Service implements SideKey.Listener {
         }
     }
 
+    /** Shows a notification. */
     void showNotification(Drawable icon, String app, String title, String body) {
         if (OuterDisplay.stealth && !OuterDisplay.stealthNotifs) return;   // K6j: hidden now = not replayed later
         if (!engine.running()) startOuter();
@@ -1398,6 +1464,7 @@ public class OuterService extends Service implements SideKey.Listener {
         @Override public void onCallStateChanged(int state, String number) { onCallState(state, number); }
     };
 
+    /** Starts following calls. */
     @SuppressWarnings("deprecation")
     private void startCallWatch() {
         try {
@@ -1408,12 +1475,14 @@ public class OuterService extends Service implements SideKey.Listener {
         }
     }
 
+    /** Stops following calls. */
     @SuppressWarnings("deprecation")
     private void stopCallWatch() {
         if (mTm != null) try { mTm.listen(mCallL, android.telephony.PhoneStateListener.LISTEN_NONE); } catch (RuntimeException ignored) { }
         engine.setOverlay(null);
     }
 
+    /** A call rings, begins or ends. */
     private void onCallState(int state, String number) {
         if (mGest != null) mGest.ringing(state == android.telephony.TelephonyManager.CALL_STATE_RINGING);   // K9c: gestures
         if (!mP.getBoolean("call_card", true)) { engine.setOverlay(null); mCall = null; return; }
@@ -1470,6 +1539,7 @@ public class OuterService extends Service implements SideKey.Listener {
         }
     }
 
+    /** The name that goes with a number. */
     private String contactName(String number) {
         android.database.Cursor c = null;
         try {
@@ -1486,6 +1556,7 @@ public class OuterService extends Service implements SideKey.Listener {
         return "";
     }
 
+    /** Whether a call is ringing. */
     private boolean ringing() { return mCall != null && mCall.ringing; }
 
     /** PonyDroidOS K5c: side key tap while ringing silences (harmless if accidental), not in the first moments. */
@@ -1532,6 +1603,7 @@ public class OuterService extends Service implements SideKey.Listener {
         }
     }
 
+    /** Refuses the call. */
     @SuppressWarnings("deprecation")
     private void declineCall() {
         mDeclined = true;   // K5e
@@ -1561,6 +1633,7 @@ public class OuterService extends Service implements SideKey.Listener {
 
     // ------------------------------------------------------------ LED
 
+    /** Reads the settings of the light. */
     void applyLed() {
         led.mode = Led.Mode.values()[mP.getInt("led_mode", 0)];
         led.c1 = mP.getInt("c1", 0xB3263A);
@@ -1572,9 +1645,12 @@ public class OuterService extends Service implements SideKey.Listener {
         led.offMs = mP.getInt("off", 700);
     }
 
+    /** Light on. */
     void ledStart() { mLedParked = false; applyLed(); led.start(); scheduleLedOff(); mP.edit().putBoolean("led_running", true).apply(); log("led " + led.mode); updateWake(); }
+    /** Light off. */
     void ledOff() { led.off(); mP.edit().putBoolean("led_running", false).apply(); log("led off"); scheduleLedOff(); updateWake(); }
 
+    /** Shows one colour right away. */
     void quickLed(int rgb) {
         led.stop();
         led.brightness = 255;
@@ -1589,6 +1665,7 @@ public class OuterService extends Service implements SideKey.Listener {
             if (mIdle) mWakeUntil = android.os.SystemClock.uptimeMillis() + 900;   // waking press does nothing else
             touch();
         }
+        if (mNav != null) { if (down && launcherKey() && !waking() && !sideKeyBlocked()) mNav.press(); else mNav.release(); }   // K10v
         mPresses += down ? 1 : 0;
         log("key " + (down ? "DOWN" : "UP") + " (#" + mPresses + ")");
     }
@@ -1610,6 +1687,7 @@ public class OuterService extends Service implements SideKey.Listener {
         updateWake();
     }
 
+    /** How long a hold and how quick a double tap has to be. */
     void applySideKeyTiming() {
         SideKey.doubleMs = mP.getInt("sk_double_ms", 350);
         SideKey.holdMs = mP.getInt("sk_hold_ms", 600);
@@ -1759,12 +1837,18 @@ public class OuterService extends Service implements SideKey.Listener {
         log("DOUBLE TAP -> action " + a);
     }
 
+    /** K10v: the key was let go in the launcher. It may be gone by now (lid opened): then nothing happens. */
+    @Override public void onHeld(long ms) {
+        if (launcherKey() && mFmpPlayer == null && mFmpScene == null && !waking() && !sideKeyBlocked()) { mNav.hold(ms >= SideKey.holdMs + Hold.MORE); log("HELD " + ms + " -> launcher"); }
+        else if (engine.overlay() != null || mFmpPlayer != null || mFmpScene != null) onHold();
+    }
+
     @Override public void onHold() {
         if (fmpStop("side key")) return;   // K8q
         if (camKey("hold")) return;   // K8z
         if (waking() || sideKeyBlocked()) return;
         if (callHold()) return;
-        if (launcherKey()) { mNav.hold(); log("HOLD -> launcher"); return; }   // K8l
+        if (launcherKey()) { mNav.hold(false); log("HOLD -> launcher"); return; }   // K8l
         int a = mP.getInt("hold_action", 4);   // K8l: hold opens the launcher by default
         switch (a) {
             case 4: nav().open(); break;
@@ -1802,12 +1886,19 @@ public class OuterService extends Service implements SideKey.Listener {
     // ------------------------------------------------------------ PonyDroidOS K7e: for PonyMotion
 
     PonyMotion motion;
+    /** Whether the lid is closed. */
     boolean pmLidClosed() { return !lidOpen(); }
+    /** Whether the outer screen rests. */
     boolean pmResting() { return mIdle || !engine.display.powered(); }
+    /** Wakes the outer screen and notes why. */
     void pmWake(String why) { log(why); touch(); }
+    /** The next screen, for a gesture. */
     void pmNext() { touch(); nextInRotation(); }
+    /** The screen before, for a gesture. */
     void pmPrev() { touch(); prevInRotation(); }
+    /** Looks again whether the phone has to stay awake. */
     void pmRefresh() { updateWake(); }
+    /** Whether there is a call. */
     boolean pmInCall() {
         try { return getSystemService(android.telecom.TelecomManager.class).isInCall(); }
         catch (RuntimeException e) { return false; }
@@ -1817,6 +1908,7 @@ public class OuterService extends Service implements SideKey.Listener {
 
     private final SimpleDateFormat mTs = new SimpleDateFormat("HH:mm:ss", Locale.ROOT);
 
+    /** Writes a line in our log. */
     void log(String s) {
         android.util.Log.i("OuterLab", s);   // PonyDroidOS K5c2
         synchronized (log) {
