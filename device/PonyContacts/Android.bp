@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// PonyDroidOS: Contacts. A keypad address book on Android's own contacts storage: typing finds names and numbers, one
+// press per letter. Contact files are read with AOSP's vCard library (Apache 2.0). Replaces AOSP's Contacts.
+android_app {
+    name: "PonyContacts",
+    srcs: [":pony-tr", ":pony-look", "src/**/*.java"],
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.xml",
+    sdk_version: "current",
+    certificate: "platform",
+    overrides: ["Contacts"],
+    static_libs: ["pony-look-res", "com.android.vcard"],
+    optimize: {
+        proguard_flags: ["-keep class org.ponydroidos.look.LookApp"],
+    },
+}
