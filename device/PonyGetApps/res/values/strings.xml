@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) 2026 PonyDroidOS -->
+<resources>
+    <string name="app_name">Stores and extras</string>
+    <string name="sub">All optional. This phone comes without an app store.</string>
+    <string name="back">Back</string>
+    <string name="tick">Tick</string>
+    <string name="get">Get %1$s</string>
+    <string name="next">Next</string>
+    <string name="download">Download</string>
+    <string name="waiting">Waiting</string>
+    <string name="installing">Installing</string>
+    <string name="here">Installed</string>
+    <string name="no_app">No app for this</string>
+    <string name="offline">No internet connection</string>
+    <string name="offline_text">You can do this later in Settings &gt; Apps &gt; Stores and extras.</string>
+    <string name="goes_on">Installing in the background</string>
+    <string name="metered">Use mobile data?</string>
+    <string name="metered_text">This is about %1$s MB.</string>
+    <string name="no_connection">F-Droid could not be reached</string>
+    <string name="went_wrong">That did not work</string>
+    <string name="no_room">Not enough space</string>
+    <string name="not_genuine">Not installed: it is not signed by who it should be</string>
+    <string name="too_new">It does not run on this phone</string>
+    <string name="other_one">Another version from elsewhere is installed</string>
+    <string name="tile">App stores, Java games, ad blocking</string>
+    <string name="turn_on">Turn on</string>
+    <string name="ads">Block ads everywhere</string>
+    <string name="ads_what">Through AdGuard DNS, no app needed</string>
+    <string name="ads_text">The phone then asks AdGuard instead of your network where a website is, and AdGuard leaves out ad and tracking servers. AdGuard sees which sites are looked up. If a hotel or train network stops working, turn this off again.</string>
+</resources>
