@@ -1,5 +1,5 @@
 diff --git a/arch/arm64/configs/kyf42_defconfig b/arch/arm64/configs/kyf42_defconfig
-index 969b5444f19408a7d9edcbb2bd059ea6fa084e3b..77ed39d7b889097af4271d6bae154bcca9e44bff 100644
+index 969b5444f19408a7d9edcbb2bd059ea6fa084e3b..f4b747cdefb43134db9920142434a228c88dff5a 100644
 --- a/arch/arm64/configs/kyf42_defconfig
 +++ b/arch/arm64/configs/kyf42_defconfig
 @@ -44,7 +44,6 @@ CONFIG_BLK_DEV_INITRD=y
@@ -27,7 +27,17 @@ index 969b5444f19408a7d9edcbb2bd059ea6fa084e3b..77ed39d7b889097af4271d6bae154bcc
  CONFIG_ION=y
  CONFIG_ION_MSM=y
  CONFIG_IPA=y
-@@ -644,7 +642,7 @@ CONFIG_MAGIC_SYSRQ=y
+@@ -632,6 +630,9 @@ CONFIG_ECRYPT_FS=y
+ CONFIG_ECRYPT_FS_MESSAGING=y
+ CONFIG_SDCARD_FS=y
+ CONFIG_SQUASHFS=y
++CONFIG_SQUASHFS_FILE_DIRECT=y
++CONFIG_SQUASHFS_DECOMP_MULTI_PERCPU=y
++CONFIG_SQUASHFS_4K_DEVBLK_SIZE=y
+ CONFIG_SQUASHFS_XATTR=y
+ CONFIG_SQUASHFS_LZ4=y
+ # CONFIG_NETWORK_FILESYSTEMS is not set
+@@ -644,7 +645,7 @@ CONFIG_MAGIC_SYSRQ=y
  CONFIG_PANIC_TIMEOUT=5
  CONFIG_SCHED_STACK_END_CHECK=y
  # CONFIG_DEBUG_PREEMPT is not set
@@ -36,7 +46,7 @@ index 969b5444f19408a7d9edcbb2bd059ea6fa084e3b..77ed39d7b889097af4271d6bae154bcc
  CONFIG_CPU_FREQ_SWITCH_PROFILER=y
  CONFIG_DEBUG_SET_MODULE_RONX=y
  CONFIG_PFK=y
-@@ -714,3 +712,18 @@ CONFIG_PSTORE=y
+@@ -714,3 +715,18 @@ CONFIG_PSTORE=y
  CONFIG_PSTORE_CONSOLE=y
  CONFIG_PSTORE_PMSG=y
  CONFIG_PSTORE_RAM=y
@@ -501,6 +511,82 @@ index 70fd13fb1ba2f2008f44658d20672879eb8e58a6..880aebc4e63e227bdf864ff838a92b79
  
  	data->work_queue = create_singlethread_workqueue(KCLIGHT_DRV_NAME);
  	if (!data->work_queue) {
+diff --git a/drivers/leds/leds-qpnp-vibrator.c b/drivers/leds/leds-qpnp-vibrator.c
+index 4ef0964ba69461d114e495b4b0eb6a517689a85f..978d69bbca56175aa36414d45f8ad0eac4d70b7b 100644
+--- a/drivers/leds/leds-qpnp-vibrator.c
++++ b/drivers/leds/leds-qpnp-vibrator.c
+@@ -73,6 +73,7 @@ struct qpnp_vib {
+ 	u16 base;
+ 	int state;
+ 	int vtg_level;
++	int vtg_max;	/* K10w: PonyDroidOS: what the device tree says, the most vtg_mv takes */
+ 	int timeout;
+ 	u32 vib_play_ms;
+ 	struct mutex lock;
+@@ -296,6 +297,8 @@ static int qpnp_vib_parse_dt(struct qpnp_vib *vib)
+ 	else if (vib->vtg_level > QPNP_VIB_MAX_LEVEL)
+ 		vib->vtg_level = QPNP_VIB_MAX_LEVEL;
+ 
++	vib->vtg_max = vib->vtg_level;	/* K10w */
++
+ 	vib->mode = QPNP_VIB_MANUAL;
+ 	rc = of_property_read_string(node, "qcom,mode", &mode);
+ 	if (!rc) {
+@@ -444,10 +447,54 @@ static ssize_t qpnp_vib_set_activate(struct device *dev,
+ 	return count;
+ }
+ 
++/* K10w: PonyDroidOS: how strong it vibrates, in mV */
++static ssize_t pony_vib_get_mv(struct device *dev,
++		struct device_attribute *attr, char *buf)
++{
++	struct led_classdev *cdev = dev_get_drvdata(dev);
++	struct qpnp_vib *vib = container_of(cdev, struct qpnp_vib, cdev);
++
++	return snprintf(buf, PAGE_SIZE, "%d\n", vib->vtg_level * 100);
++}
++
++static ssize_t pony_vib_get_max(struct device *dev,
++		struct device_attribute *attr, char *buf)
++{
++	struct led_classdev *cdev = dev_get_drvdata(dev);
++	struct qpnp_vib *vib = container_of(cdev, struct qpnp_vib, cdev);
++
++	return snprintf(buf, PAGE_SIZE, "%d\n", vib->vtg_max * 100);
++}
++
++static ssize_t pony_vib_set_mv(struct device *dev,
++		struct device_attribute *attr, const char *buf, size_t count)
++{
++	struct led_classdev *cdev = dev_get_drvdata(dev);
++	struct qpnp_vib *vib = container_of(cdev, struct qpnp_vib, cdev);
++	u32 value;
++	int rc;
++
++	rc = kstrtouint(buf, 0, &value);
++	if (rc < 0)
++		return rc;
++
++	value = clamp_t(u32, value / 100, QPNP_VIB_MIN_LEVEL, vib->vtg_max);
++	mutex_lock(&vib->lock);
++	rc = regmap_update_bits(vib->regmap, QPNP_VIB_VTG_CTL(vib->base),
++				QPNP_VIB_VTG_SET_MASK, value);
++	if (!rc)
++		vib->vtg_level = value;
++	mutex_unlock(&vib->lock);
++
++	return rc ? rc : count;
++}
++
+ static struct device_attribute qpnp_vib_attrs[] = {
+ 	__ATTR(state, 0664, qpnp_vib_get_state, qpnp_vib_set_state),
+ 	__ATTR(duration, 0664, qpnp_vib_get_duration, qpnp_vib_set_duration),
+ 	__ATTR(activate, 0664, qpnp_vib_get_activate, qpnp_vib_set_activate),
++	__ATTR(vtg_mv, 0664, pony_vib_get_mv, pony_vib_set_mv),
++	__ATTR(vtg_max_mv, 0444, pony_vib_get_max, NULL),
+ };
+ 
+ /* Dummy functions for brightness */
 diff --git a/drivers/misc/type-c-pericom.c b/drivers/misc/type-c-pericom.c
 index f5ce86d39936051282ab40b66c585813401ad5bf..29f16439fe5dcaa4bb5f36234667dc4062aa1613 100755
 --- a/drivers/misc/type-c-pericom.c
@@ -9361,6 +9447,160 @@ index 0000000000000000000000000000000000000000..833bdbd6cea408015230ac61723c53f1
 +};
 +
 +#endif /* CONFIG_EXFAT_VIRTUAL_XATTR */
+diff --git a/fs/squashfs/block.c b/fs/squashfs/block.c
+index cec0fa208078bc6596a3af349096c1de8d47659c..5e1a1f8dbb067db5a2458cf3a97e84bed36ccc26 100644
+--- a/fs/squashfs/block.c
++++ b/fs/squashfs/block.c
+@@ -31,6 +31,7 @@
+ #include <linux/slab.h>
+ #include <linux/string.h>
+ #include <linux/buffer_head.h>
++#include <linux/bio.h>	/* K10x */
+ 
+ #include "squashfs_fs.h"
+ #include "squashfs_fs_sb.h"
+@@ -78,6 +79,94 @@ static struct buffer_head *get_block_length(struct super_block *sb,
+ }
+ 
+ 
++/*
++ * PonyDroidOS K10x: read a datablock into pages of our own instead of the
++ * block device's page cache, where the compressed copy would stay after the
++ * unpacked one is cached.  The decompressors get stand-in buffer heads that
++ * point into those pages.  Metadata still goes through the cache: its blocks
++ * are small and share device blocks.
++ *
++ * Returns 0, -EIO, or -ENOMEM (nothing was read, use the cache instead).
++ */
++struct squashfs_raw {
++	struct buffer_head *heads;
++	struct page **page;
++	int pages;
++};
++
++static void squashfs_raw_free(struct squashfs_raw *raw)
++{
++	int i;
++
++	for (i = 0; i < raw->pages; i++)
++		__free_page(raw->page[i]);
++	kfree(raw->page);
++	kfree(raw->heads);
++	memset(raw, 0, sizeof(*raw));
++}
++
++static int squashfs_raw_read(struct super_block *sb, struct squashfs_raw *raw,
++		struct buffer_head **bh, int b, u64 block)
++{
++	struct squashfs_sb_info *msblk = sb->s_fs_info;
++	int bytes = b << msblk->devblksize_log2;
++	int pages = DIV_ROUND_UP(bytes, PAGE_SIZE);
++	struct bio *bio;
++	int i, res;
++
++	if (pages > BIO_MAX_PAGES)
++		return -ENOMEM;
++
++	raw->heads = kcalloc(b, sizeof(*raw->heads), GFP_NOIO | __GFP_NOWARN);
++	raw->page = kcalloc(pages, sizeof(*raw->page), GFP_NOIO | __GFP_NOWARN);
++	if (raw->heads == NULL || raw->page == NULL)
++		goto no_memory;
++
++	for (; raw->pages < pages; raw->pages++) {
++		raw->page[raw->pages] = alloc_page(GFP_NOIO | __GFP_NOWARN);
++		if (raw->page[raw->pages] == NULL)
++			goto no_memory;
++	}
++
++	bio = bio_alloc(GFP_NOIO, pages);
++	if (bio == NULL)
++		goto no_memory;
++
++	bio->bi_bdev = sb->s_bdev;
++	bio->bi_iter.bi_sector = block << (msblk->devblksize_log2 - 9);
++	bio_set_op_attrs(bio, REQ_OP_READ, 0);
++	for (i = 0; i < pages; i++) {
++		int len = min_t(int, bytes - i * PAGE_SIZE, PAGE_SIZE);
++
++		if (bio_add_page(bio, raw->page[i], len, 0) != len) {
++			bio_put(bio);
++			goto no_memory;
++		}
++	}
++
++	res = submit_bio_wait(bio);
++	bio_put(bio);
++	if (res) {
++		squashfs_raw_free(raw);
++		return -EIO;
++	}
++
++	for (i = 0; i < b; i++) {
++		int at = i << msblk->devblksize_log2;
++
++		raw->heads[i].b_data = page_address(raw->page[at >> PAGE_SHIFT])
++			+ (at & (PAGE_SIZE - 1));
++		atomic_set(&raw->heads[i].b_count, 1);
++		set_buffer_uptodate(&raw->heads[i]);
++		bh[i] = &raw->heads[i];
++	}
++	return 0;
++
++no_memory:
++	squashfs_raw_free(raw);
++	return -ENOMEM;
++}
++
+ /*
+  * Read and decompress a metadata block or datablock.  Length is non-zero
+  * if a datablock is being read (the size is stored elsewhere in the
+@@ -92,6 +181,7 @@ int squashfs_read_data(struct super_block *sb, u64 index, int length,
+ {
+ 	struct squashfs_sb_info *msblk = sb->s_fs_info;
+ 	struct buffer_head **bh;
++	struct squashfs_raw raw = { };	/* K10x */
+ 	int offset = index & ((1 << msblk->devblksize_log2) - 1);
+ 	u64 cur_index = index >> msblk->devblksize_log2;
+ 	int bytes, compressed, b = 0, k = 0, avail, i;
+@@ -118,6 +208,14 @@ int squashfs_read_data(struct super_block *sb, u64 index, int length,
+ 				(index + length) > msblk->bytes_used)
+ 			goto read_failure;
+ 
++		b = DIV_ROUND_UP(offset + length, msblk->devblksize);
++		i = squashfs_raw_read(sb, &raw, bh, b, cur_index);	/* K10x */
++		if (i == 0)
++			goto have_data;
++		b = 0;
++		if (i != -ENOMEM)
++			goto read_failure;
++
+ 		for (b = 0; bytes < length; b++, cur_index++) {
+ 			bh[b] = sb_getblk(sb, cur_index);
+ 			if (bh[b] == NULL)
+@@ -165,6 +263,7 @@ int squashfs_read_data(struct super_block *sb, u64 index, int length,
+ 			goto block_release;
+ 	}
+ 
++have_data:
+ 	if (compressed) {
+ 		if (!msblk->stream)
+ 			goto read_failure;
+@@ -201,6 +300,7 @@ int squashfs_read_data(struct super_block *sb, u64 index, int length,
+ 		squashfs_finish_page(output);
+ 	}
+ 
++	squashfs_raw_free(&raw);
+ 	kfree(bh);
+ 	return length;
+ 
+@@ -211,6 +311,7 @@ block_release:
+ read_failure:
+ 	ERROR("squashfs_read_data failed to read block 0x%llx\n",
+ 					(unsigned long long) index);
++	squashfs_raw_free(&raw);
+ 	kfree(bh);
+ 	return -EIO;
+ }
 diff --git a/include/uapi/linux/v4l2-controls.h b/include/uapi/linux/v4l2-controls.h
 index 7fe13be9f853c994dde6552985acad194512701b..5ac823d6df386c22a056aa9205af986cd56765dd 100644
 --- a/include/uapi/linux/v4l2-controls.h
