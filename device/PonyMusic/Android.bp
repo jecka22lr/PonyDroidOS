@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// PonyDroidOS: Music. A keypad music player on Android's own player, with playlists, lyrics, an equalizer and volume
+// levelling. Its ideas come from Sonarium (AGPL 3), the code is our own. Hands its lyrics to the outer screen.
+android_app {
+    name: "PonyMusic",
+    srcs: [":pony-tr", ":pony-look", "src/**/*.java"],
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.xml",
+    platform_apis: true,
+    certificate: "platform",
+    overrides: ["crDroidMusic", "Eleven", "Music"],
+    static_libs: ["pony-look-res"],
+    optimize: {
+        proguard_flags: ["-keep class org.ponydroidos.look.LookApp"],
+    },
+}
