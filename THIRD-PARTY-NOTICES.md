@@ -18,7 +18,7 @@ Pony Pointer: a modified version of C9 by Austin Auyeung (Apache License 2.0), c
 
 Home screens from Android 1.6 to 7.1: Android Open Source Project launchers (Apache License 2.0), changed for PonyDroidOS.
 
-Traditional T9 keyboard by sspanak (Apache License 2.0), unmodified.
+EquestrianT9 is a modified version of Traditional T9 v65.0 by Dimo Karaivanov (sspanak) and contributors (Apache License 2.0). Its word lists have their own sources and licences, see `docs/dictionaries` in its source. The emoji names and search words are from Unicode CLDR (Unicode License). The Japanese dictionary is from Mozc (BSD 3-Clause, with the notice of the Nara Institute of Science and Technology), packed into one file; the licence is next to it.
 
 Calculator: the exact arithmetic of the Android Open Source Project's calculator (UnifiedReal, BoundedRational and the `cr` library, Apache License 2.0; `cr` also carries Silicon Graphics' 1999 notice), with a screen written for PonyDroidOS.
 

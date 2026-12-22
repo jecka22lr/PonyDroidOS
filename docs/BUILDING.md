@@ -11,7 +11,7 @@ You need Linux, about 250 GB of disk, 16 GB of RAM or more, and a **full dump of
    python3 tools/get_stock_files.py kyf42_full.img
    ```
 
-5. Build **Pony Camera** and **Pony Pointer** from their own repositories (`./gradlew assembleRelease`). Save the unsigned APKs as `device/ponydroidos/apps/PonyCamera.apk` and `C9.apk`. Build the Recorder in `apps/PonyRecorder` the same way and save it as `PonyRecorder.apk`. [Traditional T9](https://github.com/sspanak/tt9) goes next to them as `TT9.apk`.
+5. Build **Pony Camera** and **Pony Pointer** from their own repositories (`./gradlew assembleRelease`). Save the unsigned APKs as `device/ponydroidos/apps/PonyCamera.apk` and `C9.apk`. Build the Recorder in `apps/PonyRecorder` and the keyboard in `apps/EquestrianT9` the same way and save them as `PonyRecorder.apk` and `EquestrianT9.apk`.
 6. Copy `device/` to `~/crdroid/device/kyocera/kyf42`.
 7. Apply our changes to Android:
 
@@ -23,7 +23,7 @@ You need Linux, about 250 GB of disk, 16 GB of RAM or more, and a **full dump of
 8. Build, on Ubuntu 20.04 or in a container of it:
 
    ```
-   cd ~/crdroid && source build/envsetup.sh && breakfast kyf42 && KYF42_INLINE_KERNEL=true mka -j8 systemimage productimage bootimage
+   cd ~/crdroid && source build/envsetup.sh && breakfast kyf42 && KYF42_INLINE_KERNEL=true mka -j8 bootimage vendorimage systemimage productimage
    ```
 
 `PONY_PUBLIC` is on here: no Kyocera sounds, wallpapers or icons, no test tools. Don't switch it off, those files aren't in this repository.

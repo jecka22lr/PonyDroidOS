@@ -18,6 +18,9 @@ It is still in development and there is no download yet.
 - Pony Camera: camera and gallery made for the keypad, based on Open Camera. The outer screen can show the viewfinder.
 - Pony Pointer: a mouse pointer for apps that need touch, based on C9.
 - Tweaks: change what each key does, sound profiles, torch gesture.
+- Files, Reader, Contacts, Messages, Phone, Music, Clock, Calendar, Calculator and Recorder: small apps made for the keypad that follow the theme. Files unpacks archives, Reader opens documents such as PDF, Word and Markdown.
+- Pony Conky: a home screen widget with clock, battery, memory, weather and more, inspired by conky.
+- EquestrianT9: a T9 keyboard, based on Traditional T9, with Japanese typing.
 
 <p align="center"><img src="images/icons.png" alt="App icons of the 1.6, 2.3, 4.4, 5.1, 2005 and 2010 themes" width="640"></p>
 <p align="center"><img src="images/apps.png" alt="Kisekae, the theme list and Outer Lab" width="750"></p>
@@ -25,7 +28,9 @@ It is still in development and there is no download yet.
 
 ## Known issues
 
-- VoLTE and VoWiFi don't work yet. Calls need a 3G or 2G network.
+- VoLTE depends on the carrier. It worked with one of the two carriers tested so far. Without it, calls need a 3G or 2G network.
+- Wi-Fi calling doesn't work.
+- The phone only supports 4G bands 1, 3, 17 and 18. In Europe that means no band 20 or 28, so 4G can be weak indoors. This is a limit of the phone, not of the ROM.
 - SELinux is permissive.
 - Automatic brightness doesn't work.
 
@@ -48,6 +53,8 @@ Kyocera's ringtones, wallpapers and stickers are not included. You can extract t
 - [crDroid](https://crdroid.net) and [LineageOS](https://lineageos.org)
 - Mark Harman: [Open Camera](https://opencamera.org.uk)
 - Austin Auyeung: [C9](https://github.com/austinauyeung/C9)
+- Dimo Karaivanov: [Traditional T9](https://github.com/sspanak/tt9)
+- Dimowner: [Audio Recorder](https://github.com/Dimowner/AudioRecorder)
 - StarX-2401: kyf42-subdisplay
 - Coffixinie: pony artwork
 

@@ -28,3 +28,6 @@ Found on Dec 21 while preparing the public build. In order of how much trouble e
 4. Settings > General > Features: tick Sponsorships, so the Ko-fi button shows.
 5. Settings > Branches: protect `main`.
 6. Fill in "Installation" in the README and publish the release with checksums.
+7. Post about the first prerelease on XDA Developers (Jecka, Dec 22). Claude drafts it, Jecka posts it: features, known issues (4G bands, VoLTE, Wi-Fi calling), what a dump is and why to make one first, flashing steps, screenshots, credits, links to the source. A ROM with a kernel needs its kernel source linked. Read XDA's current forum rules before writing it, and look for a KYF42 or Kyocera section.
+
+Tell buyers before they install: the KYF42 reports 4G bands 1, 3, 17 and 18 only. In Europe that means 1800 and 2100 MHz, no band 20 or 28, so 4G (and VoLTE) can be weak indoors.
