@@ -1,0 +1,14 @@
+// PonyDroidOS: Reader, shows PDF, Word, OpenDocument, Excel, PowerPoint, EPUB, RTF, Markdown, CSV and text. No permissions, not signed as
+// part of the system: files from strangers are opened in here.
+android_app {
+    name: "PonyReader",
+    srcs: [":pony-tr", ":pony-look", "src/**/*.java"],
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.xml",
+    sdk_version: "current",
+    product_specific: true,
+    static_libs: ["pony-look-res"],
+    optimize: {
+        proguard_flags: ["-keep class org.ponydroidos.look.LookApp"],
+    },
+}

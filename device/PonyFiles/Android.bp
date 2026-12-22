@@ -1,0 +1,15 @@
+// PonyDroidOS: Files, the file manager and the only file picker. No androidx, no AppCompat. Replaces AOSP's DocumentsUI.
+android_app {
+    name: "PonyFiles",
+    srcs: [":pony-tr", ":pony-look", "src/**/*.java"],
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.xml",
+    sdk_version: "current",
+    certificate: "platform",
+    privileged: true,
+    overrides: ["DocumentsUI"],
+    static_libs: ["pony-look-res"],
+    optimize: {
+        proguard_flags: ["-keep class org.ponydroidos.look.LookApp"],
+    },
+}

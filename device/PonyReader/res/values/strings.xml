@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) 2026 PonyDroidOS -->
+<resources>
+    <string name="app_name">Reader</string>
+    <string name="loading">Loading…</string>
+    <string name="cant">This kind of file can\'t be shown here</string>
+    <string name="empty">Nothing in it</string>
+    <string name="too_big">Too big for this phone</string>
+    <string name="locked">It is locked with a password</string>
+    <string name="no_way">The file can\'t be reached. Open it again from the app it is in.</string>
+    <string name="broken">The file is damaged</string>
+    <string name="rest_broken">The rest is damaged</string>
+    <string name="of">%1$s of %2$s</string>
+    <string name="menu">Menu</string>
+    <string name="size">Size</string>
+    <string name="page">Page</string>
+    <string name="find">Find</string>
+    <string name="find_next">Next one</string>
+    <string name="find_before">The one before</string>
+    <string name="no_more">No more</string>
+    <string name="go_page">Page, 1 to %1$s</string>
+    <string name="contents">Contents</string>
+    <string name="to_start">To the start</string>
+    <string name="to_end">To the end</string>
+    <string name="keys">Keys</string>
+    <string name="help">Up and down: scroll\nOK, left and right: a page on or back. In sheets left and right go sideways.\n1 and 3: smaller and bigger\n# Find, 9 next, 7 the one before\n0 To the start\n✱ Menu</string>
+    <string name="help_pdf">Up and down: scroll, and on to the next page\nLeft and right: page back or on. When it is bigger than the screen they go sideways.\n1 and 3: smaller and bigger\n# Go to a page\n0 First page\n✱ Menu</string>
+</resources>
