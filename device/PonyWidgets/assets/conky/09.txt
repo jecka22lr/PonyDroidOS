@@ -1,0 +1,17 @@
+name @@corner
+size 240 252
+every 5
+style thin
+box 8 8 224 236 black/55 14
+font light
+text 216 70 58 text right "{time}"
+font sans
+text 216 100 19 accent right "{date EEE d MMM}"
+font condensed
+text 26 140 20 text "CPU"
+bar 80 128 136 10 accent cpu
+text 26 172 20 text "RAM"
+bar 80 160 136 10 accent ram
+text 26 204 20 text "BAT"
+bar 80 192 136 10 accent battery
+text 216 232 18 dim right "{temp}"

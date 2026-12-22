@@ -1,0 +1,32 @@
+name @@geek
+every 1
+style lcd
+back black/75 14
+font mono
+binary 24 26 270 150 accent
+text 456 60 22 text right "{time HH:mm:ss}"
+text 456 90 18 dim right "{ma} mA"
+text 456 116 18 dim right "{temp}"
+text 456 142 18 dim right "up {uptime}"
+text 24 220 18 accent "cpu1"
+bar 84 206 230 16 accent cpu1
+text 456 220 18 text right "{mhz 0} MHz"
+text 24 246 18 accent "cpu2"
+bar 84 232 230 16 accent cpu2
+text 456 246 18 text right "{mhz 1} MHz"
+text 24 272 18 accent "cpu3"
+bar 84 258 230 16 accent cpu3
+text 456 272 18 text right "{mhz 2} MHz"
+text 24 298 18 accent "cpu4"
+bar 84 284 230 16 accent cpu4
+text 456 298 18 text right "{mhz 3} MHz"
+text 24 342 18 dim "@temp"
+graph 24 354 432 84 accent temps
+text 24 476 18 dim "@today"
+text 456 476 18 text right "{data_today}"
+text 24 504 18 dim "@month"
+text 456 504 18 text right "{data_month}"
+text 24 546 18 dim "@awake"
+text 24 574 20 accent "{awake}"
+text 24 612 18 dim "↓ {down}"
+text 252 612 18 dim "↑ {up}"

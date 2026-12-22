@@ -1,0 +1,20 @@
+name @@trio
+size 480 320
+every 5
+style round
+back black/55 18
+font sans bold
+text 24 56 40 text "{time}"
+font sans
+text 456 54 22 accent right "{date EEE d MMM}"
+ring 88 180 62 13 accent cpu
+ring 240 180 62 13 accent ram
+ring 392 180 62 13 accent battery
+font condensed bold
+text 88 190 30 text centre "{cpu}"
+text 240 190 30 text centre "{ram}"
+text 392 190 30 text centre "{battery}"
+font condensed
+text 88 284 22 dim centre "CPU"
+text 240 284 22 dim centre "RAM"
+text 392 284 22 dim centre "@battery"

@@ -1,0 +1,38 @@
+name @@panel
+every 3
+style fade
+back black/70 14
+font sans bold
+text 24 58 44 text "{time}"
+font sans
+text 456 38 20 accent right "{day}"
+text 456 64 20 text right "{date d MMMM}"
+line 24 80 456 80 2 accent
+font condensed
+text 24 114 21 accent "@system"
+text 456 114 21 text right "Android {android}, Linux {kernel}"
+text 24 142 21 dim "@uptime"
+text 456 142 21 text right "{uptime}"
+text 24 184 21 accent "@cores"
+graph 24 194 208 70 accent cpu
+bar 252 196 204 11 accent cpu1
+bar 252 214 204 11 accent cpu2
+bar 252 232 204 11 accent cpu3
+bar 252 250 204 11 accent cpu4
+text 24 302 21 accent "RAM"
+text 456 302 21 text right "{ram_used} / {ram_all} MB"
+bar 24 312 432 12 accent ram
+text 24 354 21 accent "@disk"
+text 456 354 21 text right "{disk_free} GB @free"
+bar 24 364 432 12 accent disk
+text 24 406 21 accent "@battery"
+text 456 406 21 text right "{battery} %   {left}   {temp}"
+bar 24 416 432 12 accent battery
+text 24 462 21 accent "@top_cpu"
+top 24 490 208 19 text cpu 5
+text 252 462 21 accent "@down"
+text 456 462 21 text right "{down}"
+graph 252 472 204 54 accent down
+text 252 560 21 accent "@up"
+text 456 560 21 text right "{up}"
+graph 252 570 204 48 accent up

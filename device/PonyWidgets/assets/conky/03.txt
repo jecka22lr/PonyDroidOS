@@ -1,0 +1,12 @@
+name @@picture
+// The picture can be a photo or a GIF
+every 5
+picture 30 30 420 420 18
+font light
+text 30 540 84 text "{time}"
+font sans
+text 450 506 22 text right "{day}"
+text 450 540 22 accent right "{date d MMM}"
+line 30 566 450 566 2 accent
+text 30 602 20 dim "@battery {battery} %"
+text 450 602 20 dim right "RAM {ram} %"

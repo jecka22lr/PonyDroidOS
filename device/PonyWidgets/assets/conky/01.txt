@@ -1,0 +1,33 @@
+name @@terminal
+// Like conky on a Linux desktop. Everything sits on 480 x 640. {…} is a reading, # colours work too.
+back black/70 14
+every 3
+font mono
+text 24 48 24 accent "{model}"
+text 456 48 24 dim right "{time}"
+line 24 64 456 64 2 accent
+text 24 100 20 dim "Android {android}   Linux {kernel}"
+text 24 130 20 dim "up {uptime}"
+text 24 180 22 text "CPU"
+text 456 180 22 text right "{cpu} %"
+bar 24 192 432 10 accent cpu
+text 24 230 18 dim "{cpu1} %"
+text 132 230 18 dim "{cpu2} %"
+text 240 230 18 dim "{cpu3} %"
+text 348 230 18 dim "{cpu4} %"
+text 24 276 22 text "RAM"
+text 456 276 22 text right "{ram_used} / {ram_all} MB"
+bar 24 288 432 10 accent ram
+text 24 332 22 text "@swap"
+text 456 332 22 text right "{swap_used} MB"
+bar 24 344 432 10 accent swap
+text 24 388 22 text "@disk"
+text 456 388 22 text right "{disk_free} GB @free"
+bar 24 400 432 10 accent disk
+text 24 444 22 text "@battery"
+text 456 444 22 text right "{battery} %  {temp}"
+bar 24 456 432 10 accent battery
+text 24 504 20 dim "↓ {down}"
+text 252 504 20 dim "↑ {up}"
+graph 24 516 204 100 accent down
+graph 252 516 204 100 accent up

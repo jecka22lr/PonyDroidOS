@@ -1,0 +1,21 @@
+name @@half
+size 480 320
+every 5
+style round
+back black/55 18
+font light
+text 24 112 96 text "{time}"
+font sans
+text 28 152 22 accent "{date EEEE d MMM}"
+text 456 60 24 text right "{temp}"
+text 456 92 24 dim right "{left}"
+font condensed
+text 24 208 22 text "CPU"
+bar 90 193 290 14 accent cpu
+text 456 208 22 text right "{cpu} %"
+text 24 248 22 text "RAM"
+bar 90 233 290 14 accent ram
+text 456 248 22 text right "{ram} %"
+text 24 288 22 text "BAT"
+bar 90 273 290 14 accent battery
+text 456 288 22 text right "{battery} %"

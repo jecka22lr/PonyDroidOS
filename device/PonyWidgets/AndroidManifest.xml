@@ -1,11 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.ponydroidos.widgets" android:versionCode="102">   <!-- K9y: higher than a test copy, or that one stays on top -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.ponydroidos.widgets" android:versionCode="105">   <!-- K9y: higher than a test copy, or that one stays on top -->
     <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="30" />
     <!-- K9v: the list of monitor widgets goes to SystemUI through a secure setting -->
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
     <!-- K9y: the Search widgets -->
     <uses-permission android:name="android.permission.READ_CONTACTS" />
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <!-- K10x: Pony Conky. Own themes in the storage, the weather, and what only the system knows (PonyFacts) -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.REAL_GET_TASKS" />
     <application android:name="org.ponydroidos.t.Tr" android:label="@string/pony_widgets" android:allowBackup="false" android:theme="@android:style/Theme.DeviceDefault">
         <receiver android:name=".MonitorDark" android:label="@string/system_monitor_dark">
             <intent-filter>
@@ -20,6 +25,16 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/monitor_light" />
         </receiver>
         <!-- K9y: the widgets of older Androids (make_widgets.py) -->
+        <receiver android:name=".Digital" android:label="@string/digital_clock">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.app.action.NEXT_ALARM_CLOCK_CHANGED" />
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/digital" />
+        </receiver>
         <receiver android:name=".Clock16" android:label="@string/analog_clock_1_6" android:icon="@drawable/preview_clock16">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -106,5 +121,29 @@
         </receiver>
         <activity android:name=".SearchActivity" android:label="@string/search" android:theme="@android:style/Theme.DeviceDefault.Settings"
             android:excludeFromRecents="true" android:taskAffinity="org.ponydroidos.widgets.search" />
+        <receiver android:name=".Conky" android:label="@string/pony_conky" android:icon="@drawable/preview_conky">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/conky" />
+        </receiver>
+        <activity android:name=".ConkyPick" android:exported="true" android:label="@string/pony_conky" android:screenOrientation="portrait" android:excludeFromRecents="true" android:taskAffinity="org.ponydroidos.widgets.conky">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" /></intent-filter>
+        </activity>
+        <provider android:name=".ConkyPictures" android:authorities="org.ponydroidos.widgets.conky" android:exported="true" />
+        <service android:name=".ConkyWeather" android:exported="true" android:permission="android.permission.BIND_JOB_SERVICE" />
+        <receiver android:name=".Photo15" android:label="@string/picture_frame" android:icon="@drawable/preview_photo15">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/photo15" />
+        </receiver>
+        <receiver android:name=".Photo40" android:label="@string/photo_4_0" android:icon="@drawable/preview_photo40">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/photo40" />
+        </receiver>
+        <activity android:name=".PhotoPick" android:exported="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
     </application>
 </manifest>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:orientation="vertical"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_horizontal" android:padding="4dp">
+    <TextClock android:id="@+id/time" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:gravity="center" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="sans-serif-light"
+        android:autoSizeTextType="uniform" android:autoSizeMinTextSize="16sp" android:autoSizeMaxTextSize="96sp" android:autoSizeStepGranularity="2sp"
+        android:format12Hour="h:mm" android:format24Hour="HH:mm" android:textColor="#FFFFFF"
+        android:shadowColor="#99000000" android:shadowDy="1" android:shadowRadius="4" />
+    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical">
+        <TextClock android:id="@+id/date" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true"
+            android:textSize="14sp" android:textColor="#FFFFFF" android:shadowColor="#99000000" android:shadowDy="1" android:shadowRadius="3" />
+        <TextView android:id="@+id/alarm" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true"
+            android:layout_marginStart="10dp" android:drawableStart="@drawable/ic_next_alarm" android:drawablePadding="3dp" android:visibility="gone"
+            android:textSize="14sp" android:textColor="#FFFFFF" android:shadowColor="#99000000" android:shadowDy="1" android:shadowRadius="3" />
+    </LinearLayout>
+</LinearLayout>

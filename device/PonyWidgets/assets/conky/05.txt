@@ -1,0 +1,13 @@
+name @@quiet
+every 10
+style round
+font thin
+text 40 330 150 text "{time HH}"
+text 40 470 150 accent "{time mm}"
+line 260 214 260 474 2 text/50
+font light
+text 290 250 25 text "{day}"
+text 290 290 25 text "{date d MMM}"
+font sans
+text 290 440 22 dim "{battery} %"
+bar 290 456 150 6 accent battery

@@ -1,0 +1,19 @@
+name @@graphs
+every 2
+style fade
+back black/60 14
+font condensed
+text 24 50 26 text "CPU"
+text 456 50 26 accent right "{cpu} %"
+graph 24 64 432 120 accent cpu
+text 24 228 26 text "RAM"
+text 456 228 26 accent right "{ram} %"
+graph 24 242 432 120 accent ram
+text 24 406 26 text "@down"
+text 456 406 26 accent right "{down}"
+graph 24 420 432 90 accent down
+text 24 554 26 text "{time}"
+text 456 554 26 dim right "{date}"
+text 24 598 22 dim "{mhz} MHz"
+text 240 598 22 dim centre "{ma} mA"
+text 456 598 22 dim right "{temp}"

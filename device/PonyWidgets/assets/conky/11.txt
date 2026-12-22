@@ -1,0 +1,25 @@
+name @@day
+// Weather and the day to count to: ✱ Menu
+every 10
+style round
+font light
+text 240 150 130 text centre "{time}"
+font sans
+text 240 200 28 accent centre "{date}"
+box 24 236 432 120 black/45 16
+font light
+text 44 322 72 text "{weather}"
+font sans
+text 440 278 24 text right "{weather_sky}"
+text 440 308 20 dim right "{place}"
+text 440 338 20 accent right "↑ {weather_high}   ↓ {weather_low}"
+box 24 372 208 100 black/45 16
+text 44 406 20 dim "@alarm"
+text 44 448 28 text "{alarm}"
+box 248 372 208 100 black/45 16
+text 268 406 20 dim "@days"
+text 268 448 32 accent "{until}"
+box 24 488 432 112 black/45 16
+text 44 526 24 text "@battery {battery} %"
+text 440 526 20 dim right "@left {left}"
+bar 44 550 392 16 accent battery

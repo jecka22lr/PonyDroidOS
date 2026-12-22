@@ -1,0 +1,29 @@
+name @@side
+// Big clock and date, readings in a slim column
+every 3
+style round
+font thin
+text 24 170 150 text "{time HH}"
+text 24 310 150 text "{time mm}"
+font light
+text 28 360 30 accent "{day}"
+text 28 398 30 text "{date d MMMM}"
+line 296 50 296 600 1 text/40
+font condensed
+text 316 76 22 accent "CPU"
+text 456 76 22 text right "{cpu} %"
+bar 316 88 140 8 accent cpu
+text 316 146 22 accent "RAM"
+text 456 146 22 text right "{ram} %"
+bar 316 158 140 8 accent ram
+text 316 216 22 accent "@disk"
+bar 316 228 140 8 accent disk
+text 316 286 22 accent "@battery"
+text 316 316 22 text "{battery} %  {temp}"
+bar 316 328 140 8 accent battery
+text 316 386 22 accent "@left"
+text 316 416 22 text "{left}"
+text 316 474 22 accent "@down"
+text 316 504 22 text "{down}"
+text 316 562 22 accent "@up"
+text 316 592 22 text "{up}"

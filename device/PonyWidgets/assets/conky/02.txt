@@ -1,0 +1,18 @@
+name @@rings
+every 5
+style round
+font thin
+text 240 190 130 text centre "{time}"
+font sans
+text 240 240 26 accent centre "{date}"
+ring 100 400 64 11 accent battery
+ring 240 400 64 11 text/85 cpu
+ring 380 400 64 11 accent ram
+font light
+text 100 412 34 text centre "{battery}"
+text 240 412 34 text centre "{cpu}"
+text 380 412 34 text centre "{ram}"
+font sans
+text 100 510 20 dim centre "BAT"
+text 240 510 20 dim centre "CPU"
+text 380 510 20 dim centre "RAM"

@@ -12,6 +12,7 @@
     <string name="pony_widgets">Pony widgets</string>
     <string name="system_monitor_dark">System monitor (dark)</string>
     <string name="system_monitor_light">System monitor (light)</string>
+    <string name="digital_clock">Digital clock</string>
     <string name="analog_clock_1_6">Analog clock (1.6)</string>
     <string name="plain_clock_1_6">Plain clock (1.6)</string>
     <string name="droids_clock_1_6">Droids clock (1.6)</string>
@@ -33,4 +34,8 @@
     <string name="mb">-- MB</string>
     <string name="cpu">CPU</string>
     <string name="text" formatted="false">-- %</string>
+    <string name="photo">Photo</string>
+    <string name="picture_frame">Picture frame</string>
+    <string name="photo_4_0">Photo (4.0)</string>
+    <string name="photo_cannot">This picture can\'t be shown</string>
 </resources>

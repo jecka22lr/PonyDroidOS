@@ -1,0 +1,21 @@
+name @@ringclock
+// The classic: a clock inside its rings
+every 1
+style round
+arc 240 250 222 8 -135 270 dim/70 sec
+arc 240 250 204 14 -135 270 accent min
+arc 240 250 180 18 -135 270 text hour
+arc 240 250 222 14 140 26 accent cpu
+arc 240 250 222 14 167 26 text ram
+arc 240 250 222 14 194 26 accent battery
+hand 240 250 88 10 text hour
+hand 240 250 132 6 accent min
+hand 240 250 140 2 dim sec
+box 230 240 20 20 text 10
+font light
+text 240 372 40 text centre "{time}"
+font sans
+text 240 530 28 accent centre "{date}"
+text 100 580 20 dim centre "CPU {cpu} %"
+text 240 580 20 dim centre "RAM {ram} %"
+text 380 580 20 dim centre "@battery {battery} %"

@@ -1,7 +1,8 @@
 // PonyDroidOS PonyWidgets (K9k): our own home screen widgets. First: the system monitor (RAM MB, CPU %).
 android_app {
     name: "PonyWidgets",
-    srcs: [":pony-tr", "src/**/*.java"],
+    srcs: [":pony-tr", ":pony-look", "src/**/*.java"],   // K10x: pony-look for Pony Conky
+    static_libs: ["pony-look-res"],
     resource_dirs: ["res"],
     certificate: "platform",
     platform_apis: true,

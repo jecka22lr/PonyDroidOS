@@ -1,0 +1,17 @@
+name @@top
+every 5
+back black/65 14
+font condensed bold
+text 24 52 28 accent "@top_cpu"
+text 456 52 28 text right "{cpu} %"
+line 24 66 456 66 2 accent
+font condensed
+top 24 102 432 24 text cpu 5
+font condensed bold
+text 24 334 28 accent "@top_ram"
+text 456 334 28 text right "{ram_used} MB"
+line 24 348 456 348 2 accent
+font condensed
+top 24 384 432 24 text ram 5
+bar 24 580 432 12 accent ram
+text 24 622 18 dim "{ram_free} MB @free"

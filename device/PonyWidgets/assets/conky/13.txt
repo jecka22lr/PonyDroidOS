@@ -1,0 +1,8 @@
+name @@line
+size 480 64
+every 5
+box 12 6 456 52 black/50 26
+font condensed
+text 34 41 26 text "{time}"
+text 110 40 20 accent "{date EEE d MMM}"
+text 446 40 20 text right "CPU {cpu}   RAM {ram}   {battery} %"

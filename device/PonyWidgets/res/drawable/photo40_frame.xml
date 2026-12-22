@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) 2026 PonyDroidOS -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true" android:drawable="@drawable/border_photo_frame_widget_pressed_holo" />
+    <item android:state_focused="true" android:drawable="@drawable/border_photo_frame_widget_focused_holo" />
+    <item android:drawable="@drawable/border_photo_frame_widget_holo" />
+</selector>
