@@ -15,7 +15,12 @@ on property:vendor.post_boot.parsed=1
     # post_boot turns on resume-IRQ logging for the SoC id; every wakeup then writes a kernel line
     write /sys/module/msm_show_resume_irq/parameters/debug_mask 0
 
+# K10l: apps can't read the kernel log or follow planted links in shared folders. The other usual switches are at
+# Android's own defaults already; unprivileged_bpf_disabled stays off, data usage reads its counters through BPF.
 on boot
+    write /proc/sys/kernel/dmesg_restrict 1
+    write /proc/sys/fs/protected_hardlinks 1
+    write /proc/sys/fs/protected_symlinks 1
     # sunlight boost switch for the backlight (tweaks app writes it as system)
     chown system system /sys/module/leds_lp5569kc/parameters/pony_boost
     chmod 0664 /sys/module/leds_lp5569kc/parameters/pony_boost
