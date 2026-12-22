@@ -32,12 +32,11 @@ dumpsys window policy > "$W/window-policy.txt" 2>&1
 dumpsys activity processes > "$W/processes.txt" 2>&1
 ls /sys/class/thermal/ > /dev/null 2>&1 && for z in /sys/class/thermal/thermal_zone*; do echo "$(cat $z/type) $(cat $z/temp)"; done > "$W/thermal.txt" 2>&1
 ARCHIVE="$OUT/bugreport-$TS.tar.gz"
-if [ ! -e "$ARCHIVE" ] && [ ! -L "$ARCHIVE" ] && tar -czf "$W/report.tar.gz" -C /data/local/tmp "${W##*/}" 2>/dev/null && mv "$W/report.tar.gz" "$ARCHIVE"; then
-  chmod 600 "$ARCHIVE"
-  case "$OUT" in /data/media/*) chown 1023:1023 "$ARCHIVE" ;; esac
+if [ ! -e "$ARCHIVE" ] && [ ! -L "$ARCHIVE" ] && tar -czf "$W.tar.gz" -C /data/local/tmp "${W##*/}" 2>/dev/null && mv "$W.tar.gz" "$ARCHIVE"; then   # K10l: packed next to the work folder, tar fails on an archive inside it
+  case "$OUT" in /data/media/*) chown 1023:1023 "$ARCHIVE"; chmod 660 "$ARCHIVE" ;; esac   # K10l: 600 would hide it from Files and USB
   setprop sys.ponydroidos.bugreport.state "done:$ARCHIVE"
 else
-  rm -f "$ARCHIVE"
+  rm -f "$W.tar.gz" "$ARCHIVE"
   setprop sys.ponydroidos.bugreport.state "failed: could not write to $OUT (full?)"   # K8n
 fi
 rm -rf "$W"
