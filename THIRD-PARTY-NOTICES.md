@@ -20,9 +20,16 @@ Home screens from Android 1.6 to 7.1: Android Open Source Project launchers (Apa
 
 Traditional T9 keyboard by sspanak (Apache License 2.0), unmodified.
 
-microG GmsCore and FakeStore by the microG project (Apache License 2.0), unmodified APKs supplied at build time; not included in this repository.
+Calculator: the exact arithmetic of the Android Open Source Project's calculator (UnifiedReal, BoundedRational and the `cr` library, Apache License 2.0; `cr` also carries Silicon Graphics' 1999 notice), with a screen written for PonyDroidOS.
 
-Sonarium Music Player (GNU Affero General Public License 3.0): separate music player, not included in this repository. Outer Lab reads the lyrics Sonarium Music Player publishes in its MediaSession extras; no Sonarium code is bundled.
+Recorder: a modified version of Audio Recorder by Dimowner (Apache License 2.0), changed for PonyDroidOS since December 2026; source in `apps/PonyRecorder`. Not the official app: report problems to PonyDroidOS, not to Dimowner.
+
+Clock: the alarm and timer code of the Android Open Source Project's DeskClock (Apache License 2.0), changed for PonyDroidOS, with screens written for PonyDroidOS.
+
+
+Operator settings: VoLTE, Wi-Fi calling and access point data taken from Google's carrier lists as published by GrapheneOS' adevtool (MIT License). Access points for KDDI au from the stock KYF42 firmware.
+
+Sonarium Music Player (GNU Affero General Public License 3.0): separate music player, not included in this repository. Outer Lab reads the lyrics it publishes in its MediaSession extras; no Sonarium code is bundled.
 
 Kernel: Linux (GPL 2.0), from ichigoleite-keitai-works' KYF42 kernel source, changed for PonyDroidOS. The exFAT driver is by Samsung and Park Ju Hyung (GPL 2.0).
 

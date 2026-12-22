@@ -2,7 +2,11 @@
 
 Found on Dec 21 while preparing the public build. In order of how much trouble each can cause.
 
-1. **Own signing keys.** The ROM is signed with Android's public test keys, which anybody can download. An app signed with them gets system rights on every phone that runs our build. Make our own keys once, keep them off GitHub and backed up in two places. Do it before the first release: changing them later means a factory reset for everyone.
+1. **Signing keys.** Made on Dec 21, in `~/crdroid/vendor/lineage-priv/keys` (folder readable by Jecka only, never in Git). Public builds use them automatically; other builds with `PONY_KEYS=true`. Still to do:
+   - Two encrypted backups in different places: `bash ~/kyf42-hal/publish/backup-keys.sh /path/to/usb-stick`. Losing the keys means nobody can update without a factory reset. Leaking them means anyone can make apps with system rights.
+   - Try the change of keys on Jecka's phone before testers get a build. Android 11 accepts new keys for system apps and keeps the data (PackageManagerService, "signature changed; retaining data"), so it should work without a factory reset. Untested. Back up the phone first.
+   - Before that, remove the copies of our apps installed over adb: they carry the old key. On her phone on Dec 21: Launcher3 and accent.ink.
+   - After each public build: `python3 tools/image_certs.py` must say "no public keys".
 2. **Your computer's adb key.** It's in the device tree and in your own images. Public builds leave it out since K10h. The file must not go into the public repository either.
 3. **adb asks first.** Public builds show "Allow USB debugging?" again since K10h. Yours keep skipping it.
 4. **SELinux is permissive.** Fine for us, weak for others. Make it enforcing, or say so clearly. The README draft says so.
@@ -14,8 +18,7 @@ Found on Dec 21 while preparing the public build. In order of how much trouble e
 10. **Fonts** with brand names (Google Sans, Samsung One, Nokia Pure): check or drop.
 11. **Commit email:** use GitHub's noreply address.
 12. **StarX-2401's permission.** Outer Lab builds on their kyf42-subdisplay, used with permission. Ask whether that covers publishing the source, and doing so under GPL 3.0.
-13. **Build `user`, not `userdebug`.** `device/SETUP.md` currently says `userdebug`, which leaves adb root and `ro.debuggable=1` on. Use a `user` build for releases.
-14. **microG APKs.** Check that GmsCore.apk and FakeStore.apk come from the official microG release and match its checksums before shipping them in `/product/priv-app`. See `docs/KERNEL-SECURITY.md`.
+13. **Build `user`, not `userdebug`.** `userdebug` leaves adb root and `ro.debuggable=1` on. Never tried on this phone yet: test it before the release. See `docs/KERNEL-SECURITY.md`.
 
 ## On the day
 
@@ -24,4 +27,4 @@ Found on Dec 21 while preparing the public build. In order of how much trouble e
 3. Settings > Security: switch on private vulnerability reporting. The conduct and security pages point there, and it only exists on public repositories.
 4. Settings > General > Features: tick Sponsorships, so the Ko-fi button shows.
 5. Settings > Branches: protect `main`.
-6. Rewrite "Get it" in the README and publish the release with checksums.
+6. Fill in "Installation" in the README and publish the release with checksums.

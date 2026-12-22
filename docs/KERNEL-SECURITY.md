@@ -18,11 +18,12 @@ storage, and keep the remaining work below on the list.
 
 ## Hardening in this tree
 
-- `device/ponydroidos/init/ponydroidos-hardening.sh` runs at boot completed and
-  sets, when the kernel exposes them: `kptr_restrict=1`, `dmesg_restrict=1`,
-  `perf_event_paranoid=3`, `unprivileged_bpf_disabled=1`, `bpf_jit_harden=2`,
-  `yama.ptrace_scope=2`, `randomize_va_space=2`, protected hardlinks/symlinks,
-  `suid_dumpable=0` and `kexec_load_disabled=1`.
+- `device/ponydroidos/ram/ponydroidos-ram.rc` sets `dmesg_restrict=1` and protected
+  hardlinks/symlinks at boot. Android 11 already sets `kptr_restrict=2`,
+  `perf_event_paranoid=3`, `randomize_va_space=2` and `suid_dumpable=0`. This
+  kernel has no Yama, BPF JIT hardening or kexec switches.
+  `unprivileged_bpf_disabled` has to stay 0: data usage reads its counters
+  through BPF from a process without CAP_SYS_ADMIN.
 - `CONFIG_IPC_LOGGING` is off, `CONFIG_ANDROID_LOW_MEMORY_KILLER` is off in
   favour of lmkd, and USB host is restricted to the DRP path the charger
   driver enables.
@@ -35,8 +36,8 @@ storage, and keep the remaining work below on the list.
   file checks above are defence in depth, not a replacement for enforcing
   SELinux.
 - **AVB verification is disabled** (`BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 3`).
-  The bootloader will not detect a modified system/product image. Release
-  builds also still use the public test keys and the AOSP test recovery key.
+  The bootloader will not detect a modified system/product image. Public
+  builds use our own signing keys, other builds the public test keys.
 - **Release builds should not be userdebug.** `device/SETUP.md` uses
   `lineage_kyf42-userdebug`, which keeps `ro.debuggable=1` and adb root. A
   public release should be a `user` build with its own signing keys.
@@ -53,6 +54,3 @@ storage, and keep the remaining work below on the list.
 - **Crash logs contain private data.** pstore/ramoops, kcjlog and the failsafe
   mode can save dmesg/logcat and package lists to `FATALlogs/` on storage.
   Those files are meant for bug reports; check them before sharing.
-- **microG is supplied as an APK.** Verify the GmsCore and FakeStore APKs come
-  from the official microG release and match its checksums/signature. The
-  build does not download or verify them.
