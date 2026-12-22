@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// PonyDroidOS K10q: the look our apps share (theme colours, title bar, highlight, key bar)
+filegroup {
+    name: "pony-look-core",
+    srcs: ["core/**/*.java"],
+}
+
+filegroup {
+    name: "pony-look",
+    srcs: [
+        "core/**/*.java",
+        "app/**/*.java",
+    ],
+}
+
+android_library {
+    name: "pony-look-res",
+    sdk_version: "current",
+    min_sdk_version: "30",
+    manifest: "AndroidManifest.xml",
+    resource_dirs: ["res"],
+}
