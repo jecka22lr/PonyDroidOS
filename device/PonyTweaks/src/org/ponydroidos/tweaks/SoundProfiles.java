@@ -86,7 +86,6 @@ public class SoundProfiles extends Activity {
             }
             Settings.Global.putInt(r, KEY, to);
             // K9o: the boot animation plays its sound by the profile (it can't read Settings that early)
-            android.os.SystemProperties.set("persist.sys.ponydroid.soundprofile", NAMES[to].toLowerCase());
             Toast.makeText(this, NAMES[to], Toast.LENGTH_SHORT).show();
         } catch (Throwable e) {
             Toast.makeText(this, tr(R.string.couldnt_switch_to, NAMES[to]), Toast.LENGTH_SHORT).show();

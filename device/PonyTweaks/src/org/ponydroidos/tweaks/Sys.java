@@ -113,6 +113,8 @@ final class Sys {
     }
 
     static final String SND = "/system/media/audio/ui/";
+    /** K10i: a Kyocera sound: the user's import (Kisekae > Kyocera files), else the ROM's. */
+    static String stock(String kc) { String f = "/data/ponystock/ui/" + kc; return new java.io.File(f).exists() ? f : SND + kc; }
 
     private Sys() { }
 }

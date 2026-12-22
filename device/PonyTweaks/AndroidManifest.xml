@@ -5,7 +5,7 @@
     android:sharedUserId="android.uid.system">
     <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="30" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <application android:name="org.ponydroidos.t.Tr" android:label="@string/app_name"
+    <application android:name="org.ponydroidos.look.LookApp" android:label="@string/app_name"
         android:icon="@mipmap/ic_launcher"
         android:theme="@android:style/Theme.DeviceDefault.Settings">
         <activity android:name=".Main" android:label="@string/launcher_name" android:exported="true">

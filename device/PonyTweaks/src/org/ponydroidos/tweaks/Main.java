@@ -42,7 +42,6 @@ public class Main extends Activity {
         private ListPreference mZram, mBoostLevel, mThermLimit;
         private SwitchPreference mBoostNow, mThermWarn, mThermUev;
         private Preference mTemps;
-        private ListPreference mPlug, mUnlock;
         private String mPendingSound;   // Settings key waiting for a picked file
         private final List<Runnable> mRefreshers = new ArrayList<>();
 
@@ -63,11 +62,11 @@ public class Main extends Activity {
         private static final String[] ACT_LABELS = {tr(R.string.screenshot), tr(R.string.stealth_outer_screen_off), tr(R.string.sunlight_boost),
             tr(R.string.torch), tr(R.string.notifications), tr(R.string.quick_settings), tr(R.string.brightness), tr(R.string.volume), tr(R.string.recent_apps), tr(R.string.last_app),
             tr(R.string.close_current_app), tr(R.string.home), tr(R.string.back), tr(R.string.power_menu), tr(R.string.sleep), tr(R.string.camera), tr(R.string.ringer_mode), tr(R.string.sound_profiles),
-            tr(R.string.clear_notifications), /* K10g: Pony Pointer */ tr(R.string.pointer), tr(R.string.pointer_grid), tr(R.string.pointer_scroll_mode), tr(R.string.torch_gesture_chop_chop), tr(R.string.nothing)};   // K9c
+            tr(R.string.clear_notifications), /* K10g: Pony Pointer */ tr(R.string.pointer), tr(R.string.pointer_grid), tr(R.string.pointer_scroll_mode), tr(R.string.torch_gesture_chop_chop), /* K10k */ tr(R.string.menu_key), tr(R.string.nothing)};   // K9c
         private static final String[] ACT_VALUES = {"a:SCREENSHOT", "stealth", "sunlight",
             "a:TORCH", "a:NOTIFICATIONS", "a:QS_PANEL", "brightness", "a:VOLUME_PANEL", "a:APP_SWITCH", "a:LAST_APP",
             "a:KILL_APP", "home", "back", "power_menu", "a:SLEEP", "a:LAUNCH_CAMERA", "a:RINGER_MODES", "sound_profiles",   // K8m
-            "a:CLEAR_ALL_NOTIFICATIONS", "c9:cursor", "c9:grid", "c9:scroll", "chop_torch", "none"};
+            "a:CLEAR_ALL_NOTIFICATIONS", "c9:cursor", "c9:grid", "c9:scroll", "chop_torch", "a:MENU", "none"};
 
         /** PonyDroidOS K3a: focus highlight props; the round 1 names are still read as a fallback. */
         private static String focusProp(String name, String def) {
@@ -327,7 +326,7 @@ public class Main extends Activity {
             pdns.setPersistent(false);
             pdns.setTitle(tr(R.string.private_dns));
             pdns.setEntries(new CharSequence[] {tr(R.string.t_off), tr(R.string.automatic), "Cloudflare", "Quad9", "AdGuard", tr(R.string.custom_hostname)});
-            pdns.setEntryValues(new CharSequence[] {"off", "opportunistic", "cloudflare-dns.com", "dns.quad9.net", "dns.adguard-dns.com", "custom"});
+            pdns.setEntryValues(new CharSequence[] {"off", "opportunistic", "one.one.one.one", "dns.quad9.net", "dns.adguard-dns.com", "custom"});
             Runnable pdnsRefresh = () -> {
                 String mode = Settings.Global.getString(c.getContentResolver(), "private_dns_mode");
                 String spec = Settings.Global.getString(c.getContentResolver(), "private_dns_specifier");
@@ -371,7 +370,7 @@ public class Main extends Activity {
             mRefreshers.add(pdnsRefresh);
             dns.addPreference(pdns);
             dns.addPreference(ktBox(tr(R.string.vpn_split_dns), "pony_vpn_split_dns",
-                    tr(R.string.private_dns_is_switched_off_while_a_vpn_is), 1));
+                    tr(R.string.private_dns_is_switched_off_while_a_vpn_is), 0));
             Preference dnsNote = new Preference(c);
             dnsNote.setTitle(tr(R.string.split_dns));
             dnsNote.setSummary(tr(R.string.android_11_has_no_per_domain_resolver_use_a_vpn_app));
@@ -672,7 +671,7 @@ public class Main extends Activity {
                 @Override public void onProgressChanged(android.widget.SeekBar s, int pr, boolean user) {
                     Settings.System.putInt(c.getContentResolver(), "pony_fx_volume", pr * 10);
                     tv.setText(pr * 10 + "%");
-                    Fx.play(c, Sys.SND + "kc_lid_open.mp3", true);
+                    Fx.play(c, Sys.stock("kc_lid_open.mp3"), true);   // K10i
                 }
                 @Override public void onStartTrackingTouch(android.widget.SeekBar s) { }
                 @Override public void onStopTrackingTouch(android.widget.SeekBar s) { }
@@ -689,10 +688,6 @@ public class Main extends Activity {
             } catch (Exception e) {
                 return def;
             }
-        }
-
-        private android.preference.CheckBoxPreference ktBox(String title, String key, String summary) {
-            return ktBox(title, key, summary, 0);
         }
 
         private android.preference.CheckBoxPreference ktBox(String title, String key, String summary, int def) {
