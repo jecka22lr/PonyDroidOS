@@ -16,8 +16,8 @@ LOCAL_PATH := $(call my-dir)
 
 # RIL
 include $(CLEAR_VARS)
-LOCAL_SRC_FILES := strdup16to8.cpp
-LOCAL_SHARED_LIBRARIES := libcutils
+LOCAL_SRC_FILES := strdup16to8.cpp pony_ims_slot.c
+LOCAL_SHARED_LIBRARIES := libcutils liblog libdl
 LOCAL_MODULE := libcutils_shim
 LOCAL_MODULE_TAGS := optional
 LOCAL_VENDOR_MODULE := true
