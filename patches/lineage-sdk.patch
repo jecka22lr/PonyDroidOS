@@ -1,3 +1,1311 @@
+diff --git a/lineage/res/res/values-ar/strings.xml b/lineage/res/res/values-ar/strings.xml
+index 5281fee93fc39a2fdcccd1bb6859009b634d339e..630bb88b3e8fa26a9b0e0f57b2d88a3e4127cc9b 100644
+--- a/lineage/res/res/values-ar/strings.xml
++++ b/lineage/res/res/values-ar/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">نظام crDroid</string>
++    <string name="lineageos_system_label">نظام PonyDroidOS</string>
+     <string name="permlab_modifyProfiles">تعديل الملفات التعريفية للنظام</string>
+     <string name="permdesc_modifyProfiles">السماح للتطبيق بتعديل الملفات التعريفية للنظام.</string>
+     <string name="permlab_useHardwareFramework">استخدام إطار عمل الجهاز</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">إعدادات التحكم عن بعد</string>
+     <string name="permdesc_manageRemotePrefs">السماح للتطبيق بإدارة الإعدادات عن بعد</string>
+     <string name="build_date">تاريخ الإنشاء</string>
+-    <string name="lineage_api_level">مستوى crDroid API</string>
+-    <string name="lineage_updates">تحديثات crDroid</string>
+-    <string name="lineage_version">إصدار crDroid</string>
++    <string name="lineage_api_level">مستوى LineageOS API</string>
++    <string name="lineage_updates">تحديثات PonyDroidOS</string>
++    <string name="lineage_version">إصدار PonyDroidOS</string>
+     <string name="lineage_vendor_security_patch">‏مستوى رمز تصحيح أمان المورد</string>
+     <string name="unknown">غير معروف</string>
+     <string name="app_killed_message">تم إنهاء التطبيق</string>
+diff --git a/lineage/res/res/values-ast-rES/strings.xml b/lineage/res/res/values-ast-rES/strings.xml
+index e9373e2c14c3f4ea3f26265c97af171be973a66a..9870a352f2ebf8bb04442216a2b03941040fad8d 100644
+--- a/lineage/res/res/values-ast-rES/strings.xml
++++ b/lineage/res/res/values-ast-rES/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">Sistema crDroid</string>
++    <string name="lineageos_system_label">Sistema PonyDroidOS</string>
+     <string name="permlab_modifyProfiles">modificación de los perfiles del sistema</string>
+     <string name="permdesc_modifyProfiles">Permite qu\'una aplicación modifique los perfiles del sistema.</string>
+     <string name="permlab_useHardwareFramework">usu del framework del hardware</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">xestión d\'axustes remotos</string>
+     <string name="permdesc_manageRemotePrefs">Permite qu\'una aplicación xestione axustes remotos</string>
+     <string name="build_date">Data de la compilación</string>
+-    <string name="lineage_api_level">Nivel de l\'API de crDroid</string>
+-    <string name="lineage_updates">Anovamientos de crDroid</string>
+-    <string name="lineage_version">Versión de crDroid</string>
++    <string name="lineage_api_level">Nivel de l\'API de LineageOS</string>
++    <string name="lineage_updates">Anovamientos de PonyDroidOS</string>
++    <string name="lineage_version">Versión de PonyDroidOS</string>
+     <string name="lineage_vendor_security_patch">Nivel del parche de seguranza del fabricante</string>
+     <string name="unknown">Desconozse</string>
+     <string name="app_killed_message">Matóse l\'aplicación</string>
+diff --git a/lineage/res/res/values-az/strings.xml b/lineage/res/res/values-az/strings.xml
+index 842aa858fc02289df1d454a930157d39f66bd05f..edd246618a9d4d8db4a58d58ce27d1f5dc8a7f56 100644
+--- a/lineage/res/res/values-az/strings.xml
++++ b/lineage/res/res/values-az/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">crDroid Sistemi</string>
++    <string name="lineageos_system_label">PonyDroidOS Sistemi</string>
+     <string name="permlab_modifyProfiles">sistem profillərini dəyişdir</string>
+     <string name="permdesc_modifyProfiles">Tətbiqin sistem profillərini dəyişdirməsinə icazə verir.</string>
+     <string name="permlab_useHardwareFramework">avadanlıq bünövrəsindən istifadə et</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">uzaqdan bağlantı ayarlarını idarə et</string>
+     <string name="permdesc_manageRemotePrefs">Tətbiqin uzaqdan bağlantı ayarlarını idarə etməsinə icazə verir</string>
+     <string name="build_date">Quruluş tarixi</string>
+-    <string name="lineage_api_level">crDroid API səviyyəsi</string>
+-    <string name="lineage_updates">crDroid güncəlləmələri</string>
+-    <string name="lineage_version">crDroid versiyası</string>
++    <string name="lineage_api_level">LineageOS API səviyyəsi</string>
++    <string name="lineage_updates">PonyDroidOS güncəlləmələri</string>
++    <string name="lineage_version">PonyDroidOS versiyası</string>
+     <string name="lineage_vendor_security_patch">Vendor güvənlik yamaq səviyyəsi</string>
+     <string name="unknown">Bilinmir</string>
+     <string name="app_killed_message">Tətbiq bağlanıldı</string>
+diff --git a/lineage/res/res/values-be/strings.xml b/lineage/res/res/values-be/strings.xml
+index 7c187c92f65bd8a8544545119ab0e8741c58ea9d..e0d4745b983f20a2c11f91ff97b7679820d355ac 100644
+--- a/lineage/res/res/values-be/strings.xml
++++ b/lineage/res/res/values-be/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">Сістэма crDroid</string>
++    <string name="lineageos_system_label">Сістэма PonyDroidOS</string>
+     <string name="permlab_modifyProfiles">змена сістэмных профіляў</string>
+     <string name="permdesc_modifyProfiles">Дазваляе праграме змяняць сістэмныя профілі.</string>
+     <string name="permlab_writeSettings">змяніць налады сістэмы Lineage</string>
+@@ -51,8 +51,8 @@
+     <string name="permlab_manageRemotePrefs">кіраваць аддаленымі наладамі</string>
+     <string name="permdesc_manageRemotePrefs">Дазваляе праграме кіраваць аддаленымі наладамі</string>
+     <string name="build_date">Дата зборкі</string>
+-    <string name="lineage_updates">Абнаўленні crDroid</string>
+-    <string name="lineage_version">Версія crDroid</string>
++    <string name="lineage_updates">Абнаўленні PonyDroidOS</string>
++    <string name="lineage_version">Версія PonyDroidOS</string>
+     <string name="unknown">Невядома</string>
+     <string name="app_killed_message">Праграма спынена</string>
+     <string name="kilobitspersecond_short">кбіт/с</string>
+diff --git a/lineage/res/res/values-bg/strings.xml b/lineage/res/res/values-bg/strings.xml
+index 3574124c26965cc656f439136422d5caf048d304..fd3d3414c36003a966f92f7af32fcd554800d8d5 100644
+--- a/lineage/res/res/values-bg/strings.xml
++++ b/lineage/res/res/values-bg/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">crDroid Система</string>
++    <string name="lineageos_system_label">PonyDroidOS Система</string>
+     <string name="permlab_modifyProfiles">Модифициране на системни профили</string>
+     <string name="permdesc_modifyProfiles">Позволява да модифицирате системни профили.</string>
+     <string name="permlab_useHardwareFramework">Използване на framework хардуер</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">управление на отдалечени настройки</string>
+     <string name="permdesc_manageRemotePrefs">Позволява на приложението да управлява отдалечени настройки</string>
+     <string name="build_date">Дата на изграждане</string>
+-    <string name="lineage_api_level">crDroid приложно-програмен интерфейс ниво</string>
+-    <string name="lineage_updates">crDroid актуализации</string>
+-    <string name="lineage_version">Версия на crDroid</string>
++    <string name="lineage_api_level">LineageOS приложно-програмен интерфейс ниво</string>
++    <string name="lineage_updates">PonyDroidOS актуализации</string>
++    <string name="lineage_version">Версия на PonyDroidOS</string>
+     <string name="lineage_vendor_security_patch">Ниво на сигурност на доставчик</string>
+     <string name="unknown">Неизвестно</string>
+     <string name="app_killed_message">Приложението е спряно</string>
+diff --git a/lineage/res/res/values-ca/strings.xml b/lineage/res/res/values-ca/strings.xml
+index c7f65b33ce25e2867d70644deab52de2254d8f24..b1c7aeb445694d11a7bcfa541d242f8da01244b6 100644
+--- a/lineage/res/res/values-ca/strings.xml
++++ b/lineage/res/res/values-ca/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">Sistema de crDroid</string>
++    <string name="lineageos_system_label">Sistema de PonyDroidOS</string>
+     <string name="permlab_modifyProfiles">modifica els perfils del sistema</string>
+     <string name="permdesc_modifyProfiles">Permet a una aplicació modificar els perfils del sistema.</string>
+     <string name="permlab_useHardwareFramework">utilitza el marc de hardware</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">gestiona la configuració remota</string>
+     <string name="permdesc_manageRemotePrefs">Permet a una aplicació gestionar la configuració remota</string>
+     <string name="build_date">Data de compilació</string>
+-    <string name="lineage_api_level">Nivell de l\'API de crDroid</string>
+-    <string name="lineage_updates">Actualitzacions crDroid</string>
+-    <string name="lineage_version">Versió de crDroid</string>
++    <string name="lineage_api_level">Nivell de l\'API de LineageOS</string>
++    <string name="lineage_updates">Actualitzacions PonyDroidOS</string>
++    <string name="lineage_version">Versió de PonyDroidOS</string>
+     <string name="lineage_vendor_security_patch">Nivell de pedaç de seguretat del proveïdor</string>
+     <string name="unknown">Desconegut</string>
+     <string name="app_killed_message">S\'ha finalitzat l\'aplicació</string>
+diff --git a/lineage/res/res/values-cs/strings.xml b/lineage/res/res/values-cs/strings.xml
+index c474f9293edb9acda8f517895966bb0ae0d4b646..80c1c71a280891c3342845d21a7a2dc3a183222a 100644
+--- a/lineage/res/res/values-cs/strings.xml
++++ b/lineage/res/res/values-cs/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">Systém crDroid</string>
++    <string name="lineageos_system_label">Systém PonyDroidOS</string>
+     <string name="permlab_modifyProfiles">změnit systémové profily</string>
+     <string name="permdesc_modifyProfiles">Umožňuje upravovat systémové profily.</string>
+     <string name="permlab_useHardwareFramework">využití hardware zařízení</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">správa vzdálených nastavení</string>
+     <string name="permdesc_manageRemotePrefs">Umožňuje spravovat vzdálené nastavení</string>
+     <string name="build_date">Datum sestavení</string>
+-    <string name="lineage_api_level">Verze crDroid API</string>
+-    <string name="lineage_updates">Aktualizace crDroid</string>
+-    <string name="lineage_version">Verze systému crDroid</string>
++    <string name="lineage_api_level">Verze LineageOS API</string>
++    <string name="lineage_updates">Aktualizace PonyDroidOS</string>
++    <string name="lineage_version">Verze systému PonyDroidOS</string>
+     <string name="lineage_vendor_security_patch">Úroveň opravy zabezpečení dodavatele</string>
+     <string name="unknown">Neznámá</string>
+     <string name="app_killed_message">Aplikace ukončena</string>
+diff --git a/lineage/res/res/values-cy/strings.xml b/lineage/res/res/values-cy/strings.xml
+index 568fdd33de7fd846b8520e318b18f1d2623b4925..fdaa5c05fdb35c38a6f81ec02605decec0b22dd7 100644
+--- a/lineage/res/res/values-cy/strings.xml
++++ b/lineage/res/res/values-cy/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">System crDroid</string>
++    <string name="lineageos_system_label">System PonyDroidOS</string>
+     <string name="permlab_modifyProfiles">addasu proffiliau system</string>
+     <string name="permdesc_modifyProfiles">Mae\'n caniatáu i ap addasu proffiliau system.</string>
+     <string name="permlab_useHardwareFramework">defnyddio fframwaith caledwedd</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">rheoli gosodiadau o bell</string>
+     <string name="permdesc_manageRemotePrefs">Mae\'n caniatáu ap i reoli gosodiadau o bell.</string>
+     <string name="build_date">Dyddiad adeiledd</string>
+-    <string name="lineage_api_level">Lefel API crDroid</string>
+-    <string name="lineage_updates">Diweddariadau crDroid</string>
+-    <string name="lineage_version">Fersiwn crDroid</string>
++    <string name="lineage_api_level">Lefel API LineageOS</string>
++    <string name="lineage_updates">Diweddariadau PonyDroidOS</string>
++    <string name="lineage_version">Fersiwn PonyDroidOS</string>
+     <string name="lineage_vendor_security_patch">Lefel patsh diogelwch gwneuthurwr</string>
+     <string name="unknown">Anhysybys</string>
+     <string name="app_killed_message">Lladdwyd yr ap</string>
+diff --git a/lineage/res/res/values-da/strings.xml b/lineage/res/res/values-da/strings.xml
+index 983b8d32a1679880923985aca12a303d4f7cae6d..71d97e2caa752f4601b34b68dd94267e39d291f1 100644
+--- a/lineage/res/res/values-da/strings.xml
++++ b/lineage/res/res/values-da/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">crDroid System</string>
++    <string name="lineageos_system_label">PonyDroidOS System</string>
+     <string name="permlab_modifyProfiles">ændre systemprofiler</string>
+     <string name="permdesc_modifyProfiles">Tillader en app at ændre systemprofiler.</string>
+     <string name="permlab_useHardwareFramework">brug udstyrs-programmingsplatform</string>
+@@ -90,9 +90,9 @@
+     <string name="permdesc_observe_audio_sessions">Tillader en app at observere når lyd streams bliver oprettet eller ødelagt.</string>
+     <string name="permlab_manageRemotePrefs">håndtere fjernbetjeningsindstillinger</string>
+     <string name="permdesc_manageRemotePrefs">Tillader en app at håndtere fjernbetjeningsindstillinger</string>
+-    <string name="lineage_api_level">crDroid API-niveau</string>
+-    <string name="lineage_updates">crDroid-opdateringer</string>
+-    <string name="lineage_version">crDroid-version</string>
++    <string name="lineage_api_level">LineageOS API-niveau</string>
++    <string name="lineage_updates">PonyDroidOS-opdateringer</string>
++    <string name="lineage_version">PonyDroidOS-version</string>
+     <string name="lineage_vendor_security_patch">Producent-sikkerhedsrettelsesniveau</string>
+     <string name="unknown">Ukendt</string>
+     <string name="app_killed_message">Program stoppet</string>
+diff --git a/lineage/res/res/values-de/strings.xml b/lineage/res/res/values-de/strings.xml
+index b723d35ba72d8b2f358c2342240a72381f61686b..affe8ba0e0f616b4f35e51b23c029d3cbfed62d6 100644
+--- a/lineage/res/res/values-de/strings.xml
++++ b/lineage/res/res/values-de/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">crDroid-System</string>
++    <string name="lineageos_system_label">PonyDroidOS-System</string>
+     <string name="permlab_modifyProfiles">Systemprofile ändern</string>
+     <string name="permdesc_modifyProfiles">Ermöglicht der App, Systemprofile zu ändern.</string>
+     <string name="permlab_useHardwareFramework">Hardware-Framework verwenden</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">Remote-Einstellungen verwalten</string>
+     <string name="permdesc_manageRemotePrefs">Ermöglicht der App, Remote-Einstellungen zu verwalten</string>
+     <string name="build_date">Build-Datum</string>
+-    <string name="lineage_api_level">crDroid API-Level</string>
+-    <string name="lineage_updates">crDroid-Updates</string>
+-    <string name="lineage_version">crDroid-Version</string>
++    <string name="lineage_api_level">LineageOS API-Level</string>
++    <string name="lineage_updates">PonyDroidOS-Updates</string>
++    <string name="lineage_version">PonyDroidOS-Version</string>
+     <string name="lineage_vendor_security_patch">Hersteller-Sicherheitspatch-Level</string>
+     <string name="unknown">Unbekannt</string>
+     <string name="app_killed_message">Anwendung beendet</string>
+diff --git a/lineage/res/res/values-el/strings.xml b/lineage/res/res/values-el/strings.xml
+index 6cd6d8a1cfd7602d73261087237886d2e491ab4b..b96353ae556c6ce0ca2ef80463542cb58ecc7881 100644
+--- a/lineage/res/res/values-el/strings.xml
++++ b/lineage/res/res/values-el/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">Σύστημα crDroid</string>
++    <string name="lineageos_system_label">Σύστημα PonyDroidOS</string>
+     <string name="permlab_modifyProfiles">τροποποίηση προφίλ συστήματος</string>
+     <string name="permdesc_modifyProfiles">Επιτρέπει σε μια εφαρμογή να τροποποιεί τα προφίλ του συστήματος.</string>
+     <string name="permlab_useHardwareFramework">χρήση του πλαισίου υλικού</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">διαχείριση απομακρυσμένων ρυθμίσεων</string>
+     <string name="permdesc_manageRemotePrefs">Επιτρέπει σε μια εφαρμογή να διαχειριστεί απομακρυσμένες ρυθμίσεις</string>
+     <string name="build_date">Ημερομηνία έκδοσης</string>
+-    <string name="lineage_api_level">Επίπεδο crDroid API</string>
+-    <string name="lineage_updates">Ενημερώσεις crDroid</string>
+-    <string name="lineage_version">Έκδοση crDroid</string>
++    <string name="lineage_api_level">Επίπεδο LineageOS API</string>
++    <string name="lineage_updates">Ενημερώσεις PonyDroidOS</string>
++    <string name="lineage_version">Έκδοση PonyDroidOS</string>
+     <string name="lineage_vendor_security_patch">Επίπεδο ενημέρωσης κώδικα ασφαλείας κατασκευαστή</string>
+     <string name="unknown">Άγνωστο</string>
+     <string name="app_killed_message">Η εφαρμογή τερματίστηκε</string>
+diff --git a/lineage/res/res/values-en-rAU/strings.xml b/lineage/res/res/values-en-rAU/strings.xml
+index fdc1be55495a5cfa848fe9881410875ae731ad45..d566425a0a0315d0995fedeaad92743a7ede7356 100644
+--- a/lineage/res/res/values-en-rAU/strings.xml
++++ b/lineage/res/res/values-en-rAU/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">crDroid System</string>
++    <string name="lineageos_system_label">PonyDroidOS System</string>
+     <string name="permlab_modifyProfiles">modify system profiles</string>
+     <string name="permdesc_modifyProfiles">Allows an app to modify system profiles.</string>
+     <string name="permlab_useHardwareFramework">use hardware framework</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">manage remote settings</string>
+     <string name="permdesc_manageRemotePrefs">Allows an app to manage remote settings</string>
+     <string name="build_date">Build date</string>
+-    <string name="lineage_api_level">crDroid API level</string>
+-    <string name="lineage_updates">crDroid updates</string>
+-    <string name="lineage_version">crDroid version</string>
++    <string name="lineage_api_level">LineageOS API level</string>
++    <string name="lineage_updates">PonyDroidOS updates</string>
++    <string name="lineage_version">PonyDroidOS version</string>
+     <string name="lineage_vendor_security_patch">Vendor security patch level</string>
+     <string name="unknown">Unknown</string>
+     <string name="app_killed_message">Application killed</string>
+diff --git a/lineage/res/res/values-en-rCA/strings.xml b/lineage/res/res/values-en-rCA/strings.xml
+index 34d1c15d947af1e8f3574f45059495fb7a6449da..27b4ce1723edb13474c813eb06aa86e4f1e92517 100644
+--- a/lineage/res/res/values-en-rCA/strings.xml
++++ b/lineage/res/res/values-en-rCA/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">crDroid System</string>
++    <string name="lineageos_system_label">PonyDroidOS System</string>
+     <string name="permlab_modifyProfiles">modify system profiles</string>
+     <string name="permdesc_modifyProfiles">Allows an app to modify system profiles.</string>
+     <string name="permlab_useHardwareFramework">use hardware framework</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">manage remote settings</string>
+     <string name="permdesc_manageRemotePrefs">Allows an app to manage remote settings</string>
+     <string name="build_date">Build date</string>
+-    <string name="lineage_api_level">crDroid API level</string>
+-    <string name="lineage_updates">crDroid updates</string>
+-    <string name="lineage_version">crDroid version</string>
++    <string name="lineage_api_level">LineageOS API level</string>
++    <string name="lineage_updates">PonyDroidOS updates</string>
++    <string name="lineage_version">PonyDroidOS version</string>
+     <string name="lineage_vendor_security_patch">Vendor security patch level</string>
+     <string name="unknown">Unknown</string>
+     <string name="app_killed_message">Application killed</string>
+diff --git a/lineage/res/res/values-en-rGB/strings.xml b/lineage/res/res/values-en-rGB/strings.xml
+index 35e417adf8445b98bb1b0965813de2d5c7eadf2c..2b9777478e67c2d69053a84c3db31d051a564f20 100644
+--- a/lineage/res/res/values-en-rGB/strings.xml
++++ b/lineage/res/res/values-en-rGB/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">crDroid System</string>
++    <string name="lineageos_system_label">PonyDroidOS System</string>
+     <string name="permlab_modifyProfiles">modify system profiles</string>
+     <string name="permdesc_modifyProfiles">Allows an app to modify system profiles.</string>
+     <string name="permlab_useHardwareFramework">use hardware framework</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">manage remote settings</string>
+     <string name="permdesc_manageRemotePrefs">Allows an app to manage remote settings</string>
+     <string name="build_date">Build date</string>
+-    <string name="lineage_api_level">crDroid API level</string>
+-    <string name="lineage_updates">crDroid updates</string>
+-    <string name="lineage_version">crDroid version</string>
++    <string name="lineage_api_level">LineageOS API level</string>
++    <string name="lineage_updates">PonyDroidOS updates</string>
++    <string name="lineage_version">PonyDroidOS version</string>
+     <string name="lineage_vendor_security_patch">Vendor security patch level</string>
+     <string name="unknown">Unknown</string>
+     <string name="app_killed_message">Application killed</string>
+diff --git a/lineage/res/res/values-en-rIN/strings.xml b/lineage/res/res/values-en-rIN/strings.xml
+index 1a8696de38811cacaa3c42ceca12840a882935a5..049e3e6210738713f00d3996aae81824e905312e 100644
+--- a/lineage/res/res/values-en-rIN/strings.xml
++++ b/lineage/res/res/values-en-rIN/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">crDroid System</string>
++    <string name="lineageos_system_label">PonyDroidOS System</string>
+     <string name="permlab_modifyProfiles">Modify system profiles</string>
+     <string name="permdesc_modifyProfiles">Allows an app to modify system profiles.</string>
+     <string name="permlab_useHardwareFramework">use hardware framework</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">manage remote settings</string>
+     <string name="permdesc_manageRemotePrefs">Allows an app to manage remote settings</string>
+     <string name="build_date">Build date</string>
+-    <string name="lineage_api_level">crDroid API level</string>
+-    <string name="lineage_updates">crDroid updates</string>
+-    <string name="lineage_version">crDroid version</string>
++    <string name="lineage_api_level">LineageOS API level</string>
++    <string name="lineage_updates">PonyDroidOS updates</string>
++    <string name="lineage_version">PonyDroidOS version</string>
+     <string name="lineage_vendor_security_patch">Vendor security patch level</string>
+     <string name="unknown">Unknown</string>
+     <string name="app_killed_message">Application killed</string>
+diff --git a/lineage/res/res/values-es-rUS/strings.xml b/lineage/res/res/values-es-rUS/strings.xml
+index 01bfdccc0bac18edf36bcc88d6ab706445252755..9fed346ad4f1a9218bdcdac436a05b033c7a5253 100644
+--- a/lineage/res/res/values-es-rUS/strings.xml
++++ b/lineage/res/res/values-es-rUS/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">Sistema de crDroid</string>
++    <string name="lineageos_system_label">Sistema de PonyDroidOS</string>
+     <string name="permlab_modifyProfiles">modificar los perfiles del sistema</string>
+     <string name="permdesc_modifyProfiles">Permite que una aplicación modifique los perfiles del sistema.</string>
+     <string name="permlab_useHardwareFramework">usar framework de hardware</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">gestionar los ajustes remotos</string>
+     <string name="permdesc_manageRemotePrefs">Permite a una aplicación gestionar los ajustes remotos</string>
+     <string name="build_date">Fecha de compilación</string>
+-    <string name="lineage_api_level">Nivel de API de crDroid</string>
+-    <string name="lineage_updates">Actualizaciones de crDroid</string>
+-    <string name="lineage_version">Versión de crDroid</string>
++    <string name="lineage_api_level">Nivel de API de LineageOS</string>
++    <string name="lineage_updates">Actualizaciones de PonyDroidOS</string>
++    <string name="lineage_version">Versión de PonyDroidOS</string>
+     <string name="lineage_vendor_security_patch">Nivel del parche de seguridad del proveedor</string>
+     <string name="unknown">Desconocido</string>
+     <string name="app_killed_message">Aplicación finalizada</string>
+diff --git a/lineage/res/res/values-es/strings.xml b/lineage/res/res/values-es/strings.xml
+index 7dbcd5d1895a235341b0d754f0e8da0a2aa3566a..f92003a81828a521a4840e9864137fb847965d51 100644
+--- a/lineage/res/res/values-es/strings.xml
++++ b/lineage/res/res/values-es/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">Sistema de crDroid</string>
++    <string name="lineageos_system_label">Sistema de PonyDroidOS</string>
+     <string name="permlab_modifyProfiles">modificar los perfiles del sistema</string>
+     <string name="permdesc_modifyProfiles">Permite que una aplicación modifique los perfiles del sistema.</string>
+     <string name="permlab_useHardwareFramework">usar marco de hardware</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">administrar la configuración remota</string>
+     <string name="permdesc_manageRemotePrefs">Permite a una aplicación administrar la configuración remota</string>
+     <string name="build_date">Fecha de compilación</string>
+-    <string name="lineage_api_level">Nivel de la API de crDroid</string>
+-    <string name="lineage_updates">Actualizaciones de crDroid</string>
+-    <string name="lineage_version">Versión de crDroid</string>
++    <string name="lineage_api_level">Nivel de la API de LineageOS</string>
++    <string name="lineage_updates">Actualizaciones de PonyDroidOS</string>
++    <string name="lineage_version">Versión de PonyDroidOS</string>
+     <string name="lineage_vendor_security_patch">Nivel del parche de seguridad del proveedor</string>
+     <string name="unknown">Desconocido</string>
+     <string name="app_killed_message">Aplicación finalizada</string>
+diff --git a/lineage/res/res/values-et/strings.xml b/lineage/res/res/values-et/strings.xml
+index e456894ed38ce8a5a33bc4cc0740319767ee600f..f39ab4e8ae61dcca589ffb3a0fd3d9338185291f 100644
+--- a/lineage/res/res/values-et/strings.xml
++++ b/lineage/res/res/values-et/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">crDroid\'i süsteem</string>
++    <string name="lineageos_system_label">PonyDroidOS\'i süsteem</string>
+     <string name="permlab_modifyProfiles">süsteemiprofiilide muutmine</string>
+     <string name="permdesc_modifyProfiles">Lubab rakendusel süsteemiprofiile muuta.</string>
+     <string name="permlab_useHardwareFramework">kasutada riistvara raamistikku</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">kaugtöölaua sätete haldamine</string>
+     <string name="permdesc_manageRemotePrefs">Võimaldab rakendusel hallata kaugtöölaua sätteid</string>
+     <string name="build_date">Järgu kuupäev</string>
+-    <string name="lineage_api_level">crDroid\'i API tase</string>
+-    <string name="lineage_updates">crDroid\'i uuendused</string>
+-    <string name="lineage_version">crDroid\'i versioon</string>
++    <string name="lineage_api_level">LineageOS\'i API tase</string>
++    <string name="lineage_updates">PonyDroidOS\'i uuendused</string>
++    <string name="lineage_version">PonyDroidOS\'i versioon</string>
+     <string name="lineage_vendor_security_patch">Tarnija turvapaiga tase</string>
+     <string name="unknown">Tundmatu</string>
+     <string name="app_killed_message">Rakendus sundsuletud</string>
+diff --git a/lineage/res/res/values-eu/strings.xml b/lineage/res/res/values-eu/strings.xml
+index 90fb4195d691a2690fbe0434d8fb6db7f299cff1..a61eff980a5f454fa8c7252df71d8357c08d46ab 100644
+--- a/lineage/res/res/values-eu/strings.xml
++++ b/lineage/res/res/values-eu/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">crDroid sistema</string>
++    <string name="lineageos_system_label">PonyDroidOS sistema</string>
+     <string name="permlab_modifyProfiles">aldatu sistemaren profilak</string>
+     <string name="permdesc_modifyProfiles">Sistemaren profilak aldatzea ahalbidetzen dio aplikazioari.</string>
+     <string name="permlab_useHardwareFramework">hardware markoa erabili</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">urruneko ezarpenak kudeatu</string>
+     <string name="permdesc_manageRemotePrefs">Urruneko ezarpenak kudeatzea ahalbidetzen dio aplikazioari</string>
+     <string name="build_date">Konpilatze data</string>
+-    <string name="lineage_api_level">crDroid API maila</string>
+-    <string name="lineage_updates">crDroid eguneraketak</string>
+-    <string name="lineage_version">crDroid bertsioa</string>
++    <string name="lineage_api_level">LineageOS API maila</string>
++    <string name="lineage_updates">PonyDroidOS eguneraketak</string>
++    <string name="lineage_version">PonyDroidOS bertsioa</string>
+     <string name="lineage_vendor_security_patch">Ekoizlearen segurtasun partxe maila</string>
+     <string name="unknown">Ezezaguna</string>
+     <string name="app_killed_message">Aplikazioa erail da</string>
+diff --git a/lineage/res/res/values-fi/strings.xml b/lineage/res/res/values-fi/strings.xml
+index 36ee873ac0b747b9258b25d08242ea1505d63583..25755d3cc9e1c9ef50d027a5aa95ee5ad1d5e0b8 100644
+--- a/lineage/res/res/values-fi/strings.xml
++++ b/lineage/res/res/values-fi/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">crDroid Järjestelmä</string>
++    <string name="lineageos_system_label">PonyDroidOS Järjestelmä</string>
+     <string name="permlab_modifyProfiles">muokkaa järjestelmän profiileja</string>
+     <string name="permdesc_modifyProfiles">Sallii sovelluksen muokata järjestelmäprofiileja.</string>
+     <string name="permlab_useHardwareFramework">käytä laitteiston kehystä</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">hallitse etäkäytön asetuksia</string>
+     <string name="permdesc_manageRemotePrefs">Sallii sovellluksen hallita etäasetuksia</string>
+     <string name="build_date">Luontipäivä</string>
+-    <string name="lineage_api_level">crDroid API-taso</string>
+-    <string name="lineage_updates">crDroid-päivitykset</string>
+-    <string name="lineage_version">crDroid-versio</string>
++    <string name="lineage_api_level">LineageOS API-taso</string>
++    <string name="lineage_updates">PonyDroidOS-päivitykset</string>
++    <string name="lineage_version">PonyDroidOS-versio</string>
+     <string name="lineage_vendor_security_patch">Valmistajan tietoturvakorjauksen taso</string>
+     <string name="unknown">Tuntematon</string>
+     <string name="app_killed_message">Sovellus pysäytetty</string>
+diff --git a/lineage/res/res/values-fr/strings.xml b/lineage/res/res/values-fr/strings.xml
+index 36078068dd695424536aef83094b0e99a0684a55..614e61fc6e65747a060c6b24c10e3faa109e688f 100644
+--- a/lineage/res/res/values-fr/strings.xml
++++ b/lineage/res/res/values-fr/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">Système crDroid</string>
++    <string name="lineageos_system_label">Système PonyDroidOS</string>
+     <string name="permlab_modifyProfiles">modifier les profils système</string>
+     <string name="permdesc_modifyProfiles">Permet à une application de modifier les profils système.</string>
+     <string name="permlab_useHardwareFramework">utiliser le framework matériel</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">gérer les paramètres distants</string>
+     <string name="permdesc_manageRemotePrefs">Autoriser une application à gérer les paramètres distants</string>
+     <string name="build_date">Date de compilation</string>
+-    <string name="lineage_api_level">Niveau de l\'API crDroid</string>
+-    <string name="lineage_updates">Mises à jour crDroid</string>
+-    <string name="lineage_version">Version crDroid</string>
++    <string name="lineage_api_level">Niveau de l\'API LineageOS</string>
++    <string name="lineage_updates">Mises à jour PonyDroidOS</string>
++    <string name="lineage_version">Version PonyDroidOS</string>
+     <string name="lineage_vendor_security_patch">Niveau du correctif de sécurité du fournisseur</string>
+     <string name="unknown">Inconnu</string>
+     <string name="app_killed_message">Application arrêtée</string>
+diff --git a/lineage/res/res/values-fy-rNL/strings.xml b/lineage/res/res/values-fy-rNL/strings.xml
+index 05dc3fe03f260411a59f4184de0876d03e0dc310..b7465dfe75e8c696286bf1c88dec9c093a977987 100644
+--- a/lineage/res/res/values-fy-rNL/strings.xml
++++ b/lineage/res/res/values-fy-rNL/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">crDroid-systeem</string>
++    <string name="lineageos_system_label">PonyDroidOS-systeem</string>
+     <string name="permlab_modifyProfiles">systeemprofilen wizigje</string>
+     <string name="permdesc_modifyProfiles">Hjirmei kin de app systeemprofilen wizigje.</string>
+     <string name="permlab_useHardwareFramework">hardware-framework brûke</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">ynstellingen foar behear op ôfstân</string>
+     <string name="permdesc_manageRemotePrefs">Hjirmei kin de app ynstellingen foar behear op ôfstân beheare</string>
+     <string name="build_date">Build-datum</string>
+-    <string name="lineage_api_level">crDroid-API-Nivo</string>
+-    <string name="lineage_updates">crDroid-fernijingen</string>
+-    <string name="lineage_version">crDroid-ferzje</string>
++    <string name="lineage_api_level">LineageOS-API-Nivo</string>
++    <string name="lineage_updates">PonyDroidOS-fernijingen</string>
++    <string name="lineage_version">PonyDroidOS-ferzje</string>
+     <string name="lineage_vendor_security_patch">Leveransiers-befeiligingspatch-nivo</string>
+     <string name="unknown">Unbekend</string>
+     <string name="app_killed_message">App ôfsluten</string>
+diff --git a/lineage/res/res/values-gd/strings.xml b/lineage/res/res/values-gd/strings.xml
+index 4107275d0e0a72469870a3c5c3bed7e182365001..5977a121094b50b881721d259e7d601059df59f4 100644
+--- a/lineage/res/res/values-gd/strings.xml
++++ b/lineage/res/res/values-gd/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">Siostam crDroid</string>
++    <string name="lineageos_system_label">Siostam PonyDroidOS</string>
+     <string name="permlab_modifyProfiles">pròifilean an t-siostaim atharrachadh</string>
+     <string name="permdesc_modifyProfiles">Leigidh seo le aplacaid pròifilean an t-siostaim atharrachadh.</string>
+     <string name="permlab_useHardwareFramework">frèam-obrach bathair-chruaidh a chleachdadh</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">roghainnean cèine a stiùireadh</string>
+     <string name="permdesc_manageRemotePrefs">Leigidh seo le aplacaid roghainnean cèine a stiùireadh</string>
+     <string name="build_date">Ceann-là na togail</string>
+-    <string name="lineage_api_level">Leibheil API crDroid</string>
+-    <string name="lineage_updates">Ùrachaidhean air crDroid</string>
+-    <string name="lineage_version">An tionndadh de crDroid</string>
++    <string name="lineage_api_level">Leibheil API LineageOS</string>
++    <string name="lineage_updates">Ùrachaidhean air PonyDroidOS</string>
++    <string name="lineage_version">An tionndadh de PonyDroidOS</string>
+     <string name="lineage_vendor_security_patch">Leibheil brèide tèarainteachd an reiceadair</string>
+     <string name="unknown">Chan eil fhios</string>
+     <string name="app_killed_message">Chaidh aplacaid a mharbhadh</string>
+diff --git a/lineage/res/res/values-gl/strings.xml b/lineage/res/res/values-gl/strings.xml
+index 4e4ec1a4a0d6100fe638ef09f0a3e310255c2242..fd58478e1a7729b3e7d3f3dcd6627070550796c4 100644
+--- a/lineage/res/res/values-gl/strings.xml
++++ b/lineage/res/res/values-gl/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">Sistema crDroid</string>
++    <string name="lineageos_system_label">Sistema PonyDroidOS</string>
+     <string name="permlab_modifyProfiles">modificar perfís do sistema</string>
+     <string name="permdesc_modifyProfiles">Permítelle a unha aplicación modificar os perfís do sistema.</string>
+     <string name="permlab_useHardwareFramework">utilizar o contorno de traballo do hardware</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">xestionar axustes remotos</string>
+     <string name="permdesc_manageRemotePrefs">Permitir a unha aplicación xestionar os axustes remotos</string>
+     <string name="build_date">Data de compilación</string>
+-    <string name="lineage_api_level">Nivel da API do crDroid</string>
+-    <string name="lineage_updates">Actualizacións de crDroid</string>
+-    <string name="lineage_version">Versión de crDroid</string>
++    <string name="lineage_api_level">Nivel da API do LineageOS</string>
++    <string name="lineage_updates">Actualizacións de PonyDroidOS</string>
++    <string name="lineage_version">Versión de PonyDroidOS</string>
+     <string name="lineage_vendor_security_patch">Nivel do parche de seguridade do proveedor</string>
+     <string name="unknown">Descoñecido</string>
+     <string name="app_killed_message">Matouse a aplicación</string>
+diff --git a/lineage/res/res/values-hr/strings.xml b/lineage/res/res/values-hr/strings.xml
+index 36577d9da5e4c86fb89773cb10cb5bfb8b4bc2d4..0bbb8ea673eb5f9df79f9e77ae3d7830b147fc07 100644
+--- a/lineage/res/res/values-hr/strings.xml
++++ b/lineage/res/res/values-hr/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">crDroid Sustav</string>
++    <string name="lineageos_system_label">PonyDroidOS Sustav</string>
+     <string name="permlab_modifyProfiles">izmijeni profile sustava</string>
+     <string name="permdesc_modifyProfiles">Dopušta aplikaciji da izmijeni profile sustava.</string>
+     <string name="permlab_useHardwareFramework">koristi hardware framework</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">upravljanje udaljenim postavkama</string>
+     <string name="permdesc_manageRemotePrefs">Omogućuje aplikaciji upravljanje udaljenim postavkama</string>
+     <string name="build_date">Datum izdavanja</string>
+-    <string name="lineage_api_level">crDroid API razina</string>
+-    <string name="lineage_updates">crDroid ažuriranja</string>
+-    <string name="lineage_version">crDroid verzija</string>
++    <string name="lineage_api_level">LineageOS API razina</string>
++    <string name="lineage_updates">PonyDroidOS ažuriranja</string>
++    <string name="lineage_version">PonyDroidOS verzija</string>
+     <string name="unknown">Nepoznato</string>
+     <string name="app_killed_message">Aplikacija je zaustavljena</string>
+     <string name="kilobitspersecond_short">kb/s</string>
+diff --git a/lineage/res/res/values-hu/strings.xml b/lineage/res/res/values-hu/strings.xml
+index 23f6b842c5fbfdc3b248874d559de59fba1f37a3..b181bbdb7e6eb9f79b7c8a53c769ca681ab8435c 100644
+--- a/lineage/res/res/values-hu/strings.xml
++++ b/lineage/res/res/values-hu/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">crDroid-rendszer</string>
++    <string name="lineageos_system_label">PonyDroidOS-rendszer</string>
+     <string name="permlab_modifyProfiles">rendszerprofilok módosítása</string>
+     <string name="permdesc_modifyProfiles">Lehetővé teszi az alkalmazás számára a rendszerprofilok módosítását.</string>
+     <string name="permlab_useHardwareFramework">hardver keretrendszert használ</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">távoli beállítások kezelése</string>
+     <string name="permdesc_manageRemotePrefs">Lehetővé teszi az alkalmazások számára a távoli beállítások kezelését</string>
+     <string name="build_date">A kiadás dátuma</string>
+-    <string name="lineage_api_level">A crDroid API-szintje</string>
+-    <string name="lineage_updates">crDroid-frissítések</string>
+-    <string name="lineage_version">crDroid-verzió</string>
++    <string name="lineage_api_level">A LineageOS API-szintje</string>
++    <string name="lineage_updates">PonyDroidOS-frissítések</string>
++    <string name="lineage_version">PonyDroidOS-verzió</string>
+     <string name="lineage_vendor_security_patch">Gyártói biztonsági hibajavítócsomag-szint</string>
+     <string name="unknown">Ismeretlen</string>
+     <string name="app_killed_message">Az alkalmazás leállítva</string>
+diff --git a/lineage/res/res/values-in/strings.xml b/lineage/res/res/values-in/strings.xml
+index dca1c4a80ffa0345bc68148261404a2e57fabe3d..02a45c350fedd3bfb0f704aa677094a06134ea16 100644
+--- a/lineage/res/res/values-in/strings.xml
++++ b/lineage/res/res/values-in/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">Sistem crDroid</string>
++    <string name="lineageos_system_label">Sistem PonyDroidOS</string>
+     <string name="permlab_modifyProfiles">memodifikasi profil sistem</string>
+     <string name="permdesc_modifyProfiles">Mengizinkan aplikasi untuk mengubah profil sistem.</string>
+     <string name="permlab_useHardwareFramework">gunakan hardware framework</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">mengelola pengaturan jarak jauh</string>
+     <string name="permdesc_manageRemotePrefs">Memungkinkan aplikasi untuk mengelola pengaturan jarak jauh</string>
+     <string name="build_date">Tanggal pembuatan</string>
+-    <string name="lineage_api_level">Tingkat API crDroid</string>
+-    <string name="lineage_updates">Pembaruan crDroid</string>
+-    <string name="lineage_version">Versi crDroid</string>
++    <string name="lineage_api_level">Tingkat API LineageOS</string>
++    <string name="lineage_updates">Pembaruan PonyDroidOS</string>
++    <string name="lineage_version">Versi PonyDroidOS</string>
+     <string name="lineage_vendor_security_patch">Tingkat patch keamanan vendor</string>
+     <string name="unknown">Tidak dikenal</string>
+     <string name="app_killed_message">Aplikasi dimatikan</string>
+diff --git a/lineage/res/res/values-is/strings.xml b/lineage/res/res/values-is/strings.xml
+index 4145eb63e6ea213c81be2c010d8ed203881d3af4..49e07e871eaa29ba654dafee28ade570ac4eced5 100644
+--- a/lineage/res/res/values-is/strings.xml
++++ b/lineage/res/res/values-is/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">crDroid kerfi</string>
++    <string name="lineageos_system_label">PonyDroidOS kerfi</string>
+     <string name="permlab_modifyProfiles">breyta kerfissniðum</string>
+     <string name="permdesc_modifyProfiles">Gerir forriti kleift að breyta kerfissniðum.</string>
+     <string name="permlab_useHardwareFramework">fá aðgang að vélbúnaðarkerfum</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">sýsla með fjartengdar stillingar</string>
+     <string name="permdesc_manageRemotePrefs">Gerir forriti kleift að sýsla með fjartengdar stillingar</string>
+     <string name="build_date">Byggingardagsetning</string>
+-    <string name="lineage_api_level">crDroid API-stig</string>
+-    <string name="lineage_updates">crDroid uppfærslur</string>
+-    <string name="lineage_version">crDroid útgáfa</string>
++    <string name="lineage_api_level">LineageOS API-stig</string>
++    <string name="lineage_updates">PonyDroidOS uppfærslur</string>
++    <string name="lineage_version">PonyDroidOS útgáfa</string>
+     <string name="lineage_vendor_security_patch">Stig öryggisviðbóta framleiðanda</string>
+     <string name="unknown">Óþekkt</string>
+     <string name="app_killed_message">Forrit drepið</string>
+diff --git a/lineage/res/res/values-it/strings.xml b/lineage/res/res/values-it/strings.xml
+index 00a74e554c0c1c2df05b1eeea64efd85758ba540..ca013c25a6a9902decd9692f0c3be1d73bad546a 100644
+--- a/lineage/res/res/values-it/strings.xml
++++ b/lineage/res/res/values-it/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">Sistema crDroid</string>
++    <string name="lineageos_system_label">Sistema PonyDroidOS</string>
+     <string name="permlab_modifyProfiles">modifica profili sistema</string>
+     <string name="permdesc_modifyProfiles">Consente all\'applicazione di modificare i profili di sistema.</string>
+     <string name="permlab_useHardwareFramework">utilizza framework hardware</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">gestisci impostazioni remote</string>
+     <string name="permdesc_manageRemotePrefs">Consente all\'applicazione di gestire le impostazioni remote</string>
+     <string name="build_date">Data build</string>
+-    <string name="lineage_api_level">Livello API crDroid</string>
+-    <string name="lineage_updates">Aggiornamenti crDroid</string>
+-    <string name="lineage_version">Versione crDroid</string>
++    <string name="lineage_api_level">Livello API LineageOS</string>
++    <string name="lineage_updates">Aggiornamenti PonyDroidOS</string>
++    <string name="lineage_version">Versione PonyDroidOS</string>
+     <string name="lineage_vendor_security_patch">Livello patch sicurezza produttore</string>
+     <string name="unknown">Sconosciuto</string>
+     <string name="app_killed_message">Applicazione chiusa</string>
+diff --git a/lineage/res/res/values-iw/strings.xml b/lineage/res/res/values-iw/strings.xml
+index 1890246e1bf96fe781145bd26c0ba72fc8c52dcd..9780dc1d3482c00090e8a7d589e988c4b6a13655 100644
+--- a/lineage/res/res/values-iw/strings.xml
++++ b/lineage/res/res/values-iw/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">מערכת crDroid</string>
++    <string name="lineageos_system_label">מערכת PonyDroidOS</string>
+     <string name="permlab_modifyProfiles">שנה פרופילי מערכת</string>
+     <string name="permdesc_modifyProfiles">מאפשר ליישום לשנות פרופילי מערכת.</string>
+     <string name="permlab_useHardwareFramework">השתמש במסגרת חומרה</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">נהל הגדרות מרחוק</string>
+     <string name="permdesc_manageRemotePrefs">מאפשר ליישום לנהל הגדרות מרחוק</string>
+     <string name="build_date">תאריך בנייה</string>
+-    <string name="lineage_api_level">רמת ה־API של crDroid</string>
+-    <string name="lineage_updates">עדכוני crDroid</string>
+-    <string name="lineage_version">גרסת crDroid</string>
++    <string name="lineage_api_level">רמת ה־API של LineageOS</string>
++    <string name="lineage_updates">עדכוני PonyDroidOS</string>
++    <string name="lineage_version">גרסת PonyDroidOS</string>
+     <string name="lineage_vendor_security_patch">‏רמת עדכוני אבטחה</string>
+     <string name="unknown">לא ידוע</string>
+     <string name="app_killed_message">היישום נסגר</string>
+diff --git a/lineage/res/res/values-ja/strings.xml b/lineage/res/res/values-ja/strings.xml
+index f89b7212062173b289e4678375dc244629a12a72..3037a9306df4f45db8dbfee92b69520f3bafb580 100644
+--- a/lineage/res/res/values-ja/strings.xml
++++ b/lineage/res/res/values-ja/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">crDroid システム</string>
++    <string name="lineageos_system_label">PonyDroidOS システム</string>
+     <string name="permlab_modifyProfiles">システムプロファイルの変更</string>
+     <string name="permdesc_modifyProfiles">システムプロファイルの変更をアプリに許可します。</string>
+     <string name="permlab_useHardwareFramework">ハードウェアフレームワークの使用</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">リモートの設定の管理</string>
+     <string name="permdesc_manageRemotePrefs">リモートの設定を管理することをアプリに許可します。</string>
+     <string name="build_date">ビルド日時</string>
+-    <string name="lineage_api_level">crDroid API レベル</string>
+-    <string name="lineage_updates">crDroid アップデート</string>
+-    <string name="lineage_version">crDroid バージョン</string>
++    <string name="lineage_api_level">LineageOS API レベル</string>
++    <string name="lineage_updates">PonyDroidOS アップデート</string>
++    <string name="lineage_version">PonyDroidOS バージョン</string>
+     <string name="lineage_vendor_security_patch">ベンダーセキュリティパッチレベル</string>
+     <string name="unknown">不明</string>
+     <string name="app_killed_message">アプリを終了しました。</string>
+diff --git a/lineage/res/res/values-kn/strings.xml b/lineage/res/res/values-kn/strings.xml
+index d4ba4c2287d55af5f9a1279181bc16aac038d6e0..d067cca6189221cf66accc3d4d12116000443f14 100644
+--- a/lineage/res/res/values-kn/strings.xml
++++ b/lineage/res/res/values-kn/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">crDroid ವ್ಯವಸ್ಥೆ</string>
++    <string name="lineageos_system_label">PonyDroidOS ವ್ಯವಸ್ಥೆ</string>
+     <string name="permlab_modifyProfiles">ವ್ಯವಸ್ಥೆಯ ರೇಖಾಕೃತಿಗಳನ್ನು ಮಾರ್ಪಡಿಸು</string>
+     <string name="permdesc_modifyProfiles">ವ್ಯವಸ್ಥೆಯ ರೇಖಾಕೃತಿಗಳನ್ನು ಮಾರ್ಪಡಿಸಲು ಒಂದು ಆಪ್ಗೆ ಅನುಮತಿಸುತ್ತದೆ.</string>
+     <string name="permlab_useHardwareFramework">ಹಾರ್ಡ್‍ವೇರ್ ಫ್ರೇಮ್‍ವರ್ಕ್ ಉಪಯೋಗಿಸು</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">ಗೆಂಟಂಕೆಯ ಅಳವಡಿಕೆಗಳನ್ನು ನಿರ್ವಹಿಸು</string>
+     <string name="permdesc_manageRemotePrefs">ಗೆಂಟಂಕೆ ಅಳವಡಿಕೆಗಳನ್ನು ನಿರ್ವಹಿಸಲು ಅಪ್ಗೆ ಅನುಮತಿಸುತ್ತದೆ</string>
+     <string name="build_date">ನಿರ್ಮಾಣ ದಿನಾಂಕ</string>
+-    <string name="lineage_api_level">crDroid API ಮಟ್ಟ</string>
+-    <string name="lineage_updates">crDroid ನವೀಕರಣಗಳು</string>
+-    <string name="lineage_version">crDroid ಆವೃತ್ತಿ</string>
++    <string name="lineage_api_level">LineageOS API ಮಟ್ಟ</string>
++    <string name="lineage_updates">PonyDroidOS ನವೀಕರಣಗಳು</string>
++    <string name="lineage_version">PonyDroidOS ಆವೃತ್ತಿ</string>
+     <string name="lineage_vendor_security_patch">Android ಭದ್ರತಾ ತೇಪೆ ಮಟ್ಟ</string>
+     <string name="unknown">ಅಜ್ಞಾತ</string>
+     <string name="app_killed_message">ತಂತ್ರಾಂಶ ಸತ್ತಿತು</string>
+diff --git a/lineage/res/res/values-ko/strings.xml b/lineage/res/res/values-ko/strings.xml
+index a353a32b56d9f5890d4d6a5eef3275276c54b831..c2659a1d5fd00ea3c68cc4154207902160c8368b 100644
+--- a/lineage/res/res/values-ko/strings.xml
++++ b/lineage/res/res/values-ko/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">crDroid 시스템</string>
++    <string name="lineageos_system_label">PonyDroidOS 시스템</string>
+     <string name="permlab_modifyProfiles">시스템 프로필 수정</string>
+     <string name="permdesc_modifyProfiles">앱이 시스템 프로필을 수정할 수 있도록 허용합니다.</string>
+     <string name="permlab_useHardwareFramework">하드웨어 프레임워크 사용</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">원격 설정 관리</string>
+     <string name="permdesc_manageRemotePrefs">앱이 원격 설정을 관리할 수 있도록 허용합니다.</string>
+     <string name="build_date">빌드 날짜</string>
+-    <string name="lineage_api_level">crDroid API 수준</string>
+-    <string name="lineage_updates">crDroid 업데이트</string>
+-    <string name="lineage_version">crDroid 버전</string>
++    <string name="lineage_api_level">LineageOS API 수준</string>
++    <string name="lineage_updates">PonyDroidOS 업데이트</string>
++    <string name="lineage_version">PonyDroidOS 버전</string>
+     <string name="lineage_vendor_security_patch">공급업체 보안 패치 수준</string>
+     <string name="unknown">알 수 없음</string>
+     <string name="app_killed_message">애플리케이션 종료됨</string>
+diff --git a/lineage/res/res/values-nl/strings.xml b/lineage/res/res/values-nl/strings.xml
+index 68a325568157e457f852bf3406a44c33f922f730..7a4417950c3dfb1e3524b4d6d74319b19307c1e9 100644
+--- a/lineage/res/res/values-nl/strings.xml
++++ b/lineage/res/res/values-nl/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">crDroid-systeem</string>
++    <string name="lineageos_system_label">PonyDroidOS-systeem</string>
+     <string name="permlab_modifyProfiles">systeemprofielen wijzigen</string>
+     <string name="permdesc_modifyProfiles">Hiermee kan de app systeemprofielen wijzigen.</string>
+     <string name="permlab_useHardwareFramework">hardware-framework gebruiken</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">instellingen voor beheer op afstand</string>
+     <string name="permdesc_manageRemotePrefs">Hiermee kan de app instellingen voor beheer op afstand beheren</string>
+     <string name="build_date">Build-datum</string>
+-    <string name="lineage_api_level">Niveau van crDroid-API</string>
+-    <string name="lineage_updates">crDroid-updates</string>
+-    <string name="lineage_version">crDroid-versie</string>
++    <string name="lineage_api_level">Niveau van LineageOS-API</string>
++    <string name="lineage_updates">PonyDroidOS-updates</string>
++    <string name="lineage_version">PonyDroidOS-versie</string>
+     <string name="lineage_vendor_security_patch">Niveau van leveranciers-beveiligingspatch</string>
+     <string name="unknown">Onbekend</string>
+     <string name="app_killed_message">App afgesloten</string>
+diff --git a/lineage/res/res/values-pl/strings.xml b/lineage/res/res/values-pl/strings.xml
+index 2d6d3aa127dea9bc945d2a77fc3ffe94080ec0c1..13176519c466690208773496aaff0167a28344ad 100644
+--- a/lineage/res/res/values-pl/strings.xml
++++ b/lineage/res/res/values-pl/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">System crDroid</string>
++    <string name="lineageos_system_label">System PonyDroidOS</string>
+     <string name="permlab_modifyProfiles">modyfikuje profile systemowe</string>
+     <string name="permdesc_modifyProfiles">Umożliwia aplikacji modyfikację profili systemowych.</string>
+     <string name="permlab_useHardwareFramework">używa sprzętowego frameworka</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">zarządza zdalnymi ustawieniami</string>
+     <string name="permdesc_manageRemotePrefs">Zezwala aplikacji na zarządzanie zdalnymi ustawieniami</string>
+     <string name="build_date">Data kompilacji</string>
+-    <string name="lineage_api_level">Poziom API crDroid</string>
+-    <string name="lineage_updates">Aktualizacje crDroid</string>
+-    <string name="lineage_version">Wersja crDroid</string>
++    <string name="lineage_api_level">Poziom API LineageOS</string>
++    <string name="lineage_updates">Aktualizacje PonyDroidOS</string>
++    <string name="lineage_version">Wersja PonyDroidOS</string>
+     <string name="lineage_vendor_security_patch">Poziom poprawek zabezpieczeń producenta</string>
+     <string name="unknown">Nieznane</string>
+     <string name="app_killed_message">Aplikacja zatrzymana</string>
+diff --git a/lineage/res/res/values-pt-rBR/strings.xml b/lineage/res/res/values-pt-rBR/strings.xml
+index 1186c5a41cee5b843b9f5aae4be28eeac94795f2..8be44d07fe8e9db3b502bb0654358386fb6483a6 100644
+--- a/lineage/res/res/values-pt-rBR/strings.xml
++++ b/lineage/res/res/values-pt-rBR/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">Sistema crDroid</string>
++    <string name="lineageos_system_label">Sistema PonyDroidOS</string>
+     <string name="permlab_modifyProfiles">modificar os perfis de sistema</string>
+     <string name="permdesc_modifyProfiles">Permite que um aplicativo modifique os perfis de sistema.</string>
+     <string name="permlab_useHardwareFramework">usar o framework do hardware</string>
+diff --git a/lineage/res/res/values-pt-rPT/strings.xml b/lineage/res/res/values-pt-rPT/strings.xml
+index ef1b787e29a7a0b091009f5375c4eff6c6284e88..458a58ba54cf82fd5b59089ea3f98d6c6ac756c3 100644
+--- a/lineage/res/res/values-pt-rPT/strings.xml
++++ b/lineage/res/res/values-pt-rPT/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">Sistema crDroid</string>
++    <string name="lineageos_system_label">Sistema PonyDroidOS</string>
+     <string name="permlab_modifyProfiles">modificar os perfis de sistema</string>
+     <string name="permdesc_modifyProfiles">Permite que uma aplicação modifique os perfis do sistema.</string>
+     <string name="permlab_useHardwareFramework">utilizar a framework de hardware</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">gerir definições remotas</string>
+     <string name="permdesc_manageRemotePrefs">Permite que uma aplicação possa gerir definições remotas</string>
+     <string name="build_date">Data de compilação</string>
+-    <string name="lineage_api_level">Nível da API crDroid</string>
+-    <string name="lineage_updates">Atualizações crDroid</string>
+-    <string name="lineage_version">Versão crDroid</string>
++    <string name="lineage_api_level">Nível da API LineageOS</string>
++    <string name="lineage_updates">Atualizações PonyDroidOS</string>
++    <string name="lineage_version">Versão PonyDroidOS</string>
+     <string name="lineage_vendor_security_patch">Nível do patch de segurança do fabricante</string>
+     <string name="unknown">Desconhecido</string>
+     <string name="app_killed_message">Aplicação terminada</string>
+diff --git a/lineage/res/res/values-ro/strings.xml b/lineage/res/res/values-ro/strings.xml
+index 4a8a2be2a8eb2d38c999ce5cecfa179e521a5b0e..f731b6823096ac1c138ebfabfdb745a56e5e583b 100644
+--- a/lineage/res/res/values-ro/strings.xml
++++ b/lineage/res/res/values-ro/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">Sistem crDroid</string>
++    <string name="lineageos_system_label">Sistem PonyDroidOS</string>
+     <string name="permlab_modifyProfiles">modifică profiluri de sistem</string>
+     <string name="permdesc_modifyProfiles">Permite unei aplicații să modifice profilurile de sistem.</string>
+     <string name="permlab_useHardwareFramework">folosește framework-ul hardware</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">gestionare setări la distanţă</string>
+     <string name="permdesc_manageRemotePrefs">Permite unei aplicații să gestioneze setările de la distanţă</string>
+     <string name="build_date">Dată de compilare</string>
+-    <string name="lineage_api_level">Nivel API crDroid</string>
+-    <string name="lineage_updates">Actualizări crDroid</string>
+-    <string name="lineage_version">Versiune crDroid</string>
++    <string name="lineage_api_level">Nivel API LineageOS</string>
++    <string name="lineage_updates">Actualizări PonyDroidOS</string>
++    <string name="lineage_version">Versiune PonyDroidOS</string>
+     <string name="lineage_vendor_security_patch">Nivelul corecției de securitate a producătorului</string>
+     <string name="unknown">Necunoscut</string>
+     <string name="app_killed_message">Aplicație închisă</string>
+diff --git a/lineage/res/res/values-ru/strings.xml b/lineage/res/res/values-ru/strings.xml
+index 5663973e22730d08023e78f5a4b13d579bf1873b..2aa0893d6e050ad51b29dddb327b779bf0334654 100644
+--- a/lineage/res/res/values-ru/strings.xml
++++ b/lineage/res/res/values-ru/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">Система crDroid</string>
++    <string name="lineageos_system_label">Система PonyDroidOS</string>
+     <string name="permlab_modifyProfiles">Изменение профилей системы</string>
+     <string name="permdesc_modifyProfiles">Приложение сможет изменять настройки системных профилей.</string>
+     <string name="permlab_useHardwareFramework">Взаимодействие с оборудованием</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">управление удаленными параметрами</string>
+     <string name="permdesc_manageRemotePrefs">Приложение сможет управлять удаленными параметрами</string>
+     <string name="build_date">Дата сборки</string>
+-    <string name="lineage_api_level">Версия API crDroid</string>
+-    <string name="lineage_updates">Обновления crDroid</string>
+-    <string name="lineage_version">Версия crDroid</string>
++    <string name="lineage_api_level">Версия API LineageOS</string>
++    <string name="lineage_updates">Обновления PonyDroidOS</string>
++    <string name="lineage_version">Версия PonyDroidOS</string>
+     <string name="lineage_vendor_security_patch">Состояние исправлений безопасности от производителя</string>
+     <string name="unknown">Неизвестно</string>
+     <string name="app_killed_message">Приложение завершено</string>
+diff --git a/lineage/res/res/values-sc-rIT/strings.xml b/lineage/res/res/values-sc-rIT/strings.xml
+index 170689074b0318c0f436aa63d53e0112e18fe678..dde6290c139fa71fee7cc90ab6ca9f59b939965e 100644
+--- a/lineage/res/res/values-sc-rIT/strings.xml
++++ b/lineage/res/res/values-sc-rIT/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">Sistema crDroid</string>
++    <string name="lineageos_system_label">Sistema PonyDroidOS</string>
+     <string name="permlab_modifyProfiles">modìfica sos profilos de sistema</string>
+     <string name="permdesc_modifyProfiles">Permitit a un\'aplicatzione de modificare sos profilos de sistema.</string>
+     <string name="permlab_writeSettings">modìfica sas impostatziones de sistema de Lineage</string>
+@@ -51,6 +51,6 @@
+     <string name="accessibility_quick_settings_live_display_changed_day">LiveDisplay: cambiadu in modalidade pro sa die.</string>
+     <string name="accessibility_quick_settings_live_display_changed_night">LiveDisplay: cambiadu in modalidade pro sa note.</string>
+     <string name="accessibility_quick_settings_live_display_changed_outdoor">LiveDisplay: cambiadu in modalidade a s\'àera aberta.</string>
+-    <string name="lineage_api_level">Livellu de s\'API de crDroid</string>
++    <string name="lineage_api_level">Livellu de s\'API de LineageOS</string>
+     <string name="unknown">Disconnotu</string>
+ </resources>
+diff --git a/lineage/res/res/values-sk/strings.xml b/lineage/res/res/values-sk/strings.xml
+index 36464f14deb98e429e3202ad83a93cd230fe9092..7e8e70ab8ee862382c24cb904c9f644f0eb2d30a 100644
+--- a/lineage/res/res/values-sk/strings.xml
++++ b/lineage/res/res/values-sk/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">Systém crDroid</string>
++    <string name="lineageos_system_label">Systém PonyDroidOS</string>
+     <string name="permlab_modifyProfiles">upraviť systémové profily</string>
+     <string name="permdesc_modifyProfiles">Umožňuje aplikácii upraviť systémové profily.</string>
+     <string name="permlab_useHardwareFramework">používať hardvérový framework</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">správa vzdialených nastavení</string>
+     <string name="permdesc_manageRemotePrefs">Umožňuje spravovať vzdialené nastavenia</string>
+     <string name="build_date">Dátum zostavenia</string>
+-    <string name="lineage_api_level">Verzia crDroid API</string>
+-    <string name="lineage_updates">Aktualizácie crDroid</string>
+-    <string name="lineage_version">Verzia crDroid</string>
++    <string name="lineage_api_level">Verzia LineageOS API</string>
++    <string name="lineage_updates">Aktualizácie PonyDroidOS</string>
++    <string name="lineage_version">Verzia PonyDroidOS</string>
+     <string name="lineage_vendor_security_patch">Úroveň opravy zabezpečenia výrobcu</string>
+     <string name="unknown">Neznáma</string>
+     <string name="app_killed_message">Aplikácia bola ukončená</string>
+diff --git a/lineage/res/res/values-sl/strings.xml b/lineage/res/res/values-sl/strings.xml
+index 0598782cd5c6faa4ee560faa9619146ec1cc6547..2ce45f1b22c621643f9322cd29d6ceda6e874289 100644
+--- a/lineage/res/res/values-sl/strings.xml
++++ b/lineage/res/res/values-sl/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">Sistem crDroid</string>
++    <string name="lineageos_system_label">Sistem PonyDroidOS</string>
+     <string name="permlab_modifyProfiles">spreminjanje sistemskih profilov</string>
+     <string name="permdesc_modifyProfiles">Dovoli aplikaciji spreminjanje sistemskih profilov.</string>
+     <string name="permlab_useHardwareFramework">uporabi strojno ogrodje</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">upravljanje oddaljenih nastavitev</string>
+     <string name="permdesc_manageRemotePrefs">Dovoli aplikaciji upravljanje oddaljenih nastavitev</string>
+     <string name="build_date">Datum izgradnje</string>
+-    <string name="lineage_api_level">Raven crDroid API-ja</string>
+-    <string name="lineage_updates">Posodobitve crDroid</string>
+-    <string name="lineage_version">Različica crDroid</string>
++    <string name="lineage_api_level">Raven LineageOS API-ja</string>
++    <string name="lineage_updates">Posodobitve PonyDroidOS</string>
++    <string name="lineage_version">Različica PonyDroidOS</string>
+     <string name="lineage_vendor_security_patch">Raven popravkov za varnost proizvajalca</string>
+     <string name="unknown">Neznano</string>
+     <string name="app_killed_message">Aplikacija uničena</string>
+diff --git a/lineage/res/res/values-sq/strings.xml b/lineage/res/res/values-sq/strings.xml
+index 7a163b173d49e7bfabbe62a96e558893b74fafab..2fe91ec40fd5bcfe2a45b6d29ea54eb6f4b62202 100644
+--- a/lineage/res/res/values-sq/strings.xml
++++ b/lineage/res/res/values-sq/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">Sistemi crDroid</string>
++    <string name="lineageos_system_label">Sistemi PonyDroidOS</string>
+     <string name="permlab_modifyProfiles">modifiko profilet e sistemit</string>
+     <string name="permdesc_modifyProfiles">Lejon një aplikacion që të modifikojë profilet e sistemit.</string>
+     <string name="permlab_useHardwareFramework">përdor strukturën hardware</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">menaxho parametrat në distancë</string>
+     <string name="permdesc_manageRemotePrefs">Lejon një aplikacion që të menaxhojë parametrat në distancë</string>
+     <string name="build_date">Data e ndërtimit</string>
+-    <string name="lineage_api_level">Niveli API i crDroid</string>
+-    <string name="lineage_updates">Përditësimet e crDroid</string>
+-    <string name="lineage_version">Versioni i crDroid</string>
++    <string name="lineage_api_level">Niveli API i LineageOS</string>
++    <string name="lineage_updates">Përditësimet e PonyDroidOS</string>
++    <string name="lineage_version">Versioni i PonyDroidOS</string>
+     <string name="lineage_vendor_security_patch">Niveli i korrigjimit të sigurisë së Vendor</string>
+     <string name="unknown">E panjohur</string>
+     <string name="app_killed_message">Aplikacioni u mbyll</string>
+diff --git a/lineage/res/res/values-sr/strings.xml b/lineage/res/res/values-sr/strings.xml
+index deacf8cc5499c2483bdf36dc04ac4664fa80631b..236a41d34e6fdeeb2591220d8baac3e20b1f69e3 100644
+--- a/lineage/res/res/values-sr/strings.xml
++++ b/lineage/res/res/values-sr/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">crDroid Систем</string>
++    <string name="lineageos_system_label">PonyDroidOS Систем</string>
+     <string name="permlab_modifyProfiles">мењање профила система</string>
+     <string name="permdesc_modifyProfiles">Апликација може да мења подешавања системских профила.</string>
+     <string name="permlab_useHardwareFramework">коришћење хардверског оквира</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">управљање подешавањима даљинског приступа</string>
+     <string name="permdesc_manageRemotePrefs">Апликација може да управља подешавањима даљинског приступа.</string>
+     <string name="build_date">Датум израде</string>
+-    <string name="lineage_api_level">Ниво API-ја crDroid-а</string>
+-    <string name="lineage_updates">crDroid ажурирања</string>
+-    <string name="lineage_version">Верзија crDroid-а</string>
++    <string name="lineage_api_level">Ниво API-ја LineageOS-а</string>
++    <string name="lineage_updates">PonyDroidOS ажурирања</string>
++    <string name="lineage_version">Верзија PonyDroidOS-а</string>
+     <string name="lineage_vendor_security_patch">Ниво безбедносне закрпе добављача</string>
+     <string name="unknown">Непознат</string>
+     <string name="app_killed_message">Апликација је искључена</string>
+diff --git a/lineage/res/res/values-sv/strings.xml b/lineage/res/res/values-sv/strings.xml
+index 5c318decb3162c624c7a1d911a0748f5fa7dc8e5..e2ad66b5faa72200d11454b377b682dd8bd08e05 100644
+--- a/lineage/res/res/values-sv/strings.xml
++++ b/lineage/res/res/values-sv/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">crDroid-systemet</string>
++    <string name="lineageos_system_label">PonyDroidOS-systemet</string>
+     <string name="permlab_modifyProfiles">ändra systemprofiler</string>
+     <string name="permdesc_modifyProfiles">Tillåter att en app ändrar systemprofiler.</string>
+     <string name="permlab_useHardwareFramework">använda hårdvaruramverk</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">hantera fjärrinställningar</string>
+     <string name="permdesc_manageRemotePrefs">Tillåter en app att hantera fjärrinställningar</string>
+     <string name="build_date">Kompileringsdatum</string>
+-    <string name="lineage_api_level">API-nivå för crDroid</string>
+-    <string name="lineage_updates">crDroid-uppdateringar</string>
+-    <string name="lineage_version">crDroid-version</string>
++    <string name="lineage_api_level">API-nivå för LineageOS</string>
++    <string name="lineage_updates">PonyDroidOS-uppdateringar</string>
++    <string name="lineage_version">PonyDroidOS-version</string>
+     <string name="lineage_vendor_security_patch">Säkerhetsprogramvaruversion</string>
+     <string name="unknown">Okänt</string>
+     <string name="app_killed_message">Applikationen har tvångsavslutats</string>
+diff --git a/lineage/res/res/values-th/strings.xml b/lineage/res/res/values-th/strings.xml
+index 2f650f70ec0042198687f432bb8e4bfc089cf933..db1c4476fb6b3f8410c3532c3d828c33a3200f65 100644
+--- a/lineage/res/res/values-th/strings.xml
++++ b/lineage/res/res/values-th/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">ระบบ crDroid</string>
++    <string name="lineageos_system_label">ระบบ PonyDroidOS</string>
+     <string name="permlab_modifyProfiles">ปรับแต่งโปรไฟล์ระบบ</string>
+     <string name="permdesc_modifyProfiles">อนุญาตให้แอปปรับแต่งโปรไฟล์ระบบ</string>
+     <string name="permlab_useHardwareFramework">ใช้ฮาร์ดแวร์เฟรมเวิร์ค</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">จัดการการตั้งค่าระยะไกล</string>
+     <string name="permdesc_manageRemotePrefs">อนุญาตให้แอปจัดการการตั้งค่าระยะไกล</string>
+     <string name="build_date">วันที่สร้าง</string>
+-    <string name="lineage_api_level">ระดับ API ของ crDroid</string>
+-    <string name="lineage_updates">อัพเดตระบบ crDroid</string>
+-    <string name="lineage_version">เวอร์ชั่น crDroid</string>
++    <string name="lineage_api_level">ระดับ API ของ LineageOS</string>
++    <string name="lineage_updates">อัพเดตระบบ PonyDroidOS</string>
++    <string name="lineage_version">เวอร์ชั่น PonyDroidOS</string>
+     <string name="lineage_vendor_security_patch">ระดับแพทช์ความปลอดภัย Vendor</string>
+     <string name="unknown">ไม่รู้จัก</string>
+     <string name="app_killed_message">แอปพลิเคชั่นถูกปิด</string>
+diff --git a/lineage/res/res/values-tr/strings.xml b/lineage/res/res/values-tr/strings.xml
+index 61dc8c4c3bc843125a988da91fa344029ca19874..4242ff8875b8bb26d1b5b3d9285f36e9dfb9035f 100644
+--- a/lineage/res/res/values-tr/strings.xml
++++ b/lineage/res/res/values-tr/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">crDroid Sistemi</string>
++    <string name="lineageos_system_label">PonyDroidOS Sistemi</string>
+     <string name="permlab_modifyProfiles">sistem profillerini değiştir</string>
+     <string name="permdesc_modifyProfiles">Uygulamaya sistem profillerini değiştirme izni verir.</string>
+     <string name="permlab_useHardwareFramework">donanım altyapısını kullan</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">uzak bağlantı ayarları</string>
+     <string name="permdesc_manageRemotePrefs">Bir uygulamaya uzak bağlantı ayarlarını yönetme izni verir</string>
+     <string name="build_date">İnşa tarihi</string>
+-    <string name="lineage_api_level">crDroid API düzeyi</string>
+-    <string name="lineage_updates">crDroid güncellemeleri</string>
+-    <string name="lineage_version">crDroid sürümü</string>
++    <string name="lineage_api_level">LineageOS API düzeyi</string>
++    <string name="lineage_updates">PonyDroidOS güncellemeleri</string>
++    <string name="lineage_version">PonyDroidOS sürümü</string>
+     <string name="lineage_vendor_security_patch">Üretici güvenlik yaması düzeyi</string>
+     <string name="unknown">Bilinmiyor</string>
+     <string name="app_killed_message">Uygulama sonlandırıldı</string>
+diff --git a/lineage/res/res/values-vi/strings.xml b/lineage/res/res/values-vi/strings.xml
+index b878803f5482a4732eb67fc4f8eeee4ae5b968d2..9851b3cb658cbc2e733f91c34ca8977db0251bce 100644
+--- a/lineage/res/res/values-vi/strings.xml
++++ b/lineage/res/res/values-vi/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">Hệ thống crDroid</string>
++    <string name="lineageos_system_label">Hệ thống PonyDroidOS</string>
+     <string name="permlab_modifyProfiles">sửa đổi cấu hình hệ thống</string>
+     <string name="permdesc_modifyProfiles">Cho phép một ứng dụng sửa đổi cấu hình hệ thống.</string>
+     <string name="permlab_useHardwareFramework">dùng khung làm việc phần cứng</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">quản lý cài đặt từ xa</string>
+     <string name="permdesc_manageRemotePrefs">Cho phép một ứng dụng quản lý cài đặt từ xa</string>
+     <string name="build_date">Ngày dựng</string>
+-    <string name="lineage_api_level">Cấp độ API crDroid</string>
+-    <string name="lineage_updates">Cập nhật crDroid</string>
+-    <string name="lineage_version">Phiên bản crDroid</string>
++    <string name="lineage_api_level">Cấp độ API LineageOS</string>
++    <string name="lineage_updates">Cập nhật PonyDroidOS</string>
++    <string name="lineage_version">Phiên bản PonyDroidOS</string>
+     <string name="lineage_vendor_security_patch">Nhà cung cấp mức bản vá bảo mật</string>
+     <string name="unknown">Không rõ</string>
+     <string name="app_killed_message">Đã dừng ứng dụng</string>
+diff --git a/lineage/res/res/values-zh-rCN/strings.xml b/lineage/res/res/values-zh-rCN/strings.xml
+index 739939db1824509190f84bbe4a493d5dea45b5bf..f54ee167401fd5e1eeb563326ace28f0730c45ea 100644
+--- a/lineage/res/res/values-zh-rCN/strings.xml
++++ b/lineage/res/res/values-zh-rCN/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">crDroid 系统</string>
++    <string name="lineageos_system_label">PonyDroidOS 系统</string>
+     <string name="permlab_modifyProfiles">修改系统配置</string>
+     <string name="permdesc_modifyProfiles">允许应用修改系统配置文件。</string>
+     <string name="permlab_useHardwareFramework">使用硬件框架</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">管理远程设置</string>
+     <string name="permdesc_manageRemotePrefs">允许应用管理远程设置</string>
+     <string name="build_date">编译日期</string>
+-    <string name="lineage_api_level">crDroid API 级别</string>
+-    <string name="lineage_updates">crDroid 更新</string>
+-    <string name="lineage_version">crDroid 版本</string>
++    <string name="lineage_api_level">LineageOS API 级别</string>
++    <string name="lineage_updates">PonyDroidOS 更新</string>
++    <string name="lineage_version">PonyDroidOS 版本</string>
+     <string name="lineage_vendor_security_patch">供应商安全补丁程序级别</string>
+     <string name="unknown">未知</string>
+     <string name="app_killed_message">应用程序已终止</string>
+diff --git a/lineage/res/res/values-zh-rTW/strings.xml b/lineage/res/res/values-zh-rTW/strings.xml
+index 5faa46cc19e22d290816b3c9d3612440ea9429cc..499617f892ab54e791bdb69764b49ad7ffcdc08f 100644
+--- a/lineage/res/res/values-zh-rTW/strings.xml
++++ b/lineage/res/res/values-zh-rTW/strings.xml
+@@ -16,7 +16,7 @@
+      limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageos_system_label">crDroid 系統</string>
++    <string name="lineageos_system_label">PonyDroidOS 系統</string>
+     <string name="permlab_modifyProfiles">修改系統設定檔</string>
+     <string name="permdesc_modifyProfiles">允許應用程式修改系統設定檔。</string>
+     <string name="permlab_useHardwareFramework">使用硬體框架</string>
+@@ -91,9 +91,9 @@
+     <string name="permlab_manageRemotePrefs">管理遠端設定</string>
+     <string name="permdesc_manageRemotePrefs">允許應用程式管理遠端設定</string>
+     <string name="build_date">編譯日期</string>
+-    <string name="lineage_api_level">crDroid API 等級</string>
+-    <string name="lineage_updates">crDroid 更新</string>
+-    <string name="lineage_version">crDroid 版本</string>
++    <string name="lineage_api_level">LineageOS API 等級</string>
++    <string name="lineage_updates">PonyDroidOS 更新</string>
++    <string name="lineage_version">PonyDroidOS 版本</string>
+     <string name="lineage_vendor_security_patch">供應商安全性修補程式等級</string>
+     <string name="unknown">未知</string>
+     <string name="app_killed_message">已強制結束應用程式</string>
+diff --git a/lineage/res/res/values/strings.xml b/lineage/res/res/values/strings.xml
+index 14c7eab30768afbebc87e217f0dd0b43d0675bdb..f04904c1ccf0a5d2cb12bb0cae2d90d7e747b1bd 100644
+--- a/lineage/res/res/values/strings.xml
++++ b/lineage/res/res/values/strings.xml
+@@ -17,7 +17,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- Label for the crDroid system components when they are shown to the user. -->
+-    <string name="lineageos_system_label">crDroid System</string>
++    <string name="lineageos_system_label">PonyDroidOS System</string>
+ 
+     <!-- Labels for the MODIFY_PROFILES permission. -->
+     <string name="permlab_modifyProfiles">modify system profiles</string>
+@@ -137,11 +137,11 @@
+     <!-- About device screen, build date -->
+     <string name="build_date">Build date</string>
+     <!-- About device screen, crDroid API Level -->
+-    <string name="lineage_api_level">crDroid API level</string>
++    <string name="lineage_api_level">LineageOS API level</string>
+     <!-- About device screen, crDroid updates -->
+-    <string name="lineage_updates">crDroid updates</string>
++    <string name="lineage_updates">PonyDroidOS updates</string>
+     <!-- About device screen, crDroid version -->
+-    <string name="lineage_version">crDroid version</string>
++    <string name="lineage_version">PonyDroidOS version</string>
+     <!-- About device screen, vendor security patch -->
+     <string name="lineage_vendor_security_patch">Vendor security patch level</string>
+ 
 diff --git a/sdk/src/java/org/lineageos/internal/util/ActionUtils.java b/sdk/src/java/org/lineageos/internal/util/ActionUtils.java
 index 66cc7b0f7be94d6f4c103a257ed2d5c2ef427a8f..64001f5e52de3aa92ccb52ab8caeacf37731d032 100644
 --- a/sdk/src/java/org/lineageos/internal/util/ActionUtils.java

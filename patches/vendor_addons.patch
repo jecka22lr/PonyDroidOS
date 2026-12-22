@@ -1,0 +1,10 @@
+diff --git a/themes/stub/res/values/strings.xml b/themes/stub/res/values/strings.xml
+index 17fd4fe1e11be97b2a881dec7b53489225e51d53..644570cbf20cfda289068c2a2abae22ade216d9e 100644
+--- a/themes/stub/res/values/strings.xml
++++ b/themes/stub/res/values/strings.xml
+@@ -1,4 +1,4 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">crDroid Themes</string>
++    <string name="app_name">PonyDroidOS Themes</string>
+ </resources>

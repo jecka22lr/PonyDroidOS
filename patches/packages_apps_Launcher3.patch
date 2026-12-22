@@ -26,6 +26,1208 @@ index 0000000000000000000000000000000000000000..6595b273220f328918a3e13e71b3c343
 +    <path android:fillColor="#FF616161"
 +        android:pathData="M15,16a3,3 0,1 1,0 6a3,3 0,1 1,0 -6z M24,16a3,3 0,1 1,0 6a3,3 0,1 1,0 -6z M33,16a3,3 0,1 1,0 6a3,3 0,1 1,0 -6z M15,26a3,3 0,1 1,0 6a3,3 0,1 1,0 -6z M24,26a3,3 0,1 1,0 6a3,3 0,1 1,0 -6z M33,26a3,3 0,1 1,0 6a3,3 0,1 1,0 -6z" />
 +</vector>
+diff --git a/res/drawable/ic_quickspace_crdroid.xml b/res/drawable/ic_quickspace_crdroid.xml
+index f364370b19ebc1d2256418245d37251644aead4e..eb1e183ac4dc5528ca8d4b7ab2db65d565298b33 100644
+--- a/res/drawable/ic_quickspace_crdroid.xml
++++ b/res/drawable/ic_quickspace_crdroid.xml
+@@ -1,11 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
++<!-- PonyDroidOS: the silhouette of the boot screen, traced from character art by Coffixinie. Made by the K10x script from splash/silhouette-black.svg -->
+ <vector xmlns:android="http://schemas.android.com/apk/res/android"
+-    android:width="24dp"
+-    android:height="24dp"
+-    android:viewportWidth="24"
+-    android:viewportHeight="24">
+-
+-    <path
+-        android:fillColor="#fff"
+-        android:pathData="m14.951,19.206c-0.0227-0.07025-0.03004-0.41881-0.01976-0.94056,0.005-0.2549,0.0129-0.5199,0.01751-0.58887,0.04255-0.63662,0.13888-1.2172,0.50713-3.0567,0.06407-0.32002,0.12942-0.65509,0.14522-0.74459,0.14583-0.82575,0.16896-1.4355,0.06269-1.6524-0.03433-0.07008-0.08241-0.10078-0.16592-0.10593-0.07602-0.0047-0.12854,0.01813-0.21817,0.09486-0.08838,0.07565-0.18701,0.20295-0.38183,0.49286-0.26412,0.39303-0.38333,0.55842-0.72299,1.003-1.0074,1.3186-2.0717,2.4527-3.0309,3.2295-1.4784,1.1972-2.9789,1.8964-4.304,2.0054-0.19195,0.01578-0.60064,0.0067-0.76589-0.01681-0.7477-0.105-1.2982-0.418-1.7275-0.98-0.6769-0.887-0.9181-2.249-0.6073-3.431,0.20756-0.78941,0.72205-1.3506,1.3859-1.5117,0.11567-0.02806,0.44543-0.02785,0.56193,0.000371,0.31078,0.07528,0.58564,0.25334,0.79442,0.51464,0.18182,0.22755,0.26972,0.5134,0.2561,0.83284-0.00657,0.15431-0.031153,0.27617-0.084821,0.42066-0.0941,0.254-0.2671,0.461-0.454,0.546-0.3333,0.151-0.7378-0.184-0.7826-0.647-0.00886-0.09154-0.00105-0.18024,0.026335-0.29866,0.022341-0.09664,0.019086-0.13328-0.012256-0.13798-0.03699-0.0054-0.23012,0.08015-0.32852,0.14576-0.30528,0.20358-0.5012,0.56091-0.55529,1.0127-0.019479,0.16274-0.013957,0.44282,0.012053,0.61133,0.089727,0.58128,0.37982,1.1045,0.78965,1.4243,0.44742,0.34912,1.132,0.48536,1.8831,0.37474,1.3507-0.19893,2.9807-1.168,4.5745-2.7197,0.51654-0.5029,1.14-1.2375,1.5568-1.8345,0.30134-0.43152,0.45099-0.71794,0.41364-0.7917-0.02701-0.05334-0.45255-0.04742-1.0131,0.01412-0.39559,0.04342-0.57877,0.05227-0.93655,0.04522-0.44239-0.0087-0.77193-0.04181-1.2236-0.12282-0.8801-0.156-1.8172-0.454-2.8614-0.906-0.1227-0.054-0.4569-0.204-0.7428-0.334-0.6435-0.292-0.8619-0.379-1.37-0.544-0.3308-0.108-0.5999-0.184-0.9699-0.274-0.4362-0.107-0.4-0.094-0.3955-0.151,0.00204-0.02529,0.00572-0.32536,0.00822-0.6668s0.00572-0.62237,0.00718-0.62428c0.00145-0.00191,0.14658-0.047332,0.32249-0.10094,0.91967-0.28025,2.0584-0.65706,3.4288-1.1346,1.9767-0.6888,2.3519-0.81066,2.7892-0.90598,0.96326-0.20996,1.6228-0.21388,2.4642-0.014648,0.77373,0.18322,1.7684,0.56611,3.5006,1.3476,0.54364,0.24525,0.7219,0.31058,1.0198,0.37373,0.4674,0.099089,0.8953,0.094183,1.3629-0.015623,0.22004-0.051672,0.34652-0.069199,0.42234-0.058528l0.06616,0.00931,0.0905,0.26172c0.16326,0.47216,0.33662,0.981,0.34241,1.005,0.0051,0.021026,0.0013,0.024805-0.0342,0.035107-0.02192,0.00641-0.12041,0.026482-0.21885,0.044745-0.54251,0.10065-0.8368,0.17033-1.1239,0.26608-0.72004,0.24019-1.2024,0.58688-1.5191,1.0918-0.21333,0.34012-0.34613,0.61773-0.41139,0.85995-0.08317,0.30867-0.13927,0.81614-0.11919,1.0781,0.01238,0.16152,0.02715,0.23325,0.07267,0.35268,0.09932,0.2606,0.29798,0.45275,0.73229,0.70829,0.14916,0.08777,0.16248,0.09762,0.16248,0.12029,0,0.01651-0.01953,0.02552-0.15185,0.06989-0.4995,0.16756-0.76056,0.51256-1.008,1.3321-0.0207,0.06855-0.08697,0.31592-0.14729,0.54972-0.23088,0.89498-0.38812,1.415-0.58192,1.9245-0.09576,0.25176-0.13789,0.34975-0.23211,0.5398-0.16689,0.33665-0.32396,0.537-0.46606,0.59449-0.07152,0.02894-0.07551,0.02808-0.0908-0.01925zm-1.9548-8.0283c0.49146-0.02201,0.67189-0.04328,1.0323-0.1218,1.0988-0.2393,2.2532-0.78599,2.9498-1.3969l0.06772-0.059417-0.21424-0.13733c-0.291-0.1867-0.529-0.3173-0.906-0.4973-0.357-0.1705-0.983-0.435-1.227-0.519-0.227-0.0778-0.8-0.2394-1.145-0.3227-0.10073-0.024355-0.19401-0.047113-0.20729-0.050572-0.02003-0.00522-0.02324-0.00322-0.01887,0.011697,0.0029,0.00989,0.01304,0.087732,0.02254,0.17298,0.06143,0.55077-0.02994,1.0075-0.26627,1.3312-0.145,0.1979-0.36,0.3449-0.601,0.4098-0.328,0.0885-0.731,0.0405-1.013-0.121-0.24-0.1376-0.402-0.3341-0.506-0.6144-0.05326-0.14288-0.08189-0.28043-0.09522-0.45765-0.01049-0.1395-0.0076-0.21572,0.01658-0.46382,0.0086-0.086969,0.01762-0.18186,0.0202-0.21087l0.0046-0.052743-0.03532,0.00728c-0.208,0.0426-1.2768,0.3742-2.1971,0.6814-0.9402,0.3137-1.6956,0.556-2.2664,0.7267-0.13619,0.040739-0.24483,0.077108-0.24142,0.080839,0.00339,0.00375,0.053022,0.025436,0.11026,0.048258,0.18441,0.073517,0.55634,0.23076,1.1655,0.49274,1.0977,0.47206,1.5767,0.65344,2.126,0.80504,0.47632,0.13144,1.0728,0.23966,1.4995,0.27206,0.10784,0.0082,1.6799-0.0038,1.923-0.01482zm-8.6201-3.0518c0.0000576-0.17378,0.027645-0.92837,0.04236-1.1587,0.00784-0.12256,0.034149-0.3812,0.045218-0.44438l0.0043-0.024536,0.33492-0.0000217c0.5183,0,0.7338-0.0301,1.1374-0.1585,0.4185-0.1333,0.8154-0.299,2.3194-0.9682,1.1825-0.5261,2.2665-0.8214,3.3545-0.914,0.23634-0.020088,0.7687-0.01713,0.98561,0.00548,0.29857,0.031117,0.59691,0.090531,1.0477,0.20866,0.91923,0.24086,1.8094,0.55926,2.9991,1.0727,0.57214,0.24694,0.81292,0.33913,1.1297,0.43253,0.66922,0.19734,1.181,0.2054,1.7299,0.027252,0.12089-0.039234,0.13468-0.04169,0.15176-0.027033,0.08254,0.070838,0.36671,0.6961,0.43178,0.95002,0.02883,0.11254,0.02562,0.11997-0.08159,0.188-0.16695,0.10594-0.37206,0.18557-0.548,0.21276-0.38396,0.05934-1.1,0.064919-1.3816,0.010765-0.226-0.0436-1.108-0.3668-1.886-0.6915-0.457-0.191-0.698-0.2817-1.066-0.4024-1.426-0.4681-2.901-0.6783-3.868-0.5512-0.15,0.0197-0.515,0.088-0.76,0.1423-0.352,0.0779-0.701,0.1793-1.0283,0.2983-0.2975,0.1081-0.549,0.211-1.3111,0.5364-1.5758,0.6727-2.8304,1.1133-3.6146,1.2692-0.1772,0.0353-0.1691,0.036-0.1691-0.0141z" />
++    android:width="24dp" android:height="24dp" android:viewportWidth="1758" android:viewportHeight="1758">
++    <group android:translateX="325" android:translateY="1758" android:scaleX="0.1" android:scaleY="-0.1">
++        <path android:fillColor="#fff" android:pathData="M3942 17371 c-17 -10 -18 -10 178 -46 304 -56 456 -114 635 -241 56 -39 105 -84 93 -84 -3 0 -35 13 -70 30 -158 71 -337 97 -569 81 -403 -26 -746 -172 -1184 -504 l-100 -76 -135 133 c-153 150 -191 180 -219 171 -45 -14 -168 -440 -237 -825 l-29 -155 -260 -264 c-143 -144 -287 -282 -320 -306 -123 -87 -258 -121 -443 -112 -109 5 -113 5 -98 -12 9 -10 34 -26 56 -36 22 -10 40 -22 40 -28 0 -18 -218 -1 -290 22 -115 37 -230 144 -276 255 -11 25 -22 46 -26 46 -5 0 -8 -30 -8 -67 1 -225 118 -432 295 -524 106 -55 190 -74 327 -74 65 0 118 -2 118 -4 0 -2 -15 -53 -34 -115 -71 -234 -187 -681 -216 -833 -12 -65 -25 -124 -29 -132 -15 -31 -231 -94 -486 -142 -136 -25 -198 -32 -311 -33 -78 0 -140 -4 -138 -8 7 -10 209 -75 309 -98 123 -29 314 -41 460 -30 66 5 120 8 121 7 1 -1 -4 -60 -11 -132 -69 -663 -67 -1461 6 -1884 68 -399 206 -758 380 -988 21 -29 39 -58 39 -65 0 -29 -162 -304 -220 -373 -83 -101 -167 -237 -260 -421 -184 -365 -259 -751 -219 -1135 13 -131 44 -277 75 -353 13 -32 35 -106 49 -165 107 -445 295 -787 564 -1026 111 -99 321 -246 321 -226 0 5 -20 38 -45 73 -282 398 -371 596 -419 938 -17 125 -31 318 -22 309 4 -4 20 -56 36 -115 62 -237 159 -466 274 -652 238 -383 619 -740 966 -904 122 -58 308 -130 322 -126 6 2 -23 29 -63 59 -103 78 -266 235 -361 348 -159 190 -258 363 -341 591 -76 211 -107 345 -122 535 -7 88 1 72 55 -115 103 -359 256 -656 452 -880 154 -176 353 -347 494 -426 70 -39 211 -98 259 -108 l30 -6 -30 26 c-155 134 -242 254 -359 493 -74 152 -131 300 -124 322 2 6 24 -15 48 -47 131 -177 264 -294 426 -375 l101 -52 7 -126 c3 -69 15 -211 26 -316 36 -338 40 -377 50 -615 10 -235 6 -462 -21 -1013 -6 -126 -8 -244 -5 -262 4 -20 19 -44 38 -60 l31 -26 -7 -122 c-25 -442 -90 -821 -225 -1312 -132 -481 -289 -877 -464 -1173 -37 -62 -67 -116 -67 -121 0 -7 60 -55 108 -87 2 -1 -4 -30 -13 -65 -11 -40 -15 -88 -13 -128 4 -62 6 -66 48 -102 124 -107 318 -163 660 -189 482 -37 753 -36 1042 5 118 17 101 21 175 -40 l25 -20 -16 -81 c-21 -112 -12 -142 69 -221 72 -71 206 -141 329 -173 222 -57 813 -54 1183 6 251 40 416 88 562 164 105 55 157 101 186 166 21 47 30 56 84 84 l61 30 0 71 0 72 38 -7 c261 -43 736 -30 1112 30 245 39 521 114 644 176 74 37 215 129 239 156 22 24 30 71 67 407 44 404 50 486 56 770 3 143 7 266 10 273 3 9 15 4 41 -17 59 -47 137 -77 291 -110 307 -67 498 -24 740 167 191 150 296 326 356 593 44 195 45 373 4 542 -13 52 -28 45 -28 -14 0 -60 -50 -239 -89 -324 -73 -154 -163 -247 -270 -279 -160 -47 -353 7 -489 138 -58 55 -132 145 -132 159 0 3 37 3 83 0 154 -11 286 39 407 154 81 76 122 136 161 237 29 75 54 252 28 196 -7 -14 -30 -62 -51 -108 -49 -105 -129 -187 -226 -234 -58 -27 -80 -32 -169 -36 -83 -4 -113 -1 -170 16 -79 24 -168 76 -194 112 -38 52 -54 195 -54 485 1 310 8 377 91 895 70 439 71 444 150 678 274 823 372 1764 254 2446 -83 484 -281 948 -563 1320 -192 254 -347 415 -500 517 -214 143 -401 211 -620 226 -96 6 -104 8 -147 41 -94 73 -299 156 -450 183 -95 17 -272 14 -354 -5 -38 -9 -71 -14 -73 -12 -2 2 11 26 30 53 93 128 183 349 248 602 82 321 117 601 144 1144 l15 308 33 42 c267 332 477 959 596 1782 53 369 65 510 66 785 0 315 -7 350 -94 442 -74 79 -95 81 -261 33 -131 -38 -350 -122 -476 -182 -43 -21 -78 -32 -83 -27 -4 5 -25 56 -46 114 -87 241 -185 401 -340 556 -244 243 -672 453 -1057 518 -289 49 -625 34 -875 -40 -141 -42 -125 -46 -173 43 -162 301 -496 539 -825 589 -99 15 -382 19 -403 5z" />
++    </group>
+ </vector>
+diff --git a/res/values-ar-rSA/cr_strings.xml b/res/values-ar-rSA/cr_strings.xml
+index fd0e570a56e29e48c5912e65119cc22b29948e1c..eaea354920027f717d7621784efa8fc07ab790d0 100644
+--- a/res/values-ar-rSA/cr_strings.xml
++++ b/res/values-ar-rSA/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">النظرة السريعة</string>
+     <string name="show_quickspace_summary">إظهار في الجزء العلوي من الشاشة الرئيسية</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">مرحبا بكم في crDroid!</string>
++    <string name="quick_event_rom_intro_welcome">مرحبا بكم في PonyDroidOS!</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>أوه أهلاً، كيف الحال؟</item>
+         <item>ركز على مهامك</item>
+         <item>كم عدد لقطات الشاشة التي تقوم بالتقاطها؟</item>
+-        <item>عرض مميزات crDroid</item>
++        <item>عرض مميزات PonyDroidOS</item>
+         <item>انشر الحب وليس الفوضى</item>
+         <item>استمتع!</item>
+         <item>حان الوقت للقليل من الموسيقى الجيدة</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C الراس</item>
+-        <item>تحتاج للاشتراك في crDroid Premium لرؤية هذا</item>
++        <item>تحتاج للاشتراك في PonyDroidOS Premium لرؤية هذا</item>
+         <item>تذكرLineage للUnicorn</item>
+         <item>استمتع بعمر بطارية طويل</item>
+         <item>البدء من نقطة الصفر</item>
+diff --git a/res/values-az-rAZ/cr_strings.xml b/res/values-az-rAZ/cr_strings.xml
+index dc5c0f7f654bc4cae1d1c1590154db643834dd96..6ceb722052d6632365f8df4667c4bd35f214d162 100644
+--- a/res/values-az-rAZ/cr_strings.xml
++++ b/res/values-az-rAZ/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">Bir baxışda</string>
+     <string name="show_quickspace_summary">Ana ekranın üstündə göstər</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">crDroid\'ə xoş gəlmisiniz!</string>
++    <string name="quick_event_rom_intro_welcome">PonyDroidOS\'ə xoş gəlmisiniz!</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>Salam, necəsən?</item>
+         <item>İşinə fokuslan</item>
+         <item>Neçə ekran görüntüsü çəkmisən?</item>
+-        <item>crDroid ilə birdən çox özəlləşdirmələr</item>
++        <item>PonyDroidOS ilə birdən çox özəlləşdirmələr</item>
+         <item>Yayılmış sevgi, dağıntıdır</item>
+         <item>Əylənin!</item>
+         <item>Bəzi gözəl mahnıları dinləməyin vaxtıdır</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C HEAD</item>
+-        <item>Bunu görə bilməyin üçün crDroid Premium\'a ehtiyacın var</item>
++        <item>Bunu görə bilməyin üçün PonyDroidOS Premium\'a ehtiyacın var</item>
+         <item>Unicorn soyunu yadda saxla</item>
+         <item>Xtended batareya ömrünün kefini çək</item>
+         <item>Sıfırdan başlayaraq</item>
+diff --git a/res/values-be-rBY/cr_strings.xml b/res/values-be-rBY/cr_strings.xml
+index 077c2b8932cf85f3dd8f8545939232dfb7a391a5..06fa72990da09b19aff40e70177fb5962520d837 100644
+--- a/res/values-be-rBY/cr_strings.xml
++++ b/res/values-be-rBY/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">З Першага Погляду</string>
+     <string name="show_quickspace_summary">Адлюстроўваць у верхняй частцы Хатняга экрана</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">Сардэчна запрашаем у crDroid!</string>
++    <string name="quick_event_rom_intro_welcome">Сардэчна запрашаем у PonyDroidOS!</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>О, прывітанне, што здарылася?</item>
+         <item>Засяродзьцеся на сваіх задачах</item>
+         <item>Колькі скрыншотаў вы зрабілі?</item>
+-        <item>Адкрыйце дабро з crDroid</item>
++        <item>Адкрыйце дабро з PonyDroidOS</item>
+         <item>Распаўсюджвайце каханне не на havoc</item>
+         <item>Весяліцеся!</item>
+         <item>Час для добрай музыкі</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C ГАЛАВА</item>
+-        <item>Для гэтага вам патрэбен crDroid Premium</item>
++        <item>Для гэтага вам патрэбен PonyDroidOS Premium</item>
+         <item>Памятайце Lineage і Unicorn</item>
+         <item>Атрымлівайце асалоду ад тэрміну службы батарэі</item>
+         <item>Пачынаючы з нуля</item>
+diff --git a/res/values-bg-rBG/cr_strings.xml b/res/values-bg-rBG/cr_strings.xml
+index 9a42e06d36f5a85d7cceef3301fc6be6da3132bc..28fa8f2a0d9e6a25180dcb9b13c10394c2991d81 100644
+--- a/res/values-bg-rBG/cr_strings.xml
++++ b/res/values-bg-rBG/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">Бърз поглед</string>
+     <string name="show_quickspace_summary">Покажи в горната част на началния ви екран</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">Добре дошъл в crDroid!</string>
++    <string name="quick_event_rom_intro_welcome">Добре дошъл в PonyDroidOS!</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>О, хей, какво има?</item>
+         <item>Съсредоточете се върху задачите си</item>
+         <item>Колко скрийншота правите?</item>
+-        <item>Отворете най-доброто с crDroid</item>
++        <item>Отворете най-доброто с PonyDroidOS</item>
+         <item>Разпространявайте любов, а не хаос</item>
+         <item>Забавлявайте се!</item>
+         <item>Време за хубава музика</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C ГЛАВА</item>
+-        <item>Необходим Ви е crDroid Premium за да използвате това</item>
++        <item>Необходим Ви е PonyDroidOS Premium за да използвате това</item>
+         <item>Спомнете си Lineage на Unicorn</item>
+         <item>Насладете се на Удължен живот на батерията</item>
+         <item>Започнете от нулата</item>
+diff --git a/res/values-bh-rIN/cr_strings.xml b/res/values-bh-rIN/cr_strings.xml
+index 041a79b0868c9f921dfb79e50ede375d3339b4ff..6badc3da68de55bc2ad10e15a184431748aa3bec 100644
+--- a/res/values-bh-rIN/cr_strings.xml
++++ b/res/values-bh-rIN/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">At A Glance</string>
+     <string name="show_quickspace_summary">Show at the top of your Home screen</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">Welcome to crDroid!</string>
++    <string name="quick_event_rom_intro_welcome">Welcome to PonyDroidOS!</string>
+     <!-- QuickSpace: QuickEvent: Ambient Play -->
+     <string name="quick_event_ambient_now_playing">Now Playing</string>
+     <string name="quick_event_ambient_song_artist">%1$s by %2$s</string>
+@@ -93,12 +93,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>Oh hey, what\'s up?</item>
+         <item>Focus on your tasks</item>
+         <item>How many screenshots do you take?</item>
+-        <item>Open goodness with crDroid</item>
++        <item>Open goodness with PonyDroidOS</item>
+         <item>Spread love not havoc</item>
+         <item>Have fun!</item>
+         <item>Time for some good music</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C HEAD</item>
+-        <item>You need crDroid Premium to see this</item>
++        <item>You need PonyDroidOS Premium to see this</item>
+         <item>Remember the Lineage of the Unicorn</item>
+         <item>Enjoy Xtended battery life</item>
+         <item>Starting from the ground zero</item>
+diff --git a/res/values-bn-rBD/cr_strings.xml b/res/values-bn-rBD/cr_strings.xml
+index 4933171e46f59a39751137eba72038e750cc271e..ca8607008576b7d469d4e991018591f261edaa0a 100644
+--- a/res/values-bn-rBD/cr_strings.xml
++++ b/res/values-bn-rBD/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">At A Glance</string>
+     <string name="show_quickspace_summary">Show at the top of your Home screen</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">Welcome to crDroid!</string>
++    <string name="quick_event_rom_intro_welcome">Welcome to PonyDroidOS!</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>Oh hey, what\'s up?</item>
+         <item>Focus on your tasks</item>
+         <item>How many screenshots do you take?</item>
+-        <item>Open goodness with crDroid</item>
++        <item>Open goodness with PonyDroidOS</item>
+         <item>Spread love not havoc</item>
+         <item>Have fun!</item>
+         <item>Time for some good music</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C HEAD</item>
+-        <item>You need crDroid Premium to see this</item>
++        <item>You need PonyDroidOS Premium to see this</item>
+         <item>Remember the Lineage of the Unicorn</item>
+         <item>Enjoy Xtended battery life</item>
+         <item>Starting from the ground zero</item>
+diff --git a/res/values-ca-rES/cr_strings.xml b/res/values-ca-rES/cr_strings.xml
+index 3e9ef99aa56b947eed7dab5b9dc7f21ddd147286..7dea3f7cb6a612334e639889d1d24720e390dcb7 100644
+--- a/res/values-ca-rES/cr_strings.xml
++++ b/res/values-ca-rES/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">D\'una ullada</string>
+     <string name="show_quickspace_summary">Mostra a la part superior de la pantalla d\'inici</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">Benvingut al crDroid!</string>
++    <string name="quick_event_rom_intro_welcome">Benvingut al PonyDroidOS!</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>Ei, com estàs?</item>
+         <item>Centra’t en les teves tasques</item>
+         <item>Quantes captures de pantalla fas?</item>
+-        <item>Descobreix el millor amb crDroid</item>
++        <item>Descobreix el millor amb PonyDroidOS</item>
+         <item>Difon l\'amor i no la guerra</item>
+         <item>Passa-ho bé!</item>
+         <item>Moment d\'escoltar un poc de bona música</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C CAP</item>
+-        <item>Necessites crDroid Prèmium per a poder vore açò</item>
++        <item>Necessites PonyDroidOS Prèmium per a poder vore açò</item>
+         <item>Recorda el llinatge de l\'unicorn</item>
+         <item>Gaudeix de la vida extesa de la bateria</item>
+         <item>Començant des de zero</item>
+diff --git a/res/values-cs-rCZ/cr_strings.xml b/res/values-cs-rCZ/cr_strings.xml
+index 289d673e5bad43ab874853fbfc1c64a1d16074de..388ee4511898fc59dafd5cb17705517d22c08a54 100644
+--- a/res/values-cs-rCZ/cr_strings.xml
++++ b/res/values-cs-rCZ/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">Přehled událostí</string>
+     <string name="show_quickspace_summary">Zobrazit v\u00a0horní části domovské obrazovky</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">Vítejte v\u00a0crDroidu!</string>
++    <string name="quick_event_rom_intro_welcome">Vítejte v\u00a0PonyDroidOSu!</string>
+     <string-array name="welcome_message_variants">
+         <item>Mějte se skvěle!</item>
+         <item>Děkujeme, že jste si vybrali právě nás</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>Hej hola, jak je?</item>
+         <item>Soustřeď se na své úkoly</item>
+         <item>Kolik snímků obrazovky vytvoříš?</item>
+-        <item>S crDroidem zpřístupníš lecjaké vychytávky</item>
++        <item>S PonyDroidOSem zpřístupníš lecjaké vychytávky</item>
+         <item>Šiř lásku, nikoliv chaos a\u00a0spoušť</item>
+         <item>Bav se!</item>
+         <item>Je čas na nějakou dobrou hudbu</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C HROT</item>
+-        <item>Pro zobrazení tohoto obsahu potřebuješ mít crDroid Premium</item>
++        <item>Pro zobrazení tohoto obsahu potřebuješ mít PonyDroidOS Premium</item>
+         <item>Pamatuj na Lineage of the Unicorn</item>
+         <item>Užij si Xtended výdrž baterie</item>
+         <item>Začínáme od píky</item>
+diff --git a/res/values-de-rDE/cr_strings.xml b/res/values-de-rDE/cr_strings.xml
+index b9430552d371dd901d1170c4cd32a55466aaae35..e3f30ac62fc134b7de23e8fd26b46450219c58cf 100644
+--- a/res/values-de-rDE/cr_strings.xml
++++ b/res/values-de-rDE/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">Auf einen Blick</string>
+     <string name="show_quickspace_summary">Oben auf dem Startbildschirm anzeigen</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">Willkommen zu crDroid!</string>
++    <string name="quick_event_rom_intro_welcome">Willkommen zu PonyDroidOS!</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -101,26 +101,26 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>Hey, alles fit?</item>
+         <item>Konzentrier dich aufs Wichtige.</item>
+         <item>Wie viele Screenshots machst du so?</item>
+-        <item>crDroid bietet viele nützliche Anpassungsmöglichkeiten.</item>
++        <item>PonyDroidOS bietet viele nützliche Anpassungsmöglichkeiten.</item>
+         <item>Kein Bock auf Havoc.</item>
+         <item>Viel Spaß!</item>
+         <item>Zeit für gute Musik!</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C HEAD</item>
+-        <item>crDroid Premium benötigt, um diesen Text freizuschalten.</item>
++        <item>PonyDroidOS Premium benötigt, um diesen Text freizuschalten.</item>
+         <item>Lineage &amp; Unicorn haben bei uns nichts verloren.</item>
+         <item>Viel Spaß mit der „Xtended“ Akkulaufzeit</item>
+         <item>Zu Ground Zero sag ich nie „No“.</item>
+         <item>Wir lieben dich, 3000.</item>
+         <item>Bleib zu Hause und bleib gesund.</item>
+         <item>Eine gute Tat pro Tag.</item>
+-        <item>crDroid bietet ’ne tolle Pixel-Experience, oder?</item>
++        <item>PonyDroidOS bietet ’ne tolle Pixel-Experience, oder?</item>
+         <item>Wie läuft’s bei dir so?</item>
+-        <item>Keine Illusionen, willkommen in der crDroid-Realität!</item>
++        <item>Keine Illusionen, willkommen in der PonyDroidOS-Realität!</item>
+         <item>Danke für deine Unterstützung!</item>
+-        <item>Kein DerpFest, sondern nur Perfektion hier bei crDroid!</item>
++        <item>Kein DerpFest, sondern nur Perfektion hier bei PonyDroidOS!</item>
+         <item>Feinste Wahl vom Buildbot.</item>
+-        <item>crDroid heilt deine Paranoia.</item>
+-        <item>Ice Cold mag cool sein, doch crDroid ist heiß.</item>
++        <item>PonyDroidOS heilt deine Paranoia.</item>
++        <item>Ice Cold mag cool sein, doch PonyDroidOS ist heiß.</item>
+         <item>Was für ein schönes Betriebssystem, oder?</item>
+         <item>Evolution ist doch nur ein Mythos, oder nicht?</item>
+         <item>Du bist, was du flashst. Sei keine Potato.</item>
+diff --git a/res/values-el-rGR/cr_strings.xml b/res/values-el-rGR/cr_strings.xml
+index 4fca50ca3e23f65212f9784a457eac2ed432c5e6..ca8ec8708aacbfe5ff75ba9f935e43f30386220a 100644
+--- a/res/values-el-rGR/cr_strings.xml
++++ b/res/values-el-rGR/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">Με μια Ματιά</string>
+     <string name="show_quickspace_summary">Εμφάνιση στην κορυφή της Αρχικής Οθόνης</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">Καλώς ήλθατε στο crDroid!</string>
++    <string name="quick_event_rom_intro_welcome">Καλώς ήλθατε στο PonyDroidOS!</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>Ω γεια, τι λέει;</item>
+         <item>Επικεντρώσου στις εργασίες σου</item>
+         <item>Πόσα στιγμιότυπα οθόνης παίρνεις;</item>
+-        <item>Ανοιχτή καλοσύνη με crDroid</item>
++        <item>Ανοιχτή καλοσύνη με PonyDroidOS</item>
+         <item>Μοίρασε αγάπη όχι όλεθρο</item>
+         <item>Καλή διασκέδαση!</item>
+         <item>Ώρα για λίγη καλή μουσική</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C HEAD</item>
+-        <item>Χρειάζεστε το crDroid Premium για να το δείτε αυτό</item>
++        <item>Χρειάζεστε το PonyDroidOS Premium για να το δείτε αυτό</item>
+         <item>Θυμήσου το Lineage του Unicorn</item>
+         <item>Απόλαυσε την Xtended διάρκεια ζωής της μπαταρίας</item>
+         <item>Ξεκινώντας από το απόλυτο μηδέν</item>
+diff --git a/res/values-es-rES/cr_strings.xml b/res/values-es-rES/cr_strings.xml
+index 50b4a0c4f3ebd799dae5ca12144655b7a176d55a..ddf6254c6251dbf5094547bb4158b4f973512f88 100644
+--- a/res/values-es-rES/cr_strings.xml
++++ b/res/values-es-rES/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">De un vistazo</string>
+     <string name="show_quickspace_summary">Mostrar en la parte superior de tu pantalla de inicio</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">¡Bienvenido a crDroid!</string>
++    <string name="quick_event_rom_intro_welcome">¡Bienvenido a PonyDroidOS!</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>Hola, ¿qué pasa?</item>
+         <item>Céntrate en tus tareas</item>
+         <item>¿Cuántas capturas de pantalla haces?</item>
+-        <item>Descubre lo mejor con crDroid</item>
++        <item>Descubre lo mejor con PonyDroidOS</item>
+         <item>Difunde amor, no caos</item>
+         <item>¡Diviértete!</item>
+         <item>Hora de un poco de buena música</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C HEAD</item>
+-        <item>Necesitas crDroid Premium para ver esto</item>
++        <item>Necesitas PonyDroidOS Premium para ver esto</item>
+         <item>Recuerda el Linaje (Lineage) del Unicornio (Unicorn)</item>
+         <item>Disfruta la vida extendida de batería</item>
+         <item>Empezando de cero</item>
+diff --git a/res/values-fa-rIR/cr_strings.xml b/res/values-fa-rIR/cr_strings.xml
+index 02038de938970651497c5691c26930f1f032b036..dea97836f3381da6e9ca5283b2e74c91bb2f0989 100644
+--- a/res/values-fa-rIR/cr_strings.xml
++++ b/res/values-fa-rIR/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">در یک دید</string>
+     <string name="show_quickspace_summary">نمایش در بالای صفحه اصلی</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">به crDroid خوش آمدید!</string>
++    <string name="quick_event_rom_intro_welcome">به PonyDroidOS خوش آمدید!</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>هی، چه خبرا؟</item>
+         <item>روی کارات تمرکز کن</item>
+         <item>چقدر اسکرین‌شات می‌گیری؟</item>
+-        <item>با crDroid به خوبی‌ها سلام کن</item>
++        <item>با PonyDroidOS به خوبی‌ها سلام کن</item>
+         <item>عشق پخش کن نه havoc (اسم یه کاستوم رام دیگه)</item>
+         <item>لذت ببر!</item>
+         <item>وقت چندتا آهنگ خوبه</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C HEAD</item>
+-        <item>برای دیدن این قسمت، به نسخه کامل crDroid نیاز داری</item>
++        <item>برای دیدن این قسمت، به نسخه کامل PonyDroidOS نیاز داری</item>
+         <item>اصل و نسب تک‌شاخ رو بخاطر داشته باش
+ Remember the Lineage of the Unicorn</item>
+         <item>از طول عمر Xtended باتری لذت ببر</item>
+diff --git a/res/values-fi-rFI/cr_strings.xml b/res/values-fi-rFI/cr_strings.xml
+index 981f6afd89980c88cb85bca67e82ba7ac8ca2713..19b7062b9f8123d1974453157dad6f6de0bbd049 100644
+--- a/res/values-fi-rFI/cr_strings.xml
++++ b/res/values-fi-rFI/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">Pikakatselu</string>
+     <string name="show_quickspace_summary">Näytä aloitusnäytön yläpuolella</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">Tervetuloa crDroidiin!</string>
++    <string name="quick_event_rom_intro_welcome">Tervetuloa PonyDroidOSiin!</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>Ai hei, mitä kuuluu?</item>
+         <item>Keskity tehtäviisi</item>
+         <item>Kuinka monta kuvakaappausta otat?</item>
+-        <item>Avaa hyvyys crDroidilla</item>
++        <item>Avaa hyvyys PonyDroidOSilla</item>
+         <item>Levitä rakkautta, älä tuhoa</item>
+         <item>Pidä hauskaa!</item>
+         <item>Aika kuunnella hyvää musiikkia</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C PÄÄ</item>
+-        <item>Tarvitset crDroid Premiumin nähdäksesi tämän</item>
++        <item>Tarvitset PonyDroidOS Premiumin nähdäksesi tämän</item>
+         <item>Muista yksisarvisen sukulinja</item>
+         <item>Nauti Xtended akun kestosta</item>
+         <item>Aloita alkupisteestä</item>
+diff --git a/res/values-fr-rFR/cr_strings.xml b/res/values-fr-rFR/cr_strings.xml
+index 712833c2cad7ade307d7fcbdf97da82003a3f238..9c9e332c35d712417eb97c1f50eb52a2871a6a3f 100644
+--- a/res/values-fr-rFR/cr_strings.xml
++++ b/res/values-fr-rFR/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">«En un coup d\'œil»</string>
+     <string name="show_quickspace_summary">Montrer en haut de votre écran d\'accueil</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">Bienvenue sur crDroid!</string>
++    <string name="quick_event_rom_intro_welcome">Bienvenue sur PonyDroidOS!</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>Hey ! Quoi de neuf ?</item>
+         <item>Concentrez-vous sur vos tâches</item>
+         <item>Combien de captures d\'écran prenez-vous ?</item>
+-        <item>Libérez ce qui est bon avec crDroid</item>
++        <item>Libérez ce qui est bon avec PonyDroidOS</item>
+         <item>Faites l\'amour, pas la guerre</item>
+         <item>Amusez-vous bien!</item>
+         <item>Il est temps d\'écouter de la bonne musique</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C HEAD</item>
+-        <item>Vous avez besoin de crDroid Premium pour voir ceci</item>
++        <item>Vous avez besoin de PonyDroidOS Premium pour voir ceci</item>
+         <item>Souviens-toi de l\'héritage de la licorne</item>
+         <item>Profitez d\'une durée de vie de la batterie prolongée</item>
+         <item>A partir du début</item>
+diff --git a/res/values-hi-rIN/cr_strings.xml b/res/values-hi-rIN/cr_strings.xml
+index 0dc76b4ae625557729e723e3f9b6a07a17a5c53d..0a3d0e4aaa51defaaddf0adfd0c2f147759af313 100644
+--- a/res/values-hi-rIN/cr_strings.xml
++++ b/res/values-hi-rIN/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">एक नज़र में</string>
+     <string name="show_quickspace_summary">अपनी होम स्क्रीन के सबसे ऊपर देखे</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">crDroid में आपका स्वागत है</string>
++    <string name="quick_event_rom_intro_welcome">PonyDroidOS में आपका स्वागत है</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>अरे, क्या हाल है?</item>
+         <item>अपने कार्यों पर ध्यान दें</item>
+         <item>आप कितने स्क्रीनशॉट लेते हैं?</item>
+-        <item>crDroid के साथ अच्छाई खोलें</item>
++        <item>PonyDroidOS के साथ अच्छाई खोलें</item>
+         <item>प्यार फैलाओ कहर नहीं</item>
+         <item>मज़े करो!</item>
+         <item>कुछ अच्छे संगीत के लिए समय</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C सिर</item>
+-        <item>इसे देखने के लिए आपको crDroid Premium चाहिए</item>
++        <item>इसे देखने के लिए आपको PonyDroidOS Premium चाहिए</item>
+         <item>यूनिकॉर्न की वंशावली याद रखें</item>
+         <item>विस्तारित बैटरी जीवन का आनंद लें</item>
+         <item>ग्राउंड जीरो से शुरू</item>
+diff --git a/res/values-hu-rHU/cr_strings.xml b/res/values-hu-rHU/cr_strings.xml
+index 84f129fbbbd34e966cafaecd6990665d75721c08..7b094da7657678bc0bab17e544347e57326f278b 100644
+--- a/res/values-hu-rHU/cr_strings.xml
++++ b/res/values-hu-rHU/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">Belepillantás</string>
+     <string name="show_quickspace_summary">Az Ön kezdőképernyőjének tetején jelenik meg</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">Üdvözöli a crDroid!</string>
++    <string name="quick_event_rom_intro_welcome">Üdvözöli a PonyDroidOS!</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>Ó, helló, mi a helyzet?</item>
+         <item>Fókuszáljon a feladataira</item>
+         <item>Hány képernyőképet készített?</item>
+-        <item>Találjon klassz funkciókat a crDroidban</item>
++        <item>Találjon klassz funkciókat a PonyDroidOSban</item>
+         <item>Szeretetet árasszon, ne pusztítást</item>
+         <item>Jó szórakozást!</item>
+         <item>Ideje jó zenét hallgatni!</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C FEJ</item>
+-        <item>crDroid Prémium-ra van szüksége, hogy láthassa ezt</item>
++        <item>PonyDroidOS Prémium-ra van szüksége, hogy láthassa ezt</item>
+         <item>Emlékezzen az Egyszarvú eredetére</item>
+         <item>Élvezze a Kiterjesztett akkuidőt</item>
+         <item>Induljunk újra nulláról</item>
+diff --git a/res/values-in-rID/cr_strings.xml b/res/values-in-rID/cr_strings.xml
+index a04e50b014a38f3b8e9ada436228036e25eac112..0776586f9455501182d68b1f85e94868c0f52a76 100644
+--- a/res/values-in-rID/cr_strings.xml
++++ b/res/values-in-rID/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">Sekilas</string>
+     <string name="show_quickspace_summary">Tampilkan di atas bagian layar beranda anda</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">Selamat datang di crDroid!</string>
++    <string name="quick_event_rom_intro_welcome">Selamat datang di PonyDroidOS!</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>Oh hai, apa kabar?</item>
+         <item>Fokus terhadap tugasmu</item>
+         <item>Berapa banyak tangkapan layar yang kamu ambil?</item>
+-        <item>Kebaikan terbuka dengan crDroid</item>
++        <item>Kebaikan terbuka dengan PonyDroidOS</item>
+         <item>Rrrrr tidak untuk havoc</item>
+         <item>Selamat bersenang senang</item>
+         <item>Waktunya mendengarkan musik</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C HEAD</item>
+-        <item>Anda membutuhkan crDroid Premium untuk melihat ini</item>
++        <item>Anda membutuhkan PonyDroidOS Premium untuk melihat ini</item>
+         <item>Ingat garis keturunan Unicorn</item>
+         <item>Nikmati daya tahan baterai yang bertambah</item>
+         <item>Dimulai dari paling nol</item>
+diff --git a/res/values-is-rIS/cr_strings.xml b/res/values-is-rIS/cr_strings.xml
+index 041a79b0868c9f921dfb79e50ede375d3339b4ff..6badc3da68de55bc2ad10e15a184431748aa3bec 100644
+--- a/res/values-is-rIS/cr_strings.xml
++++ b/res/values-is-rIS/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">At A Glance</string>
+     <string name="show_quickspace_summary">Show at the top of your Home screen</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">Welcome to crDroid!</string>
++    <string name="quick_event_rom_intro_welcome">Welcome to PonyDroidOS!</string>
+     <!-- QuickSpace: QuickEvent: Ambient Play -->
+     <string name="quick_event_ambient_now_playing">Now Playing</string>
+     <string name="quick_event_ambient_song_artist">%1$s by %2$s</string>
+@@ -93,12 +93,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>Oh hey, what\'s up?</item>
+         <item>Focus on your tasks</item>
+         <item>How many screenshots do you take?</item>
+-        <item>Open goodness with crDroid</item>
++        <item>Open goodness with PonyDroidOS</item>
+         <item>Spread love not havoc</item>
+         <item>Have fun!</item>
+         <item>Time for some good music</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C HEAD</item>
+-        <item>You need crDroid Premium to see this</item>
++        <item>You need PonyDroidOS Premium to see this</item>
+         <item>Remember the Lineage of the Unicorn</item>
+         <item>Enjoy Xtended battery life</item>
+         <item>Starting from the ground zero</item>
+diff --git a/res/values-it-rIT/cr_strings.xml b/res/values-it-rIT/cr_strings.xml
+index fbc85fadc606b09f5c6418a0924fd25a8f28b4d5..b01e48733b869d571028446b368c086d07ee6dfd 100644
+--- a/res/values-it-rIT/cr_strings.xml
++++ b/res/values-it-rIT/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">Riepilogo</string>
+     <string name="show_quickspace_summary">Mostra nella parte superiore della tua schermata Home</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">Benvenuto in crDroid!</string>
++    <string name="quick_event_rom_intro_welcome">Benvenuto in PonyDroidOS!</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>Ehi, come va?</item>
+         <item>Concentrati sui tuoi compiti</item>
+         <item>Quanti screenshot hai fatto?</item>
+-        <item>Apri il bene con crDroid</item>
++        <item>Apri il bene con PonyDroidOS</item>
+         <item>Diffondi amore non devastazione</item>
+         <item>Divertiti!</item>
+         <item>E\' tempo per della buona musica</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C HEAD</item>
+-        <item>Hai bisogno di crDroid Premium per vedere questo</item>
++        <item>Hai bisogno di PonyDroidOS Premium per vedere questo</item>
+         <item>Ricorda la linea dell\'unicorno</item>
+         <item>Goditi la durata Xstesa della batteria</item>
+         <item>A partire dal punto zero</item>
+diff --git a/res/values-iw-rIL/cr_strings.xml b/res/values-iw-rIL/cr_strings.xml
+index 91863ff00a6f1a4b70591b9a70273e93ae5fb3c7..bbca4a49a7c9633a6613b40afe0510d70a71e439 100644
+--- a/res/values-iw-rIL/cr_strings.xml
++++ b/res/values-iw-rIL/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">בקצרה</string>
+     <string name="show_quickspace_summary">הצג בקצה העליון של מסך הבית שלך</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">ברוכים הבאים לcrDroid!</string>
++    <string name="quick_event_rom_intro_welcome">ברוכים הבאים לPonyDroidOS!</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>היי, מה קורה?</item>
+         <item>תתמקד במשימות שלך</item>
+         <item>כמה צילומי מסך אתה מצלם?</item>
+-        <item>טוב לב עם crDroid</item>
++        <item>טוב לב עם PonyDroidOS</item>
+         <item>תפיץ אהבה – לא שנאה</item>
+         <item>תהנו!</item>
+         <item>הגיע הזמן לקצת מוזיקה טובה</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C HEAD</item>
+-        <item>אתה צריך crDroid Premium כדי לראות את זה</item>
++        <item>אתה צריך PonyDroidOS Premium כדי לראות את זה</item>
+         <item>זכור מאין הגעת ולאן אתה הולך</item>
+         <item>תיהנה מחיי סוללה ארוכים</item>
+         <item>והתחלנו מכלום ושום דבר...</item>
+diff --git a/res/values-ja-rJP/cr_strings.xml b/res/values-ja-rJP/cr_strings.xml
+index f57f3803a49552bbc2954d3e974751cad4dfa6f4..9b964f7a2999a1e99016dffff90e02cb92a0a800 100644
+--- a/res/values-ja-rJP/cr_strings.xml
++++ b/res/values-ja-rJP/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">At A Glance</string>
+     <string name="show_quickspace_summary">Show at the top of your Home screen</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">crDroid にようこそ!</string>
++    <string name="quick_event_rom_intro_welcome">PonyDroidOS にようこそ!</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>こんにちは、何かありましたか?</item>
+         <item>仕事に集中しましょう</item>
+         <item>スクリーンショットは何枚撮りますか?</item>
+-        <item>Open goodness with crDroid</item>
++        <item>Open goodness with PonyDroidOS</item>
+         <item>Spread love not havoc</item>
+         <item>お楽しみに!</item>
+         <item>Time for some good music</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C HEAD</item>
+-        <item>You need crDroid Premium to see this</item>
++        <item>You need PonyDroidOS Premium to see this</item>
+         <item>Remember the Lineage of the Unicorn</item>
+         <item>Xtended なバッテリーライフを楽しんでください！</item>
+         <item>Starting from the ground zero</item>
+diff --git a/res/values-ko-rKR/cr_strings.xml b/res/values-ko-rKR/cr_strings.xml
+index 89372884380c8900cf9050ffad12dfdd268c6e8a..84cfa10d8388b4b152fb2d4d66a3040e41a0925b 100644
+--- a/res/values-ko-rKR/cr_strings.xml
++++ b/res/values-ko-rKR/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">한 눈에 보기</string>
+     <string name="show_quickspace_summary">홈 화면 상단에 표시</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">crDroid에 오신 것을 환영합니다!</string>
++    <string name="quick_event_rom_intro_welcome">PonyDroidOS에 오신 것을 환영합니다!</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>오, 무슨 일이에요?</item>
+         <item>당신에 작업에 집중하세요</item>
+         <item>얼마나 많은 스크린샷을 찍으셨나요?</item>
+-        <item>Open goodness with crDroid</item>
++        <item>Open goodness with PonyDroidOS</item>
+         <item>사랑을 방해하지 않는 전파</item>
+         <item>즐기세요!</item>
+         <item>좋은 음악을 들을 시간이에요.</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C HEAD</item>
+-        <item>이것을 보려면 crDroid Premium이 필요합니다</item>
++        <item>이것을 보려면 PonyDroidOS Premium이 필요합니다</item>
+         <item>유니콘의 혈통을 기억하십시오</item>
+         <item>더 나은 배터리 수명을 즐기세요</item>
+         <item>제로에서 시작</item>
+diff --git a/res/values-ku-rTR/cr_strings.xml b/res/values-ku-rTR/cr_strings.xml
+index 714e76c948b2ce8c82fb82535a862ddf21e03e59..2019b0cee5a605c5d0cbac3f2a14b213bcbf4491 100644
+--- a/res/values-ku-rTR/cr_strings.xml
++++ b/res/values-ku-rTR/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">At A Glance</string>
+     <string name="show_quickspace_summary">پیشاندان لە سەرەوەی پەڕەی ماڵەوە</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">بەخێربێیت بۆ crDroid!</string>
++    <string name="quick_event_rom_intro_welcome">بەخێربێیت بۆ PonyDroidOS!</string>
+     <string-array name="welcome_message_variants">
+         <item>بەهیوای ڕۆژێکی خۆش</item>
+         <item>سپاستەکەین بۆ هەڵبژاردنی ئێمە</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>سڵاو، چی هەیە؟</item>
+         <item>سەرنج بخەرە سەر ئەرکەکانت</item>
+         <item>چەندێک ڕوونماکەت ئەچرکێنی؟</item>
+-        <item>کردنەوەی goodness لەگەڵ crDroid</item>
++        <item>کردنەوەی goodness لەگەڵ PonyDroidOS</item>
+         <item>خۆشەویستی بڵاوبکەوە نەک وێرانی</item>
+         <item>چێژ وەرگرە!</item>
+         <item>کاتی گوێگرتن لە میوزیکە</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C سەر</item>
+-        <item>پێویستت بە crDroid ی نایاب هەیە بۆ بینینی ئەمە</item>
++        <item>پێویستت بە PonyDroidOS ی نایاب هەیە بۆ بینینی ئەمە</item>
+         <item>Xêla Unicorn bi bîr bînin</item>
+         <item>چێژ لە تەمەنی پاتری زیاتر وەرگرە</item>
+         <item>دەسپێک لە تەواوی سفرەوە</item>
+diff --git a/res/values-mr-rIN/cr_strings.xml b/res/values-mr-rIN/cr_strings.xml
+index 041a79b0868c9f921dfb79e50ede375d3339b4ff..6badc3da68de55bc2ad10e15a184431748aa3bec 100644
+--- a/res/values-mr-rIN/cr_strings.xml
++++ b/res/values-mr-rIN/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">At A Glance</string>
+     <string name="show_quickspace_summary">Show at the top of your Home screen</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">Welcome to crDroid!</string>
++    <string name="quick_event_rom_intro_welcome">Welcome to PonyDroidOS!</string>
+     <!-- QuickSpace: QuickEvent: Ambient Play -->
+     <string name="quick_event_ambient_now_playing">Now Playing</string>
+     <string name="quick_event_ambient_song_artist">%1$s by %2$s</string>
+@@ -93,12 +93,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>Oh hey, what\'s up?</item>
+         <item>Focus on your tasks</item>
+         <item>How many screenshots do you take?</item>
+-        <item>Open goodness with crDroid</item>
++        <item>Open goodness with PonyDroidOS</item>
+         <item>Spread love not havoc</item>
+         <item>Have fun!</item>
+         <item>Time for some good music</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C HEAD</item>
+-        <item>You need crDroid Premium to see this</item>
++        <item>You need PonyDroidOS Premium to see this</item>
+         <item>Remember the Lineage of the Unicorn</item>
+         <item>Enjoy Xtended battery life</item>
+         <item>Starting from the ground zero</item>
+diff --git a/res/values-nl-rNL/cr_strings.xml b/res/values-nl-rNL/cr_strings.xml
+index 21ac46814c6619f531864123279f54f4d240b29e..0bbc126392963f704d02cee768815b0b0a35ff8f 100644
+--- a/res/values-nl-rNL/cr_strings.xml
++++ b/res/values-nl-rNL/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">In een oogopslag</string>
+     <string name="show_quickspace_summary">Toon aan de bovenkant van je startscherm</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">Welkom bij crDroid!</string>
++    <string name="quick_event_rom_intro_welcome">Welkom bij PonyDroidOS!</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -106,7 +106,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>Veel plezier!</item>
+         <item>Tijd voor wat goede muziek</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C HEAD</item>
+-        <item>Je hebt crDroid Premium nodig om dit te zien</item>
++        <item>Je hebt PonyDroidOS Premium nodig om dit te zien</item>
+         <item>Onthoud de afkomst van de Unicorn</item>
+         <item>Geniet van de Xtended batterijduur</item>
+         <item>Vanaf nul beginnen</item>
+diff --git a/res/values-pl-rPL/cr_strings.xml b/res/values-pl-rPL/cr_strings.xml
+index ba19a25fb5f08fb4a12002be1c82e1b33a6c819a..471b65a7323f31213b0f373d4f5871df51d5ab5d 100644
+--- a/res/values-pl-rPL/cr_strings.xml
++++ b/res/values-pl-rPL/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">W skrócie</string>
+     <string name="show_quickspace_summary">Pokaż u góry ekranu głównego</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">Witaj w crDroid!</string>
++    <string name="quick_event_rom_intro_welcome">Witaj w PonyDroidOS!</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>Hej, co słychać?</item>
+         <item>Skoncentruj się na swoich zadaniach</item>
+         <item>Ile zrzutów ekranu robisz?</item>
+-        <item>Spersonalizuj swój system z crDroid</item>
++        <item>Spersonalizuj swój system z PonyDroidOS</item>
+         <item>Szerz miłość nie spustoszenie</item>
+         <item>Baw się dobrze!</item>
+         <item>Czas na dobrą muzykę</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C GŁÓWNY</item>
+-        <item>Potrzebujesz crDroid Premium, aby to zobaczyć</item>
++        <item>Potrzebujesz PonyDroidOS Premium, aby to zobaczyć</item>
+         <item>Pamiętaj the Lineage of the Unicorn</item>
+         <item>Ciesz się wydłużonym czasem baterii</item>
+         <item>Zaczynamy od początku</item>
+diff --git a/res/values-pt-rBR/cr_strings.xml b/res/values-pt-rBR/cr_strings.xml
+index 5407d72bcde85949d9f98d17f6d9f96b08e0d845..d00505ed437ae303d3e35907312a99259a21fdc0 100644
+--- a/res/values-pt-rBR/cr_strings.xml
++++ b/res/values-pt-rBR/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">Resumo</string>
+     <string name="show_quickspace_summary">Mostrar no topo da sua tela inicial</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">Bem-vindo à crDroid!</string>
++    <string name="quick_event_rom_intro_welcome">Bem-vindo à PonyDroidOS!</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>Ei, e aí?</item>
+         <item>Foco nas suas tarefas</item>
+         <item>Quantas capturas de tela você tira?</item>
+-        <item>Torne-se um deus com a crDroid</item>
++        <item>Torne-se um deus com a PonyDroidOS</item>
+         <item>Espalhe amor, não ódio</item>
+         <item>Divirta-se!</item>
+         <item>Hora de uma boa música</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C CABEÇALHO</item>
+-        <item>Você precisa da crDroid Premium para ver isso</item>
++        <item>Você precisa da PonyDroidOS Premium para ver isso</item>
+         <item>Lembre-se da linhagem do unicornio</item>
+         <item>Aproveite sua bateria extendida</item>
+         <item>A partir do ponto zero</item>
+diff --git a/res/values-pt-rPT/cr_strings.xml b/res/values-pt-rPT/cr_strings.xml
+index 903942b8e45714913a0e0bff759ce16baf599db8..603ae17aee3063d851b19909dc8e54620d958e86 100644
+--- a/res/values-pt-rPT/cr_strings.xml
++++ b/res/values-pt-rPT/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">Resumo</string>
+     <string name="show_quickspace_summary">Mostrar no topo do ecrã inicial</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">Bem-vindo ao crDroid!</string>
++    <string name="quick_event_rom_intro_welcome">Bem-vindo ao PonyDroidOS!</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>Olá! Tudo bem?</item>
+         <item>Foque-se nas suas tarefas</item>
+         <item>Quantas capturas de ecrã tira?</item>
+-        <item>Descubra o que há de melhor com crDroid</item>
++        <item>Descubra o que há de melhor com PonyDroidOS</item>
+         <item>Espalhe amor, não devastação</item>
+         <item>Divirta-se!</item>
+         <item>Hora de um pouco de boa música</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C HEAD</item>
+-        <item>Necessita da crDroid Premium para ver isto</item>
++        <item>Necessita da PonyDroidOS Premium para ver isto</item>
+         <item>Lembre-se da linhagem do unicórnio</item>
+         <item>Desfrute da duração Xtendida da bateria</item>
+         <item>Começando do zero</item>
+diff --git a/res/values-ro-rRO/cr_strings.xml b/res/values-ro-rRO/cr_strings.xml
+index 63b6865f62f7a3137427d6aff7abdc14f35a17fd..9d23905c209989a0bb51c5ad69446cb5fe5c231d 100644
+--- a/res/values-ro-rRO/cr_strings.xml
++++ b/res/values-ro-rRO/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">Pe scurt</string>
+     <string name="show_quickspace_summary">Arată în partea de sus a ecranului de pornire</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">Bine ai venit la crDroid!</string>
++    <string name="quick_event_rom_intro_welcome">Bine ai venit la PonyDroidOS!</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>Oh, hei, ce se întâmplă?</item>
+         <item>Focalizează sarcinile tale</item>
+         <item>Câte capturi de ecran faceți?</item>
+-        <item>Deschide bunătatea cu crDroid</item>
++        <item>Deschide bunătatea cu PonyDroidOS</item>
+         <item>Dragostea răsunătoare nu devastează</item>
+         <item>Distractie placuta!</item>
+         <item>Timp pentru muzica buna</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C HEAD</item>
+-        <item>Ai nevoie de crDroid Premium pentru a vedea asta</item>
++        <item>Ai nevoie de PonyDroidOS Premium pentru a vedea asta</item>
+         <item>Amintiți-vă Lineage of the Unicorn</item>
+         <item>Bucură-te de durata bateriei Xtended</item>
+         <item>Pornind de la zero</item>
+diff --git a/res/values-ru-rRU/cr_strings.xml b/res/values-ru-rRU/cr_strings.xml
+index 94b2e5b8c02f867b956b546c6ff7587e606574ab..d2f5c8ee99bab3b7912efd4179c632fde91f12f9 100644
+--- a/res/values-ru-rRU/cr_strings.xml
++++ b/res/values-ru-rRU/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">Самое главное</string>
+     <string name="show_quickspace_summary">Отображать в верхней части домашнего экрана</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">Добро пожаловать в crDroid!</string>
++    <string name="quick_event_rom_intro_welcome">Добро пожаловать в PonyDroidOS!</string>
+     <string-array name="welcome_message_variants">
+         <item>Хорошего дня!</item>
+         <item>Благодарим, что выбрали нас</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>О, привет, что случилось?</item>
+         <item>Сосредоточьтесь на своих задачах</item>
+         <item>Сколько скриншотов вы сделали?</item>
+-        <item>Открой лучшее с crDroid</item>
++        <item>Открой лучшее с PonyDroidOS</item>
+         <item>Распространяйте любовь, а не хаос</item>
+         <item>Веселитесь!</item>
+         <item>Время хорошей музыки</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C ГОЛОВА</item>
+-        <item>Вам нужен crDroid Premium, чтобы видеть это</item>
++        <item>Вам нужен PonyDroidOS Premium, чтобы видеть это</item>
+         <item>Помни родословную Lineage</item>
+         <item>Наслаждайтесь долгим сроком службы батареи</item>
+         <item>Начинайте с нуля</item>
+diff --git a/res/values-sat-rIN/cr_strings.xml b/res/values-sat-rIN/cr_strings.xml
+index 27d48c88655ce6303254e23d1466332d786dd38a..a090660dce9ce724fffc653304ef3881c57b8aa9 100644
+--- a/res/values-sat-rIN/cr_strings.xml
++++ b/res/values-sat-rIN/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">ᱢᱤᱫᱽ ᱡᱷᱚᱞᱠ ᱛᱮ</string>
+     <string name="show_quickspace_summary">ᱟᱢᱟᱜᱽ ᱚᱲᱟᱜᱽ ᱥᱠᱨᱤᱻᱱ ᱨᱮᱭᱟᱜᱽ ᱴᱚᱯ ᱨᱮ ᱫᱮᱠᱷᱟᱣ ᱢᱮᱸ</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">crDroid ᱨᱮ ᱥᱟᱹᱜᱩᱱ ᱫᱟᱨᱟᱢ!</string>
++    <string name="quick_event_rom_intro_welcome">PonyDroidOS ᱨᱮ ᱥᱟᱹᱜᱩᱱ ᱫᱟᱨᱟᱢ!</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>ᱚ ᱭᱮ, ᱣᱷᱟᱹᱴᱥ ᱟᱹᱯ?</item>
+         <item>ᱟᱢᱟᱜ ᱠᱟᱹᱢᱤ ᱨᱮ ᱯᱷᱚᱠᱟᱹᱥ ᱢᱮ</item>
+         <item>ᱛᱤᱱᱟᱹᱝ ᱜᱟᱱ ᱥᱠᱨᱤᱱᱥᱚᱴ ᱮᱢ ᱤᱫᱤᱮᱫᱟ?</item>
+-        <item>crDroid ᱥᱟᱞᱟᱜ ᱵᱮᱥ ᱡᱤᱱᱥᱤ ᱠᱷᱩᱞᱟᱫᱭ ᱢᱮ</item>
++        <item>PonyDroidOS ᱥᱟᱞᱟᱜ ᱵᱮᱥ ᱡᱤᱱᱥᱤ ᱠᱷᱩᱞᱟᱫᱭ ᱢᱮ</item>
+         <item>ᱫᱩᱞᱟᱹᱲ ᱯᱟᱥᱱᱟᱣ ᱢᱮ ᱵᱤᱱᱟᱥ ᱫᱚ ᱵᱟᱝ ᱜᱮ</item>
+         <item>ᱢᱚᱡᱟ ᱠᱚᱨᱟᱣ ᱢᱮ!</item>
+         <item>ᱵᱮᱥ ᱥᱮᱨᱮᱧ ᱞᱟᱹᱜᱤᱫ ᱚᱠᱛᱚ ᱚᱲᱚᱠ ᱢᱮ</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C ᱵᱚᱦᱚᱜ</item>
+-        <item>ᱱᱚᱶᱟ ᱧᱮᱞ ᱞᱟᱹᱜᱤᱫ crDroid ᱯᱨᱢᱤᱭᱟᱹᱢ ᱫᱚᱨᱠᱟᱨ ᱛᱟᱢ</item>
++        <item>ᱱᱚᱶᱟ ᱧᱮᱞ ᱞᱟᱹᱜᱤᱫ PonyDroidOS ᱯᱨᱢᱤᱭᱟᱹᱢ ᱫᱚᱨᱠᱟᱨ ᱛᱟᱢ</item>
+         <item>ᱭᱩᱱᱤᱠᱚᱨᱱ ᱨᱮᱭᱟᱜ Lineage ᱩᱭᱦᱟᱹᱨ ᱠᱟᱜ ᱢᱮ</item>
+         <item>ᱵᱚᱲᱦᱟᱣ ᱠᱟᱱ ᱵᱽᱮᱴᱨᱭ ᱡᱤᱣᱚᱱ ᱥᱟᱞᱟᱜ ᱢᱚᱡᱽ ᱢᱮ</item>
+         <item>ᱜᱨᱟᱩᱸᱰ ᱡᱤᱨᱚ ᱥᱟᱞᱟᱜ ᱮᱦᱚᱵᱚᱜ  ᱠᱟᱱᱟ</item>
+diff --git a/res/values-si-rLK/cr_strings.xml b/res/values-si-rLK/cr_strings.xml
+index 041a79b0868c9f921dfb79e50ede375d3339b4ff..6badc3da68de55bc2ad10e15a184431748aa3bec 100644
+--- a/res/values-si-rLK/cr_strings.xml
++++ b/res/values-si-rLK/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">At A Glance</string>
+     <string name="show_quickspace_summary">Show at the top of your Home screen</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">Welcome to crDroid!</string>
++    <string name="quick_event_rom_intro_welcome">Welcome to PonyDroidOS!</string>
+     <!-- QuickSpace: QuickEvent: Ambient Play -->
+     <string name="quick_event_ambient_now_playing">Now Playing</string>
+     <string name="quick_event_ambient_song_artist">%1$s by %2$s</string>
+@@ -93,12 +93,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>Oh hey, what\'s up?</item>
+         <item>Focus on your tasks</item>
+         <item>How many screenshots do you take?</item>
+-        <item>Open goodness with crDroid</item>
++        <item>Open goodness with PonyDroidOS</item>
+         <item>Spread love not havoc</item>
+         <item>Have fun!</item>
+         <item>Time for some good music</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C HEAD</item>
+-        <item>You need crDroid Premium to see this</item>
++        <item>You need PonyDroidOS Premium to see this</item>
+         <item>Remember the Lineage of the Unicorn</item>
+         <item>Enjoy Xtended battery life</item>
+         <item>Starting from the ground zero</item>
+diff --git a/res/values-sk-rSK/cr_strings.xml b/res/values-sk-rSK/cr_strings.xml
+index a267cd4b0ea88132c2af58d2fc15c663befb839d..15664153f8e77933f2719acf723901aef890120b 100644
+--- a/res/values-sk-rSK/cr_strings.xml
++++ b/res/values-sk-rSK/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">Prehľad udalostí</string>
+     <string name="show_quickspace_summary">Zobraziť v hornej časti domovskej obrazovky</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">Vitajte v crDroid!</string>
++    <string name="quick_event_rom_intro_welcome">Vitajte v PonyDroidOS!</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>Oh hey, what\'s up?</item>
+         <item>Zameraj sa na svoje úlohy</item>
+         <item>Koľko snímok obrazovky urobíš?</item>
+-        <item>S crDroid otvoríš hocijaké vychytávky</item>
++        <item>S PonyDroidOS otvoríš hocijaké vychytávky</item>
+         <item>Šír lásku, nie chaos</item>
+         <item>Bav sa!</item>
+         <item>Čas na dobrú hudbu</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C HROT</item>
+-        <item>Pre zobrazenie tohto obsahu je potrebné mať crDroid Premium</item>
++        <item>Pre zobrazenie tohto obsahu je potrebné mať PonyDroidOS Premium</item>
+         <item>Pamätaj na Lineage of the Unicorn</item>
+         <item>Uži si dlhšiu výdrž batérie</item>
+         <item>Začíname od piky</item>
+diff --git a/res/values-sr-rCS/cr_strings.xml b/res/values-sr-rCS/cr_strings.xml
+index 769c9c4f396ea8281c00d4e61ac8fd7bcf45118a..76419d4123769b9b5675398b16929296db88ca19 100644
+--- a/res/values-sr-rCS/cr_strings.xml
++++ b/res/values-sr-rCS/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">At A Glance</string>
+     <string name="show_quickspace_summary">Show at the top of your Home screen</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">Welcome to crDroid!</string>
++    <string name="quick_event_rom_intro_welcome">Welcome to PonyDroidOS!</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>Oh hey, what\'s up?</item>
+         <item>Focus on your tasks</item>
+         <item>How many screenshots do you take?</item>
+-        <item>Open goodness with crDroid</item>
++        <item>Open goodness with PonyDroidOS</item>
+         <item>Spread love not havoc</item>
+         <item>Have fun!</item>
+         <item>Time for some good music</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C HEAD</item>
+-        <item>You need crDroid Premium to see this</item>
++        <item>You need PonyDroidOS Premium to see this</item>
+         <item>Remember the Lineage of the Unicorn</item>
+         <item>Enjoy Xtended battery life</item>
+         <item>Starting from the ground zero</item>
+diff --git a/res/values-sr-rSP/cr_strings.xml b/res/values-sr-rSP/cr_strings.xml
+index 5ee24122b767bf7acb8d3fbcefc8865045130fba..8edd719edd7307c4a8308de5bf0d2010993d1377 100644
+--- a/res/values-sr-rSP/cr_strings.xml
++++ b/res/values-sr-rSP/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">At A Glance</string>
+     <string name="show_quickspace_summary">Show at the top of your Home screen</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">Welcome to crDroid!</string>
++    <string name="quick_event_rom_intro_welcome">Welcome to PonyDroidOS!</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>Oh hey, what\'s up?</item>
+         <item>Focus on your tasks</item>
+         <item>How many screenshots do you take?</item>
+-        <item>Open goodness with crDroid</item>
++        <item>Open goodness with PonyDroidOS</item>
+         <item>Spread love not havoc</item>
+         <item>Have fun!</item>
+         <item>Time for some good music</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C HEAD</item>
+-        <item>You need crDroid Premium to see this</item>
++        <item>You need PonyDroidOS Premium to see this</item>
+         <item>Remember the Lineage of the Unicorn</item>
+         <item>Enjoy Xtended battery life</item>
+         <item>Starting from the ground zero</item>
+diff --git a/res/values-ta-rIN/cr_strings.xml b/res/values-ta-rIN/cr_strings.xml
+index dc51629d96dfaac5db655f72c9a4bfff105b0442..a28d2a372edacfe363c69ca42280d2d01ff5e60c 100644
+--- a/res/values-ta-rIN/cr_strings.xml
++++ b/res/values-ta-rIN/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">முகப்புத் தகவல்</string>
+     <string name="show_quickspace_summary">முகப்புத் திரையின் மேற்புறம்</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">Welcome to crDroid!</string>
++    <string name="quick_event_rom_intro_welcome">Welcome to PonyDroidOS!</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -106,7 +106,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>மகிழுங்கள்!</item>
+         <item>இது நல்ல இசைக்கான நேரம்</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C HEAD</item>
+-        <item>இதைப் பார்க்க உங்களுக்கு crDroid பிரீமியம் தேவை</item>
++        <item>இதைப் பார்க்க உங்களுக்கு PonyDroidOS பிரீமியம் தேவை</item>
+         <item>யூனிகார்னின் பரம்பரையை நினைவில் கொள்க</item>
+         <item>நீட்டிக்கப்பட்ட மின்கல ஆயுளை அனுபவிக்கவும்</item>
+         <item>முதலில் இருந்து தொடங்குகிறது</item>
+diff --git a/res/values-tr-rTR/cr_strings.xml b/res/values-tr-rTR/cr_strings.xml
+index 0ba3a6051a5240f1af6b096f3f5c3a7c1558c492..a15fea3e1de68c777bcfa2e546b11d4daf4ee2a6 100644
+--- a/res/values-tr-rTR/cr_strings.xml
++++ b/res/values-tr-rTR/cr_strings.xml
+@@ -106,7 +106,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>İyi eğlenceler!</item>
+         <item>Bazı güzel müzikler için doğru zaman</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C BAŞ</item>
+-        <item>Bunu görmek için crDroid Premium\'a ihtiyacınız var</item>
++        <item>Bunu görmek için PonyDroidOS Premium\'a ihtiyacınız var</item>
+         <item>Unicorn soyunu hatırla</item>
+         <item>Daha uzun pil ömrünün keyfini çıkarın</item>
+         <item>Sıfırdan başlayarak</item>
+diff --git a/res/values-uk-rUA/cr_strings.xml b/res/values-uk-rUA/cr_strings.xml
+index 34a512590716e7ad6da4545927bf0b1f79750eb8..0bbc9e6518bcd945faca8efe196b799b5a90807a 100644
+--- a/res/values-uk-rUA/cr_strings.xml
++++ b/res/values-uk-rUA/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">Найголовніше</string>
+     <string name="show_quickspace_summary">Відображати в верхній частині Домашнього екрану</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">Ласкаво просимо до crDroid!</string>
++    <string name="quick_event_rom_intro_welcome">Ласкаво просимо до PonyDroidOS!</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>Привіт, що відбувається?</item>
+         <item>Сфокусуйтеся на ваших справах</item>
+         <item>Скільки знімків екрану ви робите?</item>
+-        <item>Відкрийте добро з crDroid</item>
++        <item>Відкрийте добро з PonyDroidOS</item>
+         <item>Поширювати любов не хаос</item>
+         <item>Приємного користування!</item>
+         <item>Час для якоїсь хорошої музики</item>
+         <item>Голова</item>
+-        <item>Вам потрібен crDroid Premium щоб побачити це</item>
++        <item>Вам потрібен PonyDroidOS Premium щоб побачити це</item>
+         <item>Пам\'ятайте схему єдинорога</item>
+         <item>Насолоджуйтесь подовженим життям батарейки</item>
+         <item>Починаючи з нуля</item>
+diff --git a/res/values-vi-rVN/cr_strings.xml b/res/values-vi-rVN/cr_strings.xml
+index 5b981095752c2524db1e1134b4894441147fdbdc..6e9f049bea727d9878874613bd7d9b511edfce16 100644
+--- a/res/values-vi-rVN/cr_strings.xml
++++ b/res/values-vi-rVN/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">Nhìn Thoáng qua</string>
+     <string name="show_quickspace_summary">Hiển thị ở đầu Màn hình chính của bạn</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">Chào mừng đến với crDroid!</string>
++    <string name="quick_event_rom_intro_welcome">Chào mừng đến với PonyDroidOS!</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>Oh này, có chuyện gì thế?</item>
+         <item>Hãy tập chung vào nhiệm vụ</item>
+         <item>Bạn chụp bao nhiêu ảnh chụp màn hình?</item>
+-        <item>Mở thứ tốt nhất với crDroid</item>
++        <item>Mở thứ tốt nhất với PonyDroidOS</item>
+         <item>Lan tỏa tình yêu thương không tàn phá</item>
+         <item>Chúc vui vẻ!</item>
+         <item>Khoảng thời gian cho một số bản nhạc hay</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C CÁI ĐẦU</item>
+-        <item>Bạn cần crDroid Premium để xem điều này</item>
++        <item>Bạn cần PonyDroidOS Premium để xem điều này</item>
+         <item>Hãy nhớ lineage của unicorn</item>
+         <item>Tận hưởng thời lượng pin dài hơn</item>
+         <item>Bắt đầu từ con số 0</item>
+diff --git a/res/values-zh-rCN/cr_strings.xml b/res/values-zh-rCN/cr_strings.xml
+index c7535751b61ad5220ae92b89c31f830b88dbe973..1d9e540b110741042cf049d662a9511c3639fcc9 100644
+--- a/res/values-zh-rCN/cr_strings.xml
++++ b/res/values-zh-rCN/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">速览</string>
+     <string name="show_quickspace_summary">在主屏幕的顶部显示</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">欢迎使用 crDroid！</string>
++    <string name="quick_event_rom_intro_welcome">欢迎使用 PonyDroidOS！</string>
+     <string-array name="welcome_message_variants">
+         <item>祝您生活愉快！</item>
+         <item>感谢您选择我们</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>哦，嘿，怎么了？</item>
+         <item>别忘了要做的事</item>
+         <item>你截了几张图？</item>
+-        <item>和 crDroid 一起迎接美好</item>
++        <item>和 PonyDroidOS 一起迎接美好</item>
+         <item>用爱击碎毁灭——Havoc Os</item>
+         <item>玩得愉快！</item>
+         <item>是时候听一些好音乐了</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C HEAD</item>
+-        <item>您需要 crDroid Premium 才能看到此内容</item>
++        <item>您需要 PonyDroidOS Premium 才能看到此内容</item>
+         <item>记住独角兽的血统</item>
+         <item>享受延长的电池寿命吧</item>
+         <item>从零开始</item>
+diff --git a/res/values-zh-rTW/cr_strings.xml b/res/values-zh-rTW/cr_strings.xml
+index 35f5800948937d3bf58c7e479a8e4c76675083da..c4e29c03fab8a2d968f9ce237c10f403f1f79c1d 100644
+--- a/res/values-zh-rTW/cr_strings.xml
++++ b/res/values-zh-rTW/cr_strings.xml
+@@ -32,7 +32,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="show_quickspace_title">快速查看</string>
+     <string name="show_quickspace_summary">顯示在主畫面的頂端</string>
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">歡迎來到 crDroid ！</string>
++    <string name="quick_event_rom_intro_welcome">歡迎來到 PonyDroidOS ！</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -101,12 +101,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>哦，嘿，今天怎麼樣？</item>
+         <item>專心工作</item>
+         <item>你截了幾張圖？</item>
+-        <item>和 crDroid 一起打開美好</item>
++        <item>和 PonyDroidOS 一起打開美好</item>
+         <item>散播美好，而不是破壞（Havoc）</item>
+         <item>玩的開心！</item>
+         <item>是時候播些好音樂了</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C 標頭</item>
+-        <item>你需要 crDroid Premium 才能看到這個內容</item>
++        <item>你需要 PonyDroidOS Premium 才能看到這個內容</item>
+         <item>記住獨角獸的血統 (Remember the Lineage of the Unicorn)</item>
+         <item>享受延長 (Xtended) 的電池壽命吧</item>
+         <item>從零開始</item>
+diff --git a/res/values/cr_strings.xml b/res/values/cr_strings.xml
+index 4fec2998f32bdce8f47791a21da2ac2a9e392d2b..747488e59bc3d6e77b8150c73058e7a4f2106133 100644
+--- a/res/values/cr_strings.xml
++++ b/res/values/cr_strings.xml
+@@ -38,7 +38,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+     <string name="abbrev_wday_month_day_no_year" translatable="false">EEEEMMMd</string>
+ 
+     <!-- QuickSpace: QuickEvent: Device Intro Event -->
+-    <string name="quick_event_rom_intro_welcome">Welcome to crDroid!</string>
++    <string name="quick_event_rom_intro_welcome">Welcome to PonyDroidOS!</string>
+     <string-array name="welcome_message_variants">
+         <item>Have a great day</item>
+         <item>Thank you for choosing us</item>
+@@ -117,12 +117,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+         <item>Oh hey, what\'s up?</item>
+         <item>Focus on your tasks</item>
+         <item>How many screenshots do you take?</item>
+-        <item>Open goodness with crDroid</item>
++        <item>Open goodness with PonyDroidOS</item>
+         <item>Spread love not havoc</item>
+         <item>Have fun!</item>
+         <item>Time for some good music</item>
+         <item>\u003C\u003C\u003C\u003C\u003C\u003C\u003C HEAD</item>
+-        <item>You need crDroid Premium to see this</item>
++        <item>You need PonyDroidOS Premium to see this</item>
+         <item>Remember the Lineage of the Unicorn</item>
+         <item>Enjoy Xtended battery life</item>
+         <item>Starting from the ground zero</item>
+diff --git a/res/values/lineage_strings.xml b/res/values/lineage_strings.xml
+index c37c45b12bc72fd9e05e5a7a3eae71fce674bcf3..cd6e36044373a7bea3cb3a0223828234ba62e1e0 100644
+--- a/res/values/lineage_strings.xml
++++ b/res/values/lineage_strings.xml
+@@ -15,7 +15,7 @@
+ -->
+ <resources>
+     <!-- Application name -->
+-    <string name="lineageos_app_name" translatable="false">crDroid Home</string>
++    <string name="lineageos_app_name" translatable="false">PonyDroidOS Home</string>
+ 
+     <!-- Settings -->
+ 
 diff --git a/res/values/ponydroid_strings.xml b/res/values/ponydroid_strings.xml
 new file mode 100644
 index 0000000000000000000000000000000000000000..c245b457eb1b50c838c213e75293844939fcd856

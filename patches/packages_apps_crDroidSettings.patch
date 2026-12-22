@@ -1,3 +1,1453 @@
+diff --git a/res/drawable/ic_settings_crdroid.xml b/res/drawable/ic_settings_crdroid.xml
+index ca7222f750f4ce778ec20b144ea9ee581281e044..550c74211c20746fa6205d98cbaf05c050c8b68d 100644
+--- a/res/drawable/ic_settings_crdroid.xml
++++ b/res/drawable/ic_settings_crdroid.xml
+@@ -1,76 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<!--
+-     Copyright (C) 2016-2020 crDroid Android Project
+-
+-     Licensed under the Apache License, Version 2.0 (the "License");
+-     you may not use this file except in compliance with the License.
+-     You may obtain a copy of the License at
+-
+-          http://www.apache.org/licenses/LICENSE-2.0
+-
+-     Unless required by applicable law or agreed to in writing, software
+-     distributed under the License is distributed on an "AS IS" BASIS,
+-     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-     See the License for the specific language governing permissions and
+-     limitations under the License.
+--->
++<!-- PonyDroidOS: the silhouette of the boot screen, traced from character art by Coffixinie. Made by the K10x script from splash/silhouette-black.svg -->
+ <vector xmlns:android="http://schemas.android.com/apk/res/android"
+-        android:width="121.946dp"
+-        android:height="121.946dp"
+-        android:viewportWidth="121.946"
+-        android:viewportHeight="121.946">
+-    <path
+-        android:fillColor="?android:attr/colorPrimary"
+-        android:pathData="M50.077,98.919l-2.78-1.024c0.219-2.027,0.147-4.093-0.234-6.146l2.684-1.237c1.677-0.771,2.412-2.765,1.639-4.441
+-l-1.567-3.4c-0.772-1.676-2.763-2.413-4.437-1.641l-2.688,1.239c-1.313-1.627-2.837-3.023-4.519-4.176l1.026-2.775
+-c0.638-1.731-0.25-3.661-1.98-4.301l-3.515-1.298c-1.677-0.617-3.68,0.305-4.298,1.979l-1.025,2.778
+-c-2.025-0.216-4.091-0.146-6.146,0.233L21,72.024c-0.772-1.676-2.765-2.412-4.439-1.641l-3.403,1.565
+-c-1.676,0.773-2.41,2.768-1.64,4.441l1.237,2.684c-1.624,1.315-3.023,2.839-4.174,4.523l-2.774-1.026
+-c-1.675-0.624-3.681,0.3-4.302,1.979l-1.297,3.515c-0.309,0.84-0.273,1.749,0.1,2.561c0.376,0.812,1.044,1.43,1.88,1.735
+-l2.78,1.028c-0.22,2.024-0.148,4.094,0.234,6.146l-2.687,1.237c-1.676,0.771-2.41,2.763-1.639,4.438l1.568,3.404
+-c0.772,1.675,2.763,2.411,4.438,1.638l2.687-1.235c1.313,1.626,2.836,3.021,4.52,4.174l-1.026,2.777
+-c-0.312,0.838-0.276,1.745,0.1,2.559c0.371,0.812,1.041,1.432,1.879,1.743l3.515,1.296c0.836,0.31,1.747,0.273,2.559-0.099
+-c0.813-0.375,1.43-1.043,1.738-1.882l1.027-2.779c2.025,0.22,4.093,0.147,6.147-0.231l1.235,2.685
+-c0.772,1.674,2.766,2.41,4.44,1.638l3.402-1.566c1.678-0.771,2.413-2.763,1.639-4.439l-1.237-2.685
+-c1.626-1.314,3.024-2.838,4.173-4.52l2.778,1.027c0.841,0.311,1.75,0.272,2.563-0.103c0.81-0.374,1.426-1.042,1.736-1.879
+-l1.297-3.515C52.695,101.488,51.807,99.56,50.077,98.919z
+-M31.669,107.662c-1.754,0.809-3.615,1.216-5.533,1.216
+-c-5.152,0-9.872-3.022-12.025-7.697c-3.052-6.631-0.144-14.507,6.483-17.559c1.753-0.809,3.614-1.217,5.529-1.217
+-c5.151,0,9.875,3.021,12.029,7.697C41.204,96.733,38.295,104.609,31.669,107.662z" />
+-    <path
+-        android:fillColor="?android:attr/colorPrimary"
+-        android:pathData="M83.179,108.5l-1.547-0.569c0.123-1.129,0.082-2.28-0.131-3.423l1.494-0.689c0.935-0.428,1.344-1.538,0.913-2.473
+-l-0.872-1.894c-0.432-0.935-1.539-1.346-2.471-0.914l-1.497,0.689c-0.73-0.905-1.58-1.685-2.515-2.325l0.57-1.546
+-c0.355-0.964-0.14-2.037-1.103-2.396l-1.958-0.722c-0.934-0.346-2.048,0.168-2.394,1.102l-0.571,1.548
+-c-1.126-0.121-2.278-0.081-3.421,0.13l-0.688-1.493c-0.432-0.934-1.541-1.345-2.474-0.914l-1.895,0.873
+-c-0.934,0.432-1.342,1.54-0.913,2.473l0.689,1.495c-0.905,0.732-1.684,1.581-2.326,2.519l-1.544-0.57
+-c-0.931-0.347-2.049,0.165-2.394,1.101l-0.724,1.958c-0.171,0.468-0.15,0.975,0.055,1.427c0.21,0.45,0.583,0.795,1.049,0.966
+-l1.547,0.572c-0.123,1.129-0.083,2.278,0.13,3.423l-1.495,0.688c-0.934,0.431-1.343,1.538-0.913,2.472l0.874,1.896
+-c0.429,0.932,1.538,1.343,2.471,0.913l1.495-0.688c0.731,0.905,1.581,1.683,2.519,2.323l-0.571,1.545
+-c-0.174,0.468-0.154,0.975,0.055,1.427c0.208,0.451,0.579,0.797,1.048,0.971l1.956,0.722c0.467,0.172,0.972,0.152,1.425-0.056
+-s0.797-0.58,0.968-1.046l0.571-1.55c1.129,0.123,2.278,0.084,3.423-0.129l0.688,1.495c0.43,0.932,1.539,1.343,2.471,0.911
+-l1.896-0.872c0.934-0.432,1.342-1.538,0.912-2.472l-0.688-1.496c0.904-0.731,1.684-1.578,2.323-2.516l1.547,0.57
+-c0.468,0.175,0.975,0.152,1.428-0.056c0.449-0.207,0.795-0.581,0.967-1.047l0.722-1.957
+-C84.636,109.932,84.141,108.856,83.179,108.5z
+-M72.929,113.37c-0.977,0.448-2.012,0.677-3.08,0.677
+-c-2.868,0-5.497-1.684-6.696-4.287c-1.7-3.69-0.082-8.077,3.61-9.775c0.976-0.45,2.012-0.677,3.079-0.677
+-c2.867,0,5.496,1.682,6.696,4.285C78.236,107.284,76.618,111.668,72.929,113.37z" />
+-    <path
+-        android:fillColor="?android:attr/colorPrimary"
+-        android:pathData="M118.269,49.597l-4.673-1.725c0.369-3.407,0.248-6.882-0.393-10.337l4.514-2.077c2.816-1.294,4.052-4.647,2.754-7.468
+-l-2.634-5.718c-1.298-2.819-4.646-4.059-7.461-2.759l-4.519,2.084c-2.208-2.735-4.771-5.082-7.596-7.02l1.723-4.668
+-c1.072-2.911-0.418-6.155-3.328-7.229l-5.909-2.186c-2.818-1.036-6.186,0.515-7.228,3.33l-1.724,4.673
+-c-3.405-0.366-6.881-0.245-10.333,0.391l-2.08-4.51c-1.298-2.819-4.646-4.056-7.465-2.758l-5.72,2.634
+-c-2.818,1.299-4.055,4.65-2.759,7.466l2.083,4.513c-2.731,2.211-5.083,4.773-7.02,7.603l-4.665-1.724
+-c-2.815-1.049-6.188,0.504-7.23,3.324l-2.181,5.912c-0.521,1.41-0.46,2.938,0.166,4.304c0.634,1.364,1.758,2.403,3.163,2.917
+-l4.673,1.73c-0.371,3.403-0.25,6.882,0.392,10.335l-4.514,2.078c-2.819,1.299-4.053,4.645-2.756,7.461l2.635,5.724
+-c1.298,2.813,4.646,4.054,7.463,2.755l4.515-2.08c2.208,2.735,4.771,5.083,7.602,7.019l-1.726,4.669
+-c-0.524,1.407-0.463,2.936,0.167,4.303c0.626,1.364,1.751,2.406,3.159,2.929l5.909,2.179c1.409,0.521,2.938,0.461,4.303-0.164
+-c1.367-0.63,2.404-1.754,2.922-3.163l1.729-4.675c3.404,0.371,6.879,0.25,10.336-0.389l2.076,4.512
+-c1.298,2.814,4.648,4.056,7.466,2.755l5.72-2.634c2.821-1.3,4.054-4.646,2.755-7.464l-2.079-4.513
+-c2.732-2.213,5.084-4.771,7.017-7.601l4.672,1.729c1.411,0.521,2.94,0.459,4.307-0.171c1.362-0.628,2.398-1.753,2.919-3.159
+-l2.184-5.911C122.671,53.914,121.178,50.67,118.269,49.597z
+-M87.322,64.294c-2.95,1.357-6.078,2.046-9.301,2.046
+-c-8.663,0-16.597-5.082-20.22-12.945C52.669,42.249,57.559,29.007,68.7,23.876c2.947-1.359,6.077-2.045,9.297-2.045
+-c8.662,0,16.601,5.079,20.224,12.94C103.351,45.92,98.463,59.163,87.322,64.294z" />
++    android:width="24dp" android:height="24dp" android:viewportWidth="1758" android:viewportHeight="1758">
++    <group android:translateX="325" android:translateY="1758" android:scaleX="0.1" android:scaleY="-0.1">
++        <path android:fillColor="?android:attr/colorPrimary" android:pathData="M3942 17371 c-17 -10 -18 -10 178 -46 304 -56 456 -114 635 -241 56 -39 105 -84 93 -84 -3 0 -35 13 -70 30 -158 71 -337 97 -569 81 -403 -26 -746 -172 -1184 -504 l-100 -76 -135 133 c-153 150 -191 180 -219 171 -45 -14 -168 -440 -237 -825 l-29 -155 -260 -264 c-143 -144 -287 -282 -320 -306 -123 -87 -258 -121 -443 -112 -109 5 -113 5 -98 -12 9 -10 34 -26 56 -36 22 -10 40 -22 40 -28 0 -18 -218 -1 -290 22 -115 37 -230 144 -276 255 -11 25 -22 46 -26 46 -5 0 -8 -30 -8 -67 1 -225 118 -432 295 -524 106 -55 190 -74 327 -74 65 0 118 -2 118 -4 0 -2 -15 -53 -34 -115 -71 -234 -187 -681 -216 -833 -12 -65 -25 -124 -29 -132 -15 -31 -231 -94 -486 -142 -136 -25 -198 -32 -311 -33 -78 0 -140 -4 -138 -8 7 -10 209 -75 309 -98 123 -29 314 -41 460 -30 66 5 120 8 121 7 1 -1 -4 -60 -11 -132 -69 -663 -67 -1461 6 -1884 68 -399 206 -758 380 -988 21 -29 39 -58 39 -65 0 -29 -162 -304 -220 -373 -83 -101 -167 -237 -260 -421 -184 -365 -259 -751 -219 -1135 13 -131 44 -277 75 -353 13 -32 35 -106 49 -165 107 -445 295 -787 564 -1026 111 -99 321 -246 321 -226 0 5 -20 38 -45 73 -282 398 -371 596 -419 938 -17 125 -31 318 -22 309 4 -4 20 -56 36 -115 62 -237 159 -466 274 -652 238 -383 619 -740 966 -904 122 -58 308 -130 322 -126 6 2 -23 29 -63 59 -103 78 -266 235 -361 348 -159 190 -258 363 -341 591 -76 211 -107 345 -122 535 -7 88 1 72 55 -115 103 -359 256 -656 452 -880 154 -176 353 -347 494 -426 70 -39 211 -98 259 -108 l30 -6 -30 26 c-155 134 -242 254 -359 493 -74 152 -131 300 -124 322 2 6 24 -15 48 -47 131 -177 264 -294 426 -375 l101 -52 7 -126 c3 -69 15 -211 26 -316 36 -338 40 -377 50 -615 10 -235 6 -462 -21 -1013 -6 -126 -8 -244 -5 -262 4 -20 19 -44 38 -60 l31 -26 -7 -122 c-25 -442 -90 -821 -225 -1312 -132 -481 -289 -877 -464 -1173 -37 -62 -67 -116 -67 -121 0 -7 60 -55 108 -87 2 -1 -4 -30 -13 -65 -11 -40 -15 -88 -13 -128 4 -62 6 -66 48 -102 124 -107 318 -163 660 -189 482 -37 753 -36 1042 5 118 17 101 21 175 -40 l25 -20 -16 -81 c-21 -112 -12 -142 69 -221 72 -71 206 -141 329 -173 222 -57 813 -54 1183 6 251 40 416 88 562 164 105 55 157 101 186 166 21 47 30 56 84 84 l61 30 0 71 0 72 38 -7 c261 -43 736 -30 1112 30 245 39 521 114 644 176 74 37 215 129 239 156 22 24 30 71 67 407 44 404 50 486 56 770 3 143 7 266 10 273 3 9 15 4 41 -17 59 -47 137 -77 291 -110 307 -67 498 -24 740 167 191 150 296 326 356 593 44 195 45 373 4 542 -13 52 -28 45 -28 -14 0 -60 -50 -239 -89 -324 -73 -154 -163 -247 -270 -279 -160 -47 -353 7 -489 138 -58 55 -132 145 -132 159 0 3 37 3 83 0 154 -11 286 39 407 154 81 76 122 136 161 237 29 75 54 252 28 196 -7 -14 -30 -62 -51 -108 -49 -105 -129 -187 -226 -234 -58 -27 -80 -32 -169 -36 -83 -4 -113 -1 -170 16 -79 24 -168 76 -194 112 -38 52 -54 195 -54 485 1 310 8 377 91 895 70 439 71 444 150 678 274 823 372 1764 254 2446 -83 484 -281 948 -563 1320 -192 254 -347 415 -500 517 -214 143 -401 211 -620 226 -96 6 -104 8 -147 41 -94 73 -299 156 -450 183 -95 17 -272 14 -354 -5 -38 -9 -71 -14 -73 -12 -2 2 11 26 30 53 93 128 183 349 248 602 82 321 117 601 144 1144 l15 308 33 42 c267 332 477 959 596 1782 53 369 65 510 66 785 0 315 -7 350 -94 442 -74 79 -95 81 -261 33 -131 -38 -350 -122 -476 -182 -43 -21 -78 -32 -83 -27 -4 5 -25 56 -46 114 -87 241 -185 401 -340 556 -244 243 -672 453 -1057 518 -289 49 -625 34 -875 -40 -141 -42 -125 -46 -173 43 -162 301 -496 539 -825 589 -99 15 -382 19 -403 5z" />
++    </group>
+ </vector>
+diff --git a/res/values-af/cr_strings.xml b/res/values-af/cr_strings.xml
+index 5663b7ab445f127a2e996cba5848a33b7f382ac7..1cc60773bca35e8092e2d88e491d0acd85a888b3 100644
+--- a/res/values-af/cr_strings.xml
++++ b/res/values-af/cr_strings.xml
+@@ -17,7 +17,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+   <!-- App Title -->
+-  <string name="crdroid_settings_title">crDroid Settings</string>
++  <string name="crdroid_settings_title">PonyDroidOS Settings</string>
+   <string name="crdroid_personalization_category">Personalization</string>
+   <string name="crdroid_addons_category">Addons</string>
+   <!-- Personalization Categories -->
+diff --git a/res/values-ar-rSA/cr_strings.xml b/res/values-ar-rSA/cr_strings.xml
+index af2d0a750629539654d940a6e3f8b19ad7d5764c..a63506f721697282916d35bc39172db886d39b14 100644
+--- a/res/values-ar-rSA/cr_strings.xml
++++ b/res/values-ar-rSA/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">إعدادات crDroid</string>
++    <string name="crdroid_settings_title">إعدادات PonyDroidOS</string>
+     <string name="crdroid_settings_summary">تخصيص crDriod</string>
+     <string name="crdroid_personalization_category">التخصيص</string>
+     <string name="crdroid_addons_category">الإضافات</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">عدم البحث عن الوسائط</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">إعادة تعيين الإعدادات</string>
+-    <string name="reset_settings_message">سيؤدي ذلك إلى إعادة تعيين معظم إعدادات crdroid إلى قيمها الافتراضية للمستخدم الحالي. هل ترغب في المتابعة؟</string>
++    <string name="reset_settings_message">سيؤدي ذلك إلى إعادة تعيين معظم إعدادات PonyDroidOS إلى قيمها الافتراضية للمستخدم الحالي. هل ترغب في المتابعة؟</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">التحديثات</string>
+     <string name="ota_crdroid_summary">التحقق من تحديث OTA والارتباطات لجهازك</string>
+diff --git a/res/values-ar/cr_strings.xml b/res/values-ar/cr_strings.xml
+index 13e104102898a6fc56a687de5a7a22ac4652e15c..5dd71233dfa3b565383555903de445a94bd04cab 100644
+--- a/res/values-ar/cr_strings.xml
++++ b/res/values-ar/cr_strings.xml
+@@ -17,7 +17,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+   <!-- App Title -->
+-  <string name="crdroid_settings_title">crDroid Settings</string>
++  <string name="crdroid_settings_title">PonyDroidOS Settings</string>
+   <string name="crdroid_personalization_category">Personalization</string>
+   <string name="crdroid_addons_category">Addons</string>
+   <!-- Personalization Categories -->
+diff --git a/res/values-az-rAZ/cr_strings.xml b/res/values-az-rAZ/cr_strings.xml
+index 955e00734734074c4b23c83c7dbd6562f0103030..a676caf4babef354d79bec525b240b50101d41cd 100644
+--- a/res/values-az-rAZ/cr_strings.xml
++++ b/res/values-az-rAZ/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">crDroid tənzimləmələri</string>
++    <string name="crdroid_settings_title">PonyDroidOS tənzimləmələri</string>
+     <string name="crdroid_settings_summary">Cihazınızı özəlləşdirin</string>
+     <string name="crdroid_personalization_category">Özəlləşdirmə</string>
+     <string name="crdroid_addons_category">Əlavələr</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">Do not scan media</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Parametrləri sıfırla</string>
+-    <string name="reset_settings_message">This will reset most crdroid settings to their default values for the current user. Would you like to continue?</string>
++    <string name="reset_settings_message">This will reset most PonyDroidOS settings to their default values for the current user. Would you like to continue?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Yeniləmələr</string>
+     <string name="ota_crdroid_summary">Check and download latest update</string>
+diff --git a/res/values-be-rBY/cr_strings.xml b/res/values-be-rBY/cr_strings.xml
+index 86f943ad6d93232c8ae3f7554c62a166eb616713..ae97906b198fe9bb828f6e4eb1bf56c22ed6e960 100644
+--- a/res/values-be-rBY/cr_strings.xml
++++ b/res/values-be-rBY/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">Налады crDroid</string>
++    <string name="crdroid_settings_title">Налады PonyDroidOS</string>
+     <string name="crdroid_settings_summary">Тут адбываецца чараўніцтва</string>
+     <string name="crdroid_personalization_category">Персаналізацыя</string>
+     <string name="crdroid_addons_category">Надбудовы</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">Не сканаваць медыя</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Скінуць налады</string>
+-    <string name="reset_settings_message">Гэта прывядзе да скіду большасці налад crdroid да значэнняў па змаўчанні для бягучага карыстальніка. Працягнуць?</string>
++    <string name="reset_settings_message">Гэта прывядзе да скіду большасці налад PonyDroidOS да значэнняў па змаўчанні для бягучага карыстальніка. Працягнуць?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Абнаўленні</string>
+     <string name="ota_crdroid_summary">Праверыць OTA абнаўленне і спасылкі для вашай прылады</string>
+diff --git a/res/values-bg-rBG/cr_strings.xml b/res/values-bg-rBG/cr_strings.xml
+index 28c9dd4cbcc2541cd38f2b16751dde3b18219179..a5ef05b6b8ca84e6c7e42d448f0b1bb94203de08 100644
+--- a/res/values-bg-rBG/cr_strings.xml
++++ b/res/values-bg-rBG/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">Настройки на crDroid</string>
++    <string name="crdroid_settings_title">Настройки на PonyDroidOS</string>
+     <string name="crdroid_settings_summary">Опънсорс благини</string>
+     <string name="crdroid_personalization_category">Персонализиране</string>
+     <string name="crdroid_addons_category">Разширения (Addons)</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">Не се сканирай медия</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Нулирай настройките</string>
+-    <string name="reset_settings_message">Това ще възстанови повечето crdroid настройки до техните стойности по подразбиране за текущия потребител. Искате ли да продължите?</string>
++    <string name="reset_settings_message">Това ще възстанови повечето PonyDroidOS настройки до техните стойности по подразбиране за текущия потребител. Искате ли да продължите?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Актуализации</string>
+     <string name="ota_crdroid_summary">Проверете за актуализация на ОТА и връзки за вашето устройство</string>
+diff --git a/res/values-bg/cr_strings.xml b/res/values-bg/cr_strings.xml
+index 13e104102898a6fc56a687de5a7a22ac4652e15c..5dd71233dfa3b565383555903de445a94bd04cab 100644
+--- a/res/values-bg/cr_strings.xml
++++ b/res/values-bg/cr_strings.xml
+@@ -17,7 +17,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+   <!-- App Title -->
+-  <string name="crdroid_settings_title">crDroid Settings</string>
++  <string name="crdroid_settings_title">PonyDroidOS Settings</string>
+   <string name="crdroid_personalization_category">Personalization</string>
+   <string name="crdroid_addons_category">Addons</string>
+   <!-- Personalization Categories -->
+diff --git a/res/values-bh-rIN/cr_strings.xml b/res/values-bh-rIN/cr_strings.xml
+index 7953bb49809595524a25770472d9b103b8f3b10e..91944fe8d70ff6978f499d8d9f6032933fc24cbb 100644
+--- a/res/values-bh-rIN/cr_strings.xml
++++ b/res/values-bh-rIN/cr_strings.xml
+@@ -1567,7 +1567,7 @@
+     <string name="media_scanner_on_boot_disabled">Do not scan media</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Reset settings</string>
+-    <string name="reset_settings_message">This will reset most crdroid settings to their default values for the current user. Would you like to continue?</string>
++    <string name="reset_settings_message">This will reset most PonyDroidOS settings to their default values for the current user. Would you like to continue?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Updates</string>
+     <string name="ota_crdroid_summary">Check and download latest update</string>
+diff --git a/res/values-bn-rBD/cr_strings.xml b/res/values-bn-rBD/cr_strings.xml
+index 55e5e0b91d2ccddccd1c4232bea25f1c2caf5ca2..aa3c771982827ee10bd4ff7b1970fa4bf0598fe8 100644
+--- a/res/values-bn-rBD/cr_strings.xml
++++ b/res/values-bn-rBD/cr_strings.xml
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">মিডিয়া স্ক্যান করবেন না</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">সেটিংস রিসেট করুন</string>
+-    <string name="reset_settings_message">এটি বর্তমান ব্যবহারকারীর জন্য বেশিরভাগ crdroid সেটিংসকে তাদের ডিফল্ট মানগুলিতে পুনরায় সেট করবে। আপনি কি অবিরত করতে চান?</string>
++    <string name="reset_settings_message">এটি বর্তমান ব্যবহারকারীর জন্য বেশিরভাগ PonyDroidOS সেটিংসকে তাদের ডিফল্ট মানগুলিতে পুনরায় সেট করবে। আপনি কি অবিরত করতে চান?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">আপডেট</string>
+     <string name="ota_crdroid_summary">সর্বশেষ আপডেট চেক এবং ডাউনলোড করুন</string>
+diff --git a/res/values-ca-rES/cr_strings.xml b/res/values-ca-rES/cr_strings.xml
+index e2e80fb2f7594207fcf20df17b75592634d1da82..8e97259b73078f760c45fbcefdd0177e5e695b09 100644
+--- a/res/values-ca-rES/cr_strings.xml
++++ b/res/values-ca-rES/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">Configuracions crDroid</string>
++    <string name="crdroid_settings_title">Configuracions PonyDroidOS</string>
+     <string name="crdroid_settings_summary">Obrir les coses bones</string>
+     <string name="crdroid_personalization_category">Personalització</string>
+     <string name="crdroid_addons_category">Complements</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">Do not scan media</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Reset settings</string>
+-    <string name="reset_settings_message">This will reset most crdroid settings to their default values for the current user. Would you like to continue?</string>
++    <string name="reset_settings_message">This will reset most PonyDroidOS settings to their default values for the current user. Would you like to continue?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Updates</string>
+     <string name="ota_crdroid_summary">Check and download latest update</string>
+diff --git a/res/values-ca/cr_strings.xml b/res/values-ca/cr_strings.xml
+index 5663b7ab445f127a2e996cba5848a33b7f382ac7..1cc60773bca35e8092e2d88e491d0acd85a888b3 100644
+--- a/res/values-ca/cr_strings.xml
++++ b/res/values-ca/cr_strings.xml
+@@ -17,7 +17,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+   <!-- App Title -->
+-  <string name="crdroid_settings_title">crDroid Settings</string>
++  <string name="crdroid_settings_title">PonyDroidOS Settings</string>
+   <string name="crdroid_personalization_category">Personalization</string>
+   <string name="crdroid_addons_category">Addons</string>
+   <!-- Personalization Categories -->
+diff --git a/res/values-cs-rCZ/cr_strings.xml b/res/values-cs-rCZ/cr_strings.xml
+index 83af62c05ed71ac5b4404516509a61d39cebcd7a..e8d99e8edeb2315479014c8401ed8fdaf5f8b851 100644
+--- a/res/values-cs-rCZ/cr_strings.xml
++++ b/res/values-cs-rCZ/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">Nastavení crDroidu</string>
++    <string name="crdroid_settings_title">Nastavení PonyDroidOSu</string>
+     <string name="crdroid_settings_summary">Odhalte jeho možnosti</string>
+     <string name="crdroid_personalization_category">Přizpůsobení</string>
+     <string name="crdroid_addons_category">Doplňky</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">Neskenovat média</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Obnovit nastavení</string>
+-    <string name="reset_settings_message">Tímto obnovíte většinu nastavení crDroidu pro aktuálního uživatele na výchozí hodnoty. Přejete si pokračovat?</string>
++    <string name="reset_settings_message">Tímto obnovíte většinu nastavení PonyDroidOSu pro aktuálního uživatele na výchozí hodnoty. Přejete si pokračovat?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Aktualizace</string>
+     <string name="ota_crdroid_summary">Zkontrolovat aktualizaci OTA a\u00a0odkazy pro zařízení</string>
+diff --git a/res/values-cs/cr_strings.xml b/res/values-cs/cr_strings.xml
+index d2536ebbf18035d7c04cb38dc9eb0373e678a2fc..6295e627607c48edf228cec428e52eee361a8ecc 100644
+--- a/res/values-cs/cr_strings.xml
++++ b/res/values-cs/cr_strings.xml
+@@ -17,7 +17,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+   <!-- App Title -->
+-  <string name="crdroid_settings_title">Nastavení crDroid</string>
++  <string name="crdroid_settings_title">Nastavení PonyDroidOS</string>
+   <string name="crdroid_personalization_category">Přizpůsobení</string>
+   <string name="crdroid_addons_category">Doplňky</string>
+   <!-- Personalization Categories -->
+diff --git a/res/values-da-rDK/cr_strings.xml b/res/values-da-rDK/cr_strings.xml
+index d13699050046a866780a74679f87dccfaf6a39f8..0f3b93d735a3e508fce997cb29c2f58ad1b3c1b9 100644
+--- a/res/values-da-rDK/cr_strings.xml
++++ b/res/values-da-rDK/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">crDroid-indstillinger</string>
++    <string name="crdroid_settings_title">PonyDroidOS-indstillinger</string>
+     <string name="crdroid_settings_summary">Åbn Godhed</string>
+     <string name="crdroid_personalization_category">Personliggørelse</string>
+     <string name="crdroid_addons_category">Tilføjelser</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">Skan ikke medier</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Nulstil indstillinger</string>
+-    <string name="reset_settings_message">Dette vil nulstille de fleste crDroid-indstillinger til deres standardværdier for den aktuelle bruger. Fortsæt?</string>
++    <string name="reset_settings_message">Dette vil nulstille de fleste PonyDroidOS-indstillinger til deres standardværdier for den aktuelle bruger. Fortsæt?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Opdateringer</string>
+     <string name="ota_crdroid_summary">Se efter OTA-opdatering og links til enheden</string>
+diff --git a/res/values-da/cr_strings.xml b/res/values-da/cr_strings.xml
+index 13e104102898a6fc56a687de5a7a22ac4652e15c..5dd71233dfa3b565383555903de445a94bd04cab 100644
+--- a/res/values-da/cr_strings.xml
++++ b/res/values-da/cr_strings.xml
+@@ -17,7 +17,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+   <!-- App Title -->
+-  <string name="crdroid_settings_title">crDroid Settings</string>
++  <string name="crdroid_settings_title">PonyDroidOS Settings</string>
+   <string name="crdroid_personalization_category">Personalization</string>
+   <string name="crdroid_addons_category">Addons</string>
+   <!-- Personalization Categories -->
+diff --git a/res/values-de-rDE/cr_strings.xml b/res/values-de-rDE/cr_strings.xml
+index 6d9a8a0e959175d14379ac7e5a1a4e2ad7f01bc6..801358c905d9acfa41aabb631f4b4da2806e01e6 100644
+--- a/res/values-de-rDE/cr_strings.xml
++++ b/res/values-de-rDE/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">crDroid-Einstellungen</string>
++    <string name="crdroid_settings_title">PonyDroidOS-Einstellungen</string>
+     <string name="crdroid_settings_summary">Öffnet erweiterte Einstellungen</string>
+     <string name="crdroid_personalization_category">Personalisierung</string>
+     <string name="crdroid_addons_category">Erweiterungen</string>
+diff --git a/res/values-de/cr_strings.xml b/res/values-de/cr_strings.xml
+index 2b65203b1756ce807eb9d9454c22036060f3dcc9..1413146657590092c0cc9d3e8a23b0a93387e1b4 100644
+--- a/res/values-de/cr_strings.xml
++++ b/res/values-de/cr_strings.xml
+@@ -17,7 +17,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+   <!-- App Title -->
+-  <string name="crdroid_settings_title">crDroid Einstellungen</string>
++  <string name="crdroid_settings_title">PonyDroidOS Einstellungen</string>
+   <string name="crdroid_personalization_category">Personalisierung</string>
+   <string name="crdroid_addons_category">Erweiterungen</string>
+   <!-- Personalization Categories -->
+diff --git a/res/values-el-rGR/cr_strings.xml b/res/values-el-rGR/cr_strings.xml
+index 9b899fcb2ef4d72714226b21e8a1a7484f8ecd4e..5d9f1d45f3945a534ef328f608a628518480400e 100644
+--- a/res/values-el-rGR/cr_strings.xml
++++ b/res/values-el-rGR/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">crDroid Ρυθμίσεις</string>
++    <string name="crdroid_settings_title">PonyDroidOS Ρυθμίσεις</string>
+     <string name="crdroid_settings_summary">Ανοίξτε τα \"καλούδια\"</string>
+     <string name="crdroid_personalization_category">Εξατομίκευση</string>
+     <string name="crdroid_addons_category">Πρόσθετα</string>
+@@ -1581,7 +1581,7 @@
+     <string name="media_scanner_on_boot_disabled">Να μη γίνεται σάρωση μέσων</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Επαναφορά ρυθμίσεων</string>
+-    <string name="reset_settings_message">Αυτό θα επαναφέρει τις περισσότερες ρυθμίσεις crdroid στις προεπιλεγμένες τιμές τους για τον τρέχοντα χρήστη. Θέλετε να συνεχίσετε;</string>
++    <string name="reset_settings_message">Αυτό θα επαναφέρει τις περισσότερες ρυθμίσεις PonyDroidOS στις προεπιλεγμένες τιμές τους για τον τρέχοντα χρήστη. Θέλετε να συνεχίσετε;</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Ενημερώσεις</string>
+     <string name="ota_crdroid_summary">Check for OTA update and links for your device</string>
+diff --git a/res/values-el/cr_strings.xml b/res/values-el/cr_strings.xml
+index 5663b7ab445f127a2e996cba5848a33b7f382ac7..1cc60773bca35e8092e2d88e491d0acd85a888b3 100644
+--- a/res/values-el/cr_strings.xml
++++ b/res/values-el/cr_strings.xml
+@@ -17,7 +17,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+   <!-- App Title -->
+-  <string name="crdroid_settings_title">crDroid Settings</string>
++  <string name="crdroid_settings_title">PonyDroidOS Settings</string>
+   <string name="crdroid_personalization_category">Personalization</string>
+   <string name="crdroid_addons_category">Addons</string>
+   <!-- Personalization Categories -->
+diff --git a/res/values-es-rES/cr_strings.xml b/res/values-es-rES/cr_strings.xml
+index 980e2df983707c2a3ab5f27fdc5bdd1b69204954..ff4fe1809ced5fe7c837facb45162d6c6e5ebef8 100644
+--- a/res/values-es-rES/cr_strings.xml
++++ b/res/values-es-rES/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">Ajustes de crDroid</string>
++    <string name="crdroid_settings_title">Ajustes de PonyDroidOS</string>
+     <string name="crdroid_settings_summary">Abre lo bueno</string>
+     <string name="crdroid_personalization_category">Personalización</string>
+     <string name="crdroid_addons_category">Extensiones</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">No escanear medios</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Reestablecer la configuración predeterminada</string>
+-    <string name="reset_settings_message">Esto restablecerá la mayoría de la configuración de crDroid a sus valores predeterminados para el usuario actual. ¿Deseas continuar?</string>
++    <string name="reset_settings_message">Esto restablecerá la mayoría de la configuración de PonyDroidOS a sus valores predeterminados para el usuario actual. ¿Deseas continuar?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Actualizaciones</string>
+     <string name="ota_crdroid_summary">Comprueba si hay actualizaciones OTA y enlaces para tu dispositivo</string>
+diff --git a/res/values-es-rVE/cr_strings.xml b/res/values-es-rVE/cr_strings.xml
+index 25d8ad9f04062ba28fe17adc23b47bf48568afbd..5870e25c2143423a30c21bca22ce807074996021 100644
+--- a/res/values-es-rVE/cr_strings.xml
++++ b/res/values-es-rVE/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">Ajustes crDroid</string>
++    <string name="crdroid_settings_title">Ajustes PonyDroidOS</string>
+     <string name="crdroid_settings_summary">Abre lo bueno</string>
+     <string name="crdroid_personalization_category">Personalización</string>
+     <string name="crdroid_addons_category">Añadidos</string>
+@@ -1580,7 +1580,7 @@ puede instalar nuevos paquetes de iconos desde la play store buscando \"Chronus
+     <string name="media_scanner_on_boot_disabled">No escanear multimedia</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Reestablecer la configuración predeterminada</string>
+-    <string name="reset_settings_message">Esto restablecerá la mayoría de los ajustes de configuración de crDroid a sus valores predeterminados para el usuario actual. ¿Desea continuar?</string>
++    <string name="reset_settings_message">Esto restablecerá la mayoría de los ajustes de configuración de PonyDroidOS a sus valores predeterminados para el usuario actual. ¿Desea continuar?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Actualizacaciones</string>
+     <string name="ota_crdroid_summary">Comprobar si hay actualizaciones OTA para el equipo</string>
+diff --git a/res/values-es/cr_strings.xml b/res/values-es/cr_strings.xml
+index ca2ed4b730d8698a9ac33ef39e0e80872372475f..6a40fe069c971ee9625fc67a89091f7206e6f14f 100644
+--- a/res/values-es/cr_strings.xml
++++ b/res/values-es/cr_strings.xml
+@@ -17,7 +17,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+   <!-- App Title -->
+-  <string name="crdroid_settings_title">Ajustes crDroid</string>
++  <string name="crdroid_settings_title">Ajustes PonyDroidOS</string>
+   <string name="crdroid_personalization_category">Personalización</string>
+   <string name="crdroid_addons_category">Añadidos</string>
+   <!-- Personalization Categories -->
+diff --git a/res/values-et-rEE/cr_strings.xml b/res/values-et-rEE/cr_strings.xml
+index 2c2e6c9d80028357a250e3b879737db3a101e748..fc42f62c411267efbe553bbf749ccceeb5417638 100644
+--- a/res/values-et-rEE/cr_strings.xml
++++ b/res/values-et-rEE/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">crDroidi seaded</string>
++    <string name="crdroid_settings_title">PonyDroidOSi seaded</string>
+     <string name="crdroid_settings_summary">Ava hea kraam</string>
+     <string name="crdroid_personalization_category">Isikupärastamine</string>
+     <string name="crdroid_addons_category">Lisad</string>
+diff --git a/res/values-fa-rIR/cr_strings.xml b/res/values-fa-rIR/cr_strings.xml
+index 24e6ed5c7e8f231e003948f6270b87ded6a28682..b0b051bcfcac132da512f4be863868c67f2506d4 100644
+--- a/res/values-fa-rIR/cr_strings.xml
++++ b/res/values-fa-rIR/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">تنظیمات crDroid</string>
++    <string name="crdroid_settings_title">تنظیمات PonyDroidOS</string>
+     <string name="crdroid_settings_summary">باز کردن تنظیمات ویژه</string>
+     <string name="crdroid_personalization_category">شخصی سازی</string>
+     <string name="crdroid_addons_category">افزونه ها</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">رسانه را اسکن نکن</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">بازنشانی تنظیمات</string>
+-    <string name="reset_settings_message">با این کار بیشتر تنظیمات crdroid برای کاربر فعلی به مقادیر پیشفرض بازنشانی میشود،دوست دارید ادامه دهید؟</string>
++    <string name="reset_settings_message">با این کار بیشتر تنظیمات PonyDroidOS برای کاربر فعلی به مقادیر پیشفرض بازنشانی میشود،دوست دارید ادامه دهید؟</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">به‌روزرسانی‌ها</string>
+     <string name="ota_crdroid_summary">Check for OTA update and links for your device</string>
+diff --git a/res/values-fi-rFI/cr_strings.xml b/res/values-fi-rFI/cr_strings.xml
+index 3a978f712c47157270ea364e82622a81d9ef5bf3..930d54fe0e441c0d46d68f4f67fcb174b364c534 100644
+--- a/res/values-fi-rFI/cr_strings.xml
++++ b/res/values-fi-rFI/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">crDroidin asetukset</string>
++    <string name="crdroid_settings_title">PonyDroidOSin asetukset</string>
+     <string name="crdroid_settings_summary">Avaa hyvyys</string>
+     <string name="crdroid_personalization_category">Personointi</string>
+     <string name="crdroid_addons_category">Lisäosat</string>
+@@ -1580,7 +1580,7 @@ kirkkauden säätö</string>
+     <string name="media_scanner_on_boot_disabled">Do not scan media</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Reset settings</string>
+-    <string name="reset_settings_message">This will reset most crdroid settings to their default values for the current user. Would you like to continue?</string>
++    <string name="reset_settings_message">This will reset most PonyDroidOS settings to their default values for the current user. Would you like to continue?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Updates</string>
+     <string name="ota_crdroid_summary">Check and download latest update</string>
+diff --git a/res/values-fi/cr_strings.xml b/res/values-fi/cr_strings.xml
+index 13e104102898a6fc56a687de5a7a22ac4652e15c..5dd71233dfa3b565383555903de445a94bd04cab 100644
+--- a/res/values-fi/cr_strings.xml
++++ b/res/values-fi/cr_strings.xml
+@@ -17,7 +17,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+   <!-- App Title -->
+-  <string name="crdroid_settings_title">crDroid Settings</string>
++  <string name="crdroid_settings_title">PonyDroidOS Settings</string>
+   <string name="crdroid_personalization_category">Personalization</string>
+   <string name="crdroid_addons_category">Addons</string>
+   <!-- Personalization Categories -->
+diff --git a/res/values-fr-rFR/cr_strings.xml b/res/values-fr-rFR/cr_strings.xml
+index cb750245895de979217e03e74933306a0c0d92c6..6f7913ab96e29687eafc9801ea99a0a595fa316c 100644
+--- a/res/values-fr-rFR/cr_strings.xml
++++ b/res/values-fr-rFR/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">Paramètres crDroid</string>
++    <string name="crdroid_settings_title">Paramètres PonyDroidOS</string>
+     <string name="crdroid_settings_summary">Les bonnes choses de crDroid</string>
+     <string name="crdroid_personalization_category">Personnalisation</string>
+     <string name="crdroid_addons_category">Extensions</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">Ne pas analyser les médias</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Réinitialiser les paramètres</string>
+-    <string name="reset_settings_message">Cela réinitialisera la plupart des paramètres crdroid à leurs valeurs par défaut pour l’utilisateur actuel. Souhaitez-vous continuer ?</string>
++    <string name="reset_settings_message">Cela réinitialisera la plupart des paramètres PonyDroidOS à leurs valeurs par défaut pour l’utilisateur actuel. Souhaitez-vous continuer ?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Mises à jour</string>
+     <string name="ota_crdroid_summary">Vérifier les mises à jour OTA et liens pour votre appareil</string>
+diff --git a/res/values-fr/cr_strings.xml b/res/values-fr/cr_strings.xml
+index 3e1a142fbad66e5f47144f7baf1de13208fc8015..547713caa04334e9f73c5db4d5f55fcd9233dd54 100644
+--- a/res/values-fr/cr_strings.xml
++++ b/res/values-fr/cr_strings.xml
+@@ -17,7 +17,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+   <!-- App Title -->
+-  <string name="crdroid_settings_title">crDroid paramètres</string>
++  <string name="crdroid_settings_title">PonyDroidOS paramètres</string>
+   <string name="crdroid_personalization_category">Personnalisation</string>
+   <string name="crdroid_addons_category">Suppléments</string>
+   <!-- Personalization Categories -->
+diff --git a/res/values-hi-rIN/cr_strings.xml b/res/values-hi-rIN/cr_strings.xml
+index e8d964c08f2569c224a5ec7596dcbb855960b3d3..7b0d19e3a3b71428cc75a937210757739ab86dbb 100644
+--- a/res/values-hi-rIN/cr_strings.xml
++++ b/res/values-hi-rIN/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">crDroid सेटिंग्स</string>
++    <string name="crdroid_settings_title">PonyDroidOS सेटिंग्स</string>
+     <string name="crdroid_settings_summary">अच्छाई खोले</string>
+     <string name="crdroid_personalization_category">निजीकरण</string>
+     <string name="crdroid_addons_category">ऐड ऑन</string>
+@@ -1577,7 +1577,7 @@
+     <string name="media_scanner_on_boot_disabled">Do not scan media</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Reset settings</string>
+-    <string name="reset_settings_message">This will reset most crdroid settings to their default values for the current user. Would you like to continue?</string>
++    <string name="reset_settings_message">This will reset most PonyDroidOS settings to their default values for the current user. Would you like to continue?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Updates</string>
+     <string name="ota_crdroid_summary">Check for OTA update and links for your device</string>
+diff --git a/res/values-hr-rHR/cr_strings.xml b/res/values-hr-rHR/cr_strings.xml
+index fc1e1d599897605b2b9f82b1f57bc13a5dae65be..5f3b5b2b05c3efbdbc1517fa0371a6a25d2d20d8 100644
+--- a/res/values-hr-rHR/cr_strings.xml
++++ b/res/values-hr-rHR/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">crDroid postavke</string>
++    <string name="crdroid_settings_title">PonyDroidOS postavke</string>
+     <string name="crdroid_settings_summary">Otvorite mrak opcije</string>
+     <string name="crdroid_personalization_category">Prilagođavanje</string>
+     <string name="crdroid_addons_category">Dodaci</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">Do not scan media</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Reset settings</string>
+-    <string name="reset_settings_message">This will reset most crdroid settings to their default values for the current user. Would you like to continue?</string>
++    <string name="reset_settings_message">This will reset most PonyDroidOS settings to their default values for the current user. Would you like to continue?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Updates</string>
+     <string name="ota_crdroid_summary">Check for OTA update and links for your device</string>
+diff --git a/res/values-hr/cr_strings.xml b/res/values-hr/cr_strings.xml
+index 1330539eda256152f62ceab71e0cc1cc32b3fc2b..a0214a21235f986f29a64b88ed4c9a8643b36afa 100644
+--- a/res/values-hr/cr_strings.xml
++++ b/res/values-hr/cr_strings.xml
+@@ -17,7 +17,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+   <!-- App Title -->
+-  <string name="crdroid_settings_title">crDroid postavke</string>
++  <string name="crdroid_settings_title">PonyDroidOS postavke</string>
+   <string name="crdroid_personalization_category">Prilagođavanje</string>
+   <string name="crdroid_addons_category">Dodaci</string>
+   <!-- Personalization Categories -->
+diff --git a/res/values-hu-rHU/cr_strings.xml b/res/values-hu-rHU/cr_strings.xml
+index dbb8b5102136e2a7a50c0cfa00f74c29597c4cf0..bfe723e23a1111804791983577863a0b34e16e8c 100644
+--- a/res/values-hu-rHU/cr_strings.xml
++++ b/res/values-hu-rHU/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">A crDroid beállításai</string>
++    <string name="crdroid_settings_title">A PonyDroidOS beállításai</string>
+     <string name="crdroid_settings_summary">Klassz cuccok lelőhelye</string>
+     <string name="crdroid_personalization_category">Testreszabás</string>
+     <string name="crdroid_addons_category">Bővítmények</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">Ne legyen médiakeresés</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Beállítások visszaállítása</string>
+-    <string name="reset_settings_message">Ez a legtöbb crDroid-beállítás értékét visszaállítja alapértelmezettre a jelenlegi felhasználónál. Szeretné folytatni?</string>
++    <string name="reset_settings_message">Ez a legtöbb PonyDroidOS-beállítás értékét visszaállítja alapértelmezettre a jelenlegi felhasználónál. Szeretné folytatni?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Frissítések</string>
+     <string name="ota_crdroid_summary">OTA frissítés ellenőrzése</string>
+diff --git a/res/values-hu/cr_strings.xml b/res/values-hu/cr_strings.xml
+index 5663b7ab445f127a2e996cba5848a33b7f382ac7..1cc60773bca35e8092e2d88e491d0acd85a888b3 100644
+--- a/res/values-hu/cr_strings.xml
++++ b/res/values-hu/cr_strings.xml
+@@ -17,7 +17,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+   <!-- App Title -->
+-  <string name="crdroid_settings_title">crDroid Settings</string>
++  <string name="crdroid_settings_title">PonyDroidOS Settings</string>
+   <string name="crdroid_personalization_category">Personalization</string>
+   <string name="crdroid_addons_category">Addons</string>
+   <!-- Personalization Categories -->
+diff --git a/res/values-in-rID/cr_strings.xml b/res/values-in-rID/cr_strings.xml
+index 9fe9c6657cc2310ed12246bd203fdbc32fa2b403..553035b4a36f0fe15064d4e69a5c374ce8afe760 100644
+--- a/res/values-in-rID/cr_strings.xml
++++ b/res/values-in-rID/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">Pengaturan crDroid</string>
++    <string name="crdroid_settings_title">Pengaturan PonyDroidOS</string>
+     <string name="crdroid_settings_summary">Kebaikan terbuka</string>
+     <string name="crdroid_personalization_category">Personalisasi</string>
+     <string name="crdroid_addons_category">Pengaya</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">Jangan pindai media</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Kembalikan pengaturan</string>
+-    <string name="reset_settings_message">Ini akan mengembalikan kebanyakan pengaturan crdroid ke nilai bawaannya untuk pengguna saat ini. Apakah anda yakin untuk melanjutkan?</string>
++    <string name="reset_settings_message">Ini akan mengembalikan kebanyakan pengaturan PonyDroidOS ke nilai bawaannya untuk pengguna saat ini. Apakah anda yakin untuk melanjutkan?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Pembaruan</string>
+     <string name="ota_crdroid_summary">Cek untuk pembaruan OTA dan hubungkan ke perangkat anda</string>
+diff --git a/res/values-is-rIS/cr_strings.xml b/res/values-is-rIS/cr_strings.xml
+index f04ffaae90aef34f20b8b41770481d23fd1054d9..ee3b1583d1697aca269775f1aa5f7fae222b1679 100644
+--- a/res/values-is-rIS/cr_strings.xml
++++ b/res/values-is-rIS/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">crDroid stillingar</string>
++    <string name="crdroid_settings_title">PonyDroidOS stillingar</string>
+     <string name="crdroid_settings_summary">Open goodness</string>
+     <string name="crdroid_personalization_category">Personalization</string>
+     <string name="crdroid_addons_category">Addons</string>
+@@ -1567,7 +1567,7 @@
+     <string name="media_scanner_on_boot_disabled">Do not scan media</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Reset settings</string>
+-    <string name="reset_settings_message">This will reset most crdroid settings to their default values for the current user. Would you like to continue?</string>
++    <string name="reset_settings_message">This will reset most PonyDroidOS settings to their default values for the current user. Would you like to continue?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Updates</string>
+     <string name="ota_crdroid_summary">Check and download latest update</string>
+diff --git a/res/values-it-rIT/cr_strings.xml b/res/values-it-rIT/cr_strings.xml
+index b431ca2e35011397af94c7a84f386951d52f544d..242debdba5a85f62f5867e483286b9794d983a7f 100644
+--- a/res/values-it-rIT/cr_strings.xml
++++ b/res/values-it-rIT/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">Impostazioni crDroid</string>
++    <string name="crdroid_settings_title">Impostazioni PonyDroidOS</string>
+     <string name="crdroid_settings_summary">Dove avviene la magia</string>
+     <string name="crdroid_personalization_category">Personalizzazione</string>
+     <string name="crdroid_addons_category">Aggiunte</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">Non eseguire la scansione multimediale</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Ripristina le impostazioni</string>
+-    <string name="reset_settings_message">Questo ripristinerà la maggior parte delle impostazioni crdroid ai loro valori predefiniti per l\'utente corrente. Vuoi continuare?</string>
++    <string name="reset_settings_message">Questo ripristinerà la maggior parte delle impostazioni PonyDroidOS ai loro valori predefiniti per l\'utente corrente. Vuoi continuare?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Aggiornamenti</string>
+     <string name="ota_crdroid_summary">Controlla l\'aggiornamento OTA e i link per il tuo dispositivo</string>
+diff --git a/res/values-it/cr_strings.xml b/res/values-it/cr_strings.xml
+index 0fd95bbeda9e68528fcaa08b8febbb0ec87eb2c2..210fcac2661f0cd143073845b612dd00a9ba791c 100644
+--- a/res/values-it/cr_strings.xml
++++ b/res/values-it/cr_strings.xml
+@@ -17,7 +17,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+   <!-- App Title -->
+-  <string name="crdroid_settings_title">Impostazioni crDroid</string>
++  <string name="crdroid_settings_title">Impostazioni PonyDroidOS</string>
+   <string name="crdroid_personalization_category">Personalizzazione</string>
+   <string name="crdroid_addons_category">Aggiunte</string>
+   <!-- Personalization Categories -->
+diff --git a/res/values-iw-rIL/cr_strings.xml b/res/values-iw-rIL/cr_strings.xml
+index 9708c9b8a7570c8105ef9389edec40b961f2910d..a335731365d45782c89c04a6297e816dcbce552d 100644
+--- a/res/values-iw-rIL/cr_strings.xml
++++ b/res/values-iw-rIL/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">הגדרות crDroid</string>
++    <string name="crdroid_settings_title">הגדרות PonyDroidOS</string>
+     <string name="crdroid_settings_summary">פתיחת כל הטוב</string>
+     <string name="crdroid_personalization_category">התאמה אישית</string>
+     <string name="crdroid_addons_category">תוספים</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">Do not scan media</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Reset settings</string>
+-    <string name="reset_settings_message">This will reset most crdroid settings to their default values for the current user. Would you like to continue?</string>
++    <string name="reset_settings_message">This will reset most PonyDroidOS settings to their default values for the current user. Would you like to continue?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Updates</string>
+     <string name="ota_crdroid_summary">Check and download latest update</string>
+diff --git a/res/values-ja-rJP/cr_strings.xml b/res/values-ja-rJP/cr_strings.xml
+index 4234b043a0096b4a2276f30698614e3a33bd6079..a1081c9339edbac555572ec63dc06fafe6626e35 100644
+--- a/res/values-ja-rJP/cr_strings.xml
++++ b/res/values-ja-rJP/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">crDroid の設定</string>
++    <string name="crdroid_settings_title">PonyDroidOS の設定</string>
+     <string name="crdroid_settings_summary">高度な設定</string>
+     <string name="crdroid_personalization_category">パーソナライズ</string>
+     <string name="crdroid_addons_category">アドオン</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">メディアをスキャンしない</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">設定をリセット</string>
+-    <string name="reset_settings_message">現在のユーザーのほとんどの crDroid 設定を初期設定に戻します。続行しますか？</string>
++    <string name="reset_settings_message">現在のユーザーのほとんどの PonyDroidOS 設定を初期設定に戻します。続行しますか？</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">アップデート</string>
+     <string name="ota_crdroid_summary">OTA アップデートの有無とお使いの端末向けのリンクをチェックします</string>
+diff --git a/res/values-ko-rKR/cr_strings.xml b/res/values-ko-rKR/cr_strings.xml
+index a6d65297f99062daecf96a20411b48629014fc55..6b4d059cdda2f30b632f5d9aa39bfac68efed2e7 100644
+--- a/res/values-ko-rKR/cr_strings.xml
++++ b/res/values-ko-rKR/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">crDroid 설정</string>
++    <string name="crdroid_settings_title">PonyDroidOS 설정</string>
+     <string name="crdroid_settings_summary">커스텀 고급 설정 </string>
+     <string name="crdroid_personalization_category">개인 설정</string>
+     <string name="crdroid_addons_category">추가 기능</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">미디어 스캔하지 않음</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">설정 초기화</string>
+-    <string name="reset_settings_message">대부분의 crdroid 설정이 현재 사용자의 기본값으로 재설정됩니다. 계속 하시겠습니까?</string>
++    <string name="reset_settings_message">대부분의 PonyDroidOS 설정이 현재 사용자의 기본값으로 재설정됩니다. 계속 하시겠습니까?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">업데이트</string>
+     <string name="ota_crdroid_summary">장치에 OTA 업데이트를 확인합니다</string>
+diff --git a/res/values-ko/cr_strings.xml b/res/values-ko/cr_strings.xml
+index 81734da47758a3ec4b7ef3af9989e57e80eca504..3f8d6a4a7ffecce2b2462e3fcc881bc14f344600 100644
+--- a/res/values-ko/cr_strings.xml
++++ b/res/values-ko/cr_strings.xml
+@@ -17,7 +17,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+   <!-- App Title -->
+-  <string name="crdroid_settings_title">crDroid 설정</string>
++  <string name="crdroid_settings_title">PonyDroidOS 설정</string>
+   <string name="crdroid_personalization_category">개인 설정</string>
+   <string name="crdroid_addons_category">부가 기능들</string>
+   <!-- Personalization Categories -->
+diff --git a/res/values-ku-rTR/cr_strings.xml b/res/values-ku-rTR/cr_strings.xml
+index 440b540684bffbb9b56d3f265d9b6e45ebe35e4e..e41340b426fb4b114340609f3024012818372436 100644
+--- a/res/values-ku-rTR/cr_strings.xml
++++ b/res/values-ku-rTR/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">ڕێکخستنەکانی crDroid</string>
++    <string name="crdroid_settings_title">ڕێکخستنەکانی PonyDroidOS</string>
+     <string name="crdroid_settings_summary">کردنەوەی goodness</string>
+     <string name="crdroid_personalization_category">کەسێتی</string>
+     <string name="crdroid_addons_category">زیادکراوەکان</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">Do not scan media</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">گێڕانەوەی ڕێکخستنەکان</string>
+-    <string name="reset_settings_message">This will reset most crdroid settings to their default values for the current user. Would you like to continue?</string>
++    <string name="reset_settings_message">This will reset most PonyDroidOS settings to their default values for the current user. Would you like to continue?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Updates</string>
+     <string name="ota_crdroid_summary">Check and download latest update</string>
+diff --git a/res/values-mr-rIN/cr_strings.xml b/res/values-mr-rIN/cr_strings.xml
+index 883b6805f14e536628a459f129a5489286b9af80..ea37550423fda646af32e8174f72318559b31d2f 100644
+--- a/res/values-mr-rIN/cr_strings.xml
++++ b/res/values-mr-rIN/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">crDroid Settings</string>
++    <string name="crdroid_settings_title">PonyDroidOS Settings</string>
+     <string name="crdroid_settings_summary">Open goodness</string>
+     <string name="crdroid_personalization_category">Personalization</string>
+     <string name="crdroid_addons_category">Addons</string>
+@@ -1567,7 +1567,7 @@
+     <string name="media_scanner_on_boot_disabled">Do not scan media</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Reset settings</string>
+-    <string name="reset_settings_message">This will reset most crdroid settings to their default values for the current user. Would you like to continue?</string>
++    <string name="reset_settings_message">This will reset most PonyDroidOS settings to their default values for the current user. Would you like to continue?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Updates</string>
+     <string name="ota_crdroid_summary">Check and download latest update</string>
+diff --git a/res/values-ms-rMY/cr_strings.xml b/res/values-ms-rMY/cr_strings.xml
+index 1c7cc2f67f02ce8d6a402c1ef48deb536f90c63b..fa8cfe68b4623ddbcfff7b4f8bad90b4513c21f0 100644
+--- a/res/values-ms-rMY/cr_strings.xml
++++ b/res/values-ms-rMY/cr_strings.xml
+@@ -1578,7 +1578,7 @@ Laluan Rangkaian</string>
+     <string name="media_scanner_on_boot_disabled">Do not scan media</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Reset settings</string>
+-    <string name="reset_settings_message">This will reset most crdroid settings to their default values for the current user. Would you like to continue?</string>
++    <string name="reset_settings_message">This will reset most PonyDroidOS settings to their default values for the current user. Would you like to continue?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Updates</string>
+     <string name="ota_crdroid_summary">Check for OTA update and links for your device</string>
+diff --git a/res/values-nl-rNL/cr_strings.xml b/res/values-nl-rNL/cr_strings.xml
+index 5c08f1498285344cdfd166c86cc58037292eda91..81738793b10571d73f202d2a737c3180e9d04dde 100644
+--- a/res/values-nl-rNL/cr_strings.xml
++++ b/res/values-nl-rNL/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">crDroid Instellingen</string>
++    <string name="crdroid_settings_title">PonyDroidOS Instellingen</string>
+     <string name="crdroid_settings_summary">Goodies</string>
+     <string name="crdroid_personalization_category">Personalisatie</string>
+     <string name="crdroid_addons_category">Extra\'s</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">Media niet scannen</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Instellingen resetten</string>
+-    <string name="reset_settings_message">Dit zal de meeste crdroid instellingen terugzetten op de standaardwaarden voor de huidige gebruiker. Wilt u doorgaan?</string>
++    <string name="reset_settings_message">Dit zal de meeste PonyDroidOS instellingen terugzetten op de standaardwaarden voor de huidige gebruiker. Wilt u doorgaan?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Bijwerken</string>
+     <string name="ota_crdroid_summary">Selectievakje voor OTA update en links voor uw apparaat</string>
+diff --git a/res/values-nl/cr_strings.xml b/res/values-nl/cr_strings.xml
+index a25f5b3494dfea60b3273c14a928024db5b9e5de..d48b61bf1982d41254ba6b9eaa985c2231b67290 100644
+--- a/res/values-nl/cr_strings.xml
++++ b/res/values-nl/cr_strings.xml
+@@ -17,7 +17,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+   <!-- App Title -->
+-  <string name="crdroid_settings_title">crDroid Instellingen</string>
++  <string name="crdroid_settings_title">PonyDroidOS Instellingen</string>
+   <string name="crdroid_personalization_category">Personalisatie</string>
+   <string name="crdroid_addons_category">Extra\'s</string>
+   <!-- Personalization Categories -->
+diff --git a/res/values-no/cr_strings.xml b/res/values-no/cr_strings.xml
+index 0eaaf74ec7c27d939642819d9ec30f9b56abb8d4..6c9e95a2e2e1a2dec08f8b02ab2d9c7b73df64b4 100644
+--- a/res/values-no/cr_strings.xml
++++ b/res/values-no/cr_strings.xml
+@@ -17,7 +17,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+   <!-- App Title -->
+-  <string name="crdroid_settings_title">crDroid Innstillinger</string>
++  <string name="crdroid_settings_title">PonyDroidOS Innstillinger</string>
+   <string name="crdroid_personalization_category">Personalisering</string>
+   <string name="crdroid_addons_category">Tillegg</string>
+   <!-- Personalization Categories -->
+diff --git a/res/values-pl-rPL/cr_strings.xml b/res/values-pl-rPL/cr_strings.xml
+index 73ce1800ff460441aaa8c14a3d355d2b3ed89063..025e1185f33d8c980462fe9c8510d6ccf3ac5b30 100644
+--- a/res/values-pl-rPL/cr_strings.xml
++++ b/res/values-pl-rPL/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">Ustawienia crDroid</string>
++    <string name="crdroid_settings_title">Ustawienia PonyDroidOS</string>
+     <string name="crdroid_settings_summary">Spersonalizuj swój system</string>
+     <string name="crdroid_personalization_category">Personalizacja</string>
+     <string name="crdroid_addons_category">Dodatki</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">Nie skanuj mediów</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Resetuj ustawienia</string>
+-    <string name="reset_settings_message">To zresetuje większość ustawień crDroid do ich wartości domyślnych dla bieżącego użytkownika. Czy chcesz kontynuować?</string>
++    <string name="reset_settings_message">To zresetuje większość ustawień PonyDroidOS do ich wartości domyślnych dla bieżącego użytkownika. Czy chcesz kontynuować?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Aktualizacje</string>
+     <string name="ota_crdroid_summary">Sprawdź i pobierz najnowszą aktualizację</string>
+diff --git a/res/values-pl/cr_strings.xml b/res/values-pl/cr_strings.xml
+index fc48e8630a45b8995ac49f95e44feeb2844939f1..afe4788de8eed860845c2a9303b4504596c87ee0 100644
+--- a/res/values-pl/cr_strings.xml
++++ b/res/values-pl/cr_strings.xml
+@@ -17,7 +17,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+   <!-- App Title -->
+-  <string name="crdroid_settings_title">Ustawienia crDroid</string>
++  <string name="crdroid_settings_title">Ustawienia PonyDroidOS</string>
+   <string name="crdroid_personalization_category">Konfiguracja</string>
+   <string name="crdroid_addons_category">Dodatki</string>
+   <!-- Personalization Categories -->
+diff --git a/res/values-pt-rBR/cr_strings.xml b/res/values-pt-rBR/cr_strings.xml
+index 07482336a489c90ba5ee3150bd120e79f716d878..cee1304b01464d7f25d13d43f9490e508e05d3bc 100644
+--- a/res/values-pt-rBR/cr_strings.xml
++++ b/res/values-pt-rBR/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">Configurações crDroid</string>
++    <string name="crdroid_settings_title">Configurações PonyDroidOS</string>
+     <string name="crdroid_settings_summary">Bondade aberta</string>
+     <string name="crdroid_personalization_category">Personalização</string>
+     <string name="crdroid_addons_category">Complementos</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">Não escanear mídia</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Redefinir configurações</string>
+-    <string name="reset_settings_message">Isso redefinirá a maioria da configurações crdroid para seus valores padrões para o usuário atual. Gostaria de continuar?</string>
++    <string name="reset_settings_message">Isso redefinirá a maioria da configurações PonyDroidOS para seus valores padrões para o usuário atual. Gostaria de continuar?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Atualizações</string>
+     <string name="ota_crdroid_summary">Verifique a atualização OTA e os links para o seu dispositivo</string>
+diff --git a/res/values-pt-rPT/cr_strings.xml b/res/values-pt-rPT/cr_strings.xml
+index d6173a069b6f36b36a4b3f99953d0884f65e98e4..17748a6b666a89839a2a378006fb8ee1af2f53a3 100644
+--- a/res/values-pt-rPT/cr_strings.xml
++++ b/res/values-pt-rPT/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">Definições da crDroid</string>
++    <string name="crdroid_settings_title">Definições da PonyDroidOS</string>
+     <string name="crdroid_settings_summary">Abrir as coisinhas boas</string>
+     <string name="crdroid_personalization_category">Personalização</string>
+     <string name="crdroid_addons_category">Extras</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">Não pesquisar por multimédia</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Repor definições</string>
+-    <string name="reset_settings_message">Isso irá redefinir a maioria das configurações do crdroid para seus valores padrão para o usuário atual. Você gostaria de continuar?</string>
++    <string name="reset_settings_message">Isso irá redefinir a maioria das configurações do PonyDroidOS para seus valores padrão para o usuário atual. Você gostaria de continuar?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Atualizações</string>
+     <string name="ota_crdroid_summary">Verifique as atualizações e os links para o seu dispositivo</string>
+diff --git a/res/values-pt/cr_strings.xml b/res/values-pt/cr_strings.xml
+index 13e104102898a6fc56a687de5a7a22ac4652e15c..5dd71233dfa3b565383555903de445a94bd04cab 100644
+--- a/res/values-pt/cr_strings.xml
++++ b/res/values-pt/cr_strings.xml
+@@ -17,7 +17,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+   <!-- App Title -->
+-  <string name="crdroid_settings_title">crDroid Settings</string>
++  <string name="crdroid_settings_title">PonyDroidOS Settings</string>
+   <string name="crdroid_personalization_category">Personalization</string>
+   <string name="crdroid_addons_category">Addons</string>
+   <!-- Personalization Categories -->
+diff --git a/res/values-ro-rRO/cr_strings.xml b/res/values-ro-rRO/cr_strings.xml
+index 961916f5f787e7fed71fc4a9ca03f03730b68e81..ecc5139b6aef3ad5b5cf422f70cf1e4400b0c62b 100644
+--- a/res/values-ro-rRO/cr_strings.xml
++++ b/res/values-ro-rRO/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">Setări crDroid</string>
++    <string name="crdroid_settings_title">Setări PonyDroidOS</string>
+     <string name="crdroid_settings_summary">Unde se intampla magia</string>
+     <string name="crdroid_personalization_category">Personalizare</string>
+     <string name="crdroid_addons_category">Extensii</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">Nu se scanează media</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Reinițializarea setărilor</string>
+-    <string name="reset_settings_message">Aceasta actiune v-a reseta setariile crDroid la valorile implicite. Doresti sa continui?</string>
++    <string name="reset_settings_message">Aceasta actiune v-a reseta setariile PonyDroidOS la valorile implicite. Doresti sa continui?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Actualizări\"</string>
+     <string name="ota_crdroid_summary">Verificare actualizari pentru dispozitivul dumneavoastra</string>
+diff --git a/res/values-ro/cr_strings.xml b/res/values-ro/cr_strings.xml
+index 594483054de23bb5365e972e2f1626687f395daa..443f0fe51507f90f67fabd145f9022d77287dbdb 100644
+--- a/res/values-ro/cr_strings.xml
++++ b/res/values-ro/cr_strings.xml
+@@ -17,7 +17,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+   <!-- App Title -->
+-  <string name="crdroid_settings_title">Setari crDroid</string>
++  <string name="crdroid_settings_title">Setari PonyDroidOS</string>
+   <string name="crdroid_personalization_category">Personalizare</string>
+   <string name="crdroid_addons_category">Extensii</string>
+   <!-- Personalization Categories -->
+diff --git a/res/values-ru-rRU/cr_strings.xml b/res/values-ru-rRU/cr_strings.xml
+index 7cd4912da218fc6d1a0f21ee4fdec6915bfabd5d..32ea393674bb621d8e7c07d5de566fad44350872 100644
+--- a/res/values-ru-rRU/cr_strings.xml
++++ b/res/values-ru-rRU/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">Настройки crDroid</string>
++    <string name="crdroid_settings_title">Настройки PonyDroidOS</string>
+     <string name="crdroid_settings_summary">Здесь происходит волшебство</string>
+     <string name="crdroid_personalization_category">Персонализация</string>
+     <string name="crdroid_addons_category">Дополнения</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">Не сканировать медиа</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Сбросить настройки</string>
+-    <string name="reset_settings_message">Это приведет к сбросу большинства настроек crdroid к значениям по умолчанию для текущего пользователя. Продолжить?</string>
++    <string name="reset_settings_message">Это приведет к сбросу большинства настроек PonyDroidOS к значениям по умолчанию для текущего пользователя. Продолжить?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Обновления</string>
+     <string name="ota_crdroid_summary">Проверить OTA обновление и ссылки для вашего устройства</string>
+diff --git a/res/values-ru/cr_strings.xml b/res/values-ru/cr_strings.xml
+index e7ae44b194c57f7f6738d6a8dd93f6474bc3fd2e..c9b9603e39680debbc0b1ebde6e6e1a752d9c928 100644
+--- a/res/values-ru/cr_strings.xml
++++ b/res/values-ru/cr_strings.xml
+@@ -17,7 +17,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+   <!-- App Title -->
+-  <string name="crdroid_settings_title">Настройки crDroid</string>
++  <string name="crdroid_settings_title">Настройки PonyDroidOS</string>
+   <string name="crdroid_personalization_category">Персонализация</string>
+   <string name="crdroid_addons_category">Дополнения</string>
+   <!-- Personalization Categories -->
+diff --git a/res/values-sat-rIN/cr_strings.xml b/res/values-sat-rIN/cr_strings.xml
+index 7d1f18d956093b4c691efb2eaac657d2c3efd867..d97d8d6339d231d9efc02fbc960271d85ddde077 100644
+--- a/res/values-sat-rIN/cr_strings.xml
++++ b/res/values-sat-rIN/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">crDroid ᱥᱟᱡᱟᱣ ᱠᱚ</string>
++    <string name="crdroid_settings_title">PonyDroidOS ᱥᱟᱡᱟᱣ ᱠᱚ</string>
+     <string name="crdroid_settings_summary">ᱵᱮᱥ ᱡᱤᱱᱤᱥ ᱠᱷᱩᱞᱟᱹᱭ ᱢᱮ</string>
+     <string name="crdroid_personalization_category">ᱢᱚᱱᱮᱭᱟᱜᱵᱚᱫᱚᱞ</string>
+     <string name="crdroid_addons_category">ᱮᱰ-ᱚᱱᱥ</string>
+@@ -1577,7 +1577,7 @@
+     <string name="media_scanner_on_boot_disabled">Do not scan media</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Reset settings</string>
+-    <string name="reset_settings_message">This will reset most crdroid settings to their default values for the current user. Would you like to continue?</string>
++    <string name="reset_settings_message">This will reset most PonyDroidOS settings to their default values for the current user. Would you like to continue?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Updates</string>
+     <string name="ota_crdroid_summary">Check and download latest update</string>
+diff --git a/res/values-si-rLK/cr_strings.xml b/res/values-si-rLK/cr_strings.xml
+index 0cb66b8dd0a34f1cd876e5e27aa1eec9f78169af..05d31ffda6728660b43472cd8ce4304db63e81a5 100644
+--- a/res/values-si-rLK/cr_strings.xml
++++ b/res/values-si-rLK/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">crDroid Settings</string>
++    <string name="crdroid_settings_title">PonyDroidOS Settings</string>
+     <string name="crdroid_settings_summary">Open goodness</string>
+     <string name="crdroid_personalization_category">Personalization</string>
+     <string name="crdroid_addons_category">Addons</string>
+@@ -1567,7 +1567,7 @@
+     <string name="media_scanner_on_boot_disabled">Do not scan media</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Reset settings</string>
+-    <string name="reset_settings_message">This will reset most crdroid settings to their default values for the current user. Would you like to continue?</string>
++    <string name="reset_settings_message">This will reset most PonyDroidOS settings to their default values for the current user. Would you like to continue?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Updates</string>
+     <string name="ota_crdroid_summary">Check and download latest update</string>
+diff --git a/res/values-sk-rSK/cr_strings.xml b/res/values-sk-rSK/cr_strings.xml
+index e3c0b7cff8659fe2abb5e35da7421b192a75d13d..5dc12032c731315e89152f5ec8e4317bb7470ce0 100644
+--- a/res/values-sk-rSK/cr_strings.xml
++++ b/res/values-sk-rSK/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">Nastavenia crDroid</string>
++    <string name="crdroid_settings_title">Nastavenia PonyDroidOS</string>
+     <string name="crdroid_settings_summary">Otvorte dobroty</string>
+     <string name="crdroid_personalization_category">Personalizácia</string>
+     <string name="crdroid_addons_category">Doplnky</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">Neskenovať médiá</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Resetovať nastavenia</string>
+-    <string name="reset_settings_message">To obnoví väčšinu crdroid nastavení na predvolené hodnoty pre aktuálneho používateľa. Chcete pokračovať?</string>
++    <string name="reset_settings_message">To obnoví väčšinu PonyDroidOS nastavení na predvolené hodnoty pre aktuálneho používateľa. Chcete pokračovať?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Aktualizácie</string>
+     <string name="ota_crdroid_summary">Skontrovat aktualizáciu OTA a odkazy pre zariadenie</string>
+diff --git a/res/values-sl-rSI/cr_strings.xml b/res/values-sl-rSI/cr_strings.xml
+index d62f78d80b1ca8df65fba2b628f478e0d7c84d9c..ca05b75ec01806856cd563804e1e666c0eed02d9 100644
+--- a/res/values-sl-rSI/cr_strings.xml
++++ b/res/values-sl-rSI/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">crDroid nastavitve</string>
++    <string name="crdroid_settings_title">PonyDroidOS nastavitve</string>
+     <string name="crdroid_settings_summary">Odprte dobrote</string>
+     <string name="crdroid_personalization_category">Prilagajanje</string>
+     <string name="crdroid_addons_category">Dodatki</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">Do not scan media</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Reset settings</string>
+-    <string name="reset_settings_message">This will reset most crdroid settings to their default values for the current user. Would you like to continue?</string>
++    <string name="reset_settings_message">This will reset most PonyDroidOS settings to their default values for the current user. Would you like to continue?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Updates</string>
+     <string name="ota_crdroid_summary">Check for OTA update and links for your device</string>
+diff --git a/res/values-sr-rCS/cr_strings.xml b/res/values-sr-rCS/cr_strings.xml
+index 1a25d4c08073f1fd688eb923ca71eeefa6d56b9d..2518761aaddb80451060b8066745aaa29797eca5 100644
+--- a/res/values-sr-rCS/cr_strings.xml
++++ b/res/values-sr-rCS/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">crDroid podešavanja</string>
++    <string name="crdroid_settings_title">PonyDroidOS podešavanja</string>
+     <string name="crdroid_settings_summary">Otvori dobre stvari</string>
+     <string name="crdroid_personalization_category">Personalizacija</string>
+     <string name="crdroid_addons_category">Dodaci</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">Do not scan media</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Reset settings</string>
+-    <string name="reset_settings_message">This will reset most crdroid settings to their default values for the current user. Would you like to continue?</string>
++    <string name="reset_settings_message">This will reset most PonyDroidOS settings to their default values for the current user. Would you like to continue?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Updates</string>
+     <string name="ota_crdroid_summary">Check and download latest update</string>
+diff --git a/res/values-sr-rSP/cr_strings.xml b/res/values-sr-rSP/cr_strings.xml
+index 35b590be040d5e7555c4aa664eed331514d8b743..d248e4ed351346893679cfb8788ed61b98d2235b 100644
+--- a/res/values-sr-rSP/cr_strings.xml
++++ b/res/values-sr-rSP/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">crDroid Settings</string>
++    <string name="crdroid_settings_title">PonyDroidOS Settings</string>
+     <string name="crdroid_settings_summary">Open goodness</string>
+     <string name="crdroid_personalization_category">Personalization</string>
+     <string name="crdroid_addons_category">Addons</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">Do not scan media</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Reset settings</string>
+-    <string name="reset_settings_message">This will reset most crdroid settings to their default values for the current user. Would you like to continue?</string>
++    <string name="reset_settings_message">This will reset most PonyDroidOS settings to their default values for the current user. Would you like to continue?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Updates</string>
+     <string name="ota_crdroid_summary">Check and download latest update</string>
+diff --git a/res/values-sr/cr_strings.xml b/res/values-sr/cr_strings.xml
+index 5663b7ab445f127a2e996cba5848a33b7f382ac7..1cc60773bca35e8092e2d88e491d0acd85a888b3 100644
+--- a/res/values-sr/cr_strings.xml
++++ b/res/values-sr/cr_strings.xml
+@@ -17,7 +17,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+   <!-- App Title -->
+-  <string name="crdroid_settings_title">crDroid Settings</string>
++  <string name="crdroid_settings_title">PonyDroidOS Settings</string>
+   <string name="crdroid_personalization_category">Personalization</string>
+   <string name="crdroid_addons_category">Addons</string>
+   <!-- Personalization Categories -->
+diff --git a/res/values-sv-rSE/cr_strings.xml b/res/values-sv-rSE/cr_strings.xml
+index 07b08f5ec4ee94189ebfb4348569f80931f3b50a..89302db9ed3e365a3e59976af061ffa2e82897c0 100644
+--- a/res/values-sv-rSE/cr_strings.xml
++++ b/res/values-sv-rSE/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">crDroid Inställningar</string>
++    <string name="crdroid_settings_title">PonyDroidOS Inställningar</string>
+     <string name="crdroid_settings_summary">Öppna godhet</string>
+     <string name="crdroid_personalization_category">Anpassa</string>
+     <string name="crdroid_addons_category">Tillägg</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">Sök inte efter media</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Återställ inställningar</string>
+-    <string name="reset_settings_message">This will reset most crdroid settings to their default values for the current user. Would you like to continue?</string>
++    <string name="reset_settings_message">This will reset most PonyDroidOS settings to their default values for the current user. Would you like to continue?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Uppdateringar</string>
+     <string name="ota_crdroid_summary">Kontrollera för OTA uppdatering och länkar för din enhet</string>
+diff --git a/res/values-sv/cr_strings.xml b/res/values-sv/cr_strings.xml
+index a2a94d7428df68d7be94d143de7f2d78047d4493..6e7089cc925bf6efb23515a684bbf2723aab8026 100644
+--- a/res/values-sv/cr_strings.xml
++++ b/res/values-sv/cr_strings.xml
+@@ -17,7 +17,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+   <!-- App Title -->
+-  <string name="crdroid_settings_title">crDroid Inställningar</string>
++  <string name="crdroid_settings_title">PonyDroidOS Inställningar</string>
+   <string name="crdroid_personalization_category">Anpassa</string>
+   <string name="crdroid_addons_category">Tillägg</string>
+   <!-- Personalization Categories -->
+diff --git a/res/values-tr-rTR/cr_strings.xml b/res/values-tr-rTR/cr_strings.xml
+index 49cb2c43f4851dc579166f9b55069f3eab232a11..f6b4e231a955d2e05c2dd560d63bccf19004f340 100644
+--- a/res/values-tr-rTR/cr_strings.xml
++++ b/res/values-tr-rTR/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">crDroid Ayarları</string>
++    <string name="crdroid_settings_title">PonyDroidOS Ayarları</string>
+     <string name="crdroid_settings_summary">Cihazınızı özelleştirin!</string>
+     <string name="crdroid_personalization_category">Kişiselleştirme</string>
+     <string name="crdroid_addons_category">Eklentiler</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">Medyayı tarama</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Ayarları sıfırla</string>
+-    <string name="reset_settings_message">Bu mevcut kullanıcı için çoğu crdroid ayarlarını varsayılan değerlerine sıfırlar. Devam etmek ister misin?</string>
++    <string name="reset_settings_message">Bu mevcut kullanıcı için çoğu PonyDroidOS ayarlarını varsayılan değerlerine sıfırlar. Devam etmek ister misin?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Güncellemeler</string>
+     <string name="ota_crdroid_summary">crDroid güncellemelerini kontrol et</string>
+diff --git a/res/values-tr/cr_strings.xml b/res/values-tr/cr_strings.xml
+index 7abce4b4c1fbb2f0237f577d0cfde650b87ebae2..8da538c8c28b3f45d907208f86001bcbeddb2b0d 100644
+--- a/res/values-tr/cr_strings.xml
++++ b/res/values-tr/cr_strings.xml
+@@ -17,7 +17,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+   <!-- App Title -->
+-  <string name="crdroid_settings_title">crDroid Ayarları</string>
++  <string name="crdroid_settings_title">PonyDroidOS Ayarları</string>
+   <string name="crdroid_personalization_category">Kişiselleştirme</string>
+   <string name="crdroid_addons_category">Eklentiler</string>
+   <!-- Personalization Categories -->
+diff --git a/res/values-uk-rUA/cr_strings.xml b/res/values-uk-rUA/cr_strings.xml
+index 4d65507f1fed38f45ad1f4da613068ec7a055ca5..00937c58418523dfb9f170daa3d368bb97680428 100644
+--- a/res/values-uk-rUA/cr_strings.xml
++++ b/res/values-uk-rUA/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">Налаштування crDroid</string>
++    <string name="crdroid_settings_title">Налаштування PonyDroidOS</string>
+     <string name="crdroid_settings_summary">Додаткові налаштування</string>
+     <string name="crdroid_personalization_category">Персоналізація</string>
+     <string name="crdroid_addons_category">Доповнення</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">Не сканувати медіа</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Скинути налаштування</string>
+-    <string name="reset_settings_message">Буде здійснено скидання більшості параметрів crdroid до їх значень за замовчуванням для поточного користувача. Чи хотіли б Ви продовжити?</string>
++    <string name="reset_settings_message">Буде здійснено скидання більшості параметрів PonyDroidOS до їх значень за замовчуванням для поточного користувача. Чи хотіли б Ви продовжити?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Оновлення</string>
+     <string name="ota_crdroid_summary">Перевірка та завантаження оновлення</string>
+diff --git a/res/values-uk/cr_strings.xml b/res/values-uk/cr_strings.xml
+index 25fedf367b2556e559879b42f40cd8c9a56cb0ac..88212a32b13402d7aceacc8c4c002f3ec6266f6c 100644
+--- a/res/values-uk/cr_strings.xml
++++ b/res/values-uk/cr_strings.xml
+@@ -17,7 +17,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+   <!-- App Title -->
+-  <string name="crdroid_settings_title">crDroid Налаштування</string>
++  <string name="crdroid_settings_title">PonyDroidOS Налаштування</string>
+   <string name="crdroid_personalization_category">Персоналізація</string>
+   <string name="crdroid_addons_category">Доповнення</string>
+   <!-- Personalization Categories -->
+diff --git a/res/values-ur-rPK/cr_strings.xml b/res/values-ur-rPK/cr_strings.xml
+index 3e0713fabc3f7eb01383637b6d6dece2367e9778..6b6dbad1cfaae17722a5f4257a5ea896a7161ec6 100644
+--- a/res/values-ur-rPK/cr_strings.xml
++++ b/res/values-ur-rPK/cr_strings.xml
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">میڈیا کو اسکین نہ کریں۔</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">ترتیبات واپس بحال کریں</string>
+-    <string name="reset_settings_message">یہ موجودہ صارف کے لیے زیادہ تر crdroid کی ترتیبات کو ان کی ڈیفالٹ اقدار پر دوبارہ ترتیب دے گا۔ کیا آپ جاری رکھنا چاہیں گے؟</string>
++    <string name="reset_settings_message">یہ موجودہ صارف کے لیے زیادہ تر PonyDroidOS کی ترتیبات کو ان کی ڈیفالٹ اقدار پر دوبارہ ترتیب دے گا۔ کیا آپ جاری رکھنا چاہیں گے؟</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">تازہ ترین</string>
+     <string name="ota_crdroid_summary">Check for OTA update and links for your device</string>
+diff --git a/res/values-vi-rVN/cr_strings.xml b/res/values-vi-rVN/cr_strings.xml
+index a65bad0d3f04032eb41440f856fbbec6f430845e..d08f42959198df5ee058953ea683695f53bd86c0 100644
+--- a/res/values-vi-rVN/cr_strings.xml
++++ b/res/values-vi-rVN/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">Cài đặt crDroid</string>
++    <string name="crdroid_settings_title">Cài đặt PonyDroidOS</string>
+     <string name="crdroid_settings_summary">Khám phá tính năng hay nhất</string>
+     <string name="crdroid_personalization_category">Cá nhân hóa</string>
+     <string name="crdroid_addons_category">Bổ sung</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">Không quét đa phương tiện</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Đặt lại cài đặt</string>
+-    <string name="reset_settings_message">Điều này sẽ đặt lại hầu hết crdroid thiết lập các giá trị mặc định cho người dùng hiện tại. Bạn có muốn tiếp tục không?</string>
++    <string name="reset_settings_message">Điều này sẽ đặt lại hầu hết PonyDroidOS thiết lập các giá trị mặc định cho người dùng hiện tại. Bạn có muốn tiếp tục không?</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Cập Nhật</string>
+     <string name="ota_crdroid_summary">Kiểm tra cập nhật OTA và liên kết cho thiết bị của bạn</string>
+diff --git a/res/values-zh-rCN/cr_strings.xml b/res/values-zh-rCN/cr_strings.xml
+index 360084cf4774d39a88d21aba8c6d268c37b744d6..1a04e5d3714294855d8fde31ae12406a2e01ad51 100644
+--- a/res/values-zh-rCN/cr_strings.xml
++++ b/res/values-zh-rCN/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">crDroid 设置</string>
++    <string name="crdroid_settings_title">PonyDroidOS 设置</string>
+     <string name="crdroid_settings_summary">让系统更好</string>
+     <string name="crdroid_personalization_category">个性化</string>
+     <string name="crdroid_addons_category">附加组件</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">不扫描媒体</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">重置设置</string>
+-    <string name="reset_settings_message">这将把大多数 crdroid 设置重置为当前用户的默认值。您要继续吗？</string>
++    <string name="reset_settings_message">这将把大多数 PonyDroidOS 设置重置为当前用户的默认值。您要继续吗？</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">更新</string>
+     <string name="ota_crdroid_summary">检查您的设备的 OTA 更新和链接</string>
+diff --git a/res/values-zh-rTW/cr_strings.xml b/res/values-zh-rTW/cr_strings.xml
+index 0645bc0bde9575bef8be274209175ba39391ab62..8ec981639eda704bf126f4b37bed98e65b4d2c22 100644
+--- a/res/values-zh-rTW/cr_strings.xml
++++ b/res/values-zh-rTW/cr_strings.xml
+@@ -16,7 +16,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">crDroid 設定</string>
++    <string name="crdroid_settings_title">PonyDroidOS 設定</string>
+     <string name="crdroid_settings_summary">打開美好</string>
+     <string name="crdroid_personalization_category">個人化</string>
+     <string name="crdroid_addons_category">附加元件</string>
+@@ -1579,7 +1579,7 @@
+     <string name="media_scanner_on_boot_disabled">不掃描媒體</string>
+     <!-- Reset settings -->
+     <string name="reset_settings_title">重設設定</string>
+-    <string name="reset_settings_message">這會將大多數 crDroid 設定重設為目前使用者的預設值。您要繼續嗎？</string>
++    <string name="reset_settings_message">這會將大多數 PonyDroidOS 設定重設為目前使用者的預設值。您要繼續嗎？</string>
+     <!-- OTA -->
+     <string name="ota_crdroid_title">更新</string>
+     <string name="ota_crdroid_summary">檢查並下載最新的更新</string>
+diff --git a/res/values-zh/cr_strings.xml b/res/values-zh/cr_strings.xml
+index 7c709e653fc7973f73f0ad12197b699227102566..597feb4f135f2bd2ab28d63e1762ce15a8190c79 100644
+--- a/res/values-zh/cr_strings.xml
++++ b/res/values-zh/cr_strings.xml
+@@ -17,7 +17,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+   <!-- App Title -->
+-  <string name="crdroid_settings_title">crDroid设置</string>
++  <string name="crdroid_settings_title">PonyDroidOS设置</string>
+   <string name="crdroid_personalization_category">个性化</string>
+   <string name="crdroid_addons_category">附加组件</string>
+   <!-- Personalization Categories -->
+diff --git a/res/values/cr_strings.xml b/res/values/cr_strings.xml
+index 41c417a8200f43d15c16e4870ad0767cb94c7f81..80ac563074c39bd7e592b1b1f7af8e196e0aff53 100644
+--- a/res/values/cr_strings.xml
++++ b/res/values/cr_strings.xml
+@@ -16,8 +16,8 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- App Title -->
+-    <string name="crdroid_settings_title">crDroid Settings</string>
+-    <string name="crdroid_settings_summary">Open goodness</string>
++    <string name="crdroid_settings_title">PonyDroidOS Settings</string>
++    <string name="crdroid_settings_summary">Status bar, buttons, sounds and more</string>
+     <string name="crdroid_personalization_category">Personalization</string>
+     <string name="crdroid_addons_category">Addons</string>
+ 
+@@ -1742,7 +1742,7 @@
+ 
+     <!-- Reset settings -->
+     <string name="reset_settings_title">Reset settings</string>
+-    <string name="reset_settings_message">This will reset most crdroid settings to their default values for the current user. Would you like to continue?</string>
++    <string name="reset_settings_message">This will reset most PonyDroidOS settings to their default values for the current user. Would you like to continue?</string>
+ 
+     <!-- OTA -->
+     <string name="ota_crdroid_title">Updates</string>
 diff --git a/res/xml/charging_sounds_settings.xml b/res/xml/charging_sounds_settings.xml
 index 96d7266dac577bd35a34487de5bb4671f2b00b1c..8028c42f52271415ba4a97e9a2ea04cf01a8d9ce 100644
 --- a/res/xml/charging_sounds_settings.xml
@@ -19,6 +1469,96 @@ index 96d7266dac577bd35a34487de5bb4671f2b00b1c..8028c42f52271415ba4a97e9a2ea04cf
          android:title="@string/wired_charging_sounds_title"
          android:dependency="charging_sounds_enabled"
          android:persistent="false" />
+diff --git a/res/xml/crdroid_settings_about.xml b/res/xml/crdroid_settings_about.xml
+index 24ee00eecdd193e47a5e8f600ab69e4098e0a582..bb259aa5df37751fb03219fe7d1153aa9a2327de 100644
+--- a/res/xml/crdroid_settings_about.xml
++++ b/res/xml/crdroid_settings_about.xml
+@@ -18,14 +18,6 @@
+     xmlns:android="http://schemas.android.com/apk/res/android"
+     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings">
+ 
+-    <!-- crDroid Changelog -->
+-    <Preference
+-        android:key="crdroid_changelog"
+-        android:icon="@drawable/ic_changelog"
+-        android:title="@string/changelog_crdroid_title"
+-        android:summary="@string/changelog_crdroid_summary"
+-        android:fragment="com.crdroid.settings.fragments.about.Changelog" />
+-
+     <!-- crDroid Website -->
+     <Preference
+         android:key="crdroid_website"
+@@ -33,20 +25,6 @@
+         android:title="@string/crdroid_website_title"
+         android:summary="@string/crdroid_website_summary" />
+ 
+-    <!-- crDroid Translate -->
+-    <Preference
+-        android:key="crdroid_translate"
+-        android:icon="@drawable/ic_translate"
+-        android:title="@string/crdroid_translate_title"
+-        android:summary="@string/crdroid_translate_summary" />
+-
+-    <!-- crDroid Share -->
+-    <Preference
+-        android:key="crdroid_share"
+-        android:icon="@drawable/ic_share"
+-        android:title="@string/share_crdroid_title"
+-        android:summary="@string/share_crdroid_summary" />
+-
+     <!-- crDroid Donate -->
+     <Preference
+         android:key="crdroid_donate"
+@@ -61,20 +39,6 @@
+         android:title="@string/crdroid_source_title"
+         android:summary="@string/crdroid_source_summary" />
+ 
+-    <!-- crDroid Telegram -->
+-    <Preference
+-        android:key="crdroid_telegram"
+-        android:icon="@drawable/ic_telegram"
+-        android:title="@string/crdroid_telegram_title"
+-        android:summary="@string/crdroid_telegram_summary" />
+-
+-    <!-- crDroid Telegram Updates Channel -->
+-    <Preference
+-        android:key="crdroid_telegram_channel"
+-        android:icon="@drawable/ic_telegram_channel"
+-        android:title="@string/crdroid_telegram_channel_title"
+-        android:summary="@string/crdroid_telegram_channel_summary" />
+-
+     <!-- crDroid Maintainers
+     <Preference
+         android:key="crdroid_maintainers"
+@@ -83,28 +47,4 @@
+         android:summary="@string/maintainers_crdroid_summary"
+         android:fragment="com.crdroid.settings.fragments.about.Maintainers" /> -->
+ 
+-    <!-- crDroid sponsor -->
+-    <Preference
+-        android:key="crdroid_sponsor"
+-        android:icon="@drawable/ic_sponsor"
+-        android:title="@string/crdroid_sponsor_title"
+-        android:summary="@string/crdroid_sponsor_summary" />
+-
+-    <!-- crDroid OTA update -->
+-    <Preference
+-        android:key="system_update_settings"
+-        android:title="@string/ota_crdroid_title"
+-        android:summary="@string/ota_crdroid_summary"
+-        android:icon="@drawable/ic_update"
+-        settings:controller="com.android.settings.system.SystemUpdatePreferenceController">
+-        <intent android:action="android.settings.SYSTEM_UPDATE_SETTINGS" />
+-    </Preference>
+-
+-    <!-- crDroid Drill -->
+-    <Preference
+-        android:key="crdroid_drill"
+-        android:icon="@drawable/ic_drill"
+-        android:title="@string/drill_title"
+-        android:summary="@string/drill_summary"
+-        android:fragment="com.crdroid.settings.fragments.about.Drill" />
+ </PreferenceScreen>
 diff --git a/res/xml/crdroid_settings_button.xml b/res/xml/crdroid_settings_button.xml
 index 38e70ce7a880e6cefec43ff94c1361863cb6a7a2..75bc83a31b355df25cb640cfa1a619a0af26d249 100644
 --- a/res/xml/crdroid_settings_button.xml
