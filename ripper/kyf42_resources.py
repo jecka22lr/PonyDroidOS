@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""KYF42 ripper: takes the stock sounds, wallpapers, menu icons and pointers out of YOUR OWN dump of a Kyocera KYF42,
-and lays them out in folders PonyDroidOS R knows. Kyocera owns these files, so PonyDroidOS doesn't ship them, and
-neither should you: keep what comes out to yourself.
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Takes the stock sounds, wallpapers, stickers, menu icons, pointers and boot animation out of your own dump of a
+Kyocera KYF42, for PonyDroidOS R. Kyocera owns these files. PonyDroidOS doesn't ship them, and please don't share them.
 
-  python3 kyf42_rip.py DUMP              makes the folder "KYF42 stock"
-  python3 kyf42_rip.py DUMP -o FOLDER    another folder
-  python3 kyf42_rip.py DUMP --install    also copies everything to the phone over USB (needs adb)
+  python3 kyf42_resources.py DUMP              makes "kyf42-resources.zip"
+  python3 kyf42_resources.py DUMP -o FILE.zip  another name
+  python3 kyf42_resources.py DUMP --install    also copies the zip to the phone over USB (needs adb)
+  python3 kyf42_resources.py DUMP --folder F   separate files in a folder, instead of a zip
 
-DUMP is a whole-flash dump (EDL), a system.img (raw or sparse), or a folder with the unpacked system.
-Only the files listed below are read, out of the system partition. Nothing in the dump is changed, and your personal
-data (userdata) is never opened. Needs Python 3.8 or newer and nothing else. Works on Windows, macOS and Linux."""
+On the phone: Kisekae > Kyocera files > Import, and pick the zip.
+
+DUMP is a whole dump (made with kyf42_firmware.py), a system.img (raw or sparse), or a folder with the unpacked system.
+Only the files listed below are read, out of the system partition. The dump is not changed and your personal data is
+never opened. Needs Python 3.8 or newer. Works on Windows, macOS and Linux."""
 import argparse, io, os, re, shutil, struct, subprocess, sys, zipfile
 from pathlib import Path
 
@@ -30,7 +33,9 @@ SOUNDS = {'Ringtones': 'media/audio/ringtones', 'Notifications': 'media/audio/no
 UI = ['open.mp3', 'close.mp3', 'charge_on.mp3', 'charge_off.mp3', 'Effect_Tick.ogg', 'camera_click.ogg', 'camera_focus.ogg', 'VideoRecord.ogg', 'VideoStop.ogg']
 README = """KYF42 stock files, from your own dump
 
-Copy everything in here to the phone's internal storage (or run the ripper with --install). Then:
+On PonyDroidOS R: copy the zip to the phone, then Kisekae > Kyocera files > Import.
+
+By hand, copy the folders to the phone's internal storage. Then:
 
   Ringtones, Notifications, Alarms   Settings > Sound lists them
   Pictures/KYF42                     the 20 wallpapers, in Gallery and the wallpaper picker
@@ -38,6 +43,7 @@ Copy everything in here to the phone's internal storage (or run the ripper with 
   PonyDroidOS/icons/kyf42            Kisekae > Icons and shapes > Load my icons, then pick KYF42
   PonyDroidOS/sounds                 lid, charger and shutter sounds: Tweaks > Sounds > Pick a sound file
   Android/data/org.ponydroidos.c9    Pony Pointer > Standard cursor > Skin
+  PonyDroidOS/boot                   the boot and shutdown animations (only through Import)
 
 These files belong to Kyocera. Keep them to yourself: don't upload or share them.
 """
@@ -149,7 +155,7 @@ def rip(sysm, out):
     got, missing, apks = {}, [], {}
     def put(group, rel, data):
         if data is None: missing.append(rel); return
-        p = out / rel; p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(data); got[group] = got.get(group, 0) + 1
+        out(rel, data); got[group] = got.get(group, 0) + 1
     def picture(apk, folder, name):
         if apk not in apks: b = sysm.read(apk); apks[apk] = zipfile.ZipFile(io.BytesIO(b)) if b else None
         z = apks[apk]
@@ -160,6 +166,7 @@ def rip(sysm, out):
         for n in sysm.names(frm):
             if re.fullmatch(r'\d\d_(rt|nt|al_alarm\d+)\.mp3', n): put(to.lower(), f'{to}/{n}', sysm.read(f'{frm}/{n}'))
     for n in UI: put('lid, charger and camera sounds', f'PonyDroidOS/sounds/{n}', sysm.read(f'media/audio/ui/{n}'))
+    for to, n in (('kyocera.zip', 'bootanimation.zip'), ('kyocera-shutdown.zip', 'shutdownanimation.zip')): put('boot animations', f'PonyDroidOS/boot/{to}', sysm.read(f'media/{n}'))
     for d in sysm.names('media/demoji'):
         for n in sysm.names(f'media/demoji/{d}'):
             if n.endswith('.gif'): put('stickers', f'Pictures/Stickers/{d}/{n}', sysm.read(f'media/demoji/{d}/{n}'))
@@ -167,31 +174,34 @@ def rip(sysm, out):
     for app, n in ICONS.items(): put('menu icons', f'PonyDroidOS/icons/kyf42/{app}.png', picture(HOME, 'drawable-hdpi', f'k_c_co_mainmenu_{n}'))
     ptr = 'Android/data/org.ponydroidos.c9/files/pointers/'
     for to, apk, folder, n in POINTERS: put('pointer pictures', ptr + to, picture(apk, folder, n))
-    (out / ptr).mkdir(parents=True, exist_ok=True); (out / ptr / 'skins.txt').write_text(SKINS, encoding='utf-8', newline='\n')
-    (out / 'READ ME.txt').write_text(README, encoding='utf-8')
+    out(ptr + 'skins.txt', SKINS.encode()); out('READ ME.txt', README.encode())
     return got, missing
 
-def install(out):
+def install(z):
     adb = shutil.which('adb')
-    if not adb: raise Fail('adb is not installed. Copy the folders to the phone by hand: READ ME.txt says where they go.')
+    if not adb: raise Fail('adb is not installed. Copy the zip to the phone by hand.')
     who = subprocess.run([adb, 'shell', 'getprop', 'ro.product.device'], capture_output=True, text=True)
     if who.returncode: raise Fail('No phone. Plug it in, turn on USB debugging and try again: ' + who.stderr.strip())
-    dev = who.stdout.strip()
-    if dev.lower() != 'kyf42': raise Fail(f'That phone says it is "{dev or "unknown"}", not a KYF42. Nothing was copied.')
-    for d in ('Ringtones', 'Notifications', 'Alarms', 'Pictures', 'PonyDroidOS', 'Android'):
-        if (out / d).is_dir() and subprocess.run([adb, 'push', str(out / d) + '/.', f'/sdcard/{d}/']).returncode: raise Fail(f'Copying {d} failed.')
-    subprocess.run([adb, 'shell', 'content', 'call', '--uri', 'content://media', '--method', 'scan_volume', '--arg', 'external_primary'], capture_output=True)
-    print('On the phone. Kisekae > Icons and shapes > Load my icons picks up the icons.')
+    if who.stdout.strip().lower() != 'kyf42': raise Fail(f'That phone says it is "{who.stdout.strip() or "unknown"}", not a KYF42. Nothing was copied.')
+    if subprocess.run([adb, 'push', str(z), '/sdcard/Download/kyf42-resources.zip']).returncode: raise Fail('Could not copy it. Plug the phone in and turn on USB debugging.')
+    print('On the phone, in Download. Now: Kisekae > Kyocera files > Import.')
 
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument('dump', type=Path); a.add_argument('-o', '--out', type=Path, default=Path('KYF42 stock')); a.add_argument('--install', action='store_true'); o = a.parse_args()
+    a.add_argument('dump', type=Path); a.add_argument('-o', '--out', type=Path, default=Path('kyf42-resources.zip')); a.add_argument('--folder', type=Path); a.add_argument('--install', action='store_true'); o = a.parse_args()
     try:
-        got, missing = rip(openit(o.dump), o.out)
-        for k, n in got.items(): print(f'{n:4} {k}')
+        src = openit(o.dump)
+        if o.folder:
+            def out(rel, data): p = o.folder / rel; p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(data)
+            got, missing = rip(src, out)
+        else:
+            tmp = o.out.with_name(o.out.name + '.part')
+            with zipfile.ZipFile(tmp, 'w') as z: got, missing = rip(src, lambda rel, data: z.writestr(zipfile.ZipInfo(rel), data))   # stored: it is all PNG, MP3 and GIF already
+            os.replace(tmp, o.out) if got else tmp.unlink()
+        for k, n in got.items(): print(f'{n:5} {k}')
         if missing: print(f'Not in this dump ({len(missing)}): ' + ', '.join(missing))
         if not got: raise Fail('Nothing found.')
-        print(f'Done: {o.out.resolve()}\nThese belong to Kyocera. Keep them to yourself.')
-        if o.install: install(o.out)
-    except (Fail, OSError, struct.error) as e: sys.exit(f'Sorry: {e}')
+        print(f'Done: {(o.folder or o.out).resolve()}\nThese files belong to Kyocera. Please don\'t share them.')
+        if o.install and not o.folder: install(o.out)
+    except (Fail, OSError, struct.error, zipfile.BadZipFile) as e: sys.exit(f'Sorry: {e}')
 if __name__ == '__main__': main()

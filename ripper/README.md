@@ -1,36 +1,38 @@
-# KYF42 ripper
+# KYF42 dump scripts
 
-Takes the stock ringtones, wallpapers, stickers, menu icons, pointers and lid sounds out of **your own dump** of a Kyocera KYF42, for use on PonyDroidOS R.
+Two Python scripts for the Kyocera KYF42. They need Python 3.8 or newer and work on Windows, macOS and Linux.
 
-Kyocera owns those files. PonyDroidOS doesn't ship them, and please don't upload or share what this tool gives you.
+## Firmware: kyf42_firmware.py
 
-## Use it
-
-You need Python 3.8 or newer. Nothing else. Windows, macOS and Linux all work.
+Saves the phone's whole flash memory to one file and checks it. Reading the phone is done by [ky-edl](https://github.com/shuumaku/ky-edl), so install that first.
 
 ```
-python3 kyf42_rip.py kyf42_full.img
+python3 kyf42_firmware.py dump kyf42_full.img --ky-edl /path/to/ky-edl.py
 ```
 
-That makes a folder called `KYF42 stock`. Copy what's in it to the phone's internal storage, or let the tool do it over USB (needs adb):
+The phone has to be in EDL mode: phone off, microSD card with a file named `NOTPUSH` (containing `DEVKEYDL`) inserted, then connect the cable. You need 8 GB of free space. If it stops halfway, run the same command again and it continues.
 
 ```
-python3 kyf42_rip.py kyf42_full.img --install
+python3 kyf42_firmware.py check kyf42_full.img
+python3 kyf42_firmware.py split kyf42_full.img
 ```
 
-It takes a whole-flash dump, a `system.img` (raw or sparse), or a folder with the unpacked system.
+`check` tests whether a dump is complete. `split` writes one file per partition and keeps the ones that belong to your phone only (IMEI, radio calibration, keys) in a separate folder.
 
-## Then, on the phone
+A dump contains your files, accounts and IMEI. Don't share it.
 
-| Folder | Where it shows up |
-| --- | --- |
-| Ringtones, Notifications, Alarms | Settings > Sound |
-| Pictures/KYF42 | Gallery and the wallpaper picker |
-| Pictures/Stickers | the camera's photo editor |
-| PonyDroidOS/icons/kyf42 | Kisekae > Icons and shapes > Load my icons, then pick KYF42 |
-| PonyDroidOS/sounds | Tweaks > Sounds, pick a sound file |
-| Android/data/org.ponydroidos.c9 | Pony Pointer > Standard cursor > Skin |
+## Resources: kyf42_resources.py
 
-## What it reads
+Takes the stock ringtones, wallpapers, stickers, menu icons, pointers, system sounds and boot animation out of your own dump, for PonyDroidOS R.
 
-Only the files listed in the script, from the system partition. It never writes to the dump and never opens userdata, where your personal files are.
+```
+python3 kyf42_resources.py kyf42_full.img --install
+```
+
+This makes `kyf42-resources.zip` and copies it to the phone's Download folder (needs adb). Without `--install`, copy the zip yourself. Then on the phone: Kisekae > Kyocera files > Import.
+
+The phone can also import a `system.img` or a full dump directly, without this script. Put it on the phone or a microSD card and pick it in the same place.
+
+It accepts a full dump, a `system.img` (raw or sparse) or a folder with the unpacked system. `--folder NAME` writes separate files instead of a zip. Only the listed files are read, from the system partition. Your personal data is never opened.
+
+These files belong to Kyocera, so PonyDroidOS doesn't include them. Please don't share them.
