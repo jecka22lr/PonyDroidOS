@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PonyDroidOS: modified (own keypad screens, v1 and Compose screens removed), December 2026. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Recordings are written into shared storage (Recordings/ on API 31+, Music/ below) so they
+         survive an uninstall or a "Clear data". Writing there needs a permission only up to API 29;
+         from API 30 MediaProvider grants an app write access to the files it creates itself. -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
+    <!-- Read access is what lets the app find its own recordings again after a reinstall, when it
+         no longer owns them. READ_EXTERNAL_STORAGE is no longer granted from API 33, where the
+         per-type READ_MEDIA_AUDIO replaces it. -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"
+        android:minSdkVersion="33" />
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+        android:minSdkVersion="33" />
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+        android:minSdkVersion="33" />
+    <!-- Required to record system audio: playback capture runs under a MediaProjection, which
+         from Android 14 must be held by a mediaProjection-typed foreground service. -->
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"
+        android:minSdkVersion="33" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- Legacy activities are locked to portrait, which implicitly requires this feature.
+         Declaring it optional keeps the app available on landscape-only devices. -->
+    <uses-feature android:name="android.hardware.screen.portrait" android:required="false" />
+    <!-- Optional: used for recording through a Bluetooth headset mic (SCO). -->
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="true" />
+
+    <!-- requestLegacyExternalStorage is honoured only on Android 10 devices, and is ignored
+         everywhere from Android 11 on. It is what lets the File API reach the shared Recordings
+         folder on API 29, which is the one release without MediaProvider's FUSE path redirection.
+         Removing it would strand Android 10 users back in app-private storage. -->
+    <application
+        android:name=".ARApplication"
+        android:hardwareAccelerated="@bool/useHardwareAcceleration"
+        android:requestLegacyExternalStorage="true"
+        android:icon="@mipmap/audio_recorder_logo"
+        android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
+        android:roundIcon="@mipmap/audio_recorder_logo"
+        android:supportsRtl="true"
+        android:theme="@style/PonyTheme">
+
+        <activity
+            android:name=".pony.RecorderActivity"
+            android:launchMode="singleTask"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|navigation|uiMode">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".pony.RecordingsActivity"
+            android:label="@string/pony_recordings"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|navigation" />
+        <activity
+            android:name=".pony.PonySettingsActivity"
+            android:label="@string/settings"
+            android:exported="false"
+            android:theme="@style/PonyTheme.Settings"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|navigation" />
+
+        <service
+            android:name=".v2.data.migration.RecordsStorageMigrationService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+        <service
+            android:name=".audio.player.AudioPlaybackService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+        <service
+            android:name=".v2.audio.AudioRecordingService"
+            android:exported="false"
+            android:foregroundServiceType="microphone|mediaProjection" />
+
+        <provider
+            android:name=".AppFileProvider"
+            android:authorities="${applicationId}.app_file_provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_paths" />
+        </provider>
+    </application>
+
+</manifest>

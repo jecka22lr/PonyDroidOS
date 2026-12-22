@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PonyDroidOS: framework DeviceDefault themes so the ROM's era themes and accent apply (December 2026). -->
+<resources>
+    <style name="PonyTheme" parent="@android:style/Theme.DeviceDefault.DayNight" />
+    <style name="PonyTheme.Settings" parent="@android:style/Theme.DeviceDefault.Settings" />
+    <style name="PonyTheme.Dialog" parent="@android:style/Theme.DeviceDefault.Dialog.Alert" />
+</resources>

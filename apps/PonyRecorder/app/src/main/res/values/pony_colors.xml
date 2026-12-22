@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PonyDroidOS: icon background, same as the LineageOS Recorder icon. -->
+<resources>
+    <color name="pony_rec_icon_bg">#f19645</color>
+</resources>
