@@ -33,10 +33,10 @@ final class Looks {
     static final String APPICONS = "/product/media/ponyicons/";
     static final String P_ROLES = "persist.sys.pony.appicons.roles";   // K8k2: 1 = other apps get their role's icon
     static final String P_LABELS = "persist.sys.pony.appicons.labels";   // K8l: 0 = apps keep their own names
-    static final String[] NAME_PREVIEW = {"org.ponydroidos.clock", "com.android.dialer", "com.android.contacts",
+    static final String[] NAME_PREVIEW = {"org.ponydroidos.clock", "org.ponydroidos.phone", "org.ponydroidos.contacts",
             "org.ponydroidos.recorder", "com.android.gallery3d", "org.ponydroidos.calculator"};
-    static final String[] APPICON_PREVIEW = {"com.android.dialer", "com.android.messaging", "com.android.contacts",
-            "org.lineageos.jelly", "com.android.gallery3d", "com.crdroid.music"};
+    static final String[] APPICON_PREVIEW = {"org.ponydroidos.phone", "org.ponydroidos.messages", "org.ponydroidos.contacts",
+            "org.lineageos.jelly", "com.android.gallery3d", "org.ponydroidos.music"};
 
     static final String[][] PACKS = {
             {"org.ponydroidos.icons.kyf42", "KYF42", tr(R.string.the_phones_own_kyocera_icons)},
@@ -85,23 +85,33 @@ final class Looks {
             {"a16b", tr(R.string.android_16), tr(R.string.roboto_android_16_icons_material_you_purple), "roboto", "org.ponydroidos.icons.android16b", "youpurple", 2, 1, "android-12.png", 0, 0, 0},
     };
     static final String WALLS = "/product/media/wallpapers/pony/";
+    /** Gives the choices of a setting. */
     interface Opts { List<Opt> get(); }
+    /** Says which choice is in use. */
     interface Cur { int of(List<Opt> o); }
+    /** Uses a choice. */
     interface Apply { void to(Opt o); }
     interface Act { void run(); }
+    /** Makes a preview. */
     interface ViewMaker { View make(Context c); }
 
+    /** One choice, with whatever shows best what it looks like. */
     static final class Opt {
         final String label, desc; final Object v;
         Typeface tf; Integer swatch; List<Drawable> icons; ViewMaker view; boolean tintIcons = true;
+        /** A choice with a name, a line below it and its value. */
         Opt(String l, String d, Object v) { label = l; desc = d; this.v = v; }
     }
 
+    /** One row on a page: something to choose, or something to do. */
     static final class Choice {
         final String title, note; final Opts opts; final Cur cur; final Apply apply; final Act action;
         boolean restartsStatusBar;
+        /** A row to choose from. */
         Choice(String t, String n, Opts o, Cur c, Apply a) { title = t; note = n; opts = o; cur = c; apply = a; action = null; }
+        /** A row that does something. */
         Choice(String t, String n, Act act) { title = t; note = n; opts = null; cur = null; apply = null; action = act; }
+        /** The present choice in words. */
         String summary() {
             if (action != null) return note;
             try { List<Opt> o = opts.get(); int i = cur.of(o); return i >= 0 && i < o.size() ? o.get(i).label : tr(R.string.custom); }
@@ -109,16 +119,20 @@ final class Looks {
         }
     }
 
+    /** One page of Kisekae. */
     static final class Page { final String title, desc; final List<Choice> items = new ArrayList<>(); Page(String t, String d) { title = t; desc = d; } }
 
     final Context c;
     final List<Page> pages = new ArrayList<>();
     List<Sys.Ov> ovs = new ArrayList<>();
 
+    /** Reads the overlays and builds all pages. */
     Looks(Context c) { this.c = c; refresh(); build(); }
 
+    /** Reads the overlays again. */
     void refresh() { ovs = Sys.overlays(); }
 
+    /** Finds a row by its title. */
     Choice find(String title) {
         for (Page p : pages) for (Choice ch : p.items) if (ch.title.equals(title)) return ch;
         return null;
@@ -434,12 +448,15 @@ final class Looks {
         return -1;
     }
 
+    /** Which choice is the overlay that is on. */
     int curOverlay(List<Opt> o, String cat) { return Math.max(0, idx(o, Sys.enabledOf(ovs, Sys.byCategory(ovs, cat)))); }
 
+    /** A row for a number in Android's settings. */
     Choice sysInt(String t, String key, int def, String[] labels, int[] vals) {
         return new Choice(t, null, () -> barOpts(key, opts(labels, vals)), o -> idx(o, Sys.sys(c, key, def)), o -> Sys.sysPut(c, key, (Integer) o.v));
     }
 
+    /** A row for a number in Lineage's settings. */
     Choice lineageInt(String t, String key, int def, String[] labels, int[] vals) {
         return new Choice(t, null, () -> barOpts(key, opts(labels, vals)), o -> idx(o, Sys.lineage(c, key, def)), o -> Sys.lineagePut(c, key, (Integer) o.v));
     }
@@ -452,6 +469,7 @@ final class Looks {
         return l;
     }
 
+    /** Fills in the preview of a choice. */
     interface Preview { void fill(Opt o, String pkg); }
 
     /** crDroid "berry" style: write the number (SystemUI swaps the overlay) and switch the overlay ourselves too. */
@@ -474,12 +492,14 @@ final class Looks {
         });
     }
 
+    /** Choices from names and numbers. */
     static List<Opt> opts(String[] labels, int[] vals) {
         List<Opt> l = new ArrayList<>();
         for (int i = 0; i < labels.length; i++) l.add(new Opt(labels[i], null, vals[i]));
         return l;
     }
 
+    /** Choices from all overlays of a kind, each with its icons. */
     List<Opt> variantOpts(String cat, String... res) {
         List<Opt> l = new ArrayList<>();
         Opt d = new Opt(tr(R.string.android_default), null, null);
@@ -493,6 +513,7 @@ final class Looks {
         return l;
     }
 
+    /** The accent colours. */
     List<Opt> accentOpts() {
         List<Opt> l = new ArrayList<>();
         l.add(new Opt(tr(R.string.t_default), tr(R.string.crdroids_own), null));
@@ -506,6 +527,7 @@ final class Looks {
         return l;
     }
 
+    /** One accent colour. */
     Opt accentOpt(String pkg, String desc) {
         Opt o = new Opt(Sys.label(c, pkg), desc, pkg);
         o.swatch = color(pkg, "accent_device_default_dark", null);
@@ -513,12 +535,14 @@ final class Looks {
         return o;
     }
 
+    /** One status bar pack, shown as a small bar. */
     Opt packOpt(String label, String desc, String id, String pack) {
         Opt o = new Opt(label, desc, id);
         o.view = barPreview(pack);
         return o;
     }
 
+    /** The status bar packs. */
     List<Opt> packOpts() {
         List<Opt> l = new ArrayList<>();
         Opt s = new Opt(tr(R.string.system), tr(R.string.androids_icons_with_crdroids_bar_styles), "system");
@@ -538,6 +562,7 @@ final class Looks {
         int datePos = Sys.sys(c, "status_bar_clock_date_position", 0), dateCase = Sys.sys(c, "status_bar_clock_date_style", 0);
         String dateFmt = Sys.sysStr(c, "status_bar_clock_date_format");
         boolean charging; int heightDp = 30;
+        /** The same bar with one thing changed, for previews. */
         Bar with(String key, Object v) {
             Bar b; try { b = (Bar) clone(); } catch (CloneNotSupportedException e) { b = this; }
             int n = v instanceof Integer ? (Integer) v : 0;
@@ -565,6 +590,7 @@ final class Looks {
             "status_bar_clock_seconds", "status_bar_am_pm", "status_bar_clock_date_display", "status_bar_clock_date_position",
             "status_bar_clock_date_style"));
 
+    /** A preview of a pack. */
     ViewMaker barPreview(String pack) { return barPreview(new Bar().with("pack", pack)); }
 
     /** K8i/K8j: a small status bar, drawn the way the pack draws it: its own bar background, original colours for packs
@@ -628,6 +654,7 @@ final class Looks {
         };
     }
 
+    /** A text for the small bar. */
     android.widget.TextView text(Context cx, CharSequence s, int fg, float sp, int padL, int padR) {
         android.widget.TextView t = new android.widget.TextView(cx);
         t.setText(s);
@@ -638,6 +665,7 @@ final class Looks {
         return t;
     }
 
+    /** The clock of the small bar. */
     View clockView(Context cx, Bar b, int fg, float sp, int gap) {
         String time = b.secs == 1 ? "12:30:45" : "12:30";
         android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder(time);
@@ -661,6 +689,7 @@ final class Looks {
     View batteryShape(Context cx, final int style, final int fg, int size, int gap, final boolean pctInside, final boolean charging) {
         View v = new View(cx) {
             final android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            /** Draws the battery in the chosen style. */
             @Override protected void onDraw(android.graphics.Canvas cv) {
                 float w = getWidth(), h = getHeight(), lvl = 0.93f;
                 p.setColor(fg);
@@ -702,6 +731,7 @@ final class Looks {
         return v;
     }
 
+    /** An icon for the small bar. */
     View icon(Context cx, Drawable d, boolean keep, int fg, int size, int gap) {
         android.widget.ImageView iv = new android.widget.ImageView(cx);
         Drawable dd = d.getConstantState() != null ? d.getConstantState().newDrawable().mutate() : d.mutate();
@@ -718,22 +748,26 @@ final class Looks {
         return iv;
     }
 
+    /** The first of these pictures that exists. */
     List<Drawable> firstOf(String pkg, String... names) {
         List<Drawable> l = new ArrayList<>();
         for (String n : names) { Drawable d = drawable(pkg, n); if (d != null) { l.add(d); break; } }
         return l;
     }
 
+    /** A yes or no from a package. */
     boolean bool(String pkg, String name, boolean def) {
         try { Resources r = res(pkg); int id = r == null ? 0 : r.getIdentifier(name, "bool", pkg); return id == 0 ? def : r.getBoolean(id); }
         catch (Throwable e) { return def; }
     }
 
+    /** A number from a package. */
     int integer(String pkg, String name, int def) {
         try { Resources r = res(pkg); int id = r == null ? 0 : r.getIdentifier(name, "integer", pkg); return id == 0 ? def : r.getInteger(id); }
         catch (Throwable e) { return def; }
     }
 
+    /** The icon packs for quick settings. */
     List<Opt> iconPackOpts() {
         List<Opt> l = new ArrayList<>();
         Opt d = new Opt(tr(R.string.t_default), null, null);
@@ -749,6 +783,7 @@ final class Looks {
         return l;
     }
 
+    /** The icon shapes. */
     List<Opt> shapeOpts() {
         List<Opt> l = new ArrayList<>();
         Opt d = new Opt(tr(R.string.t_default), null, null);
@@ -783,6 +818,7 @@ final class Looks {
         };
     }
 
+    /** Shows two quick settings tiles, one on and one off. */
     void tilePreview(Opt o, String pkg) {
         String src = pkg == null ? "com.android.systemui" : pkg;
         Drawable on = drawable(src, "ic_qs_circle"), off = drawable(src, "ic_qs_circle");
@@ -804,6 +840,7 @@ final class Looks {
         o.tintIcons = false;
     }
 
+    /** Shows how round corners get. */
     void cornerPreview(Opt o, String pkg) {
         float r = dimen(pkg == null ? "android" : pkg, "config_dialogCornerRadius", pkg == null ? 8 : 0);
         GradientDrawable g = new GradientDrawable();
@@ -815,6 +852,7 @@ final class Looks {
         o.tintIcons = false;
     }
 
+    /** Turns the outline of a shape into a picture. */
     List<Drawable> shape(String path) {
         List<Drawable> l = new ArrayList<>();
         if (path == null) return l;
@@ -835,6 +873,7 @@ final class Looks {
         catch (Throwable e) { return null; }
     }
 
+    /** A picture from a package, or null. */
     Drawable drawable(String pkg, String name) {
         try {
             Resources r = res(pkg); if (r == null) return null;
@@ -843,12 +882,14 @@ final class Looks {
         } catch (Throwable e) { return null; }
     }
 
+    /** Several of them, leaving out what isn't there. */
     List<Drawable> drawables(String pkg, String... names) {
         List<Drawable> l = new ArrayList<>();
         for (String n : names) { Drawable d = drawable(pkg, n); if (d != null) l.add(d); }
         return l;
     }
 
+    /** A colour from a package. */
     Integer color(String pkg, String name, Integer def) {
         try {
             Resources r = res(pkg); if (r == null) return def;
@@ -857,6 +898,7 @@ final class Looks {
         } catch (Throwable e) { return def; }
     }
 
+    /** A text from a package. */
     String string(String pkg, String name) {
         try {
             Resources r = res(pkg); if (r == null) return null;
@@ -865,6 +907,7 @@ final class Looks {
         } catch (Throwable e) { return null; }
     }
 
+    /** A size from a package. */
     float dimen(String pkg, String name, float defDp) {
         try {
             Resources r = res(pkg);
@@ -874,6 +917,7 @@ final class Looks {
         return dp((int) defDp);
     }
 
+    /** A colour of the theme. */
     int attrColor(int attr, int def) {
         TypedValue tv = new TypedValue();
         if (!c.getTheme().resolveAttribute(attr, tv, true)) return def;
@@ -881,8 +925,10 @@ final class Looks {
         catch (Throwable e) { return tv.data; }
     }
 
+    /** Screen pixels for a size that is the same on every screen. */
     int dp(int v) { return Math.round(v * c.getResources().getDisplayMetrics().density); }
 
+    /** A font from a file. */
     Typeface face(String path) {
         try { if (new File(path).exists()) return Typeface.createFromFile(path); } catch (Throwable ignored) { }
         return Typeface.DEFAULT;
@@ -891,6 +937,7 @@ final class Looks {
     // ------------------------------------------------------------ appliers
     boolean packInstalled(String id) { return Sys.installed(c, id + ".android") || Sys.installed(c, id + ".systemui"); }
 
+    /** Switches the status bar pack. */
     void applyPack(String id) {
         try {
             // only touch packs that are actually on: each overlay switch makes every app reload its resources
@@ -1004,6 +1051,7 @@ final class Looks {
         };
     }
 
+    /** The choices for era app names. */
     List<Opt> nameOpts() {
         List<Opt> l = new ArrayList<>();
         String pack = Sys.prop(P_APPICONS, "system");
@@ -1062,6 +1110,7 @@ final class Looks {
 
     /** K8o: icons decoded once for the theme previews. */
     private static final java.util.HashMap<String, android.graphics.Bitmap> sPreviewIcons = new java.util.HashMap<>();
+    /** An icon for a preview, kept so scrolling stays smooth. */
     static synchronized android.graphics.Bitmap previewIcon(String path) {
         if (!sPreviewIcons.containsKey(path)) sPreviewIcons.put(path, android.graphics.BitmapFactory.decodeFile(path));
         return sPreviewIcons.get(path);
@@ -1087,7 +1136,7 @@ final class Looks {
         boolean sys = "system".equals(pack) || !appIconsInstalled(pack);
         Opt on = new Opt(tr(R.string.t_on), sys ? tr(R.string.works_with_an_app_icon_pack_on) : tr(R.string.two_browsers_will_share_the_browser_icon), "1");
         on.icons = new ArrayList<>();
-        for (String pkg : new String[]{"org.lineageos.jelly", "com.crdroid.music", "com.android.gallery3d"}) {
+        for (String pkg : new String[]{"org.lineageos.jelly", "org.ponydroidos.music", "com.android.gallery3d"}) {
             android.graphics.Bitmap b = sys ? null : android.graphics.BitmapFactory.decodeFile(APPICONS + pack + "/" + pkg + ".png");
             on.icons.add(b != null ? new android.graphics.drawable.BitmapDrawable(c.getResources(), b) : c.getDrawable(android.R.drawable.sym_def_app_icon));
         }
@@ -1114,6 +1163,7 @@ final class Looks {
         }).start();
     }
 
+    /** Whether we have app icons for this pack. */
     boolean appIconsInstalled(String id) {
         return id != null && (new File(APPICONS + id).isDirectory()
                 || (id.startsWith("x_") && new File(IconPacks.DIR + id).isDirectory()));   // K10d
@@ -1149,6 +1199,7 @@ final class Looks {
         } catch (Throwable e) { Log.e(TAG, "launcher restart", e); }
     }
 
+    /** Switches the quick settings icons, which come in one overlay for each part of the system. */
     void applyIconPack(String name) {
         for (String t : Sys.ICON_PACK_TARGETS) {
             String cat = Sys.ICON_PACK_CAT + t;
@@ -1171,6 +1222,7 @@ final class Looks {
         return l;
     }
 
+    /** Sets the font. It is loaded when the phone starts, so it needs a restart. */
     void setFont(String id) {
         Sys.setProp(P_FONT, id);
         if (!"roboto".equals(id)) { Sys.pickManaged(c, Sys.byCategory(ovs, Sys.CAT_FONT), Sys.CAT_FONT, null); refresh(); }
@@ -1204,6 +1256,7 @@ final class Looks {
         }
     }
 
+    /** Sets the wallpaper, away from the screen. */
     void setWallpaper(String file) {
         final File f = new File(WALLS + file);
         new Thread(() -> {
@@ -1213,6 +1266,7 @@ final class Looks {
         }).start();
     }
 
+    /** A small version of a picture; the whole one wouldn't fit in memory many times. */
     Drawable thumb(File f) {
         try {
             android.graphics.BitmapFactory.Options o = new android.graphics.BitmapFactory.Options();
@@ -1223,6 +1277,7 @@ final class Looks {
         } catch (Throwable e) { return new GradientDrawable(); }
     }
 
+    /** Uses a whole theme: font, icons, colours, sounds, home screen and the rest. */
     void applyTheme(String id) {
         Object[] t = null;
         for (Object[] x : THEMES) if (x[0].equals(id)) t = x;
@@ -1257,6 +1312,7 @@ final class Looks {
 
     // ------------------------------------------------------------ boot animations (K9g)
     static final String BOOTS = "/product/media/bootanimations/";
+    /** The start and shutdown animations. */
     List<Opt> bootOpts(boolean shutdown) {
         String[][] all = {
                 {"ponydroid", tr(R.string.ponydroid), tr(R.string.the_silhouette_and_the_name), shutdown ? "ponydroid-shutdown.zip" : "ponydroid.zip"},
@@ -1314,8 +1370,10 @@ final class Looks {
             {"org.ponydroidos.launcher.gingerbread", tr(R.string.home_2_3_gingerbread), tr(R.string.the_android_2_x_home)},
             {"org.ponydroidos.launcher.donut", tr(R.string.home_1_6_donut), tr(R.string.the_android_1_x_home)},
     };
+    /** "" instead of nothing. */
     static String nz(String s) { return s == null ? "" : s; }
 
+    /** Picks the home screen: the one that was chosen, or the one of the theme's time. */
     void homeForTheme(String theme) {
         String pkg = nz(Sys.sysStr(c, "pony_home"));
         if (pkg.isEmpty()) {   // K9h: the home of the theme's era
@@ -1342,17 +1400,20 @@ final class Looks {
     // ------------------------------------------------------------ focus highlight (framework patch, round 1/K3a)
     static final String FOCUS_FOLLOW = "pony_focus_follow_accent";
 
+    /** A setting for the highlight, also under its older name. */
     static String focusProp(String name, String def) {
         String v = Sys.prop("persist.sys.ponydroidos.focus_" + name, "");
         if (v.isEmpty()) v = Sys.prop("persist.sys.ponydroid.focus_" + name, "");
         return v.isEmpty() ? def : v;
     }
 
+    /** Changes a setting for the highlight and tells running apps. */
     static void setFocusProp(String name, String v) {
         Sys.setProp("persist.sys.ponydroidos.focus_" + name, v);
         try { Class.forName("android.os.SystemProperties").getMethod("reportSyspropChanged").invoke(null); } catch (Throwable ignored) { }
     }
 
+    /** The colours for the highlight. */
     List<Opt> focusOpts() {
         List<Opt> l = new ArrayList<>();
         Opt m = new Opt(tr(R.string.match_the_accent), tr(R.string.changes_when_the_accent_or_theme_does), null);
@@ -1428,6 +1489,7 @@ final class Looks {
     /** The pack a theme id uses (some versions looked the same). */
     static String controlsEra(String id) { return "a16".equals(id) ? "a22" : "a32".equals(id) ? "a40" : "a71".equals(id) ? "a51" : id; }
 
+    /** The styles for switches, buttons and the like. */
     List<Opt> controlStyleOpts() {
         List<Opt> l = new ArrayList<>();
         for (String[] s : CONTROL_STYLES) {
@@ -1452,6 +1514,8 @@ final class Looks {
         String s = nz(Sys.sysStr(c, CONTROLS));
         if (s.isEmpty()) s = controlsEra(nz(Sys.sysStr(c, "pony_theme")));
         List<Sys.Ov> all = Sys.overlays();
+        String era = s.equals("a22") || s.equals("a23") || s.equals("a40") || s.equals("a44") ? s : "a11";   // K10s: the highlight's shape
+        if (!era.equals(focusProp("era", ""))) setFocusProp("era", era);
         if ((s.equals("a22") || s.equals("a23"))
                 && !"org.ponydroidos.accent.gborange".equals(Sys.enabledOf(all, Sys.byCategory(all, Sys.CAT_ACCENT)))) s += "c";
         String want = CONTROLS_PKG + s;
@@ -1492,6 +1556,7 @@ final class Looks {
         }
         return l;
     }
+    /** The styles for notifications and quick settings. */
     List<Opt> panelStyleOpts() {
         List<Opt> l = new ArrayList<>();
         for (String[] s : PANEL_STYLES) {
@@ -1510,6 +1575,7 @@ final class Looks {
         return l;
     }
 
+    /** The styles for the lock screen. */
     List<Opt> lockStyleOpts() {
         List<Opt> l = new ArrayList<>();
         for (String[] s : LOCK_STYLES) {
@@ -1530,6 +1596,7 @@ final class Looks {
 
     static final String CLOCK_PKG = "com.android.keyguard.clock.";
 
+    /** The clocks for the lock screen. */
     List<Opt> lockClockOpts() {
         List<Opt> l = new ArrayList<>();
         for (String[] k : LOCK_CLOCKS) {
@@ -1564,12 +1631,14 @@ final class Looks {
         return new android.graphics.drawable.BitmapDrawable(c.getResources(), b);
     }
 
+    /** The lock screen clock in use. */
     String lockClock() {
         String v = android.provider.Settings.Secure.getString(c.getContentResolver(), "lock_screen_custom_clock_face");
         if (v == null || v.isEmpty()) return "";
         try { return new org.json.JSONObject(v).optString("clock", ""); } catch (Throwable e) { return v; }
     }
 
+    /** Sets the lock screen clock. */
     void setLockClock(String cls) {
         try {
             String v = cls.isEmpty() ? null : new org.json.JSONObject().put("clock", cls).put("_applied_timestamp", System.currentTimeMillis()).toString();
@@ -1612,6 +1681,7 @@ final class Looks {
         return l;
     }
 
+    /** A name for a sound; Kyocera's files only have numbers. */
     static String soundLabel(String file, String title) {
         java.util.regex.Matcher m = java.util.regex.Pattern.compile("^(\\d\\d)_(rt|nt|al_alarm\\d+)\\.mp3$").matcher(file == null ? "" : file);
         if (m.find()) {
@@ -1621,10 +1691,12 @@ final class Looks {
         return title == null || title.isEmpty() ? file : title.replace('_', ' ');
     }
 
+    /** Where a sound comes from. */
     static String soundSource(String file) {
         return file != null && file.matches("^\\d\\d_.*\\.mp3$") ? tr(R.string.kyocera) : tr(R.string.android);
     }
 
+    /** The sound in use. */
     String soundNow(int type) {
         try {
             android.net.Uri u = android.media.RingtoneManager.getActualDefaultRingtoneUri(c, type);
@@ -1650,6 +1722,7 @@ final class Looks {
         return null;
     }
 
+    /** Sets a sound. */
     boolean setSound(int type, String file) {
         try {
             android.net.Uri u = soundUri(file);
@@ -1668,6 +1741,7 @@ final class Looks {
         } catch (Throwable e) { Log.e(TAG, "set sound " + file, e); return false; }
     }
 
+    /** Uses a whole set of sounds. */
     void applySoundSet(String id) {
         for (String[] st : SOUND_SETS) {
             if (!st[0].equals(id)) continue;
@@ -1682,12 +1756,14 @@ final class Looks {
             {"larger", tr(R.string.larger), "32 dp"}, {"huge", tr(R.string.huge), "36 dp"}};
     static final String[] CLASSIC_PACKS = {"android16", "android22", "android23", "android32", "android40", "android44"};
 
+    /** Whether the status bar pack is one of the old ones, which need other sizes. */
     static boolean classicPack() {
         String p = Sys.prop(P_ICONS, "system");
         for (String k : CLASSIC_PACKS) if (p.equals("org.ponydroidos.icons." + k)) return true;
         return false;
     }
 
+    /** The size of the status bar. */
     String sbSize() {
         String v = Sys.sysStr(c, "pony_sb_size");
         return v == null ? "standard" : v;
@@ -1700,6 +1776,7 @@ final class Looks {
         refresh();
     }
 
+    /** Switches the overlays for the size of the status bar. */
     static void applySbSize(Context c, List<Sys.Ov> ovs, String size) {
         String want = "org.ponydroidos.sbsize." + size + "_" + (classicPack() ? "classic" : "modern") + ".";
         for (Sys.Ov o : ovs)
@@ -1729,6 +1806,7 @@ final class Looks {
         };
     }
 
+    /** The sizes of things on the screen. */
     List<Opt> densityOpts() {
         int base = Sys.initialDensity();
         List<Opt> l = new ArrayList<>();
@@ -1816,11 +1894,13 @@ final class Looks {
         }
     }
 
+    /** Uses the choice with this value, if there is one. */
     void applyVal(Choice ch, int v) {
         if (ch == null) return;
         try { for (Opt o : ch.opts.get()) if (Integer.valueOf(v).equals(o.v)) { ch.apply.to(o); return; } } catch (Throwable ignored) { }
     }
 
+    /** Opens an app. */
     void open(String pkg) {
         try {
             Intent i = c.getPackageManager().getLaunchIntentForPackage(pkg);

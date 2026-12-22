@@ -47,27 +47,32 @@ final class Stock {
     private static final Pattern POINTER = Pattern.compile(Pattern.quote(PTR) + "([a-z0-9_]{1,40}\\.png|skins\\.txt)");
     private static final Pattern BOOTZIP = Pattern.compile("PonyDroidOS/boot/(kyocera(?:-shutdown)?\\.zip)");
     /** Kisekae's app -> the stock main menu's icon, as in kyf42_resources.py */
-    private static final String[][] ICONS = {{"org.ponydroidos.calculator", "calculator"}, {"com.android.contacts", "profile"}, {"org.ponydroidos.clock", "alarm"},
-            {"com.android.dialer", "phone_2"}, {"com.android.gallery3d", "datafolder"}, {"net.sourceforge.opencamera.PonyGalleryHome", "datafolder"},
-            {"com.android.messaging", "mail"}, {"com.android.stk", "service"}, {"org.ponydroidos.calendar", "calendar"}, {"org.lineageos.jelly", "browser"},
+    private static final String[][] ICONS = {{"org.ponydroidos.calculator", "calculator"}, {"org.ponydroidos.contacts", "profile"}, {"org.ponydroidos.clock", "alarm"},
+            {"org.ponydroidos.phone", "phone_2"}, {"com.android.gallery3d", "datafolder"}, {"net.sourceforge.opencamera.PonyGalleryHome", "datafolder"},
+            {"org.ponydroidos.messages", "mail"}, {"com.android.stk", "service"}, {"org.ponydroidos.calendar", "calendar"}, {"org.lineageos.jelly", "browser"},
             {"org.ponydroidos.recorder", "voicememo"}, {"org.ponydroidos.tweaks", "tool"}, {"org.ponydroidos.setup", "custom"},
-            {"io.github.sspanak.tt9", "appservice"}, {"org.ponydroidos.camera", "camera"}, {"com.android.settings", "settings"}};
+            {"org.ponydroidos.equestrian", "appservice"}, {"org.ponydroidos.camera", "camera"}, {"com.android.settings", "settings"}};
     private static final String FRAMEWORK = "framework/framework-res.apk", HOME = "priv-app/AfpHome/AfpHome.apk", BROWSER = "priv-app/Browser/Browser.apk";
     private static final String SKINS = "# id|name|group|made by|x|y|hand x|hand y|flags\n"
             + "kyocera|KYF42|Kyocera|The phone's own large pointer|18|14|37.5|10.5|\nkyocera_web|KYF42 browser|Kyocera|From the phone's own browser|1|1|13.5|6|pixel\n";
 
     /** Where a Kyocera sound is: the user's import first, then the ROM's own copy (private builds). */
     static String sound(String kc) { String f = DIR + "ui/" + kc; return new File(f).exists() ? f : UI + kc; }
+    /** Whether Kyocera's sounds are there. */
     static boolean hasSounds() { return new File(sound("kc_lid_open.mp3")).exists(); }
+    /** Whether something was imported. */
     static boolean imported() { return new File(LIST).exists(); }
 
+    /** Tells how far it is. */
     interface Progress { void at(int done); }
+    /** Something is wrong with the file, with a text that says what. */
     static final class Bad extends IOException { final int text; Bad(int t) { super("import"); text = t; } }
 
     private final Context c; private final ContentResolver cr; private final Progress p;
     private final Set<String> there = new HashSet<>(); private final StringBuilder made = new StringBuilder();
     int icons, sounds, pictures, stickers, other, failed;
 
+    /** Gets sounds, pictures and icons from a file made of somebody's own phone. */
     Stock(Context c, Progress p) { this.c = c; cr = c.getContentResolver(); this.p = p; }
 
     // ------------------------------------------------------------------ import
@@ -90,18 +95,22 @@ final class Stock {
         if (count() == 0) throw new Bad(R.string.stock_nothing);
     }
 
+    /** How many files were added. */
     int count() { return icons + sounds + pictures + stickers + other; }
 
+    /** Reads a zip made by our dump script. */
     private void zip(InputStream in) throws IOException {
         ZipInputStream z = new ZipInputStream(in);
         for (ZipEntry e; (e = z.getNextEntry()) != null; ) if (!e.isDirectory() && known(e.getName())) put(e.getName(), all(z, MAX));
     }
 
+    /** Whether we have a use for this file. Anything else is left out. */
     private static boolean known(String n) {
         if (n.startsWith("PonyDroidOS/sounds/")) { for (String[] k : KC) if (n.endsWith("/" + k[0])) return true; return false; }
         return MEDIA.matcher(n).matches() || ICON.matcher(n).matches() || POINTER.matcher(n).matches() || BOOTZIP.matcher(n).matches();
     }
 
+    /** Puts one file where it belongs. */
     private void put(String n, byte[] b) {
         if (b == null || b.length == 0 || !known(n)) return;
         try {
@@ -117,6 +126,7 @@ final class Stock {
         if (p != null) p.at(count());
     }
 
+    /** Adds a sound or picture to the phone's own collection. */
     private void media(String path, String name, String ext, byte[] b) throws IOException {
         if (there.contains(path + name)) return;
         boolean audio = ext.equals("mp3");
@@ -140,19 +150,23 @@ final class Stock {
         wipe(new File(DIR)); wipe(new File(BOOT));
     }
 
+    /** Deletes what is in a folder. */
     private static void wipe(File d) { File[] l = d.listFiles(); if (l != null) for (File f : l) { if (f.isDirectory()) wipe(f); f.delete(); } }
 
     // ------------------------------------------------------------------ files
     private static void dir(String d) { File f = new File(d); f.mkdirs(); f.setReadable(true, false); f.setExecutable(true, false); }
+    /** Writes a file, making its folder if needed. */
     private static void file(String d, String name, byte[] b) throws IOException {
         dir(new File(d).getParent()); dir(d); write(new File(d, name), b);
     }
+    /** Writes a file next to its place first, so a broken one never ends up there. */
     private static void write(File f, byte[] b) throws IOException {
         File t = new File(f.getPath() + ".part");
         try (FileOutputStream o = new FileOutputStream(t)) { o.write(b); o.getFD().sync(); }
         t.setReadable(true, false);
         if (!t.renameTo(f)) throw new IOException("rename " + f);
     }
+    /** Reads everything, but not more than a limit. */
     private static byte[] all(InputStream in, int max) throws IOException {
         ByteArrayOutputStream o = new ByteArrayOutputStream(); byte[] b = new byte[16384];
         for (int n; (n = in.read(b)) > 0; ) { o.write(b, 0, n); if (o.size() > max) throw new IOException("too big"); }
@@ -184,6 +198,7 @@ final class Stock {
         rip(fs);
     }
 
+    /** Takes what we use out of a system image. */
     private void rip(Fs fs) throws IOException {
         for (String[] d : new String[][]{{"Ringtones", "ringtones", "rt"}, {"Notifications", "notifications", "nt"}, {"Alarms", "alarms", "al_alarm\\d+"}})
             for (String n : fs.names("media/audio/" + d[1])) if (n.matches("\\d\\d_" + d[2] + "\\.mp3")) put(d[0] + "/" + n, fs.read("media/audio/" + d[1] + "/" + n));
@@ -204,11 +219,13 @@ final class Stock {
     /** An APK of the stock system, unpacked to our cache while it's read. */
     private final class Apk implements AutoCloseable {
         final File f; ZipFile z;
+        /** Takes an app out of the image for a moment. */
         Apk(Fs fs, String path) throws IOException {
             f = File.createTempFile("stock", ".apk", c.getCacheDir()); int n = fs.find(path); if (n == 0) return;
             try (OutputStream o = new FileOutputStream(f)) { fs.copy(n, o); }
             z = new ZipFile(f);
         }
+        /** A picture from that app. */
         byte[] picture(String folder, String name) throws IOException {
             if (z != null) for (String v : new String[]{"-v4", "", "-v11", "-v21"}) {
                 ZipEntry e = z.getEntry("res/" + folder + v + "/" + name + ".png");
@@ -216,11 +233,14 @@ final class Stock {
             }
             return null;
         }
+        /** Closes and deletes it. */
         @Override public void close() throws IOException { if (z != null) z.close(); f.delete(); }
     }
 
+    /** Reads a piece of an image. */
     private interface Dev { ByteBuffer read(long pos, int len) throws IOException; }
 
+    /** Reads a piece of a file. */
     private static ByteBuffer at(FileChannel ch, long pos, int len) throws IOException {
         if (pos < 0 || len < 0) throw new Bad(R.string.stock_incomplete);
         ByteBuffer b = ByteBuffer.allocate(len).order(ByteOrder.LITTLE_ENDIAN);
@@ -231,6 +251,7 @@ final class Stock {
     /** Android sparse image (what fastboot flashes): start in the image -> length, start in the file or -1, fill */
     private static final class Sparse implements Dev {
         final TreeMap<Long, long[]> map = new TreeMap<>(); final FileChannel ch;
+        /** Reads the table of a packed ("sparse") image, which leaves out empty parts. */
         Sparse(FileChannel ch, ByteBuffer h) throws IOException {
             this.ch = ch; long bs = h.getInt(12), pos = h.getShort(8), out = 0; int skip = h.getShort(10), n = h.getInt(20);
             for (int i = 0; i < n; i++) {
@@ -242,6 +263,7 @@ final class Stock {
                 pos += k.getInt(8) & 0xffffffffL;
             }
         }
+        /** Reads a piece, putting the empty parts back. */
         @Override public ByteBuffer read(long pos, int len) throws IOException {
             ByteBuffer o = ByteBuffer.allocate(len).order(ByteOrder.LITTLE_ENDIAN);
             while (o.hasRemaining()) {
@@ -259,6 +281,7 @@ final class Stock {
     /** Just enough ext4 to read files. */
     private static final class Fs {
         final Dev d; final int bs, per, isize, dsize; final long first; String root = "";
+        /** Opens a Linux file system (ext4) without needing the system's help. */
         Fs(Dev d) throws IOException {
             this.d = d; ByteBuffer s = d.read(1024, 1024);
             if ((s.getShort(56) & 0xffff) != 0xEF53) throw new Bad(R.string.stock_not_a_dump);
@@ -266,12 +289,15 @@ final class Stock {
             int ds = (s.getInt(96) & 0x80) != 0 ? s.getShort(254) & 0xffff : 32; dsize = ds == 0 ? 32 : ds;
             if (bs < 1024 || bs > 65536 || per <= 0 || isize < 128) throw new Bad(R.string.stock_not_a_dump);
         }
+        /** The entry of a file: how big it is and where its pieces are. */
         ByteBuffer inode(int n) throws IOException {
             ByteBuffer g = d.read((first + 1) * bs + (long) ((n - 1) / per) * dsize, dsize);
             long t = (g.getInt(8) & 0xffffffffL) | (dsize >= 64 ? (long) g.getInt(40) << 32 : 0);
             return d.read(t * bs + (long) ((n - 1) % per) * isize, 128);
         }
+        /** The size of a file. */
         static long size(ByteBuffer i) { return (i.getInt(4) & 0xffffffffL) | (long) i.getInt(108) << 32; }
+        /** Collects where the pieces of a file are. */
         void extents(ByteBuffer n, int base, List<long[]> out, int deep) throws IOException {
             if ((n.getShort(base) & 0xffff) != 0xF30A || deep > 5) throw new Bad(R.string.stock_incomplete);
             int count = n.getShort(base + 2), depth = n.getShort(base + 6);
@@ -282,6 +308,7 @@ final class Stock {
                     out.add(new long[]{n.getInt(e) & 0xffffffffL, n.getShort(e + 4) & 0xffff, (n.getInt(e + 8) & 0xffffffffL) | (long) (n.getShort(e + 6) & 0xffff) << 32});
             }
         }
+        /** Copies a file out of the image. */
         void copy(int ino, OutputStream o) throws IOException {
             ByteBuffer i = inode(ino); long size = size(i), done = 0; List<long[]> l = new ArrayList<>(); extents(i, 40, l, 0);
             for (long[] e : l) {
@@ -292,10 +319,12 @@ final class Stock {
             }
             for (; done < size; done++) o.write(0);
         }
+        /** Reads a whole small file. */
         byte[] content(int ino) throws IOException {
             if (size(inode(ino)) > MAX) throw new IOException("too big");
             ByteArrayOutputStream o = new ByteArrayOutputStream(); copy(ino, o); return o.toByteArray();
         }
+        /** What is in a folder. */
         TreeMap<String, Integer> folder(int ino) throws IOException {
             TreeMap<String, Integer> out = new TreeMap<>(); if ((inode(ino).getShort(0) & 0xf000) != 0x4000) return out;
             byte[] b = content(ino); ByteBuffer d = ByteBuffer.wrap(b).order(ByteOrder.LITTLE_ENDIAN);
@@ -306,6 +335,7 @@ final class Stock {
             return out;
         }
         private final java.util.HashMap<String, TreeMap<String, Integer>> seen = new java.util.HashMap<>();
+        /** Finds a file by its path, 0 when it isn't there. */
         int find(String path) throws IOException {
             path = root + path; int n = 2; String at = "";
             for (String part : path.split("/")) {
@@ -314,7 +344,9 @@ final class Stock {
             }
             return n;
         }
+        /** The names in a folder. */
         List<String> names(String path) throws IOException { int n = find(path); return n == 0 ? new ArrayList<>() : new ArrayList<>(folder(n).keySet()); }
+        /** Reads a file by its path, null when it isn't there. */
         byte[] read(String path) throws IOException { int n = find(path); return n == 0 ? null : content(n); }
     }
 }
