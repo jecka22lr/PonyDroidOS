@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// PonyDroidOS: Vibration. Strength for the whole phone, own patterns for calls and notifications. In Settings > Sound.
+android_app {
+    name: "PonyVibration",
+    srcs: [":pony-tr", ":pony-look", "src/**/*.java"],
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.xml",
+    platform_apis: true,
+    certificate: "platform",
+    static_libs: ["pony-look-res"],
+    optimize: {
+        proguard_flags: ["-keep class org.ponydroidos.look.LookApp"],
+    },
+}

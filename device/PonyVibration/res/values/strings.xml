@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) 2026 PonyDroidOS -->
+<resources>
+    <string name="app_name">Vibration</string>
+    <string name="tile">Strength and own patterns</string>
+    <string name="strength">Strength</string>
+    <string name="not_here">This needs the new kernel</string>
+    <string name="calls">Calls</string>
+    <string name="notifications">Notifications</string>
+    <string name="usual">The usual</string>
+    <string name="own">Own pattern</string>
+    <string name="menu">Menu</string>
+    <string name="play">Play</string>
+    <string name="use">Use</string>
+    <string name="change">Change</string>
+    <string name="new_short">New</string>
+    <string name="new_one">New pattern</string>
+    <string name="back">Back</string>
+    <string name="tap">Tap</string>
+    <string name="done">Done</string>
+    <string name="again">Again</string>
+    <string name="save">Save</string>
+    <string name="name">Name</string>
+    <string name="taken">That name is taken</string>
+    <string name="how">Tap the pattern: 1 soft, 2 medium, 3 strong. It lasts as long as you hold the key, and the pauses count.</string>
+    <string name="made">OK plays it. The pause at the end counts when it repeats.</string>
+    <string name="use_calls">Use for calls</string>
+    <string name="use_notifications">Use for notifications</string>
+    <string name="rename">Rename</string>
+    <string name="delete">Delete</string>
+    <string name="delete_text">If it is in use, it stays set until you change that.</string>
+    <string name="share">Share as text</string>
+    <string name="paste">Paste a pattern</string>
+    <string name="no_pattern">There is no pattern in the clipboard</string>
+    <string name="no_app">No app for this</string>
+    <string name="p_soft">Soft</string>
+    <string name="p_heart">Heartbeat</string>
+    <string name="p_wave">Wave</string>
+    <string name="p_ticks">Ticks</string>
+    <string name="p_old">Old phone</string>
+</resources>

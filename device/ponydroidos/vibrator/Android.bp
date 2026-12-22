@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// PonyDroidOS: vibration service with strength, in place of Kyocera's, which only knows on and off.
+cc_binary {
+    name: "android.hardware.vibrator@1.0-service.pony",
+    relative_install_path: "hw",
+    vendor: true,
+    compile_multilib: "32",
+    init_rc: ["android.hardware.vibrator@1.0-service.pony.rc"],
+    srcs: ["service.cpp"],
+    cflags: ["-Wall", "-Werror", "-Wno-unused-parameter"],
+    shared_libs: [
+        "android.hardware.vibrator@1.0",
+        "libbase",
+        "libhidlbase",
+        "liblog",
+        "libutils",
+    ],
+}
