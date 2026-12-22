@@ -22,15 +22,15 @@
         launcher:y="0" />
 
     <favorite
-        launcher:packageName="com.android.contacts"
-        launcher:className="com.android.contacts.DialtactsActivity"
+        launcher:packageName="org.ponydroidos.phone"
+        launcher:className="org.ponydroidos.phone.Main"
         launcher:screen="1"
         launcher:x="0"
         launcher:y="3" />
 
     <favorite
-        launcher:packageName="com.android.contacts"
-        launcher:className="com.android.contacts.DialtactsContactsEntryActivity"
+        launcher:packageName="org.ponydroidos.contacts"
+        launcher:className="org.ponydroidos.contacts.People"
         launcher:screen="1"
         launcher:x="1"
         launcher:y="3" />
@@ -50,8 +50,8 @@
         launcher:y="3" />
 
     <favorite
-        launcher:packageName="com.android.mms"
-        launcher:className="com.android.mms.ui.ConversationList"
+        launcher:packageName="org.ponydroidos.messages"
+        launcher:className="org.ponydroidos.messages.Main"
         launcher:screen="1"
         launcher:x="0"
         launcher:y="2" />

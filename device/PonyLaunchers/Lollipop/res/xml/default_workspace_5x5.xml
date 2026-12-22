@@ -71,13 +71,13 @@
         <favorite launcher:uri="#Intent;action=android.intent.action.CALL_BUTTON;end" />
 
         <favorite
-            launcher:packageName="com.android.dialer"
-            launcher:className="com.android.dialer.DialtactsActivity" />
+            launcher:packageName="org.ponydroidos.phone"
+            launcher:className="org.ponydroidos.phone.Main" />
     </resolve>
 
     <favorite
-        launcher:packageName="com.android.contacts"
-        launcher:className="com.android.contacts.activities.PeopleActivity"
+        launcher:packageName="org.ponydroidos.contacts"
+        launcher:className="org.ponydroidos.contacts.People"
         launcher:container="-101"
         launcher:screen="1"
         launcher:x="1"
@@ -96,8 +96,8 @@
         <favorite launcher:uri="mmsto:" />
 
         <favorite
-            launcher:packageName="com.android.mms"
-            launcher:className="com.android.mms.ui.ConversationList" />
+            launcher:packageName="org.ponydroidos.messages"
+            launcher:className="org.ponydroidos.messages.Main" />
     </resolve>
     <resolve
         launcher:container="-101"

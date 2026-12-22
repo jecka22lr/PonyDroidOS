@@ -1193,8 +1193,8 @@ public class LauncherProvider extends ContentProvider {
                         if (favoriteType == Favorites.ITEM_TYPE_WIDGET_CLOCK) {
                             // TODO: check return value
                             appWidgetManager.bindAppWidgetIdIfAllowed(appWidgetId,
-                                    new ComponentName("com.android.alarmclock",
-                                    "com.android.alarmclock.AnalogAppWidgetProvider"));
+                                    new ComponentName("org.ponydroidos.widgets",
+                                    "org.ponydroidos.widgets.Clock40"));
                         } else if (favoriteType == Favorites.ITEM_TYPE_WIDGET_PHOTO_FRAME) {
                             // TODO: check return value
                             appWidgetManager.bindAppWidgetIdIfAllowed(appWidgetId,

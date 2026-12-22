@@ -408,8 +408,8 @@ public class LauncherProvider extends ContentProvider {
             };
             
             final ArrayList<ComponentName> bindTargets = new ArrayList<ComponentName>();
-            bindTargets.add(new ComponentName("com.android.alarmclock",
-                    "com.android.alarmclock.AnalogAppWidgetProvider"));
+            bindTargets.add(new ComponentName("org.ponydroidos.widgets",
+                    "org.ponydroidos.widgets.Clock16"));
             bindTargets.add(new ComponentName("com.android.camera",
                     "com.android.camera.PhotoAppWidgetProvider"));
             
@@ -593,8 +593,8 @@ public class LauncherProvider extends ContentProvider {
             };
 
             final ArrayList<ComponentName> bindTargets = new ArrayList<ComponentName>();
-            bindTargets.add(new ComponentName("com.android.alarmclock",
-                    "com.android.alarmclock.AnalogAppWidgetProvider"));
+            bindTargets.add(new ComponentName("org.ponydroidos.widgets",
+                    "org.ponydroidos.widgets.Clock16"));
 
             boolean allocatedAppWidgets = false;
 

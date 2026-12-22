@@ -13,10 +13,12 @@ import android.view.ViewGroup;
  *  0-9 = the dialer with that digit typed (like a feature phone's standby screen), and when nothing has the d-pad
  *  focus, the first press of the d-pad gives it to the first icon. */
 final class PonyKeys {
+    /** Only functions, nothing to make. */
     private PonyKeys() { }
 
     private static boolean sHeld;
 
+    /** What the keys do on the home screen. True when a key was used. */
     static boolean handle(Activity a, KeyEvent e, boolean drawerOpen, Runnable toggleDrawer) {
         int k = e.getKeyCode();
         if (sMove != null) return moveKey(a, e);
@@ -67,15 +69,20 @@ final class PonyKeys {
                 return false;
         }
         if (!drawerOpen && k >= KeyEvent.KEYCODE_0 && k <= KeyEvent.KEYCODE_9) {
-            if (up) {
-                try {
-                    a.startActivity(new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + (char) ('0' + k - KeyEvent.KEYCODE_0)))
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-                } catch (Throwable ignored) { }
-            }
+            if (down && e.getRepeatCount() == 0) dial(a, (char) ('0' + k - KeyEvent.KEYCODE_0));
             return true;
         }
         return false;
+    }
+
+    // K10v: digits typed while the keypad is still opening arrive here too: they add up
+    private static final StringBuilder sDigits = new StringBuilder(); private static View sWatched;
+    /** Digits that are typed quickly go to the phone together. */
+    private static void dial(Activity a, char digit) {
+        View v = a.getWindow().getDecorView();
+        if (sWatched != v) { sWatched = v; sDigits.setLength(0); v.getViewTreeObserver().addOnWindowFocusChangeListener(has -> { if (has) sDigits.setLength(0); }); }
+        sDigits.append(digit);
+        try { a.startActivity(new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + sDigits)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Throwable ignored) { }
     }
 
     /** The first visible, focusable view, depth first (a home screen icon, or the dock). */
@@ -100,6 +107,7 @@ final class PonyKeys {
         android.widget.Toast.makeText(c, c.getString(R.string.pony_added, title == null ? c.getString(R.string.pony_app) : title), android.widget.Toast.LENGTH_SHORT).show();
     }
 
+    /** A drawing as a picture. */
     static android.graphics.Bitmap bitmap(android.graphics.drawable.Drawable d) {
         if (d == null) return null;
         if (d instanceof android.graphics.drawable.BitmapDrawable) return ((android.graphics.drawable.BitmapDrawable) d).getBitmap();
@@ -129,9 +137,11 @@ final class PonyKeys {
         void save(View v, int page, int x, int y);    // the database
         void span(View v, int page, int x, int y, int sx, int sy);   // K9y: resize, the view only (same page)
         void saveSpan(View v, int page, int x, int y, int sx, int sy);
+        default boolean newPage() { return false; }   // K10x: only homes that can add pages
     }
     static Board sBoard;
     static Runnable sMenu;   // # when the launcher has no options menu (Launcher3: overview)
+    /** What is being moved or resized, and where it was. */
     private static final class Move { View v; int page0, x0, y0, page, x, y, sx, sy, sx0, sy0; boolean centreDown, size; }
     private static Move sMove;
     private static long sArmed;
@@ -149,6 +159,7 @@ final class PonyKeys {
 
     /** Widgets can take the d-pad focus (so a hold reaches them) and show it with a frame. */
     static void widget(final View host) {
+        android.widget.PonyBoard.sHost = PonyKeys::share;   // K10x
         host.setFocusable(true);
         if (host instanceof ViewGroup) {   // K9i: the widget takes the d-pad as one item (inner views drew no highlight)
             final ViewGroup g0 = (ViewGroup) host;
@@ -208,6 +219,7 @@ final class PonyKeys {
         return back;
     }
 
+    /** Everything inside that can be pressed. */
     private static void clickables(ViewGroup g, java.util.List<View> out) {
         for (int i = 0; i < g.getChildCount(); i++) {
             View v = g.getChildAt(i);
@@ -218,6 +230,37 @@ final class PonyKeys {
     }
     static int FOCUS = 0xffff9900;   // the era's focus colour (Donut orange; KitKat sets Holo blue)
 
+    /** K10x: Pony Conky asks for a part of the page, in percent. Its own page first, then the others, then a new one. */
+    static void share(View v, int w, int h, boolean any) {
+        Board b = sBoard; if (b == null || !(v.getLayoutParams() instanceof CellLayout.LayoutParams)) return;
+        int from = b.pageOf(v); if (from < 0) return;
+        CellLayout.LayoutParams lp = (CellLayout.LayoutParams) v.getLayoutParams();
+        if (sMove != null) { if (sMove.v != v) return; end(sMove); }
+        int x0 = lp.cellX, y0 = lp.cellY, sx0 = Math.max(1, lp.cellHSpan), sy0 = Math.max(1, lp.cellVSpan), n = b.pages();
+        int[] to = null; int page = from;
+        for (int i = 0; i < n && to == null; i++) { page = (from + i) % n; to = room(b, page, x0, y0, part(b.cols(page), w), part(b.rows(page), h), v); }
+        if (to == null && b.newPage()) { page = b.pages() - 1; to = room(b, page, 0, 0, part(b.cols(page), w), part(b.rows(page), h), v); }
+        if (to == null && any) {   // the biggest free place on its own page
+            page = from; int best = sx0 * sy0;
+            for (int sx = 1; sx <= part(b.cols(page), w); sx++) for (int sy = 1; sy <= part(b.rows(page), h); sy++) if (sx * sy > best) { int[] t = room(b, page, x0, y0, sx, sy, v); if (t != null) { to = t; best = sx * sy; } }
+            if (to == null) return;
+        }
+        if (to == null) { say(v, "No page has room for this size"); return; }
+        if (page != from) { b.span(v, from, x0, y0, 1, 1); b.place(v, page, to[0], to[1]); }
+        b.span(v, page, to[0], to[1], to[2], to[3]);
+        Move m = new Move(); m.v = v; m.page = page; m.x = to[0]; m.y = to[1]; m.sx = to[2]; m.sy = to[3]; sized(b, m); b.show(page);
+    }
+    /** So many cells of a row or column, at least one. */
+    private static int part(int cells, int percent) { return Math.max(1, Math.min(cells, Math.round(cells * percent / 100f))); }
+    /** x, y, width, height of a free place, as near to x0, y0 as the page allows. */
+    private static int[] room(Board b, int page, int x0, int y0, int sx, int sy, View v) {
+        int cols = b.cols(page), rows = b.rows(page), nx = Math.max(0, Math.min(x0, cols - sx)), ny = Math.max(0, Math.min(y0, rows - sy));
+        if (free(b, page, nx, ny, sx, sy, v)) return new int[]{nx, ny, sx, sy};
+        for (int y = 0; y + sy <= rows; y++) for (int x = 0; x + sx <= cols; x++) if (free(b, page, x, y, sx, sy, v)) return new int[]{x, y, sx, sy};
+        return null;
+    }
+
+    /** Starts moving something with the d-pad. */
     static void startMove(View v, boolean fresh) {
         Board b = sBoard; if (b == null || !(v.getLayoutParams() instanceof CellLayout.LayoutParams)) return;
         int pg = b.pageOf(v); if (pg < 0) return;
@@ -241,11 +284,13 @@ final class PonyKeys {
     }
 
     private static android.widget.Toast sSay;
+    /** A short message in place of the last one. */
     private static void say(View v, String t) {
         if (sSay != null) sSay.cancel();
         sSay = android.widget.Toast.makeText(v.getContext(), t, android.widget.Toast.LENGTH_SHORT); sSay.show();
     }
 
+    /** Tries to make something this big here. */
     private static boolean fit(Board b, Move m, int x, int y, int sx, int sy) {
         if (sx < 1 || sy < 1 || !free(b, m.page, x, y, sx, sy, m.v)) return false;
         b.span(m.v, m.page, x, y, sx, sy); m.x = x; m.y = y; m.sx = sx; m.sy = sy;
@@ -258,6 +303,7 @@ final class PonyKeys {
         say(m.v, ok ? m.sx + " x " + m.sy : dx > 0 || dy > 0 ? m.v.getContext().getString(R.string.pony_no_room) : m.v.getContext().getString(R.string.pony_smallest));
     }
 
+    /** Stores the new size and tells the widget. */
     private static void sized(Board b, Move m) {
         b.save(m.v, m.page, m.x, m.y);
         b.saveSpan(m.v, m.page, m.x, m.y, m.sx, m.sy);
@@ -268,6 +314,7 @@ final class PonyKeys {
         });
     }
 
+    /** The keys while resizing. */
     private static boolean sizeKey(Board b, Move m, KeyEvent e, boolean down) {
         switch (e.getKeyCode()) {
             case KeyEvent.KEYCODE_DPAD_UP: if (down) size(b, m, 0, -1); return true;
@@ -287,10 +334,12 @@ final class PonyKeys {
         return true;
     }
 
+    /** Shows that something is lifted, or put down. */
     private static void lift(View v, boolean on) {
         v.setAlpha(on ? 0.6f : 1f); v.setScaleX(on ? 1.1f : 1f); v.setScaleY(on ? 1.1f : 1f);
     }
 
+    /** The keys while moving. */
     private static boolean moveKey(Activity a, KeyEvent e) {
         Move m = sMove; Board b = sBoard; boolean down = e.getAction() == KeyEvent.ACTION_DOWN, up = !down;
         if (b == null || m.v.getParent() == null) { sMove = null; lift(m.v, false); return false; }
@@ -316,8 +365,10 @@ final class PonyKeys {
         return true;   // nothing else while an item is in the air
     }
 
+    /** Done moving. */
     private static void end(Move m) { sMove = null; lift(m.v, false); m.v.requestFocus(); }
 
+    /** Whether these cells are free. */
     private static boolean free(Board b, int page, int x, int y, int sx, int sy, View ignore) {
         if (x < 0 || y < 0 || x + sx > b.cols(page) || y + sy > b.rows(page)) return false;
         ViewGroup g = b.items(page); if (g == null) return false;
@@ -330,6 +381,7 @@ final class PonyKeys {
         return true;
     }
 
+    /** Moves it to this place. */
     private static void go(Board b, Move m, int page, int x, int y) {
         b.place(m.v, page, x, y); m.page = page; m.x = x; m.y = y;
         b.show(page); lift(m.v, true); m.v.requestFocus();
@@ -390,6 +442,7 @@ final class PonyKeys {
         d.getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
         d.show();
     }
+    /** Searches the web. */
     private static void go(Activity a, String words) {
         words = words.trim();
         if (words.isEmpty()) return;
@@ -413,6 +466,7 @@ final class PonyKeys {
     // started (~60 MB each time) on each of these broadcasts, whichever home was in use.
     private static final String[] HOMES = {"donut", "gingerbread", "ics", "kitkat", "lollipop", "nougat"};
     private static boolean sOwn;
+    /** Our homes each have receivers that start with the phone. Only those of the home in use stay on. */
     static void ownReceivers(Activity a) {
         if (sOwn) return;
         sOwn = true;
@@ -442,6 +496,7 @@ final class PonyKeys {
         }, "PonyReceivers").start();
     }
 
+    /** Shows the keys once, the first time. */
     static void helpOnce(Activity a, String era, String text) {
         ownReceivers(a);   // K10a
         android.content.SharedPreferences p = a.getSharedPreferences("pony_keys", 0);

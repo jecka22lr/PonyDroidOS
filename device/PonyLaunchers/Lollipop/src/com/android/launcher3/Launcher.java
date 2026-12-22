@@ -2488,6 +2488,7 @@ public class Launcher extends Activity
                 mWorkspace.addInScreen(v, LauncherSettings.Favorites.CONTAINER_DESKTOP, mWorkspace.getScreenIdForPageIndex(p), x, y, lp.cellHSpan, lp.cellVSpan);
             }
         }
+        public boolean newPage() { mWorkspace.addExtraEmptyScreen(); return mWorkspace.commitExtraEmptyScreen() >= 0; }   // K10x
         public void span(View v, int p, int x, int y, int sx, int sy) {   // K9y: resize
             CellLayout cl = mWorkspace.getParentCellLayoutForView(v);
             CellLayout.LayoutParams lp = (CellLayout.LayoutParams) v.getLayoutParams();

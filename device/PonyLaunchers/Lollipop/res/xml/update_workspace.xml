@@ -19,22 +19,22 @@
          package name. -->
     <!-- Hotseat (We use the screen as the position of the item in the hotseat) -->
     <favorite
-        launcher:packageName="com.android.dialer"
-        launcher:className="com.android.dialer.DialtactsActivity"
+        launcher:packageName="org.ponydroidos.phone"
+        launcher:className="org.ponydroidos.phone.Main"
         launcher:container="-101"
         launcher:screen="0"
         launcher:x="0"
         launcher:y="0" />
     <favorite
-        launcher:packageName="com.android.contacts"
-        launcher:className="com.android.contacts.activities.PeopleActivity"
+        launcher:packageName="org.ponydroidos.contacts"
+        launcher:className="org.ponydroidos.contacts.People"
         launcher:container="-101"
         launcher:screen="1"
         launcher:x="1"
         launcher:y="0" />
     <favorite
-        launcher:packageName="com.android.mms"
-        launcher:className="com.android.mms.ui.ConversationList"
+        launcher:packageName="org.ponydroidos.messages"
+        launcher:className="org.ponydroidos.messages.Main"
         launcher:container="-101"
         launcher:screen="3"
         launcher:x="3"

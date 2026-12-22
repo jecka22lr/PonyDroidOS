@@ -593,8 +593,8 @@ public class LauncherProvider extends ContentProvider {
 
                         if (favoriteType == Favorites.ITEM_TYPE_WIDGET_CLOCK) {
                             appWidgetManager.bindAppWidgetId(appWidgetId,
-                                    new ComponentName("com.android.alarmclock",
-                                    "com.android.alarmclock.AnalogAppWidgetProvider"));
+                                    new ComponentName("org.ponydroidos.widgets",
+                                    "org.ponydroidos.widgets.Clock23"));
                         } else if (favoriteType == Favorites.ITEM_TYPE_WIDGET_PHOTO_FRAME) {
                             appWidgetManager.bindAppWidgetId(appWidgetId,
                                     new ComponentName("com.android.camera",
@@ -753,8 +753,8 @@ public class LauncherProvider extends ContentProvider {
         }
 
         private boolean addClockWidget(SQLiteDatabase db, ContentValues values) {
-            ComponentName cn = new ComponentName("com.android.alarmclock",
-                    "com.android.alarmclock.AnalogAppWidgetProvider");
+            ComponentName cn = new ComponentName("org.ponydroidos.widgets",
+                    "org.ponydroidos.widgets.Clock23");
             return addAppWidget(db, values, cn, 2, 2);
         }
         
