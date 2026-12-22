@@ -1,0 +1,14 @@
+// PonyDroidOS K10o: Calculator. AOSP ExactCalculator's exact numbers with a small keypad screen of our own. Replaces the AOSP app.
+android_app {
+    name: "PonyCalculator",
+    srcs: [":pony-tr", ":pony-look", "src/**/*.java"],
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.xml",
+    sdk_version: "current",
+    certificate: "platform",
+    overrides: ["ExactCalculator", "Calculator"],
+    static_libs: ["cr", "pony-look-res"],
+    optimize: {
+        proguard_flags: ["-keep class org.ponydroidos.look.LookApp"],
+    },
+}

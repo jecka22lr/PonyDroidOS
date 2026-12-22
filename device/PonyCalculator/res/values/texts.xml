@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Calculator</string>
+    <string name="functions">Functions</string>
+    <string name="more">More</string>
+    <string name="next_page">More functions</string>
+    <string name="first_page">First page</string>
+    <!-- Angles are read as degrees. Shown above the calculation -->
+    <string name="deg">DEG</string>
+    <!-- Angles are read as radians -->
+    <string name="rad">RAD</string>
+    <string name="hold_0">hold 0</string>
+    <string name="delete">Delete</string>
+    <string name="calculating">Calculating…</string>
+    <string name="bad_expression">Something is missing</string>
+    <string name="divide_by_zero">Can\'t divide by 0</string>
+    <string name="undefined">Not defined</string>
+    <string name="too_big">Too big to calculate</string>
+    <string name="copy_result">Copy result</string>
+    <string name="paste_number">Paste number</string>
+    <string name="history">History</string>
+    <string name="clear_history">Clear history</string>
+    <string name="clear_all">Clear</string>
+    <string name="use_radians">Use radians</string>
+    <string name="use_degrees">Use degrees</string>
+    <string name="help">Keys</string>
+    <string name="help_text">D-pad: + − × ÷, centre is =\n0 held: decimal point\nHold left or right: move the cursor\nCLR: delete, leaves when empty\n*: functions, * again: more of them\n#: brackets, π, memory and the rest\nHold the centre: this menu\n\nCalculates with the exact numbers of Android\'s own calculator (AOSP, Apache 2.0). Screen by PonyDroidOS.</string>
+    <string name="nothing_to_paste">No number to paste</string>
+    <string name="copied">Copied</string>
+</resources>
