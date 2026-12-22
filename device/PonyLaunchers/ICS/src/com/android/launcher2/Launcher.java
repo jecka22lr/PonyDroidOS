@@ -669,6 +669,7 @@ public final class Launcher extends Activity
     }
 
     private void clearTypedText() {
+        if (mDefaultKeySsb == null) return;   // PonyDroidOS K10q: not set up yet
         mDefaultKeySsb.clear();
         mDefaultKeySsb.clearSpans();
         Selection.setSelection(mDefaultKeySsb, 0);

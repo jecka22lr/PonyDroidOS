@@ -469,6 +469,7 @@ public final class Launcher extends Activity implements View.OnClickListener, On
     }
 
     private void clearTypedText() {
+        if (mDefaultKeySsb == null) return;   // PonyDroidOS K10q: not set up yet
         mDefaultKeySsb.clear();
         mDefaultKeySsb.clearSpans();
         Selection.setSelection(mDefaultKeySsb, 0);
@@ -2141,6 +2142,7 @@ public final class Launcher extends Activity implements View.OnClickListener, On
 
         @Override
         public void onReceive(Context context, Intent intent) {
+            if (true) return;   // PonyDroidOS K10q: the system draws the wallpaper; reading it needs a permission and crashed here
             // Load the wallpaper from the ApplicationContext and store it locally
             // until the Launcher Activity is ready to use it
             final Drawable drawable = mApplication.getWallpaper();
