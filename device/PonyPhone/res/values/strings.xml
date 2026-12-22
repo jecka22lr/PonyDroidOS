@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) 2026 PonyDroidOS -->
+<resources>
+    <string name="app_name">Phone</string>
+    <string name="menu">Menu</string>
+    <string name="open">Open</string>
+    <string name="call">Call</string>
+    <string name="call_this">Call %1$s</string>
+    <string name="call_back">Call back</string>
+    <string name="add_call">Add a call</string>
+    <string name="missed">Missed</string>
+    <string name="all">All</string>
+    <string name="erase">Erase</string>
+    <string name="erase_all">Erase the number</string>
+    <string name="message">Message</string>
+    <string name="contact">Show contact</string>
+    <string name="contacts">Contacts</string>
+    <string name="save_number">Save the number</string>
+    <string name="edit_number">Change before calling</string>
+    <string name="copy">Copy the number</string>
+    <string name="copied">Copied</string>
+    <string name="delete">Delete</string>
+    <string name="remove">Remove</string>
+    <string name="choose">Choose</string>
+    <string name="hidden">Hidden number</string>
+    <string name="unknown">Unknown</string>
+    <string name="none">No calls yet. Type a number to call.</string>
+    <string name="none_missed">No missed calls</string>
+    <string name="cannot_read">The calls cannot be read</string>
+    <string name="cannot_call">This call is not possible</string>
+    <string name="no_app">No app for this</string>
+    <string name="pause">Add a pause of 2 seconds</string>
+    <string name="wait">Add a wait (asks before going on)</string>
+    <string name="missed_call">Missed call</string>
+    <string name="missed_calls">Missed calls</string>
+    <string name="voicemail">Voicemail</string>
+    <string name="new_voicemail">New voicemail</string>
+    <string name="no_voicemail">The number of your voicemail is not known yet.</string>
+    <string name="clear">Clear the list of calls</string>
+    <string name="clear_sure">Delete every call from the list?</string>
+    <string name="forget_one">Delete this call from the list</string>
+    <string name="forget_all">Delete all of these calls</string>
+    <string name="forget_sure">Delete all calls with this number from the list?</string>
+    <string name="block">Block</string>
+    <string name="unblock">Stop blocking</string>
+    <string name="block_sure">Calls and messages from this number will not reach you any more.</string>
+    <string name="is_blocked">blocked</string>
+    <string name="cannot_block">This number cannot be blocked</string>
+    <string name="no_answer">no answer</string>
+    <string name="t_out">Called</string>
+    <string name="t_in">Answered</string>
+    <string name="t_missed">Missed</string>
+    <string name="t_rejected">Declined</string>
+    <string name="t_blocked">Blocked</string>
+    <string name="t_elsewhere">Answered on another device</string>
+    <string name="settings">Settings</string>
+    <string name="speed">Speed dial</string>
+    <string name="speed_sum">Hold a key from 2 to 9 to call somebody</string>
+    <string name="speed_none">Nobody is on key %1$s yet.</string>
+    <string name="tones">Key tones</string>
+    <string name="tones_sum">While typing a number</string>
+    <string name="ringtone">Ringtone and vibration</string>
+    <string name="ringtone_sum">In the sound settings</string>
+    <string name="answers">Quick answers</string>
+    <string name="answers_sum">Messages for calls you cannot take</string>
+    <string name="blocked">Blocked numbers</string>
+    <string name="blocked_sum">Who cannot reach you</string>
+    <string name="operator">Operator settings</string>
+    <string name="operator_sum">Voicemail, forwarding, call waiting, caller ID</string>
+    <string name="call_screen">Call screen</string>
+    <string name="call_screen_sum">Recording and what happens during calls</string>
+    <plurals name="forget">
+        <item quantity="one">Delete this call from the list</item>
+        <item quantity="other">Delete these %1$s calls from the list</item>
+    </plurals>
+    <plurals name="missed_calls">
+        <item quantity="one">%1$s missed call</item>
+        <item quantity="other">%1$s missed calls</item>
+    </plurals>
+    <plurals name="voicemails">
+        <item quantity="one">%1$s voicemail</item>
+        <item quantity="other">%1$s voicemails</item>
+    </plurals>
+</resources>

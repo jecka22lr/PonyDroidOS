@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// PonyDroidOS: Phone. The list of calls, the keypad, speed dial, missed calls and voicemail. The call screen itself is still
+// the one of AOSP's Dialer (com.android.incallui), which Telecom uses for every phone app without a call screen of its own.
+android_app {
+    name: "PonyPhone",
+    srcs: [":pony-tr", ":pony-look", "src/**/*.java"],
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.xml",
+    platform_apis: true,
+    certificate: "platform",
+    static_libs: ["pony-look-res"],
+    optimize: {
+        proguard_flags: ["-keep class org.ponydroidos.look.LookApp"],
+    },
+}
