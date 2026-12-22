@@ -1,3 +1,3 @@
 # Android 2.3 Gingerbread app names (AOSP)
-org.lineageos.recorder=Sound Recorder
+org.ponydroidos.recorder=Sound Recorder
 com.android.documentsui=Downloads
