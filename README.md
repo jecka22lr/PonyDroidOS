@@ -5,9 +5,9 @@
 </picture>
 </p>
 
-PonyDroidOS R is a custom ROM for the Kyocera GRATINA KYF42, an au flip phone from Japan. It is based on crDroid 11 (Android 11) and works entirely with the keypad.
+PonyDroidOS R is a custom ROM for the Kyocera GRATINA KYF42, an au flip phone from Japan. It is based on crDroid 11 (Android 11) and the system applications work entirely without the pointer.
 
-It is still in development and there is no download yet.
+This is a work in development. Here be ponies, bugs, and possibly a couple annoyances.
 
 [Support the project on Ko-fi](https://ko-fi.com/jecka22lr)
 
@@ -17,6 +17,7 @@ It is still in development and there is no download yet.
 - Outer Lab: clocks, music, lyrics, timer, voice recorder and 14 games for the outer screen, controlled with the side key.
 - Pony Camera: camera and gallery made for the keypad, based on Open Camera. The outer screen can show the viewfinder.
 - Pony Pointer: a mouse pointer for apps that need touch, based on C9.
+- EquestrianT9: TT9, slimmed down and now with a proper writing engine for Japanese users, as Japanese input is largely inspired by Google's open implementation and OpenWnn
 - Tweaks: change what each key does, sound profiles, torch gesture.
 
 <p align="center"><img src="images/icons.png" alt="App icons of the 1.6, 2.3, 4.4, 5.1, 2005 and 2010 themes" width="640"></p>
@@ -25,7 +26,7 @@ It is still in development and there is no download yet.
 
 ## Known issues
 
-- VoLTE and VoWiFi don't work yet. Calls need a 3G or 2G network.
+- VoWiFi is an inconclusive WIP as of right now.
 - SELinux is permissive.
 - Automatic brightness doesn't work.
 
