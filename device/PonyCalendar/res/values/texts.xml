@@ -165,4 +165,8 @@
     <string name="s_calendars_sum">Which calendars show, phone calendars</string>
     <string name="s_about">About</string>
     <string name="s_about_sum">PonyDroidOS Calendar. Events are kept in Android\'s own calendar storage. Online calendars need a sync app such as DAVx5 or ICSx5. GPL 3.</string>
+
+    <!-- Upcoming.java -->
+    <string name="widget_name">Next events</string>
+    <string name="widget_empty">No events coming up</string>
 </resources>

@@ -46,12 +46,13 @@ public class EditActivity extends Activity {
         hint.setText(h); hint.setVisibility(time || h.equals(tr(R.string.help_calendar_fixed)) ? View.VISIBLE : View.GONE);
         String star = text ? null : "✱", save = tr(R.string.k_menu);
         if (date || time) keys.set(star, save, "0-9", tr(R.string.k_type), "◀▶", tr(R.string.k_change));
-        else if (text) keys.set(star, save, "0-9", tr(R.string.k_type));
+        else if (text) keys.set(star, save);   // the keyboard has its own bar
         else if (h.equals(tr(R.string.help_calendar_fixed))) keys.set(star, save);
         else keys.set(star, save, "OK", tr(h.equals(tr(R.string.help_toggle)) ? R.string.k_switch : h.equals(tr(R.string.help_save)) ? R.string.save : R.string.k_choose));
     }
     private ArrayList<Cal.CalInfo> cals;
 
+    /** Opens the form: for a new appointment, one to change, or what another app sent. */
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         Intent in = getIntent();
@@ -96,6 +97,7 @@ public class EditActivity extends Activity {
         if (ev.cal < 0) for (Cal.CalInfo c : cals) if (c.shown) { ev.cal = c.id; break; }
         if (ev.cal < 0 && !cals.isEmpty()) ev.cal = cals.get(0).id;
     }
+    /** A text from the other app, "" when there is none. */
     private static String str(Intent i, String k) { String s = i.getStringExtra(k); return s == null ? "" : s; }
 
     // ---- the form
@@ -103,6 +105,7 @@ public class EditActivity extends Activity {
     /** A focusable row: small label, value under it. */
     private final class Row extends LinearLayout {
         final TextView label, value; Switch sw; String help;
+        /** A row with a small label and its value. */
         Row(String l, String help) {
             super(EditActivity.this); this.help = help;
             setOrientation(VERTICAL); setFocusable(true); setClickable(true); setBackground(Cal.focusBg(getContext()));
@@ -115,6 +118,7 @@ public class EditActivity extends Activity {
     }
 
     private LinearLayout form;
+    /** Builds the form. */
     private void build() {
         LinearLayout root = new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL);
         ScrollView sv = new ScrollView(this);
@@ -158,8 +162,10 @@ public class EditActivity extends Activity {
         if (ev.id < 0) getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
     }
 
+    /** Adds a row. */
     private Row row(String label, String help) { Row r = new Row(label, help); form.addView(r, new LinearLayout.LayoutParams(-1, -2)); return r; }
 
+    /** Adds a text field. */
     private EditText text(String label, String value, boolean multi) {
         TextView l = new TextView(this); l.setTextSize(13); l.setTextColor(Cal.secondary(this)); l.setText(label);
         l.setPadding(Cal.dp(this, 16), Cal.dp(this, 8), Cal.dp(this, 16), 0);
@@ -173,6 +179,7 @@ public class EditActivity extends Activity {
         t.addTextChangedListener(new TextWatcher() {
             public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
             public void onTextChanged(CharSequence s, int a, int b, int c) {}
+            /** Remember that something was changed. */
             public void afterTextChanged(Editable s) { dirty = true; }
         });
         return t;
@@ -206,6 +213,7 @@ public class EditActivity extends Activity {
 
     // ---- dates and times
 
+    /** Keys on a date or time: digits type it, left and right step by a day or a quarter of an hour, hash swaps morning and afternoon. */
     private boolean dateKey(Row r, Digits d, boolean isTime, int k, KeyEvent e) {
         boolean down = e.getAction() == KeyEvent.ACTION_DOWN;
         if (k >= KeyEvent.KEYCODE_0 && k <= KeyEvent.KEYCODE_9) {
@@ -243,6 +251,7 @@ public class EditActivity extends Activity {
             set(r, x.atTime((r == startDate ? ev.start : ev.end).toLocalTime()));
         }
     }
+    /** Leaving a half typed date or time: use what is there. */
     private void leave(Row r) { if (r.getTag() instanceof Digits && !((Digits) r.getTag()).empty()) commit(r); }
 
     /** A new start moves the end along; a new end before the start is allowed until saving. */
@@ -256,6 +265,7 @@ public class EditActivity extends Activity {
         refresh();
     }
 
+    /** Whole day or with times. */
     private void toggleAllDay() {
         dirty = true;
         boolean was = ev.allDay; ev.allDay = !was;
@@ -271,18 +281,21 @@ public class EditActivity extends Activity {
 
     // ---- choices
 
+    /** A list to choose from. */
     private void choose(String title, String[] items, int checked, java.util.function.IntConsumer pick) {
         AlertDialog d = new AlertDialog.Builder(this).setTitle(title).setSingleChoiceItems(items, checked, (x, i) -> { x.dismiss(); pick.accept(i); })
                 .setNegativeButton(android.R.string.cancel, null).create();
         d.show();
     }
 
+    /** Asks how it repeats. */
     private void pickRepeat() {
         String[] k = Ev.kinds(ev.start.toLocalDate());
         if (customRule != null) { String[] k2 = java.util.Arrays.copyOf(k, k.length + 1); k2[k.length] = Ev.describe(this, customRule); k = k2; }
         choose(tr(R.string.repeat), k, kind, i -> { kind = i; dirty = true; refresh(); });
     }
 
+    /** Asks for the reminder. */
     private void pickReminder() {
         int[] base = ev.allDay ? Ev.ALLDAY : Ev.TIMED;
         int cur = ev.reminders.isEmpty() ? -1 : ev.reminders.get(0);
@@ -296,6 +309,7 @@ public class EditActivity extends Activity {
         });
     }
 
+    /** Asks which calendar; only for new ones, as Android can't move them. */
     private void pickCalendar() {
         if (ev.id >= 0) { Cal.toast(this, tr(R.string.help_calendar_fixed)); return; }
         if (cals.isEmpty()) return;
@@ -306,6 +320,7 @@ public class EditActivity extends Activity {
 
     // ---- saving
 
+    /** Checks and stores. */
     private void save() {
         View f = getCurrentFocus(); if (f instanceof Row) leave((Row) f);
         ev.title = title.getText().toString().trim(); ev.where = where.getText().toString().trim(); ev.notes = notes.getText().toString().trim();
@@ -325,6 +340,7 @@ public class EditActivity extends Activity {
         }
     }
 
+    /** The star key opens the menu, but inside a text field it belongs to the keyboard. */
     @Override public boolean dispatchKeyEvent(KeyEvent e) {
         int k = e.getKeyCode();
         boolean inText = getCurrentFocus() instanceof EditText;
@@ -336,6 +352,7 @@ public class EditActivity extends Activity {
         return super.dispatchKeyEvent(e);
     }
 
+    /** Back asks first when something was changed. */
     @Override public void onBackPressed() {
         if (!dirty) { super.onBackPressed(); return; }
         new AlertDialog.Builder(this).setTitle(tr(R.string.save_q)).setPositiveButton(tr(R.string.save), (d, i) -> save())

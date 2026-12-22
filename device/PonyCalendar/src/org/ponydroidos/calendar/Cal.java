@@ -36,22 +36,29 @@ import java.util.Set;
 
 /** Shared bits: the provider queries, days as Julian numbers (as the provider counts them), theme colours, small dialogs. */
 final class Cal {
+    /** Only functions, nothing to make. */
     private Cal() {}
 
     static final int JULIAN_EPOCH = 2440588;   // Julian day of 1 Jan 1970
     static final String LOCAL_ACCOUNT = "Phone";
 
+    /** A day as the number Android's calendar uses. */
     static int julian(LocalDate d) { return (int) (d.toEpochDay() + JULIAN_EPOCH); }
+    /** Back from that number to a day. */
     static LocalDate date(int julian) { return LocalDate.ofEpochDay(julian - (long) JULIAN_EPOCH); }
+    /** The time zone of the phone. */
     static ZoneId zone() { return ZoneId.systemDefault(); }
+    /** When a day starts. */
     static long startOf(LocalDate d) { return d.atStartOfDay(zone()).toInstant().toEpochMilli(); }
 
+    /** Our settings. */
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("calendar", 0); }
     /** Number settings are kept as text (the settings screen's lists store text). */
     static int num(Context c, String key, int def) {
         try { return Integer.parseInt(prefs(c).getString(key, String.valueOf(def))); } catch (RuntimeException e) { return def; }
     }
 
+    /** The first day of the week: chosen, or as the language has it. */
     static DayOfWeek firstDay(Context c) {
         String s = prefs(c).getString("week_start", "auto");
         switch (s) {
@@ -64,20 +71,27 @@ final class Cal {
 
     // ---- theme
 
+    /** A colour of the theme. */
     static int attr(Context c, int attr, int fallback) {
         TypedArray a = c.obtainStyledAttributes(new int[]{attr});
         int v = a.getColor(0, fallback); a.recycle(); return v;
     }
+    /** The accent colour. */
     static int accent(Context c) { return attr(c, android.R.attr.colorAccent, 0xFF888888); }
+    /** The colour of text. */
     static int primary(Context c) { return attr(c, android.R.attr.textColorPrimary, 0xFF888888); }
+    /** The colour of small text. */
     static int secondary(Context c) { return attr(c, android.R.attr.textColorSecondary, 0xFF888888); }
+    /** The colour behind everything. */
     static int background(Context c) { return attr(c, android.R.attr.colorBackground, 0xFF000000); }
     /** Black or white, whichever reads better on this colour. */
     static int on(int color) {
         double l = 0.2126 * Color.red(color) + 0.7152 * Color.green(color) + 0.0722 * Color.blue(color);
         return l > 150 ? 0xFF000000 : 0xFFFFFFFF;
     }
+    /** A colour made see-through. */
     static int alpha(int color, int a) { return (color & 0xFFFFFF) | (a << 24); }
+    /** Screen pixels for a size that is the same on every screen. */
     static int dp(Context c, float x) { return Math.round(x * c.getResources().getDisplayMetrics().density); }
 
     /** The d-pad focus: an accent tint with an accent bar on the left. Pressed looks the same. */
@@ -88,6 +102,7 @@ final class Cal {
         root.addView(b, new android.widget.LinearLayout.LayoutParams(-1, -2)); return b;
     }
 
+    /** A short message. */
     static void toast(Context c, String s) { Toast.makeText(c, s, Toast.LENGTH_SHORT).show(); }
 
     /** A list dialog. Items are numbered, and the number keys pick them. */
@@ -105,6 +120,7 @@ final class Cal {
         d.show(); return d;
     }
 
+    /** Asks before doing something. */
     static void confirm(Activity a, String title, String msg, String yes, Runnable r) {
         new AlertDialog.Builder(a).setTitle(title).setMessage(msg).setPositiveButton(yes, (d, i) -> r.run())
                 .setNegativeButton(android.R.string.cancel, null).show();
@@ -112,6 +128,7 @@ final class Cal {
 
     // ---- time text
 
+    /** When something is, in words. */
     static String when(Context c, long begin, long end, boolean allDay, boolean withDate) {
         int f = withDate ? DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_WEEKDAY | DateUtils.FORMAT_ABBREV_ALL : 0;
         if (!allDay) f |= DateUtils.FORMAT_SHOW_TIME;
@@ -120,9 +137,11 @@ final class Cal {
         String s = DateUtils.formatDateRange(c, fm, begin, end, f, allDay ? "UTC" : zone().getId()).toString();
         return s.replace(" – ", " to ").replace("–", " to ");
     }
+    /** A time, with 12 or 24 hours as set in Android. */
     static String time(Context c, long t) {
         return android.text.format.DateFormat.getTimeFormat(c).format(new java.util.Date(t));
     }
+    /** A day in words; the year only when it isn't this one. */
     static String dayTitle(Context c, LocalDate d) {
         long t = startOf(d) + 12 * 3600_000L;
         return DateUtils.formatDateTime(c, t, DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_WEEKDAY
@@ -131,13 +150,18 @@ final class Cal {
 
     // ---- calendars
 
+    /** One calendar. */
     static final class CalInfo {
         long id; String name, account, type; int color, access; boolean shown;
+        /** Whether we may change what is in it. */
         boolean writable() { return access >= Calendars.CAL_ACCESS_CONTRIBUTOR; }
+        /** Whether it is only on this phone. */
         boolean local() { return CalendarContract.ACCOUNT_TYPE_LOCAL.equals(type); }
+        /** What lists show. */
         @Override public String toString() { return name; }
     }
 
+    /** The calendars that are switched off here. */
     static Set<String> hidden(Context c) {
         SharedPreferences p = prefs(c);
         if (!p.contains("hidden")) {   // first start: what was hidden before stays hidden
@@ -150,6 +174,7 @@ final class Cal {
         return new HashSet<>(p.getStringSet("hidden", new HashSet<>()));
     }
 
+    /** All calendars, or those we may write in. */
     static ArrayList<CalInfo> calendars(Context c, boolean writableOnly) {
         ArrayList<CalInfo> l = new ArrayList<>(); Set<String> h = hidden(c);
         String[] p = {Calendars._ID, Calendars.CALENDAR_DISPLAY_NAME, Calendars.ACCOUNT_NAME, Calendars.ACCOUNT_TYPE, Calendars.CALENDAR_COLOR, Calendars.CALENDAR_ACCESS_LEVEL};
@@ -175,6 +200,7 @@ final class Cal {
         return addLocal(c, tr(R.string.phone_calendar), accent(c));
     }
 
+    /** Android only lets an account itself make and delete calendars; this says that we are the phone's own account. */
     static Uri asSync(Uri u, String account) {
         return u.buildUpon().appendQueryParameter(CalendarContract.CALLER_IS_SYNCADAPTER, "true")
                 .appendQueryParameter(Calendars.ACCOUNT_NAME, account).appendQueryParameter(Calendars.ACCOUNT_TYPE, CalendarContract.ACCOUNT_TYPE_LOCAL).build();
@@ -200,13 +226,17 @@ final class Cal {
         return u == null ? -1 : ContentUris.parseId(u);
     }
 
+    /** Renames a calendar on this phone. */
     static void renameLocal(Context c, CalInfo i, String name) {
         ContentValues v = new ContentValues(); v.put(Calendars.CALENDAR_DISPLAY_NAME, name);
         c.getContentResolver().update(asSync(ContentUris.withAppendedId(Calendars.CONTENT_URI, i.id), i.account), v, null, null);
     }
+    /** Deletes a calendar on this phone with all that is in it. */
     static void deleteLocal(Context c, CalInfo i) {
         c.getContentResolver().delete(asSync(ContentUris.withAppendedId(Calendars.CONTENT_URI, i.id), i.account), null, null);
+        Upcoming.refresh(c);
     }
+    /** How many appointments are in a calendar, to say so before it is deleted. */
     static int eventCount(Context c, long cal) {
         try (Cursor q = c.getContentResolver().query(Events.CONTENT_URI, new String[]{Events._ID}, Events.CALENDAR_ID + "=? AND " + Events.DELETED + "=0",
                 new String[]{String.valueOf(cal)}, null)) { return q == null ? 0 : q.getCount(); }
@@ -214,8 +244,10 @@ final class Cal {
 
     // ---- instances
 
+    /** One appointment on one day. */
     static final class Inst {
         long id, begin, end, cal; String title, where; boolean allDay, repeats; int color, startDay, endDay, startMin, endMin;
+        /** The title, or that it has none. */
         String title() { return title == null || title.isEmpty() ? tr(R.string.no_title) : title; }
     }
 

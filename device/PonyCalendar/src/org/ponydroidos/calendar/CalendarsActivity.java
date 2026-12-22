@@ -30,12 +30,14 @@ public class CalendarsActivity extends Activity {
     private ArrayList<Cal.CalInfo> cals = new ArrayList<>();
     private ArrayAdapter<Cal.CalInfo> ad;
 
+    /** Shows the calendars with a tick for those that are on. */
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         setTitle(tr(R.string.calendars));
         LinearLayout root = new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL);
         list = new ListView(this); list.setChoiceMode(ListView.CHOICE_MODE_MULTIPLE); list.setSelector(Cal.focusBg(this));
         ad = new ArrayAdapter<Cal.CalInfo>(this, android.R.layout.simple_list_item_multiple_choice, cals) {
+            /** Fills a row, with the colour of the calendar in front. */
             @Override public View getView(int p, View v, ViewGroup g) {
                 CheckedTextView t = (CheckedTextView) super.getView(p, v, g);
                 Cal.CalInfo c = getItem(p);
@@ -51,7 +53,7 @@ public class CalendarsActivity extends Activity {
         list.setOnItemClickListener((p, v, i, id) -> {
             Set<String> h = Cal.hidden(this); String k = String.valueOf(cals.get(i).id);
             if (list.isItemChecked(i)) h.remove(k); else h.add(k);
-            Cal.prefs(this).edit().putStringSet("hidden", h).apply();
+            Cal.prefs(this).edit().putStringSet("hidden", h).apply(); Upcoming.refresh(this);
         });
         TextView empty = new TextView(this); empty.setText(tr(R.string.no_calendars)); empty.setGravity(Gravity.CENTER); empty.setTextColor(Cal.secondary(this));
         empty.setPadding(Cal.dp(this, 24), 0, Cal.dp(this, 24), 0);
@@ -61,19 +63,23 @@ public class CalendarsActivity extends Activity {
         setContentView(root);
     }
 
+    /** Reads them again each time. */
     @Override protected void onResume() { super.onResume(); load(); }
 
+    /** Reads the calendars. */
     private void load() {
         cals.clear(); cals.addAll(Cal.calendars(this, false)); ad.notifyDataSetChanged();
         for (int i = 0; i < cals.size(); i++) list.setItemChecked(i, cals.get(i).shown);
     }
 
+    /** The star key. */
     @Override public boolean dispatchKeyEvent(KeyEvent e) {
         if (e.getKeyCode() != KeyEvent.KEYCODE_STAR) return super.dispatchKeyEvent(e);
         if (e.getAction() == KeyEvent.ACTION_UP && !e.isCanceled()) menu();
         return true;
     }
 
+    /** The star menu: make, rename or delete a calendar. */
     private void menu() {
         int p = list.getSelectedItemPosition();
         Cal.CalInfo c = p >= 0 && p < cals.size() ? cals.get(p) : null;
@@ -88,6 +94,7 @@ public class CalendarsActivity extends Activity {
         Cal.menu(this, c == null ? tr(R.string.calendars) : c.name, n.toArray(new String[0]), i -> r.get(i).run());
     }
 
+    /** Asks for a name. */
     private void name(String title, String cur, java.util.function.Consumer<String> done) {
         EditText t = new EditText(this); t.setText(cur); t.setSingleLine(); t.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS);
         t.setHint(tr(R.string.name)); t.setSelection(cur.length());
