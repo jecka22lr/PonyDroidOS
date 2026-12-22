@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) 2026 PonyDroidOS
+     EquestrianT9: a modified version of Traditional T9 by Dimo Karaivanov and contributors (Apache 2.0, see LICENSE.txt). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- for word lists and nothing else -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:allowBackup="false"
+        android:supportsRtl="true" android:theme="@android:style/Theme.DeviceDefault.Settings">
+        <service android:name=".EquestrianT9" android:label="@string/app_name" android:exported="true" android:permission="android.permission.BIND_INPUT_METHOD">
+            <intent-filter><action android:name="android.view.InputMethod" /></intent-filter>
+            <meta-data android:name="android.view.im" android:resource="@xml/method" />
+        </service>
+        <activity android:name=".settings.Settings" android:exported="true" android:label="@string/app_name" android:launchMode="singleTask" android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

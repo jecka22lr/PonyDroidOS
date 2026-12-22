@@ -1,0 +1,1107 @@
+locale: ar-JO
+currency: ﷼
+dictionaryFile: ar-utf8.csv
+ngramFile: ar-ngrams.zip
+iconABC: ic_lang_alifba
+iconT9: ic_lang_ar
+abcString: أﺏﺕ
+hasUpperCase: no
+numerals: [٠,١,٢,٣,٤,٥,٦,٧,٨,٩]
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION_AR]
+  - [ب,ت,ة,ث]
+  - [ا,أ,إ,آ,ى,ؤ,ئ,ء]
+  - [س,ش,ص,ض]
+  - [د,ذ,ر,ز]
+  - [ج,ح,خ]
+  - [ن,ه,و,ي]
+  - [ف,ق,ك,ل,م]
+  - [ط,ظ,ع,غ]
+---
+locale: be-BY
+dictionaryFile: be-narmawka.csv
+iconABC: ic_lang_cyrillic
+iconT9: ic_lang_be
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION_FR]
+  - [а, б, в, г]
+  - [д, е, ё, ж, з]
+  - [і, й, к, л]
+  - [м, н, о, п]
+  - [р, с, т, у, ў]
+  - [ф, х, ц, ч]
+  - [ш, ы, ь]
+  - [э, ю, я]
+---
+locale: pt-BR
+dictionaryFile: pt-BR-utf8.csv
+ngramFile: pt-BR-ngrams.zip
+iconABC: ic_lang_latin
+iconT9: ic_lang_br
+name: Português / BR
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION]
+  - [a, b, c, ç, á, â, ã, à]
+  - [d, e, f, é, ê, è]
+  - [g, h, i, í]
+  - [j, k, l]
+  - [m, n, o, ó, ô, õ]
+  - [p, q, r, s]
+  - [t, u, v, ú]
+  - [w, x, y, z]
+---
+locale: bg-BG
+dictionaryFile: bg-utf8.csv
+ngramFile: bg-ngrams.zip
+iconABC: ic_lang_cyrillic
+iconT9: ic_lang_bg
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION_DE]
+  - [а, б, в, г]
+  - [д, е, ж, з]
+  - [и, й, к, л, ѝ]
+  - [м, н, о, п]
+  - [р, с, т, у]
+  - [ф, х, ц, ч]
+  - [ш, щ, ъ, ь]
+  - [ю, я]
+---
+locale: ca-ES
+dictionaryFile: ca-utf8.csv
+ngramFile: ca-ngrams.zip
+iconABC: ic_lang_latin
+iconT9: ic_lang_ca
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION_FR, ·]
+  - [a, b, c, ç, à]
+  - [d, e, f, è, é]
+  - [g, h, i, í, ï]
+  - [j, k, l]
+  - [m, n, o, ò, ó]
+  - [p, q, r, s]
+  - [t, u, v, ú, ü]
+  - [w, x, y, z]
+---
+locale: zh-TW
+dictionaryFile: zh-bopomofo.csv
+iconABC: ic_lang_zh_bopomofo
+iconT9: ic_lang_zh_traditional
+name: 繁中 / 注音
+abcString: ㄅㄆㄇ
+hasSpaceBetweenWords: no
+hasUpperCase: no
+layout:
+  - [ㄧ, ㄨ, ㄩ, SPECIAL]
+  - [ㄅ, ㄆ, ㄇ, ㄈ, PUNCTUATION_BP]
+  - [ㄉ, ㄊ, ㄋ, ㄌ]
+  - [ㄍ, ㄎ, ㄏ]
+  - [ㄐ, ㄑ, ㄒ]
+  - [ㄓ, ㄔ, ㄕ, ㄖ]
+  - [ㄗ, ㄘ, ㄙ]
+  - [ㄚ, ㄛ, ㄜ, ㄝ]
+  - [ㄞ, ㄟ, ㄠ, ㄡ]
+  - [ㄢ, ㄣ, ㄤ, ㄥ, ㄦ]
+filterBySounds: yes
+sounds:
+  - [I,0]
+  - [U,0]
+  - [Yu,0]
+  - [B,1]
+  - [P,1]
+  - [M,1]
+  - [F,1]
+  - [D,2]
+  - [T,2]
+  - [N,2]
+  - [L,2]
+  - [G,3]
+  - [K,3]
+  - [H,3]
+  - [J,4]
+  - [Q,4]
+  - [X,4]
+  - [Zh,5]
+  - [Ch,5]
+  - [Sh,5]
+  - [R,5]
+  - [Z,6]
+  - [C,6]
+  - [S,6]
+  - [A,7]
+  - [O,7]
+  - [E,7]
+  - [Ie,7]
+  - [Ai,8]
+  - [Ei,8]
+  - [Ao,8]
+  - [Ou,8]
+  - [An,9]
+  - [En,9]
+  - [Ang,9]
+  - [Eng,9]
+  - [Er,9]
+---
+locale: zh-CN
+dictionaryFile: zh-simplified-pinyin.csv
+iconT9: ic_lang_zh_simplified_pinyin
+name: 简中 / 拼音
+hasABC: no
+hasSpaceBetweenWords: no
+hasUpperCase: no
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION_ZH]
+  - [a, b, c]
+  - [d, e, f]
+  - [g, h, i]
+  - [j, k, l]
+  - [m, n, o]
+  - [p, q, r, s]
+  - [t, u, v]
+  - [w, x, y, z]
+filterBySounds: yes
+sounds:
+  - [A,2]
+  - [B,2]
+  - [C,2]
+  - [D,3]
+  - [E,3]
+  - [F,3]
+  - [G,4]
+  - [H,4]
+  - [I,4]
+  - [J,5]
+  - [K,5]
+  - [L,5]
+  - [M,6]
+  - [N,6]
+  - [O,6]
+  - [P,7]
+  - [Q,7]
+  - [R,7]
+  - [S,7]
+  - [T,8]
+  - [U,8]
+  - [V,8]
+  - [W,9]
+  - [X,9]
+  - [Y,9]
+  - [Z,9]
+---
+locale: hr-HR
+dictionaryFile: hr-utf8.csv
+ngramFile: hr-ngrams.zip
+iconABC: ic_lang_latin
+iconT9: ic_lang_hr
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION]
+  - [a, b, c, č, ć]
+  - [d, e, f, đ]
+  - [g, h, i]
+  - [j, k, l]
+  - [m, n, o]
+  - [p, q, r, s, š]
+  - [t, u, v]
+  - [w, x, y, z, ž]
+---
+locale: cs-CZ
+dictionaryFile: cz-utf8.csv
+ngramFile: cz-ngrams.zip
+iconABC: ic_lang_latin
+iconT9: ic_lang_cz
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION_DE]
+  - [a, b, c, á, č]
+  - [d, e, f, é, ě, ď]
+  - [g, h, i, í]
+  - [j, k, l]
+  - [m, n, o, ó, ň]
+  - [p, q, r, s, ř, š]
+  - [t, u, v, ť, ů, ú]
+  - [w, x, y, z, ý, ž]
+---
+locale: da-DK
+dictionaryFile: da-utf8.csv
+ngramFile: da-ngrams.zip
+iconABC: ic_lang_latin
+iconT9: ic_lang_da
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION_FR]
+  - [a, b, c, æ, å]
+  - [d, e, f, é]
+  - [g, h, i]
+  - [j, k, l]
+  - [m, n, o, ø]
+  - [p, q, r, s]
+  - [t, u, v]
+  - [w, x, y, z]
+---
+locale: nl-NL
+dictionaryFile: nl-utf8.csv
+ngramFile: nl-ngrams.zip
+iconABC: ic_lang_latin
+iconT9: ic_lang_nl
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION]
+  - [a, b, c, à, ä, ç]
+  - [d, e, f, é, è, ê, ë]
+  - [g, h, i, î, ï]
+  - [j, k, l]
+  - [m, n, o, ö]
+  - [p, q, r, s]
+  - [t, u, v, û, ü]
+  - [w, x, y, z]
+---
+locale: en
+dictionaryFile: en-utf8.csv
+ngramFile: en-ngrams.zip
+iconABC: ic_lang_latin
+iconT9: ic_lang_en
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION]
+  - [a, b, c]
+  - [d, e, f]
+  - [g, h, i]
+  - [j, k, l]
+  - [m, n, o]
+  - [p, q, r, s]
+  - [t, u, v]
+  - [w, x, y, z]
+---
+locale: et-EE
+dictionaryFile: et-utf8.csv
+ngramFile: et-ngrams.zip
+iconABC: ic_lang_latin
+iconT9: ic_lang_et
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION_DE]
+  - [a, b, c, ä]
+  - [d, e, f]
+  - [g, h, i]
+  - [j, k, l]
+  - [m, n, o, õ, ö]
+  - [p, q, r, s, š]
+  - [t, u, v, ü]
+  - [w, x, y, z, ž]
+---
+locale: fa-IR
+currency: ﷼
+dictionaryFile: fa-utf8.csv
+ngramFile: fa-ngrams.zip
+iconABC: ic_lang_alifba
+iconT9: ic_lang_fa
+abcString: أﺏﺕ
+hasUpperCase: no
+numerals: [۰,۱,۲,۳,۴,۵,۶,۷,۸,۹]
+layout:
+  - [SPECIAL]
+  - [ً,PUNCTUATION_FA]
+  - [ب,پ,ت,ث,ة]
+  - [ا,أ,إ,آ,ى,ؤ,ئ,ء]
+  - [س,ش,ص,ض]
+  - [د,ذ,ر,ز,ژ]
+  - [ج,چ,ح,خ]
+  - [ن,ه,و,ي,ی]
+  - [ف,ق,ك,ک,گ,ل,م]
+  - [ط,ظ,ع,غ]
+---
+locale: fil-PH
+dictionaryFile: ph-utf8.csv
+iconABC: ic_lang_latin
+iconT9: ic_lang_ph
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION]
+  - [a, b, c]
+  - [d, e, f]
+  - [g, h, i]
+  - [j, k, l]
+  - [m, n, ñ, o]
+  - [p, q, r, s]
+  - [t, u, v]
+  - [w, x, y, z]
+---
+locale: fi-FI
+dictionaryFile: fi-utf8.csv
+ngramFile: fi-ngrams.zip
+iconABC: ic_lang_latin
+iconT9: ic_lang_su
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION]
+  - [a, b, c, ä, å]
+  - [d, e, f]
+  - [g, h, i]
+  - [j, k, l]
+  - [m, n, o, ö]
+  - [p, q, r, s]
+  - [t, u, v]
+  - [w, x, y, z]
+---
+locale: fr-FR
+dictionaryFile: fr-utf8.csv
+ngramFile: fr-ngrams.zip
+iconABC: ic_lang_latin
+iconT9: ic_lang_fr
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION_FR]
+  - [a, b, c, à, â, æ, ç]
+  - [d, e, f, é, è, ê, ë]
+  - [g, h, i, î, ï]
+  - [j, k, l]
+  - [m, n, o, ô, œ]
+  - [p, q, r, s]
+  - [t, u, v, ù, û, ü]
+  - [w, x, y, z, ÿ]
+---
+locale: de-DE
+dictionaryFile: de-utf8.csv
+ngramFile: de-ngrams.zip
+iconABC: ic_lang_latin
+iconT9: ic_lang_de
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION_DE]
+  - [a, b, c, ä]
+  - [d, e, f]
+  - [g, h, i]
+  - [j, k, l]
+  - [m, n, o, ö]
+  - [p, q, r, s, ß]
+  - [t, u, v, ü]
+  - [w, x, y, z]
+---
+locale: el-GR
+dictionaryFile: gr-utf8.csv
+ngramFile: gr-ngrams.zip
+iconABC: ic_lang_alfabeta
+iconT9: ic_lang_el
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION_GR]
+  - [α, β, γ, ά]
+  - [δ, ε, ζ, έ]
+  - [η, θ, ι, ή, ί, ϊ, ΐ]
+  - [κ, λ, μ]
+  - [ν, ξ, ο, ό]
+  - [π, ρ, σ, ς]
+  - [τ, υ, φ, ύ, ϋ, ΰ]
+  - [χ, ψ, ω, ώ]
+---
+locale: gu-IN
+currency: ૱
+dictionaryFile: gu-utf8.csv
+iconABC: ic_lang_gu_abc
+iconT9: ic_lang_gu
+abcString: કખગ
+hasUpperCase: no
+layout:
+  - [SPECIAL]
+  - [્, ઼, ઃ, ઽ, ૐ, PUNCTUATION_IN]
+  - [અ, આ, બ, ભ, ચ, છ, ા]
+  - [દ, ધ, ડ, ઢ, એ, ઐ, ઍ, ફ, ે, ૈ, ૅ]
+  - [ગ, ઘ, હ, ઇ, ઈ, િ, ી]
+  - [જ, ઝ, ક, ખ, લ, ળ, ઌ, ૢ]
+  - [મ, ઙ, ઞ, ણ, ન, ઓ, ઑ, ઔ, ો, ૉ, ૌ, ં, ઁ]
+  - [પ, ર, ઋ, સ, શ, ષ, ૃ, ૄ]
+  - [ત, થ, ટ, ઠ, ઉ, ઊ, વ, ુ, ૂ]
+  - [ય]
+---
+locale: iw-IL
+currency: ₪
+dictionaryFile: he-utf8.csv
+ngramFile: he-ngrams.zip
+iconABC: ic_lang_alefbet
+iconT9: ic_lang_he
+abcString: אבג
+hasUpperCase: no
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION]
+  - [ד, ה, ו]
+  - [א, ב, ג]
+  - [מ, ם, נ, ן]
+  - [י, כ, ך, ל]
+  - [ז, ח, ט]
+  - [ר, ש, ת]
+  - [צ, ץ, ק]
+  - [ס, ע, פ, ף]
+---
+locale: hi-IN
+currency: ₹
+dictionaryFile: hi-utf8.csv
+ngramFile: hi-ngrams.zip
+iconABC: ic_lang_hi_abc
+iconT9: ic_lang_hi
+abcString: कखग
+hasUpperCase: no
+layout:
+  - [SPECIAL, ॐ]
+  - [्, ़, ऽ, ः, PUNCTUATION_IN]
+  - [अ, आ, ब, भ, च, छ, ा]
+  - [द, ध, ड, ढ, ए, ऐ, फ, े, ै, ॆ, ॅ]
+  - [ग, घ, ह, इ, ई, ि, ी]
+  - [ज, झ, क, ख, ल, ळ, ऌ, ॢ]
+  - [म, ङ, ञ, ण, न, ओ, औ, ऑ, ं, ँ, ो, ौ, ॊ, ॉ]
+  - [प, र, ऋ, स, श, ष, ृ]
+  - [त, थ, ट, ठ, उ, ऊ, व, ु, ू]
+  - [य]
+---
+locale: en-IN
+dictionaryFile: hing-utf8.csv
+iconABC: ic_lang_latin
+iconT9: ic_lang_hn
+name: Hinglish
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION]
+  - [a, b, c]
+  - [d, e, f]
+  - [g, h, i]
+  - [j, k, l]
+  - [m, n, o]
+  - [p, q, r, s]
+  - [t, u, v]
+  - [w, x, y, z]
+---
+locale: hu-HU
+dictionaryFile: hu-utf8.csv
+ngramFile: hu-ngrams.zip
+iconABC: ic_lang_latin
+iconT9: ic_lang_mg
+abcString: abc
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION]
+  - [a, á, b, c]
+  - [d, e, é, f]
+  - [g, h, i, í]
+  - [j, k, l]
+  - [m, n, o, ó, ö, ő]
+  - [p, q, r, s]
+  - [t, u, ú, ü, ű, v]
+  - [w, x, y, z]
+---
+locale: in-ID
+dictionaryFile: id-utf8.csv
+ngramFile: id-ngrams.zip
+iconABC: ic_lang_latin
+iconT9: ic_lang_id
+name: Bahasa Indonesia
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION]
+  - [a, b, c]
+  - [d, e, f]
+  - [g, h, i]
+  - [j, k, l]
+  - [m, n, o]
+  - [p, q, r, s]
+  - [t, u, v]
+  - [w, x, y, z]
+---
+locale: ga-IE
+dictionaryFile: ga-utf8.csv
+iconABC: ic_lang_latin
+iconT9: ic_lang_ga
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION_IE]
+  - [a, b, c, á]
+  - [d, e, f, é]
+  - [g, h, i, í]
+  - [j, k, l]
+  - [m, n, o, ó]
+  - [p, q, r, s]
+  - [t, u, v, ú]
+  - [w, x, y, z]
+---
+locale: it-IT
+dictionaryFile: it-utf8.csv
+ngramFile: it-ngrams.zip
+iconABC: ic_lang_latin
+iconT9: ic_lang_it
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION]
+  - [a, b, c, à]
+  - [d, e, f, é, è]
+  - [g, h, i, ì, í, î]
+  - [j, k, l]
+  - [m, n, o, ò, ó]
+  - [p, q, r, s]
+  - [t, u, v, ù, ú]
+  - [w, x, y, z]
+---
+locale: ja-JP
+dictionaryFile: ja-romaji.csv
+ngramFile: ja-ngrams.zip
+name: 日本語 / ローマ字
+iconT9: ic_lang_kanji
+hasABC: no
+hasSpaceBetweenWords: no
+hasUpperCase: no
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION_ZH]
+  - [a, b, c]
+  - [d, e, f]
+  - [g, h, i]
+  - [j, k, l]
+  - [m, n, o]
+  - [p, q, r, s]
+  - [t, u, v]
+  - [w, x, y, z]
+filterBySounds: yes
+sounds:
+  - [Qh,01]
+  - [Qk,0]
+  - [Ql,1]
+  - [A,2]
+  - [B,2]
+  - [C,2]
+  - [D,3]
+  - [E,3]
+  - [F,3]
+  - [G,4]
+  - [H,4]
+  - [I,4]
+  - [J,5]
+  - [K,5]
+  - [L,5]
+  - [M,6]
+  - [N,6]
+  - [O,6]
+  - [P,7]
+  - [Q,7]
+  - [R,7]
+  - [S,7]
+  - [T,8]
+  - [U,8]
+  - [V,8]
+  - [W,9]
+  - [X,9]
+  - [Y,9]
+  - [Z,9]
+---
+locale: sw-TZ
+dictionaryFile: sw-utf8.csv
+iconABC: ic_lang_latin
+iconT9: ic_lang_sw
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION]
+  - [a, b, c]
+  - [d, e, f]
+  - [g, h, i]
+  - [j, k, l]
+  - [m, n, o]
+  - [p, q, r, s]
+  - [t, u, v]
+  - [w, x, y, z]
+---
+locale: ko-KR
+currency: ₩
+dictionaryFile: ko-utf8.csv
+iconT9: ic_lang_ko
+hasABC: no
+hasUpperCase: no
+layout:
+  - [ㅇ,ㅁ,SPECIAL]
+  - [ㅣ,PUNCTUATION_KR]
+  - [ㆍ,：]
+  - [ㅡ]
+  - [ㄱ,ㅋ,ㄲ]
+  - [ㄴ,ㄹ]
+  - [ㄷ,ㅌ,ㄸ]
+  - [ㅂ,ㅍ,ㅃ]
+  - [ㅅ,ㅎ,ㅆ]
+  - [ㅈ,ㅊ,ㅉ]
+sounds:
+  - [G,4]
+  - [K,44]
+  - [Gg,444]
+  - [N,5]
+  - [L,55]
+  - [D,6]
+  - [T,66]
+  - [Dd,666]
+  - [B,7]
+  - [P,77]
+  - [Bb,777]
+  - [S,8]
+  - [H,88]
+  - [Ss,888]
+  - [J,9]
+  - [C,99]
+  - [Jj,999]
+  - [Z,0]
+  - [Ng,0]
+  - [M,00]
+  - [I,1]
+  - [A,12]
+  - [Ae,121]
+  - [Ya,122]
+  - [Yae,1221]
+  - [Q,2]
+  - [Qq, 22]
+  - [Eo,21]
+  - [E,211]
+  - [Yeo,221]
+  - [Ye,2211]
+  - [Yo,223]
+  - [O,23]
+  - [Oe,231]
+  - [Wa,2312]
+  - [Wae,23121]
+  - [Eu,3]
+  - [Ui,31]
+  - [U,32]
+  - [Wi,321]
+  - [Yu,322]
+  - [Wo,3221]
+  - [We,32211]
+  - [Gs,48]
+  - [Lg,554]
+  - [Lb,557]
+  - [Ls,558]
+  - [Lt,5566]
+  - [Lp,5577]
+  - [Lh,5588]
+  - [Lm,5500]
+  - [Nh,588]
+  - [Nj,59]
+  - [Bs,78]
+---
+locale: la-VA
+dictionaryFile: la-utf8.csv
+iconABC: ic_lang_latin
+iconT9: ic_lang_la
+name: Latina
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION]
+  - [a, b, c]
+  - [d, e, f]
+  - [g, h, i]
+  - [j, k, l]
+  - [m, n, o]
+  - [p, q, r, s]
+  - [t, u, v]
+  - [w, x, y, z]
+---
+locale: lv-LV
+dictionaryFile: lv-utf8.csv
+ngramFile: lv-ngrams.zip
+iconABC: ic_lang_latin
+iconT9: ic_lang_lv
+abcString: abc
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION]
+  - [a, ā, b, c, č]
+  - [d, e, ē, f]
+  - [g, ģ, h, i, ī]
+  - [j, k, ķ, l, ļ]
+  - [m, n, ņ, o]
+  - [p, q, r, s, š]
+  - [t, u, ū, v]
+  - [w, x, y, z, ž]
+---
+locale: lt-LT
+dictionaryFile: lt-utf8.csv
+ngramFile: lt-ngrams.zip
+iconABC: ic_lang_latin
+iconT9: ic_lang_lt
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION]
+  - [a, b, c, ą, č]
+  - [d, e, f, ę, ė]
+  - [g, h, i, į]
+  - [j, k, l]
+  - [m, n, o]
+  - [p, q, r, s, š]
+  - [t, u, v, ų, ū]
+  - [w, x, y, z, ž]
+---
+locale: mk-MK
+dictionaryFile: mk-utf8.csv
+ngramFile: mk-ngrams.zip
+iconABC: ic_lang_cyrillic
+iconT9: ic_lang_mk
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION_DE]
+  - [а, б, в, г]
+  - [д, ѓ, е, ж, з, ѕ, ѐ]
+  - [и, ј, к, л, љ, ѝ]
+  - [м, н, њ, о]
+  - [п, р, с]
+  - [т, ќ, у, ф, х]
+  - [ц, ч, џ, ш]
+  - []
+---
+locale: nb-NO
+dictionaryFile: nb-utf8.csv
+ngramFile: nb-ngrams.zip
+iconABC: ic_lang_latin
+iconT9: ic_lang_nb
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION_FR]
+  - [a, b, c, æ, å]
+  - [d, e, f, é, è]
+  - [g, h, i]
+  - [j, k, l]
+  - [m, n, o, ø, ó, ò, ô]
+  - [p, q, r, s]
+  - [t, u, v, ü]
+  - [w, x, y, z]
+---
+locale: nn-NO
+dictionaryFile: nn-utf8.csv
+iconABC: ic_lang_latin
+iconT9: ic_lang_nn
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION_FR]
+  - [a, b, c, æ, å]
+  - [d, e, f, é, è, ê]
+  - [g, h, i]
+  - [j, k, l]
+  - [m, n, o, ø, ó, ò, ô]
+  - [p, q, r, s]
+  - [t, u, v, ü]
+  - [w, x, y, z]
+---
+locale: pl-PL
+dictionaryFile: pl-utf8.csv
+ngramFile: pl-ngrams.zip
+iconABC: ic_lang_latin
+iconT9: ic_lang_pl
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION_DE]
+  - [a, b, c, ą, ć]
+  - [d, e, f, ę]
+  - [g, h, i]
+  - [j, k, l, ł]
+  - [m, n, o, ó, ń]
+  - [p, q, r, s, ś]
+  - [t, u, v]
+  - [w, x, y, z, ź, ż]
+---
+locale: pt-PT
+dictionaryFile: pt-PT-utf8.csv
+ngramFile: pt-PT-ngrams.zip
+iconABC: ic_lang_latin
+iconT9: ic_lang_pt
+name: Português / PT
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION]
+  - [a, b, c, ç, á, â, ã, à]
+  - [d, e, f, é, ê]
+  - [g, h, i, í]
+  - [j, k, l]
+  - [m, n, o, ó, ô, õ]
+  - [p, q, r, s]
+  - [t, u, v, ú]
+  - [w, x, y, z]
+---
+locale: ro-RO
+dictionaryFile: ro-utf8.csv
+ngramFile: ro-ngrams.zip
+iconABC: ic_lang_latin
+iconT9: ic_lang_ro
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION_FR]
+  - [a, b, c, ă, â, á]
+  - [d, e, f, é, è]
+  - [g, h, i, î]
+  - [j, k, l]
+  - [m, n, o]
+  - [p, q, r, s, ș]
+  - [t, u, v, ț]
+  - [w, x, y, z]
+---
+locale: ru-RU
+currency: ₽
+dictionaryFile: ru-utf8.csv
+ngramFile: ru-ngrams.zip
+iconABC: ic_lang_cyrillic
+iconT9: ic_lang_ru
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION_FR]
+  - [а, б, в, г]
+  - [д, е, ё, ж, з]
+  - [и, й, к, л]
+  - [м, н, о, п]
+  - [р, с, т, у]
+  - [ф, х, ц, ч]
+  - [ш, щ, ъ, ы]
+  - [ь, э, ю, я]
+---
+locale: sr-RS
+dictionaryFile: sr-utf8.csv
+iconABC: ic_lang_cyrillic
+iconT9: ic_lang_sr
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION_DE]
+  - [а, б, в, г]
+  - [д, ђ, џ, е, ж, з]
+  - [и, ј, к, л, љ]
+  - [м, н, њ, о, п]
+  - [р, с, т, у]
+  - [ф, х, ц, ч, ћ]
+  - [ш]
+  - []
+---
+locale: sr-HR
+dictionaryFile: srl-utf8.csv
+ngramFile: srl-ngrams.zip
+name: Srpski
+iconABC: ic_lang_latin
+iconT9: ic_lang_srl
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION_DE]
+  - [a, b, c, č, ć]
+  - [d, e, f, đ]
+  - [g, h, i]
+  - [j, k, l]
+  - [m, n, o]
+  - [p, q, r, s, š]
+  - [t, u, v]
+  - [w, x, y, z, ž]
+---
+locale: sk-SK
+dictionaryFile: sk-utf8.csv
+ngramFile: sk-ngrams.zip
+iconABC: ic_lang_latin
+iconT9: ic_lang_sk
+abcString: abc
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION]
+  - [a, á, ä, b, c, č]
+  - [d, ď, e, é, f]
+  - [g, h, i, í]
+  - [j, k, l, ĺ, ľ]
+  - [m, n, ň, o, ó, ô]
+  - [p, q, r, ŕ, s, š]
+  - [t, ť, u, ú, v]
+  - [w, x, y, ý, z, ž]
+---
+locale: sl-SI
+dictionaryFile: sl-utf8.csv
+ngramFile: sl-ngrams.zip
+iconABC: ic_lang_latin
+iconT9: ic_lang_sl
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION]
+  - [a, b, c, č, ć]
+  - [d, e, f, đ]
+  - [g, h, i]
+  - [j, k, l]
+  - [m, n, o]
+  - [p, q, r, s, š]
+  - [t, u, v]
+  - [w, x, y, z, ž]
+---
+locale: es-ES
+dictionaryFile: es-utf8.csv
+ngramFile: es-ngrams.zip
+iconABC: ic_lang_latin
+iconT9: ic_lang_es
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION_FR, ¡, ¿]
+  - [a, b, c, á]
+  - [d, e, f, é]
+  - [g, h, i, í]
+  - [j, k, l]
+  - [m, n, ñ, o, ó]
+  - [p, q, r, s]
+  - [t, u, v, ú, ü]
+  - [w, x, y, z]
+---
+locale: sv-SE
+dictionaryFile: sv-utf8.csv
+ngramFile: sv-ngrams.zip
+iconABC: ic_lang_latin
+iconT9: ic_lang_sv
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION]
+  - [a, b, c, å, ä]
+  - [d, e, f, é]
+  - [g, h, i]
+  - [j, k, l]
+  - [m, n, o, ö]
+  - [p, q, r, s]
+  - [t, u, v]
+  - [w, x, y, z]
+---
+locale: zgh-MA
+dictionaryFile: tamazight-utf8.txt
+iconABC: ic_lang_tifinagh
+iconT9: ic_lang_tm_tifinagh
+hasUpperCase: no
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION]
+  - [ⴰ, ⴱ, ⴳ, ⴷ]
+  - [ⴹ, ⴻ, ⴼ, ⴽ]
+  - [ⵀ, ⵃ, ⵄ, ⵅ]
+  - [ⵇ, ⵉ, ⵊ, ⵍ]
+  - [ⵎ, ⵏ, ⵓ, ⵔ]
+  - [ⵕ, ⵖ, ⵙ, ⵚ]
+  - [ⵛ, ⵜ, ⵟ, ⵡ]
+  - [ⵢ, ⵣ, ⵥ, ⵯ]
+---
+locale: zgh-DZ
+name: Tamaziɣt / MA
+dictionaryFile: tamazight-latin-utf8.txt
+iconABC: ic_lang_latin
+iconT9: ic_lang_tm
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION]
+  - [a, b, c]
+  - [d, ḍ, e, f]
+  - [g, h, ḥ, i]
+  - [j, k, l]
+  - [m, n, ɛ, o]
+  - [p, q, r, ṛ, s, ṣ]
+  - [t, ṭ, u, ɣ, v]
+  - [w, x, y, z, ẓ, ʷ]
+---
+locale: th-TH
+currency: ฿
+dictionaryFile: th-utf8.csv
+ngramFile: th-ngrams.zip
+iconABC: ic_lang_th_abc
+iconT9: ic_lang_th
+abcString: กขค
+hasSpaceBetweenWords: no
+hasUpperCase: no
+name: ภาษาไทย
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION]
+  - [ก, ข, ฃ, ค, ฅ, ฆ, ง, จ, ฉ]
+  - [ช, ซ, ฌ, ญ, ฎ, ฏ, ฐ, ฑ, ฒ, ณ]
+  - [ด, ต, ถ, ท, ธ, น]
+  - [บ, ป, ผ, ฝ, พ, ฟ]
+  - [ภ, ม, ย, ร, ล, ว]
+  - [ศ, ษ, ส, ห, ฬ, อ, ฮ]
+  - [ิ, ี, ึ, ื, ุ, ู, ั, ่, ้, ๊, ๋, ็, ์]
+  - [ะ, า, โ, ไ, ใ, เ, แ, ำ, ๅ, ๆ, ฯ, ฤ, ฦ]
+---
+locale: tp-TP
+dictionaryFile: tp-utf8.txt
+iconABC: ic_lang_latin
+iconT9: ic_lang_tp
+name: Toki Pona
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION, ·]
+  - [a, b, c]
+  - [d, e, f]
+  - [g, h, i]
+  - [j, k, l]
+  - [m, n, o]
+  - [p, q, r, s]
+  - [t, u, v]
+  - [w, x, y, z]
+---
+locale: tr-TR
+currency: ₺
+dictionaryFile: tr-utf8.csv
+ngramFile: tr-ngrams.zip
+iconABC: ic_lang_latin
+iconT9: ic_lang_tr
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION]
+  - [a, b, c, ç, â]
+  - [d, e, f]
+  - [g, h, i, ı, ğ, î]
+  - [j, k, l]
+  - [m, n, o, ö]
+  - [p, q, r, s, ş]
+  - [t, u, v, ü, û]
+  - [w, x, y, z]
+---
+locale: uk-UA
+currency: ₴
+dictionaryFile: uk-utf8.csv
+ngramFile: uk-ngrams.zip
+iconABC: ic_lang_cyrillic
+iconT9: ic_lang_uk
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION_FR]
+  - [а, б, в, г, ґ]
+  - [д, е, є, ж, з]
+  - [и, і, ї, й, к, л]
+  - [м, н, о, п]
+  - [р, с, т, у]
+  - [ф, х, ц, ч]
+  - [ш, щ]
+  - [ь, ю, я]
+---
+locale: vi-VN
+currency: ₫
+dictionaryFile: vi-utf8.csv
+ngramFile: vi-ngrams.zip
+iconABC: ic_lang_latin
+iconT9: ic_lang_vi
+abcString: abc
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION]
+  - [a, ă, â, b, c, ́]
+  - [d, đ, e, ê, f, ̀]
+  - [g, h, i, ̉]
+  - [j, k, l, ̃]
+  - [m, n, o, ô, ơ, ̣]
+  - [p, q, r, s]
+  - [t, u, ư, v]
+  - [w, x, y, z]
+---
+locale: ji-JI
+dictionaryFile: ji-utf8.csv
+iconABC: ic_lang_alefbet
+iconT9: ic_lang_ji
+abcString: אבג
+hasUpperCase: no
+layout:
+  - [SPECIAL]
+  - [PUNCTUATION]
+  - [ד, ה, ו]
+  - [א, ב, ג]
+  - [מ, ם, נ, ן]
+  - [י, כ, ך, ל]
+  - [ז, ח, ט]
+  - [ר, ש, ת]
+  - [צ, ץ, ק]
+  - [ס, ע, פ, ף]

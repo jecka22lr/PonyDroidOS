@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) 2026 PonyDroidOS -->
+<resources>
+    <string name="app_name" translatable="false">EquestrianT9</string>
+    <string name="app_name_short" translatable="false">EquestrianT9</string>
+    <string name="dictionary_url" translatable="false">https://raw.githubusercontent.com/sspanak/tt9/%1$s/downloads/%2$s</string>
+    <string name="add_word_invalid_language" translatable="false">Cannot add a word when no language is selected.</string>
+
+    <!-- next to the language in the bar -->
+    <string name="hint_menu">Hold ✱ for the menu</string>
+    <!-- on the number keys, 8 to 10 letters at most -->
+    <string name="menu_add_word">Add word</string>
+    <string name="menu_edit_word">Edit word</string>
+    <string name="menu_emoji">Emojis</string>
+    <string name="menu_edit_text">Edit text</string>
+    <string name="menu_language">Language</string>
+    <string name="menu_keyboards">Keyboards</string>
+    <string name="menu_settings">Settings</string>
+    <!-- selecting text: by letter or word to one side, all or none -->
+    <string name="txt_letter_left">◀ Letter</string>
+    <string name="txt_letter_right">Letter ▶</string>
+    <string name="txt_word_left">◀ Word</string>
+    <string name="txt_word_right">Word ▶</string>
+    <string name="txt_none">None</string>
+    <string name="txt_all">All</string>
+
+    <!-- the emoji page; the first is what the 2-9 keys do, the others are short names next to a key -->
+    <string name="emoji_search">Search by name</string>
+    <string name="emoji_none">Nothing found</string>
+    <string name="emoji_next">Next</string>
+    <string name="emoji_skin">Skin</string>
+
+    <string name="words_mode_summary">One press per letter, the word is found in the word list.</string>
+    <string name="words_update">Newer word lists</string>
+    <string name="words_update_summary">Look for newer lists of your languages at Traditional T9, where they come from.</string>
+    <string name="words_update_checking">Looking…</string>
+    <string name="words_update_none">You have the newest ones.</string>
+    <string name="words_update_failed">No answer. Check the internet connection.</string>
+    <string name="words_delete_unused">Delete unused word lists</string>
+    <string name="words_delete_unused_summary">Frees the storage of languages that are not ticked, and forgets what was learned in them.</string>
+    <string name="words_delete_unused_none">There are none.</string>
+    <string name="words_none">No words yet</string>
+    <string name="words_none_summary">While typing, hold ✱ and press 1 to add the word at the cursor.</string>
+    <string name="size_small">Small</string>
+    <string name="size_normal">Normal</string>
+    <string name="size_large">Large</string>
+    <string name="size_largest">Largest</string>
+    <string name="about_title">Credits and licence</string>
+    <string name="about_summary">Based on Traditional T9 by Dimo Karaivanov and contributors. Changed by PonyDroidOS.</string>
+    <string name="about_text">EquestrianT9 is a modified version of Traditional T9 v65.0 by Dimo Karaivanov and contributors (github.com/sspanak/tt9), made for PonyDroidOS in December 2026. The screens, the service and the settings were rewritten; the typing engine and the word lists are theirs. Please send questions about this version to PonyDroidOS, not to them.</string>
+    <string name="japanese_forget">Forget learned Japanese</string>
+    <string name="japanese_forget_summary">The words you picked no longer come first.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A horseshoe around the number keys. SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) 2026 PonyDroidOS -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="9" android:strokeLineCap="round" android:pathData="M39,77 C30,67 29,57 30.5,50 C33,37 43,30.5 54,30.5 C65,30.5 75,37 77.5,50 C79,57 78,67 69,77" />
+    <path android:fillColor="#4B3570" android:pathData="M29.6,57 h3 v3 h-3 z M31.5,46 h3 v3 h-3 z M39,35.5 h3 v3 h-3 z M66,35.5 h3 v3 h-3 z M73.5,46 h3 v3 h-3 z M75.4,57 h3 v3 h-3 z" />
+    <path android:fillColor="#FFD54F" android:pathData="M42.5,45 h5.5 v5.5 h-5.5 z M51.25,45 h5.5 v5.5 h-5.5 z M60,45 h5.5 v5.5 h-5.5 z M42.5,54 h5.5 v5.5 h-5.5 z M51.25,54 h5.5 v5.5 h-5.5 z M60,54 h5.5 v5.5 h-5.5 z M42.5,63 h5.5 v5.5 h-5.5 z M51.25,63 h5.5 v5.5 h-5.5 z M60,63 h5.5 v5.5 h-5.5 z" />
+</vector>
