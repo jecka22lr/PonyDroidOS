@@ -4622,6 +4622,25 @@ index 0464a53c6365f2811480025b94f6efeff1f16d52..b9914fab0fd5c51f48ce4ad3f8111d07
          <item>LTE / WCDMA</item>
          <item>TDSCDMA only</item>
          <item>TDSCDMA/WCDMA</item>
+diff --git a/res/values/pony_abi_texts.xml b/res/values/pony_abi_texts.xml
+new file mode 100644
+index 0000000000000000000000000000000000000000..3499fd42a0a265e0af0abcbe599489a82002b9ec
+--- /dev/null
++++ b/res/values/pony_abi_texts.xml
+@@ -0,0 +1,13 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) 2026 PonyDroidOS -->
++<resources>
++    <string name="pony_abi_title">32 or 64 bit</string>
++    <string name="pony_abi_32">Runs as 32 bit, needs less memory</string>
++    <string name="pony_abi_64">Runs as 64 bit</string>
++    <string name="pony_abi_busy">Changing…</string>
++    <string name="pony_abi_to_32">Run as 32 bit?</string>
++    <string name="pony_abi_to_64">Run as 64 bit?</string>
++    <string name="pony_abi_text">The app is closed and installed again. Its data stays.</string>
++    <string name="pony_abi_done">Changed</string>
++    <string name="pony_abi_failed">That did not work, the app is as it was</string>
++</resources>
 diff --git a/res/values/pony_home_texts.xml b/res/values/pony_home_texts.xml
 new file mode 100644
 index 0000000000000000000000000000000000000000..ad0473664ba414ea1789c9a4affa6f366e113b0f
@@ -4637,6 +4656,19 @@ index 0000000000000000000000000000000000000000..ad0473664ba414ea1789c9a4affa6f36
 +    <string name="pony_home_wireless_sum">Wi\u2011Fi, mobile networks, hotspot</string>
 +    <!-- %1$s is a size, like 1.9 GB -->
 +    <string name="pony_home_free">%1$s free</string>
++</resources>
+diff --git a/res/values/pony_settings_texts.xml b/res/values/pony_settings_texts.xml
+new file mode 100644
+index 0000000000000000000000000000000000000000..c771c3cc919ab0c69c68df62102bfff62e7f3cae
+--- /dev/null
++++ b/res/values/pony_settings_texts.xml
+@@ -0,0 +1,7 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) 2026 PonyDroidOS -->
++<resources>
++    <!-- A row in the display settings. Kisekae is a name -->
++    <string name="pony_kisekae_title">Looks are set in Kisekae</string>
++    <string name="pony_kisekae_summary">Colours, fonts, icons, clock, battery, styles and animations</string>
 +</resources>
 diff --git a/res/values/ponydroid_strings.xml b/res/values/ponydroid_strings.xml
 new file mode 100644
@@ -4698,6 +4730,23 @@ index 2802257de5e40d32dcbfa289906ec8de1acd9ed8..abba07eb97acb7c97e2dbc02de26d132
  
      <Preference
          android:key="all_app_info"
+diff --git a/res/xml/app_info_settings.xml b/res/xml/app_info_settings.xml
+index 422b97fcc2bcf99621105fdb266eed571df5263a..3897a744d6f9e27cf155d5009d469ec05fecdcce 100644
+--- a/res/xml/app_info_settings.xml
++++ b/res/xml/app_info_settings.xml
+@@ -176,6 +176,12 @@
+         settings:controller="com.android.settings.applications.appinfo.AppSettingPreferenceController"
+         settings:allowDividerAbove="true" />
+ 
++    <Preference
++        android:key="pony_abi"
++        android:title="@string/pony_abi_title"
++        android:order="9997"
++        settings:controller="com.android.settings.applications.appinfo.PonyAbiPreferenceController" />
++
+     <Preference
+         android:key="app_version"
+         android:selectable="false"
 diff --git a/res/xml/connected_devices.xml b/res/xml/connected_devices.xml
 index 85f942004d2bd091ee791a7992813901985ccf62..6bf01fd0ca0b1ab5baf211f3f88acbf56b35652d 100644
 --- a/res/xml/connected_devices.xml
@@ -4715,7 +4764,7 @@ index 85f942004d2bd091ee791a7992813901985ccf62..6bf01fd0ca0b1ab5baf211f3f88acbf5
      <com.android.settings.slices.SlicePreference
          android:key="bt_nearby_slice"
 diff --git a/res/xml/display_settings.xml b/res/xml/display_settings.xml
-index 8fcfe4a09e9c0d553cf52f42db9d60a7a00334ae..81fcd374cf8d597e7d8632576eb3d336333cd4ab 100644
+index 8fcfe4a09e9c0d553cf52f42db9d60a7a00334ae..d705a30346be89abdeede389d4f1cf2c0f6bbde7 100644
 --- a/res/xml/display_settings.xml
 +++ b/res/xml/display_settings.xml
 @@ -15,18 +15,22 @@
@@ -4732,8 +4781,8 @@ index 8fcfe4a09e9c0d553cf52f42db9d60a7a00334ae..81fcd374cf8d597e7d8632576eb3d336
 +    <!-- PonyDroidOS K8c -->
 +    <Preference
 +        android:key="pony_kisekae"
-+        android:title="Looks are set in Kisekae"
-+        android:summary="Colours, fonts, icons, clock, battery, styles and animations">
++        android:title="@string/pony_kisekae_title"
++        android:summary="@string/pony_kisekae_summary">
 +        <intent android:action="org.ponydroidos.setup.LOOK" />
 +    </Preference>
 +
@@ -4859,7 +4908,7 @@ index ffd4ffa799b7a9d0f900e19b9e7b528be7204cbc..aa722b85003f287e036901206760560b
      <!-- security_settings_status.xml -->
      <PreferenceCategory
 diff --git a/res/xml/sound_settings.xml b/res/xml/sound_settings.xml
-index 33b43ec63fd0fa25a929e02729f9da93e6240696..a75850836f29936075cd235d8ce13de6e77c743f 100644
+index 33b43ec63fd0fa25a929e02729f9da93e6240696..58a12b6956ecc0877ef0914bcc85f646901cf4b1 100644
 --- a/res/xml/sound_settings.xml
 +++ b/res/xml/sound_settings.xml
 @@ -21,12 +21,6 @@
@@ -4875,6 +4924,30 @@ index 33b43ec63fd0fa25a929e02729f9da93e6240696..a75850836f29936075cd235d8ce13de6
  
      <!-- Remote volume group -->
      <PreferenceCategory
+@@ -128,23 +122,6 @@
+         settings:controller="com.android.settings.sound.VibrateForCallsPreferenceController"
+         settings:keywords="@string/keywords_vibrate_for_calls"/>
+ 
+-    <!-- Ringtone vibration pattern -->
+-    <ListPreference
+-        android:key="vibration_pattern"
+-        android:title="@string/ringtone_vibration_pattern"
+-        android:order="-129"
+-        android:entries="@array/ringtone_vibration_pattern_entries"
+-        android:entryValues="@array/ringtone_vibration_pattern_values"/>
+-
+-    <!-- Custom ringtone vibration pattern preference -->
+-    <Preference
+-        android:key="custom_vibration_pattern"
+-        android:title="@string/custom_vibration_pattern_title"
+-        android:summary="@string/custom_vibration_pattern_summary"
+-        android:order="-128"
+-        android:fragment="com.android.settings.sound.CustomVibrationPreferenceFragment"
+-        android:visibility="gone"/>
+-
+     <!-- Interruptions -->
+     <com.android.settingslib.RestrictedPreference
+         android:key="zen_mode"
 diff --git a/res/xml/system_dashboard_fragment.xml b/res/xml/system_dashboard_fragment.xml
 index 1e6a40b9c0c0f22c65ab487e2bf4b00c52055bf3..b01220fc6236afbf28df2752d83026fbaa4ae17a 100644
 --- a/res/xml/system_dashboard_fragment.xml
@@ -4973,6 +5046,114 @@ index 36ad2ce9746c7aa8ff94183c22def30724e054e2..8b9180f2931d030d7a44e77206527e24
      }
  
      private void startListeningToPackageRemove() {
+diff --git a/src/com/android/settings/applications/appinfo/AppInfoDashboardFragment.java b/src/com/android/settings/applications/appinfo/AppInfoDashboardFragment.java
+index 4b2865bd9fe8242a1cd46ecd8ac5e97751aff458..2ffc01b92596b36c51c2217b999493a0153e0289 100644
+--- a/src/com/android/settings/applications/appinfo/AppInfoDashboardFragment.java
++++ b/src/com/android/settings/applications/appinfo/AppInfoDashboardFragment.java
+@@ -165,6 +165,7 @@ public class AppInfoDashboardFragment extends DashboardFragment
+                 .setParentFragment(this);
+         use(AppStoragePreferenceController.class).setParentFragment(this);
+         use(AppVersionPreferenceController.class).setParentFragment(this);
++        { PonyAbiPreferenceController pa = use(PonyAbiPreferenceController.class); pa.setParentFragment(this); pa.setPackageName(packageName); }   // K10v: PonyDroidOS
+         use(AppPackageNamePreferenceController.class).setParentFragment(this);
+         use(InstantAppDomainsPreferenceController.class).setParentFragment(this);
+ 
+diff --git a/src/com/android/settings/applications/appinfo/PonyAbiPreferenceController.java b/src/com/android/settings/applications/appinfo/PonyAbiPreferenceController.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..22a9b34aa92cb281410a96da9ad6af0191de54a3
+--- /dev/null
++++ b/src/com/android/settings/applications/appinfo/PonyAbiPreferenceController.java
+@@ -0,0 +1,90 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Copyright (C) 2026 PonyDroidOS
++package com.android.settings.applications.appinfo;
++
++import android.app.AlertDialog;
++import android.app.PendingIntent;
++import android.content.BroadcastReceiver;
++import android.content.Context;
++import android.content.Intent;
++import android.content.IntentFilter;
++import android.content.pm.ApplicationInfo;
++import android.content.pm.PackageInstaller;
++import android.content.pm.PackageManager;
++import android.text.TextUtils;
++import android.util.Log;
++import android.widget.Toast;
++
++import androidx.preference.Preference;
++
++import com.android.settings.R;
++
++import java.io.File;
++import java.io.FileInputStream;
++import java.io.IOException;
++import java.io.InputStream;
++import java.io.OutputStream;
++import java.util.ArrayList;
++import java.util.Enumeration;
++import java.util.List;
++import java.util.zip.ZipEntry;
++import java.util.zip.ZipFile;
++
++/** K10v: PonyDroidOS: an app that carries 32 and 64 bit code can be switched later too. It is installed again over itself, its data stays. */
++public class PonyAbiPreferenceController extends AppInfoPreferenceControllerBase {
++    private static final String TAG = "PonyAbi", DID = "org.ponydroidos.settings.ABI_DONE";
++    private String mPackage, mSmall; private Boolean mBoth; private boolean mBusy;
++
++    /** The row for running an app as 32 or 64 bit. */
++    public PonyAbiPreferenceController(Context context, String key) { super(context, key); }
++    /** The app this page is about. */
++    public void setPackageName(String name) { mPackage = name; }
++
++    /** What Android knows about the app, or null. */
++    private ApplicationInfo info() { try { return mPackage == null ? null : mContext.getPackageManager().getApplicationInfo(mPackage, 0); } catch (PackageManager.NameNotFoundException e) { return null; } }
++    /** The files of the app. */
++    private static List<File> files(ApplicationInfo a) { List<File> l = new ArrayList<>(); l.add(new File(a.sourceDir)); if (a.splitSourceDirs != null) for (String s : a.splitSourceDirs) l.add(new File(s)); return l; }
++
++    /** Only shown for apps that have both. */
++    @Override public int getAvailabilityStatus() {
++        if (mBoth == null) {
++            ApplicationInfo a = info(); boolean b64 = false; mSmall = null;
++            if (a != null && !a.isSystemApp()) for (File f : files(a)) try (ZipFile z = new ZipFile(f)) {
++                for (Enumeration<? extends ZipEntry> e = z.entries(); e.hasMoreElements(); ) { String n = e.nextElement().getName(); if (n.startsWith("lib/arm64-v8a/")) b64 = true; else if (n.startsWith("lib/armeabi-v7a/")) mSmall = "armeabi-v7a"; else if (mSmall == null && n.startsWith("lib/armeabi/")) mSmall = "armeabi"; }
++            } catch (IOException e) { Log.w(TAG, "can't look into " + mPackage); }
++            mBoth = b64 && mSmall != null;
++        }
++        return mBoth ? AVAILABLE : CONDITIONALLY_UNAVAILABLE;
++    }
++    /** Whether it runs as 64 bit now. */
++    private boolean is64() { ApplicationInfo a = info(); return a != null && a.primaryCpuAbi != null && a.primaryCpuAbi.contains("64"); }
++    @Override public CharSequence getSummary() { return mContext.getString(mBusy ? R.string.pony_abi_busy : is64() ? R.string.pony_abi_64 : R.string.pony_abi_32); }
++
++    /** Asks which one, with what it means. */
++    @Override public boolean handlePreferenceTreeClick(Preference p) {
++        if (!TextUtils.equals(p.getKey(), getPreferenceKey())) return false; if (mBusy || mParent == null || mParent.getActivity() == null) return true; boolean to64 = !is64();
++        new AlertDialog.Builder(mParent.getActivity()).setTitle(to64 ? R.string.pony_abi_to_64 : R.string.pony_abi_to_32).setMessage(R.string.pony_abi_text).setPositiveButton(android.R.string.ok, (d, w) -> change(to64 ? "arm64-v8a" : mSmall)).setNegativeButton(android.R.string.cancel, null).show(); return true;
++    }
++
++    /** Installs the same files again for the other kind; the app's data stays. */
++    private void change(String abi) {
++        ApplicationInfo a = info(); if (a == null) return; mBusy = true; refreshUi(); Context c = mContext.getApplicationContext();
++        BroadcastReceiver r = new BroadcastReceiver() { @Override public void onReceive(Context x, Intent i) { c.unregisterReceiver(this); int s = i.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE); if (s != PackageInstaller.STATUS_SUCCESS) Log.w(TAG, "answer " + s + " " + i.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)); end(c, s == PackageInstaller.STATUS_SUCCESS); } };
++        c.registerReceiver(r, new IntentFilter(DID), android.Manifest.permission.INSTALL_PACKAGES, null);
++        new Thread(() -> {
++            PackageInstaller in = c.getPackageManager().getPackageInstaller(); int id = -1;
++            try {
++                PackageInstaller.SessionParams p = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL); p.setAppPackageName(a.packageName); p.abiOverride = abi; p.installerPackageName = c.getPackageManager().getInstallerPackageName(a.packageName); id = in.createSession(p);
++                try (PackageInstaller.Session s = in.openSession(id)) {
++                    for (File f : files(a)) try (InputStream i = new FileInputStream(f); OutputStream o = s.openWrite(f.getName(), 0, f.length())) { byte[] x = new byte[65536]; int n; while ((n = i.read(x)) > 0) o.write(x, 0, n); s.fsync(o); }
++                    s.commit(PendingIntent.getBroadcast(c, id, new Intent(DID).setPackage(c.getPackageName()), PendingIntent.FLAG_UPDATE_CURRENT).getIntentSender());
++                }
++            } catch (IOException | RuntimeException e) {
++                Log.w(TAG, "change", e); if (id >= 0) try { in.abandonSession(id); } catch (RuntimeException x) { Log.w(TAG, "abandon", x); }
++                c.getMainThreadHandler().post(() -> { try { c.unregisterReceiver(r); } catch (IllegalArgumentException x) { return; } end(c, false); });
++            }
++        }, "pony-abi").start();
++    }
++    /** Done, or not. */
++    private void end(Context c, boolean ok) { mBusy = false; Toast.makeText(c, ok ? R.string.pony_abi_done : R.string.pony_abi_failed, Toast.LENGTH_LONG).show(); if (mParent != null && mParent.isAdded() && mPreference != null) refreshUi(); }
++}
 diff --git a/src/com/android/settings/core/SettingsBaseActivity.java b/src/com/android/settings/core/SettingsBaseActivity.java
 index df6a57048ad01d14324aeaf59938a800173122a0..95f2be35ff10815a32c1299df592af2023eccf85 100644
 --- a/src/com/android/settings/core/SettingsBaseActivity.java
@@ -5016,10 +5197,10 @@ index b4724ae569868bbc13eec6b97af3fcee01df6de7..d28c9dbf259140f02871dce2adbce9fa
              return;
 diff --git a/src/com/android/settings/deviceinfo/firmwareversion/PonyDroidVersionPreferenceController.java b/src/com/android/settings/deviceinfo/firmwareversion/PonyDroidVersionPreferenceController.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..ac2e653c28a67880455acfad2631c125aa4b4409
+index 0000000000000000000000000000000000000000..cdd14b85f2f635c47a14dd4565b93c79c46931a4
 --- /dev/null
 +++ b/src/com/android/settings/deviceinfo/firmwareversion/PonyDroidVersionPreferenceController.java
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,41 @@
 +/*
 + * Copyright (C) 2026 PonyDroidOS
 + * SPDX-License-Identifier: GPL-3.0-or-later
@@ -5038,6 +5219,7 @@ index 0000000000000000000000000000000000000000..ac2e653c28a67880455acfad2631c125
 +/** Shows "R 1.0 (based on crDroid v7.39)" from ro.crdroid.display.version. */
 +public class PonyDroidVersionPreferenceController extends BasePreferenceController {
 +
++    /** The row with our version. */
 +    public PonyDroidVersionPreferenceController(Context context, String key) {
 +        super(context, key);
 +    }
@@ -5047,6 +5229,7 @@ index 0000000000000000000000000000000000000000..ac2e653c28a67880455acfad2631c125
 +        return AVAILABLE;
 +    }
 +
++    /** Cuts our version out of the long name of the build. */
 +    @Override
 +    public CharSequence getSummary() {
 +        // e.g. PonyDroidOS-R-1.0-kyf42-crDroid-v7.39
@@ -5181,6 +5364,19 @@ index 0ae07c6d5a32c2e8faaba8d94f9f7200833437f6..2d0975879601e88a5b53a37dbb52adf2
 +        }
 +    }
  }
+diff --git a/src/com/android/settings/notification/SoundSettings.java b/src/com/android/settings/notification/SoundSettings.java
+index a622049bda2906727d66c121801d1b619ab645c3..8b9b952955b25eab11c43d4476cba6434b697f66 100644
+--- a/src/com/android/settings/notification/SoundSettings.java
++++ b/src/com/android/settings/notification/SoundSettings.java
+@@ -272,7 +272,7 @@ public class SoundSettings extends DashboardFragment implements OnActivityResult
+         controllers.add(new NotificationRingtonePreferenceController(context));
+         controllers.add(new IncreasingRingPreferenceController(context));
+         controllers.add(new IncreasingRingVolumePreferenceController(context));
+-        controllers.add(new VibrationPatternPreferenceController(context));
++        // K10w: PonyDroidOS: the Vibration page does this
+ 
+         // === Work Sound Settings ===
+         controllers.add(new WorkSoundPreferenceController(context, fragment, lifecycle));
 diff --git a/src/com/android/settings/password/ChooseLockGenericController.java b/src/com/android/settings/password/ChooseLockGenericController.java
 index 1bfdac9556976284624600c8590a734bf6223359..40aa38163e67b97fe2ea3712c82c562c4555e704 100644
 --- a/src/com/android/settings/password/ChooseLockGenericController.java
@@ -5198,10 +5394,10 @@ index 1bfdac9556976284624600c8590a734bf6223359..40aa38163e67b97fe2ea3712c82c562c
                  // screen feature.
 diff --git a/src/com/android/settings/pony/PonyHome.java b/src/com/android/settings/pony/PonyHome.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..e185e2f110c65faebd2749c981d274f66400d85c
+index 0000000000000000000000000000000000000000..d88829ffe529141962d64aa06a489507ac5c1c4c
 --- /dev/null
 +++ b/src/com/android/settings/pony/PonyHome.java
-@@ -0,0 +1,259 @@
+@@ -0,0 +1,282 @@
 +/*
 + * Copyright (C) 2026 PonyDroidOS
 + * SPDX-License-Identifier: GPL-3.0-or-later
@@ -5253,7 +5449,9 @@ index 0000000000000000000000000000000000000000..e185e2f110c65faebd2749c981d274f6
 +        if (TextUtils.isEmpty(s)) s = Settings.System.getString(c.getContentResolver(), THEME);
 +        return s != null && ERAS.contains(s) ? Integer.parseInt(s.substring(1)) : NONE;
 +    }
++    /** Whether it is Android 1.x or 2.x. */
 +    public static boolean flat(int e) { return e != NONE && e < 30; }       // 1.x and 2.x
++    /** Whether it is Android 3 or 4. */
 +    public static boolean holo(int e) { return e >= 30 && e < 50; }
 +
 +    /** The rows of each version in its own order, "#" = a section. Rows of things this phone doesn't have are left out. */
@@ -5263,13 +5461,17 @@ index 0000000000000000000000000000000000000000..e185e2f110c65faebd2749c981d274f6
 +        String dev = holo(era) ? "sound display storage battery apps" : era == 51 ? "display sound storage battery apps" : "display sound apps storage battery", own = holo(era) ? "accounts location security" : "location security accounts";
 +        return ("#wireless wifi bluetooth data more #device " + dev + " #personal " + own + " privacy language #system datetime accessibility dev system tools about").split(" ");
 +    }
++    /** How the names of the icons of this look begin. */
 +    public static String icons(int era) { return holo(era) ? "pony_holo_" : era == 51 ? "pony_l_" : "pony_n_"; }
 +
++    /** One row. */
 +    public static class Item {
 +        public String key; public CharSequence title, summary; public Drawable icon;
 +        public boolean header; public Boolean on;                           // on: null = no switch
++        /** A row with its key and title. */
 +        public Item(String key, CharSequence title) { this.key = key; this.title = title; }
 +    }
++    /** What the page asks of Settings. */
 +    public interface Host {
 +        List<Item> items(int era);
 +        void open(Item i);
@@ -5282,6 +5484,7 @@ index 0000000000000000000000000000000000000000..e185e2f110c65faebd2749c981d274f6
 +    /** The colours and sizes of one version, in light or dark. */
 +    public static class Look {
 +        public final int era, bg, bg2, fg, dim, accent, bar, barText, card, line; public final float barDp, title, row;
++        /** The colours of a look. */
 +        public Look(Context c, int era) {
 +            this.era = era;
 +            TypedArray a = c.obtainStyledAttributes(new int[]{android.R.attr.colorAccent}); accent = a.getColor(0, 0xFF33B5E5) | 0xFF000000; a.recycle();
@@ -5292,6 +5495,7 @@ index 0000000000000000000000000000000000000000..e185e2f110c65faebd2749c981d274f6
 +            else if (era == 51) { bg = bg2 = night ? own : 0xFFE1E1E0; fg = night ? 0xFFFFFFFF : 0xDE000000; dim = night ? 0xB3FFFFFF : 0x8A000000; bar = 0xFF263238; barText = 0xFFFFFFFF; card = night ? mix(own, 0xFFFFFFFF, .07f) : 0xFFFAFAFA; line = night ? 0x1FFFFFFF : 0x1F000000; barDp = 52; title = 16; row = 48; }
 +            else { bg = bg2 = night ? own : 0xFFFAFAFA; fg = night ? 0xFFFFFFFF : 0xDE000000; dim = night ? 0xB3FFFFFF : 0x8A000000; bar = 0xFF263238; barText = 0xFFFFFFFF; card = 0; line = night ? 0x1FFFFFFF : 0x1F000000; barDp = 52; title = 16; row = 60; }
 +        }
++        /** What is behind the rows. */
 +        public Drawable background() { return bg == bg2 ? new ColorDrawable(bg) : new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{bg, bg2}); }
 +        /** 1.6's and 2.2's bar shines in its upper half; 3.x and 4.x have a line of colour under it. */
 +        public Drawable barBackground(float d) {
@@ -5300,10 +5504,12 @@ index 0000000000000000000000000000000000000000..e185e2f110c65faebd2749c981d274f6
 +            if (flat(era)) return new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0xFFC0C0C0, 0xFF8C8C8C, 0xFF7A7A7A});
 +            return new ColorDrawable(bar);
 +        }
++        /** The highlight. */
 +        public Drawable selected() {
 +            if (!flat(era)) return new ColorDrawable(accent & 0xFFFFFF | (holo(era) ? 0x99000000 : 0x4D000000));
 +            return new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{mix(accent, 0xFFFFFFFF, .18f), accent, mix(accent, 0xFF000000, .22f)});
 +        }
++        /** The highlight for rows that can be pressed. */
 +        public Drawable selector() {
 +            StateListDrawable s = new StateListDrawable();
 +            for (int st : new int[]{android.R.attr.state_pressed, android.R.attr.state_focused, android.R.attr.state_selected}) s.addState(new int[]{st}, selected());
@@ -5312,12 +5518,14 @@ index 0000000000000000000000000000000000000000..e185e2f110c65faebd2749c981d274f6
 +        /** Text on the 1.x and 2.x highlight, which is solid. */
 +        public int onSelected() { return flat(era) && (.299f * Color.red(accent) + .587f * Color.green(accent) + .114f * Color.blue(accent)) > 110 ? 0xFF000000 : fg; }
 +    }
++    /** A colour between two others. */
 +    static int mix(int a, int b, float f) {
 +        return Color.rgb((int) (Color.red(a) + (Color.red(b) - Color.red(a)) * f), (int) (Color.green(a) + (Color.green(b) - Color.green(a)) * f), (int) (Color.blue(a) + (Color.blue(b) - Color.blue(a)) * f));
 +    }
 +    /** A colour with a line along its lower edge. */
 +    static class Lined extends Drawable {
 +        final Paint p = new Paint(); final int bg, line; final float h;
++        /** A row with a line below it. */
 +        Lined(int bg, int line, float h) { this.bg = bg; this.line = line; this.h = h; }
 +        @Override public void draw(Canvas c) { p.setColor(bg); c.drawRect(getBounds(), p); p.setColor(line); c.drawRect(getBounds().left, getBounds().bottom - h, getBounds().right, getBounds().bottom, p); }
 +        @Override public void setAlpha(int a) { } @Override public void setColorFilter(ColorFilter f) { } @Override public int getOpacity() { return PixelFormat.OPAQUE; }
@@ -5326,6 +5534,7 @@ index 0000000000000000000000000000000000000000..e185e2f110c65faebd2749c981d274f6
 +    private final Look k; private final Host host; private final float d; private final ListView list; private final Rows rows = new Rows();
 +    private List<Item> items = new ArrayList<>();
 +
++    /** The first page of Settings as older Androids had it. */
 +    public PonyHome(Context c, int era, Host h) {
 +        super(c);
 +        k = new Look(c, era); host = h; d = getResources().getDisplayMetrics().density;
@@ -5353,8 +5562,10 @@ index 0000000000000000000000000000000000000000..e185e2f110c65faebd2749c981d274f6
 +        addView(list, new LayoutParams(-1, 0, 1));
 +        refresh(); list.requestFocus();
 +    }
++    /** Screen pixels for a size that is the same on every screen. */
 +    private int dp(float x) { return Math.round(x * d); }
 +
++    /** Reads the rows again. */
 +    public void refresh() { items = host.items(k.era); rows.notifyDataSetChanged(); }
 +
 +    /** On the bright 1.x and 2.x highlight the text turns dark, like it did then. */
@@ -5366,6 +5577,7 @@ index 0000000000000000000000000000000000000000..e185e2f110c65faebd2749c981d274f6
 +        }
 +    }
 +
++    /** The keys: OK opens or switches, headings are skipped. */
 +    @Override public boolean dispatchKeyEvent(KeyEvent e) {
 +        int c = e.getKeyCode(), at = list.getSelectedItemPosition();
 +        if (e.getAction() == KeyEvent.ACTION_DOWN && list.isFocused() && at >= 0 && at < items.size()) {
@@ -5383,6 +5595,7 @@ index 0000000000000000000000000000000000000000..e185e2f110c65faebd2749c981d274f6
 +    /** A magnifier, drawn so it fits every bar. */
 +    static class Lens extends Drawable {
 +        final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
++        /** The magnifying glass, drawn. */
 +        Lens(int c, float w) { p.setColor(c); p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(w); p.setStrokeCap(Paint.Cap.ROUND); }
 +        @Override public void draw(Canvas c) {
 +            float s = p.getStrokeWidth(), r = s * 3, x = getBounds().exactCenterX() - s, y = getBounds().exactCenterY() - s;
@@ -5391,6 +5604,7 @@ index 0000000000000000000000000000000000000000..e185e2f110c65faebd2749c981d274f6
 +        @Override public void setAlpha(int a) { } @Override public void setColorFilter(ColorFilter f) { } @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
 +    }
 +
++    /** Turns the items into rows. */
 +    private class Rows extends BaseAdapter {
 +        @Override public int getCount() { return items.size(); }
 +        @Override public Object getItem(int i) { return items.get(i); }
@@ -5400,10 +5614,12 @@ index 0000000000000000000000000000000000000000..e185e2f110c65faebd2749c981d274f6
 +        @Override public boolean areAllItemsEnabled() { return false; }
 +        @Override public boolean isEnabled(int i) { return !items.get(i).header; }
 +
++        /** Fills a row. */
 +        @Override public View getView(int at, View old, ViewGroup parent) {
 +            Item i = items.get(at); boolean last = at + 1 == items.size() || items.get(at + 1).header;
 +            return i.header ? header(i, old) : row(i, old, last, at);
 +        }
++        /** A heading. */
 +        View header(Item i, View old) {
 +            TextView t = old instanceof TextView ? (TextView) old : new TextView(getContext());
 +            t.setText(holo(k.era) ? i.title.toString().toUpperCase(getResources().getConfiguration().getLocales().get(0)) : i.title);
@@ -5412,6 +5628,7 @@ index 0000000000000000000000000000000000000000..e185e2f110c65faebd2749c981d274f6
 +            else { t.setTypeface(Typeface.create("sans-serif-medium", 0)); t.setTextColor(k.accent); t.setPadding(dp(k.era == 51 ? 16 : 72), k.era == 51 ? dp(8) : 0, dp(8), 0); t.setMinHeight(dp(k.era == 51 ? 52 : 44)); t.setBackground(k.card == 0 ? null : new Inset(new ColorDrawable(k.card), 0, 0, 0)); }
 +            return t;
 +        }
++        /** A row with icon, texts and maybe a switch. */
 +        View row(Item i, View old, boolean last, int at) {
 +            LinearLayout l; TextView t, s; ImageView v; Switch w;
 +            if (old != null) { l = (LinearLayout) old; TextView[] a = (TextView[]) l.getTag(); t = a[0]; s = a[1]; v = (ImageView) l.getChildAt(0); w = (Switch) l.getChildAt(2); }
@@ -5444,6 +5661,7 @@ index 0000000000000000000000000000000000000000..e185e2f110c65faebd2749c981d274f6
 +    /** A line under a row, from some way in. */
 +    static class Inset extends Lined {
 +        final Drawable under; final int in;
++        /** A line that begins further to the right. */
 +        Inset(Drawable under, int line, float h, int in) { super(0, line, h); this.under = under; this.in = in; }
 +        @Override public void draw(Canvas c) {
 +            if (under != null) { under.setBounds(getBounds()); under.draw(c); }
@@ -5454,6 +5672,7 @@ index 0000000000000000000000000000000000000000..e185e2f110c65faebd2749c981d274f6
 +    /** 5.1's card: its colour is behind the row, the highlight has to stay visible, so a selected row leaves it out. */
 +    static class Layered extends Drawable {
 +        final int card, gap, bg; final Drawable top; final Paint p = new Paint(); boolean sel;
++        /** A row that looks like a card. */
 +        Layered(int card, Drawable top, int gap, int bg) { this.card = card; this.top = top; this.gap = gap; this.bg = bg; }
 +        @Override public boolean isStateful() { return true; }
 +        @Override protected boolean onStateChange(int[] s) { boolean n = false; for (int x : s) n |= x == android.R.attr.state_selected || x == android.R.attr.state_pressed; if (n == sel) return false; sel = n; invalidateSelf(); return true; }
@@ -5463,10 +5682,10 @@ index 0000000000000000000000000000000000000000..e185e2f110c65faebd2749c981d274f6
 +}
 diff --git a/src/com/android/settings/pony/PonyHomeHost.java b/src/com/android/settings/pony/PonyHomeHost.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..bf998404d09002018036cdfb1ee9d1033d675573
+index 0000000000000000000000000000000000000000..33692e1329fe444e4d9c4e9d10891d0d16c82bc7
 --- /dev/null
 +++ b/src/com/android/settings/pony/PonyHomeHost.java
-@@ -0,0 +1,165 @@
+@@ -0,0 +1,175 @@
 +/*
 + * Copyright (C) 2026 PonyDroidOS
 + * SPDX-License-Identifier: GPL-3.0-or-later
@@ -5507,23 +5726,29 @@ index 0000000000000000000000000000000000000000..bf998404d09002018036cdfb1ee9d103
 +    private final Activity a; private final int era; public final PonyHome view;
 +    private final BroadcastReceiver rx = new BroadcastReceiver() { @Override public void onReceive(Context c, Intent i) { view.refresh(); } };
 +
++    /** Fills the old Settings pages with what this phone has. */
 +    public PonyHomeHost(Activity a, int era) { this.a = a; this.era = era; view = new PonyHome(a, era, this); }
 +
++    /** Listens for changes while the page is on the screen. */
 +    public void start() {
 +        IntentFilter f = new IntentFilter(WifiManager.WIFI_STATE_CHANGED_ACTION); f.addAction(WifiManager.NETWORK_STATE_CHANGED_ACTION);
 +        f.addAction(BluetoothAdapter.ACTION_STATE_CHANGED); f.addAction(LocationManager.MODE_CHANGED_ACTION); f.addAction(Intent.ACTION_BATTERY_CHANGED);
 +        a.registerReceiver(rx, f); view.refresh();
 +    }
++    /** Stops listening. */
 +    public void stop() { a.unregisterReceiver(rx); }
 +
 +    private WifiManager wifi() { return a.getSystemService(WifiManager.class); }
++    /** A text. */
 +    private String s(int r) { return a.getString(r); }
 +
++    /** The rows, without those this phone has nothing for. */
 +    @Override public List<PonyHome.Item> items(int era) {
 +        List<PonyHome.Item> l = new ArrayList<>();
 +        for (String k : PonyHome.order(era)) { PonyHome.Item i = item(k); if (i != null) l.add(i); }
 +        return l;
 +    }
++    /** One row, or null. */
 +    private PonyHome.Item item(String k) {
 +        PonyHome.Item i = new PonyHome.Item(k, null);
 +        switch (k) {
@@ -5587,6 +5812,7 @@ index 0000000000000000000000000000000000000000..bf998404d09002018036cdfb1ee9d103
 +        return d;
 +    }
 +
++    /** Opens a row. */
 +    @Override public void open(PonyHome.Item i) {
 +        try {
 +            if (i.key.equals("wifi")) { a.startActivity(new Intent(Settings.ACTION_WIFI_SETTINGS).setPackage(a.getPackageName())); return; }
@@ -5595,6 +5821,7 @@ index 0000000000000000000000000000000000000000..bf998404d09002018036cdfb1ee9d103
 +        String f = page(i.key); if (f == null) return;
 +        new SubSettingLauncher(a).setDestination(f).setTitleText(i.title).setSourceMetricsCategory(SettingsEnums.SETTINGS_HOMEPAGE).launch();
 +    }
++    /** The page of Settings that belongs to a row. */
 +    private static String page(String k) {
 +        switch (k) {
 +            case "wireless": case "more": return P + "network.NetworkDashboardFragment";
@@ -5620,11 +5847,13 @@ index 0000000000000000000000000000000000000000..bf998404d09002018036cdfb1ee9d103
 +        }
 +        return null;
 +    }
++    /** Switches something on the page itself. */
 +    @SuppressWarnings("deprecation")
 +    @Override public void set(PonyHome.Item i, boolean on) {
 +        if (i.key.equals("wifi")) wifi().setWifiEnabled(on);
 +        else if (i.key.equals("bluetooth")) { if (on) BluetoothAdapter.getDefaultAdapter().enable(); else BluetoothAdapter.getDefaultAdapter().disable(); }
 +    }
++    /** Opens the search. */
 +    @Override public void search() {
 +        try { a.startActivityForResult(FeatureFactory.getFactory(a).getSearchFeatureProvider().buildSearchIntent(a, SettingsEnums.SETTINGS_HOMEPAGE), 501); }
 +        catch (RuntimeException e) { Log.w("PonyHome", "search", e); }
@@ -5634,10 +5863,10 @@ index 0000000000000000000000000000000000000000..bf998404d09002018036cdfb1ee9d103
 +}
 diff --git a/src/com/android/settings/pony/PonyRows.java b/src/com/android/settings/pony/PonyRows.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..15874a97ea5008634940a6e527a2267c868c7063
+index 0000000000000000000000000000000000000000..6d7bf43761a3d44ef45edb76c3488c54dcfc12c0
 --- /dev/null
 +++ b/src/com/android/settings/pony/PonyRows.java
-@@ -0,0 +1,187 @@
+@@ -0,0 +1,197 @@
 +/*
 + * Copyright (C) 2026 PonyDroidOS
 + * SPDX-License-Identifier: GPL-3.0-or-later
@@ -5667,6 +5896,7 @@ index 0000000000000000000000000000000000000000..15874a97ea5008634940a6e527a2267c
 +
 +/** K10k: the pages behind the first one in the same version's look: bar, section titles, rows, highlight. */
 +public final class PonyRows {
++    /** Only functions, nothing to make. */
 +    private PonyRows() { }
 +    /** 1.x to 4.x were always dark. Null = leave the phone's own setting. */
 +    public static Configuration night(Context c) {
@@ -5675,6 +5905,7 @@ index 0000000000000000000000000000000000000000..15874a97ea5008634940a6e527a2267c
 +        Configuration o = new Configuration(); o.uiMode = Configuration.UI_MODE_NIGHT_YES; return o;
 +    }
 +
++    /** Gives a page of Settings the look of an older Android. */
 +    public static void page(Activity a) {
 +        int e = PonyHome.style(a); Toolbar t = a.findViewById(R.id.action_bar); View root = a.findViewById(R.id.content_parent);
 +        if (e == PonyHome.NONE || t == null || root == null) return;
@@ -5690,6 +5921,7 @@ index 0000000000000000000000000000000000000000..15874a97ea5008634940a6e527a2267c
 +            for (int i = 0; i < t.getChildCount(); i++) if (t.getChildAt(i) instanceof TextView) ((TextView) t.getChildAt(i)).setTypeface(Typeface.DEFAULT_BOLD);
 +        } else if (t.getNavigationIcon() != null) t.getNavigationIcon().mutate().setTint(k.barText);
 +    }
++    /** Whether this look has the back arrow. */
 +    public static boolean arrow(Context c) { return !PonyHome.flat(PonyHome.style(c)); }
 +
 +    /**
@@ -5698,17 +5930,22 @@ index 0000000000000000000000000000000000000000..15874a97ea5008634940a6e527a2267c
 +     */
 +    private static final class Ink implements View.OnFocusChangeListener {
 +        final View.OnFocusChangeListener next; final TextView title, sum; final android.widget.ImageView[] pics; final int on, fg, dim;
++        /** The colours of a row, with and without the highlight. */
 +        Ink(View.OnFocusChangeListener next, TextView title, TextView sum, int on, int fg, int dim, android.widget.ImageView... pics) {
 +            this.next = next instanceof Ink ? ((Ink) next).next : next; this.title = title; this.sum = sum; this.pics = pics; this.on = on; this.fg = fg; this.dim = dim;
 +        }
++        /** Paints the row. */
 +        void paint(boolean f) {
 +            if (title != null) title.setTextColor(ink(f ? on : fg));
 +            if (sum != null) sum.setTextColor(ink(f ? on : dim));
 +            for (android.widget.ImageView i : pics) if (i != null) { if (f) i.setColorFilter(on, android.graphics.PorterDuff.Mode.SRC_IN); else i.clearColorFilter(); }
 +        }
++        /** The d-pad reached or left the row. */
 +        @Override public void onFocusChange(View v, boolean f) { paint(f); if (next != null) next.onFocusChange(v, f); }
++        /** Uses these colours for a row. */
 +        static void on(View row, Ink i) { row.setOnFocusChangeListener(i); i.paint(row.isFocused()); }
 +    }
++    /** A colour that is paler when the row can't be used. */
 +    private static ColorStateList ink(int c) {
 +        return new ColorStateList(new int[][]{{-android.R.attr.state_enabled}, {}}, new int[]{c & 0xFFFFFF | 0x66000000, c});
 +    }
@@ -5763,6 +6000,7 @@ index 0000000000000000000000000000000000000000..15874a97ea5008634940a6e527a2267c
 +        android.widget.ImageView i = new android.widget.ImageView(row.getContext()); i.setTag("pony_signal"); i.setScaleType(android.widget.ImageView.ScaleType.CENTER);
 +        row.addView(i, row.indexOfChild(gear), new android.widget.LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT)); return i;   // full height like its neighbours: one that isn't collapses the row
 +    }
++    /** The old icon for a kind of Bluetooth device. */
 +    private static int device(android.bluetooth.BluetoothClass c, boolean flat) {
 +        switch (c == null ? -1 : c.getMajorDeviceClass()) {
 +            case android.bluetooth.BluetoothClass.Device.Major.COMPUTER: return flat ? R.drawable.pony_bt_g_computer : R.drawable.pony_bt_i_computer;
@@ -5775,6 +6013,7 @@ index 0000000000000000000000000000000000000000..15874a97ea5008634940a6e527a2267c
 +        return flat ? R.drawable.pony_bt_g_phone : R.drawable.pony_bt_i_phone;
 +    }
 +
++    /** Gives one row the look of an older Android. */
 +    public static void style(PonyHome.Look k, PreferenceViewHolder h, Preference p, boolean last) {
 +        if (k == null || p == null || p instanceof LayoutPreference) return;
 +        TextView t = (TextView) h.findViewById(android.R.id.title), s = (TextView) h.findViewById(android.R.id.summary); if (t == null) return;

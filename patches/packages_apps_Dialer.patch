@@ -1,3 +1,86 @@
+diff --git a/java/com/android/dialer/main/impl/AndroidManifest.xml b/java/com/android/dialer/main/impl/AndroidManifest.xml
+index 55eea5d66d0bfeb665c4f176a38c65db62f884be..8740a00b391c47609d515baec0df363f513a9771 100644
+--- a/java/com/android/dialer/main/impl/AndroidManifest.xml
++++ b/java/com/android/dialer/main/impl/AndroidManifest.xml
+@@ -33,77 +33,7 @@
+         android:theme="@style/LaunchTheme"
+         android:windowSoftInputMode="stateAlwaysHidden|adjustNothing">
+ 
+-      <intent-filter>
+-        <action android:name="com.android.dialer.main.impl.MAIN"/>
+-        <category android:name="android.intent.category.DEFAULT"/>
+-      </intent-filter>
+-
+-      <intent-filter>
+-        <action android:name="android.intent.action.DIAL"/>
+-
+-        <category android:name="android.intent.category.DEFAULT"/>
+-        <category android:name="android.intent.category.BROWSABLE"/>
+-
+-        <data android:mimeType="vnd.android.cursor.item/phone"/>
+-        <data android:mimeType="vnd.android.cursor.item/person"/>
+-      </intent-filter>
+-      <intent-filter>
+-        <action android:name="android.intent.action.DIAL"/>
+-
+-        <category android:name="android.intent.category.DEFAULT"/>
+-        <category android:name="android.intent.category.BROWSABLE"/>
+-
+-        <data android:scheme="voicemail"/>
+-      </intent-filter>
+-      <intent-filter>
+-        <action android:name="android.intent.action.DIAL"/>
+-        <category android:name="android.intent.category.DEFAULT"/>
+-      </intent-filter>
+-      <intent-filter>
+-        <action android:name="android.intent.action.MAIN"/>
+-
+-        <category android:name="android.intent.category.DEFAULT"/>
+-        <category android:name="android.intent.category.LAUNCHER"/>
+-        <category android:name="android.intent.category.BROWSABLE"/>
+-      </intent-filter>
+-      <intent-filter>
+-        <action android:name="android.intent.action.VIEW"/>
+-        <action android:name="android.intent.action.DIAL"/>
+-
+-        <category android:name="android.intent.category.DEFAULT"/>
+-        <category android:name="android.intent.category.BROWSABLE"/>
+-
+-        <data android:scheme="tel"/>
+-      </intent-filter>
+-      <intent-filter>
+-        <action android:name="android.intent.action.VIEW"/>
+-
+-        <category android:name="android.intent.category.DEFAULT"/>
+-        <category android:name="android.intent.category.BROWSABLE"/>
+-
+-        <data android:mimeType="vnd.android.cursor.dir/calls"/>
+-      </intent-filter>
+-      <intent-filter>
+-        <action android:name="android.intent.action.CALL_BUTTON"/>
+-
+-        <category android:name="android.intent.category.DEFAULT"/>
+-        <category android:name="android.intent.category.BROWSABLE"/>
+-      </intent-filter>
+-
+-      <!-- This was never intended to be public, but is here for backward
+-           compatibility.  Use Intent.ACTION_DIAL instead. -->
+-      <intent-filter>
+-        <action android:name="com.android.phone.action.TOUCH_DIALER"/>
+-
+-        <category android:name="android.intent.category.DEFAULT"/>
+-        <category android:name="android.intent.category.TAB"/>
+-      </intent-filter>
+-      <intent-filter>
+-        <action android:name="com.android.phone.action.RECENT_CALLS"/>
+-
+-        <category android:name="android.intent.category.DEFAULT"/>
+-        <category android:name="android.intent.category.TAB"/>
+-      </intent-filter>
++      <!-- K10v: PonyDroidOS: org.ponydroidos.phone has the icon and the dialling, only the call screen of this app is used -->
+ 
+       <meta-data
+           android:name="com.android.keyguard.layout"
 diff --git a/java/com/android/incallui/InCallActivity.java b/java/com/android/incallui/InCallActivity.java
 index 3ff1d269d0efe4a895df28aad74873df9e52790c..a2a237c7a157f496924ea090415be00cf3078cbe 100644
 --- a/java/com/android/incallui/InCallActivity.java

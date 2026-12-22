@@ -1,3 +1,15 @@
+diff --git a/AndroidManifest-common.xml b/AndroidManifest-common.xml
+index ace462886fcd3f13a92df3cfa47dab340531d3a5..e9460fa09d89ccbc5f5c5aea538d3da26f4fc222 100644
+--- a/AndroidManifest-common.xml
++++ b/AndroidManifest-common.xml
+@@ -40,6 +40,7 @@
+         android:description="@string/permdesc_install_shortcut" />
+ 
+     <uses-permission android:name="android.permission.CALL_PHONE" />
++    <uses-permission android:name="android.permission.REAL_GET_TASKS" />   <!-- K10x: Pony Conky -->
+     <uses-permission android:name="android.permission.SET_WALLPAPER" />
+     <uses-permission android:name="android.permission.SET_WALLPAPER_HINTS" />
+     <uses-permission android:name="android.permission.BIND_APPWIDGET" />
 diff --git a/res/drawable/ic_ponydroid_all_apps.xml b/res/drawable/ic_ponydroid_all_apps.xml
 new file mode 100644
 index 0000000000000000000000000000000000000000..6595b273220f328918a3e13e71b3c34346d69b63
@@ -24,6 +36,156 @@ index 0000000000000000000000000000000000000000..c245b457eb1b50c838c213e752938449
 +<resources>
 +    <string name="ponydroid_all_apps_button">Apps</string>
 +</resources>
+diff --git a/res/xml/default_workspace_4x5.xml b/res/xml/default_workspace_4x5.xml
+index c921465f893e8251af764f3c69561d5c771ee8f9..5d0e855226bf75d63eab92f5d3bc3a5c594c3a22 100644
+--- a/res/xml/default_workspace_4x5.xml
++++ b/res/xml/default_workspace_4x5.xml
+@@ -78,8 +78,8 @@
+ 
+     <!-- Screen 1 -->
+     <appwidget
+-        launcher:packageName="com.crdroid.music"
+-        launcher:className="com.kabouzeid.gramophone.appwidgets.AppWidgetBig"
++        launcher:packageName="org.ponydroidos.music"
++        launcher:className="org.ponydroidos.music.Widget"
+         launcher:screen="1"
+         launcher:x="0"
+         launcher:y="0"
+diff --git a/res/xml/default_workspace_5x5.xml b/res/xml/default_workspace_5x5.xml
+index 3afb3653210add801d486c20da807ea1bd338bab..9d417c9bed23c5a58387a3d2c5817927e4e84f92 100644
+--- a/res/xml/default_workspace_5x5.xml
++++ b/res/xml/default_workspace_5x5.xml
+@@ -78,8 +78,8 @@
+ 
+     <!-- Screen 1 -->
+     <appwidget
+-        launcher:packageName="com.crdroid.music"
+-        launcher:className="com.kabouzeid.gramophone.appwidgets.AppWidgetBig"
++        launcher:packageName="org.ponydroidos.music"
++        launcher:className="org.ponydroidos.music.Widget"
+         launcher:screen="1"
+         launcher:x="0"
+         launcher:y="0"
+diff --git a/res/xml/default_workspace_5x6.xml b/res/xml/default_workspace_5x6.xml
+index a31b32506471df5b3698cba30a86ee12cdc19579..3811ee4f8dec667b277788207200ae9eebf814cd 100644
+--- a/res/xml/default_workspace_5x6.xml
++++ b/res/xml/default_workspace_5x6.xml
+@@ -78,8 +78,8 @@
+ 
+     <!-- Screen 1 -->
+     <appwidget
+-        launcher:packageName="com.crdroid.music"
+-        launcher:className="com.kabouzeid.gramophone.appwidgets.AppWidgetBig"
++        launcher:packageName="org.ponydroidos.music"
++        launcher:className="org.ponydroidos.music.Widget"
+         launcher:screen="1"
+         launcher:x="0"
+         launcher:y="0"
+diff --git a/res/xml/default_workspace_5x7.xml b/res/xml/default_workspace_5x7.xml
+index 3afb3653210add801d486c20da807ea1bd338bab..9d417c9bed23c5a58387a3d2c5817927e4e84f92 100644
+--- a/res/xml/default_workspace_5x7.xml
++++ b/res/xml/default_workspace_5x7.xml
+@@ -78,8 +78,8 @@
+ 
+     <!-- Screen 1 -->
+     <appwidget
+-        launcher:packageName="com.crdroid.music"
+-        launcher:className="com.kabouzeid.gramophone.appwidgets.AppWidgetBig"
++        launcher:packageName="org.ponydroidos.music"
++        launcher:className="org.ponydroidos.music.Widget"
+         launcher:screen="1"
+         launcher:x="0"
+         launcher:y="0"
+diff --git a/res/xml/default_workspace_6x10.xml b/res/xml/default_workspace_6x10.xml
+index cc1e8f9516c7d70a086a5a0f638a9547ae8c8600..6130e574b3addafc00680065dea2f0f3a7356164 100644
+--- a/res/xml/default_workspace_6x10.xml
++++ b/res/xml/default_workspace_6x10.xml
+@@ -78,8 +78,8 @@
+ 
+     <!-- Screen 1 -->
+     <appwidget
+-        launcher:packageName="com.crdroid.music"
+-        launcher:className="com.kabouzeid.gramophone.appwidgets.AppWidgetBig"
++        launcher:packageName="org.ponydroidos.music"
++        launcher:className="org.ponydroidos.music.Widget"
+         launcher:screen="1"
+         launcher:x="0"
+         launcher:y="0"
+diff --git a/res/xml/default_workspace_6x12.xml b/res/xml/default_workspace_6x12.xml
+index cc1e8f9516c7d70a086a5a0f638a9547ae8c8600..6130e574b3addafc00680065dea2f0f3a7356164 100644
+--- a/res/xml/default_workspace_6x12.xml
++++ b/res/xml/default_workspace_6x12.xml
+@@ -78,8 +78,8 @@
+ 
+     <!-- Screen 1 -->
+     <appwidget
+-        launcher:packageName="com.crdroid.music"
+-        launcher:className="com.kabouzeid.gramophone.appwidgets.AppWidgetBig"
++        launcher:packageName="org.ponydroidos.music"
++        launcher:className="org.ponydroidos.music.Widget"
+         launcher:screen="1"
+         launcher:x="0"
+         launcher:y="0"
+diff --git a/res/xml/default_workspace_6x6.xml b/res/xml/default_workspace_6x6.xml
+index cc1e8f9516c7d70a086a5a0f638a9547ae8c8600..6130e574b3addafc00680065dea2f0f3a7356164 100644
+--- a/res/xml/default_workspace_6x6.xml
++++ b/res/xml/default_workspace_6x6.xml
+@@ -78,8 +78,8 @@
+ 
+     <!-- Screen 1 -->
+     <appwidget
+-        launcher:packageName="com.crdroid.music"
+-        launcher:className="com.kabouzeid.gramophone.appwidgets.AppWidgetBig"
++        launcher:packageName="org.ponydroidos.music"
++        launcher:className="org.ponydroidos.music.Widget"
+         launcher:screen="1"
+         launcher:x="0"
+         launcher:y="0"
+diff --git a/res/xml/default_workspace_6x7.xml b/res/xml/default_workspace_6x7.xml
+index cc1e8f9516c7d70a086a5a0f638a9547ae8c8600..6130e574b3addafc00680065dea2f0f3a7356164 100644
+--- a/res/xml/default_workspace_6x7.xml
++++ b/res/xml/default_workspace_6x7.xml
+@@ -78,8 +78,8 @@
+ 
+     <!-- Screen 1 -->
+     <appwidget
+-        launcher:packageName="com.crdroid.music"
+-        launcher:className="com.kabouzeid.gramophone.appwidgets.AppWidgetBig"
++        launcher:packageName="org.ponydroidos.music"
++        launcher:className="org.ponydroidos.music.Widget"
+         launcher:screen="1"
+         launcher:x="0"
+         launcher:y="0"
+diff --git a/res/xml/default_workspace_6x8.xml b/res/xml/default_workspace_6x8.xml
+index cc1e8f9516c7d70a086a5a0f638a9547ae8c8600..6130e574b3addafc00680065dea2f0f3a7356164 100644
+--- a/res/xml/default_workspace_6x8.xml
++++ b/res/xml/default_workspace_6x8.xml
+@@ -78,8 +78,8 @@
+ 
+     <!-- Screen 1 -->
+     <appwidget
+-        launcher:packageName="com.crdroid.music"
+-        launcher:className="com.kabouzeid.gramophone.appwidgets.AppWidgetBig"
++        launcher:packageName="org.ponydroidos.music"
++        launcher:className="org.ponydroidos.music.Widget"
+         launcher:screen="1"
+         launcher:x="0"
+         launcher:y="0"
+diff --git a/res/xml/default_workspace_6x9.xml b/res/xml/default_workspace_6x9.xml
+index cc1e8f9516c7d70a086a5a0f638a9547ae8c8600..6130e574b3addafc00680065dea2f0f3a7356164 100644
+--- a/res/xml/default_workspace_6x9.xml
++++ b/res/xml/default_workspace_6x9.xml
+@@ -78,8 +78,8 @@
+ 
+     <!-- Screen 1 -->
+     <appwidget
+-        launcher:packageName="com.crdroid.music"
+-        launcher:className="com.kabouzeid.gramophone.appwidgets.AppWidgetBig"
++        launcher:packageName="org.ponydroidos.music"
++        launcher:className="org.ponydroidos.music.Widget"
+         launcher:screen="1"
+         launcher:x="0"
+         launcher:y="0"
 diff --git a/res/xml/dw_hotseat_4.xml b/res/xml/dw_hotseat_4.xml
 index 200508ed85cb613aca4fd6591b81c46202c62b9c..f43a9c6eca8b8a6ad76f9836a4b9351560d502f8 100644
 --- a/res/xml/dw_hotseat_4.xml
@@ -275,6 +437,102 @@ index 33a1ef414bb0152875a4114f533af5454706a084..dbdc3bcfa5d051222e86a72787e0bc52
          dbFile = closestProfile.dbFile;
          defaultLayoutId = closestProfile.defaultLayoutId;
          demoModeLayoutId = closestProfile.demoModeLayoutId;
+diff --git a/src/com/android/launcher3/Launcher.java b/src/com/android/launcher3/Launcher.java
+index 848d5b615827496be548d7a31cfc01f2ca366b46..b0fa36c6a91a5c1e11a50521864af70c13494dae 100644
+--- a/src/com/android/launcher3/Launcher.java
++++ b/src/com/android/launcher3/Launcher.java
+@@ -1334,6 +1334,7 @@ public class Launcher extends StatefulActivity<LauncherState> implements Launche
+     }
+ 
+     private void prepareAppWidget(AppWidgetHostView hostView, LauncherAppWidgetInfo item) {
++        PonySize.ready();   // K10x: PonyDroidOS
+         hostView.setTag(item);
+         item.onBindAppWidget(this, hostView);
+         hostView.setFocusable(true);
+@@ -1834,6 +1835,7 @@ public class Launcher extends StatefulActivity<LauncherState> implements Launche
+     @Override
+     public boolean dispatchKeyEvent(KeyEvent event) {
+         TestLogging.recordEvent(TestProtocol.SEQUENCE_MAIN, "Key event", event);
++        if (isInState(NORMAL) && AbstractFloatingView.getTopOpenView(this) == null && PonyDial.key(this, event)) return true;   // K10v: PonyDroidOS
+         return (event.getKeyCode() == KeyEvent.KEYCODE_HOME) || super.dispatchKeyEvent(event);
+     }
+ 
+diff --git a/src/com/android/launcher3/PonyDial.java b/src/com/android/launcher3/PonyDial.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..40179061d9c0947760a4ddb72a3eef6cd7049650
+--- /dev/null
++++ b/src/com/android/launcher3/PonyDial.java
+@@ -0,0 +1,28 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Copyright (C) 2026 PonyDroidOS
++package com.android.launcher3;
++
++import android.app.Activity;
++import android.content.ActivityNotFoundException;
++import android.content.Intent;
++import android.net.Uri;
++import android.view.KeyEvent;
++import android.view.View;
++
++/** K10v: a digit on the home screen opens the keypad with it typed. Digits that come while it is still opening add up. */
++final class PonyDial {
++    private static final StringBuilder sDigits = new StringBuilder();
++    private static View sWatched;
++
++    /** A number key on the home screen opens the phone with that digit. */
++    static boolean key(Activity a, KeyEvent e) {
++        int k = e.getKeyCode();
++        if (k < KeyEvent.KEYCODE_0 || k > KeyEvent.KEYCODE_9 || !e.hasNoModifiers()) return false;
++        if (e.getAction() != KeyEvent.ACTION_DOWN || e.getRepeatCount() != 0) return true;
++        View v = a.getWindow().getDecorView();
++        if (sWatched != v) { sWatched = v; sDigits.setLength(0); v.getViewTreeObserver().addOnWindowFocusChangeListener(has -> { if (has) sDigits.setLength(0); }); }
++        sDigits.append((char) ('0' + k - KeyEvent.KEYCODE_0));
++        try { a.startActivity(new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + sDigits)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (ActivityNotFoundException x) { return false; }
++        return true;
++    }
++}
+diff --git a/src/com/android/launcher3/PonySize.java b/src/com/android/launcher3/PonySize.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..6c740fa059b6b0297e6d137b06cbd1cefbb51b67
+--- /dev/null
++++ b/src/com/android/launcher3/PonySize.java
+@@ -0,0 +1,36 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Copyright (C) 2026 PonyDroidOS
++package com.android.launcher3;
++
++import android.view.View;
++import android.widget.PonyBoard;
++import android.widget.Toast;
++
++import com.android.launcher3.model.data.LauncherAppWidgetInfo;
++
++/** K10x: Pony Conky asks for a part of the page, in percent. Its own page first, then the others, then a new one. */
++final class PonySize {
++    /** Tells Pony Conky that this home screen can resize it. */
++    static void ready() { if (PonyBoard.sHost == null) PonyBoard.sHost = PonySize::share; }
++
++    /** Gives the widget the part of a page it asks for: on its own page, on another, or on a new one. "any" takes the biggest that fits instead. */
++    private static void share(View v, int w, int h, boolean any) {
++        if (!(v.getTag() instanceof LauncherAppWidgetInfo)) return; Launcher l = Launcher.getLauncher(v.getContext()); Workspace s = l.getWorkspace(); CellLayout from = s.getParentCellLayoutForView(v); int at = from == null ? -1 : s.indexOfChild(from); if (at < 0 || l.isWorkspaceLoading()) return;
++        LauncherAppWidgetInfo i = (LauncherAppWidgetInfo) v.getTag(); from.markCellsAsUnoccupiedForView(v); int[] to = null; CellLayout page = from; int n = s.getChildCount();
++        for (int k = 0; k < n && to == null; k++) { page = (CellLayout) s.getChildAt((at + k) % n); to = room(page, i.cellX, i.cellY, part(page.getCountX(), w), part(page.getCountY(), h)); }
++        if (to == null) { s.addExtraEmptyScreen(); int id = s.commitExtraEmptyScreen(); page = id < 0 ? null : s.getScreenWithId(id); if (page != null) to = room(page, 0, 0, part(page.getCountX(), w), part(page.getCountY(), h)); }
++        if (to == null && any) { page = from; int best = i.spanX * i.spanY; for (int sx = 1; sx <= part(from.getCountX(), w); sx++) for (int sy = 1; sy <= part(from.getCountY(), h); sy++) if (sx * sy > best) { int[] t = room(from, i.cellX, i.cellY, sx, sy); if (t != null) { to = t; best = sx * sy; } } }
++        if (to == null) { from.markCellsAsOccupiedForView(v); if (!any) Toast.makeText(l, "No page has room for this size", Toast.LENGTH_SHORT).show(); return; }
++        if (page == from) {
++            CellLayout.LayoutParams p = (CellLayout.LayoutParams) v.getLayoutParams(); p.cellX = to[0]; p.cellY = to[1]; p.cellHSpan = to[2]; p.cellVSpan = to[3]; p.useTmpCoords = false; from.markCellsAsOccupiedForView(v); l.getModelWriter().modifyItemInDatabase(i, i.container, i.screenId, to[0], to[1], to[2], to[3]); v.requestLayout();
++        } else { from.removeView(v); l.getModelWriter().modifyItemInDatabase(i, i.container, s.getIdForScreen(page), to[0], to[1], to[2], to[3]); s.addInScreen(v, i); s.snapToPage(s.indexOfChild(page)); }
++        AppWidgetResizeFrame.updateWidgetSizeRanges((android.appwidget.AppWidgetHostView) v, l, to[2], to[3]);
++    }
++    /** So many cells of a row or column, at least one. */
++    private static int part(int cells, int percent) { return Math.max(1, Math.min(cells, Math.round(cells * percent / 100f))); }
++    /** A free spot that is big enough: where the widget is now, else the first one on the page. */
++    private static int[] room(CellLayout c, int x0, int y0, int sx, int sy) {
++        int nx = Math.max(0, Math.min(x0, c.getCountX() - sx)), ny = Math.max(0, Math.min(y0, c.getCountY() - sy)); if (c.isRegionVacant(nx, ny, sx, sy)) return new int[]{nx, ny, sx, sy};
++        for (int y = 0; y + sy <= c.getCountY(); y++) for (int x = 0; x + sx <= c.getCountX(); x++) if (c.isRegionVacant(x, y, sx, sy)) return new int[]{x, y, sx, sy}; return null;
++    }
++}
 diff --git a/src/com/android/launcher3/icons/IconProvider.java b/src/com/android/launcher3/icons/IconProvider.java
 index ab4edb9e13774b308d88f32cfae845b204ceb51e..7639fc0e723bd7de61dd2da9149c402915faf2aa 100644
 --- a/src/com/android/launcher3/icons/IconProvider.java

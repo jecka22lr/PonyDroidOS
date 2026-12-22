@@ -1,0 +1,98 @@
+diff --git a/res/values/config.xml b/res/values/config.xml
+index 792efcf03c88b54b189e15bc0ce07cc42c36ad8f..dd2057bf1d9143749db9b47b86e16faa716fcf2e 100644
+--- a/res/values/config.xml
++++ b/res/values/config.xml
+@@ -31,7 +31,7 @@
+     <string name="incall_default_class" translatable="false">com.android.incallui.InCallServiceImpl</string>
+ 
+     <!-- Class name for the default main dialer activity [DO NOT TRANSLATE] -->
+-    <string name="dialer_default_class" translatable="false">com.android.dialer.DialtactsActivity</string>
++    <string name="dialer_default_class" translatable="false">org.ponydroidos.phone.Main</string>
+ 
+     <!-- Flag indicating if the tty is enabled -->
+     <bool name="tty_enabled">true</bool>
+diff --git a/src/com/android/server/telecom/DefaultDialerCache.java b/src/com/android/server/telecom/DefaultDialerCache.java
+index c2b78ee2f670788ccf49bf6759351186ce2e1d8e..c35b204039240e42e0e11c9e9c0c3f0923e77895 100644
+--- a/src/com/android/server/telecom/DefaultDialerCache.java
++++ b/src/com/android/server/telecom/DefaultDialerCache.java
+@@ -150,8 +150,7 @@ public class DefaultDialerCache {
+         mRoleManagerAdapter = roleManagerAdapter;
+         mLock = lock;
+         Resources resources = mContext.getResources();
+-        mSystemDialerComponentName = new ComponentName(resources.getString(
+-                com.android.internal.R.string.config_defaultDialer),
++        mSystemDialerComponentName = new ComponentName("com.android.dialer",   // K10v: PonyDroidOS: the default app has no call screen, this one has
+                 resources.getString(R.string.incall_default_class));
+ 
+ 
+diff --git a/src/com/android/server/telecom/NewOutgoingCallIntentBroadcaster.java b/src/com/android/server/telecom/NewOutgoingCallIntentBroadcaster.java
+index 483dbf6b19e135f3bc127d4f4babff712da63814..8cae1b78f7a1affd12c63d98d992271ee27539aa 100644
+--- a/src/com/android/server/telecom/NewOutgoingCallIntentBroadcaster.java
++++ b/src/com/android/server/telecom/NewOutgoingCallIntentBroadcaster.java
+@@ -506,7 +506,8 @@ public class NewOutgoingCallIntentBroadcaster {
+     private void launchSystemDialer(Uri handle) {
+         Intent systemDialerIntent = new Intent();
+         systemDialerIntent.setComponent(
+-                new ComponentName(mDefaultDialerCache.getSystemDialerApplication(),
++                new ComponentName(mContext.getResources().getString(   // K10v: PonyDroidOS: the keypad, not the call screen
++                    com.android.internal.R.string.config_defaultDialer),
+                     mContext.getResources().getString(R.string.dialer_default_class)));
+         systemDialerIntent.setAction(Intent.ACTION_DIAL);
+         systemDialerIntent.setData(handle);
+diff --git a/src/com/android/server/telecom/Ringer.java b/src/com/android/server/telecom/Ringer.java
+index 9c4d6b7a38f2b45b6aa642595f49d3a638ca393c..df225edf6354f26b2fef0fbc853060ff128759b9 100644
+--- a/src/com/android/server/telecom/Ringer.java
++++ b/src/com/android/server/telecom/Ringer.java
+@@ -377,7 +377,7 @@ public class Ringer {
+         stopCallWaiting();
+ 
+         VibrationEffect effect;
+-        updateVibrationPattern();
++        updateVibrationPattern(foregroundCall);
+         CompletableFuture<Boolean> hapticsFuture = null;
+         // Determine if the settings and DND mode indicate that the vibrator can be used right now.
+         boolean isVibratorEnabled = isVibratorEnabled(mContext, foregroundCall);
+@@ -495,6 +495,7 @@ public class Ringer {
+     }
+ 
+     private VibrationEffect getVibrationEffectForCall(RingtoneFactory factory, Call call) {
++        if (mPonyContactVibration != null) return mPonyContactVibration;   // K10w
+         VibrationEffect effect = null;
+         Ringtone ringtone = factory.getRingtone(call);
+         Uri ringtoneUri = ringtone != null ? ringtone.getUri() : null;
+@@ -701,7 +702,24 @@ public class Ringer {
+         }
+     }
+ 
+-    private void updateVibrationPattern() {
++    private VibrationEffect mPonyContactVibration;
++
++    // K10w: PonyDroidOS: the pattern set for this person in Contacts, null if there is none
++    private VibrationEffect ponyContactVibration(Call call) {
++        final android.telecom.CallerInfo info = call.getCallerInfo();
++        if (info == null || !info.contactExists || info.getContactId() <= 0) return null;
++        try (android.database.Cursor q = mContext.getContentResolver().query(
++                android.provider.ContactsContract.Data.CONTENT_URI, new String[]{"data1"},
++                "contact_id=? AND mimetype=?", new String[]{String.valueOf(info.getContactId()),
++                "vnd.android.cursor.item/vnd.org.ponydroidos.vibration"}, null)) {
++            return q != null && q.moveToFirst() ? android.os.PonyVibes.parse(q.getString(0), true) : null;
++        } catch (RuntimeException e) {
++            Log.w(this, "ponyContactVibration: " + e);
++            return null;
++        }
++    }
++
++    private void updateVibrationPattern(Call call) {
+         final int pattern = Settings.System.getIntForUser(mContext.getContentResolver(),
+                 Settings.System.RINGTONE_VIBRATION_PATTERN, 0, UserHandle.USER_CURRENT);
+         if (mUseSimplePattern) {
+@@ -757,5 +775,9 @@ public class Ringer {
+             mDefaultVibrationEffect = mVibrationEffectProxy.createWaveform(PULSE_PATTERN,
+                     PULSE_AMPLITUDE, REPEAT_VIBRATION_AT);
+         }
++        final VibrationEffect own = android.os.PonyVibes.read(mContext, android.os.PonyVibes.CALLS, true);   // K10w: PonyDroidOS
++        if (own != null) mDefaultVibrationEffect = own;
++        mPonyContactVibration = ponyContactVibration(call);
++        if (mPonyContactVibration != null) mDefaultVibrationEffect = mPonyContactVibration;
+     }
+ }

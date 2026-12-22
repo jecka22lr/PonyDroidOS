@@ -1,0 +1,72 @@
+diff --git a/services/camera/libcameraservice/CameraService.cpp b/services/camera/libcameraservice/CameraService.cpp
+index d904b5f5529e7034d4c6f1f5516a79331941dfea..70eef29abd33f240259057323e42165869d402bb 100644
+--- a/services/camera/libcameraservice/CameraService.cpp
++++ b/services/camera/libcameraservice/CameraService.cpp
+@@ -31,6 +31,8 @@
+ #include <sys/types.h>
+ #include <inttypes.h>
+ #include <pthread.h>
++#include <thread>   // K10x
++#include <unistd.h>
+ 
+ #include <android/hardware/ICamera.h>
+ #include <android/hardware/ICameraClient.h>
+@@ -2425,6 +2427,33 @@ void CameraService::removeByClient(const BasicClient* client) {
+         }
+     }
+     updateAudioRestrictionLocked();
++    ponyCameraClosed();   // K10x
++}
++
++void CameraService::ponyCameraClosed() {
++    const int idle = property_get_int32("persist.sys.pony.camera_idle", 60);
++    if (idle <= 0) return;
++    mPonyClosedAt = systemTime();
++    if (mPonyWaiting.exchange(true)) return;
++    std::thread([this, idle] {
++        while (true) {
++            sleep(5);
++            if (systemTime() - mPonyClosedAt < seconds_to_nanoseconds(idle)) continue;
++            // The lock new clients need too: nobody can be half way through opening a camera.
++            auto lock = AutoConditionLock::waitAndAcquire(mServiceLockWrapper, 1000000000LL);
++            if (lock == nullptr) continue;
++            bool busy = !mActiveClientManager.getAll().empty();
++            {
++                Mutex::Autolock al(mTorchStatusMutex);
++                for (size_t i = 0; i < mTorchStatusMap.size(); i++) {
++                    if (mTorchStatusMap.valueAt(i) == TorchModeStatus::AVAILABLE_ON) busy = true;
++                }
++            }
++            if (busy) { mPonyClosedAt = systemTime(); continue; }
++            ALOGI("PonyDroidOS: no camera used for %d s, starting afresh", idle);
++            _exit(0);
++        }
++    }).detach();
+ }
+ 
+ bool CameraService::evictClientIdByRemote(const wp<IBinder>& remote) {
+diff --git a/services/camera/libcameraservice/CameraService.h b/services/camera/libcameraservice/CameraService.h
+index 9b698ac92b65276802c57e6e4faa089439c44220..8b04bfb58a7bb54fdafebcc543ab65544df7faa1 100644
+--- a/services/camera/libcameraservice/CameraService.h
++++ b/services/camera/libcameraservice/CameraService.h
+@@ -50,6 +50,7 @@
+ #include <set>
+ #include <string>
+ #include <list>
++#include <atomic>   // K10x
+ #include <map>
+ #include <memory>
+ #include <utility>
+@@ -746,6 +747,12 @@ private:
+     // Lock guarding camera service state
+     Mutex               mServiceLock;
+ 
++    // PonyDroidOS K10x: a used camera service keeps its memory. Once every camera has been closed for a minute it ends
++    // and init starts a fresh one. persist.sys.pony.camera_idle: seconds, 0 = never.
++    void ponyCameraClosed();
++    std::atomic<int64_t> mPonyClosedAt{0};
++    std::atomic<bool> mPonyWaiting{false};
++
+     // Condition to use with mServiceLock, used to handle simultaneous connect calls from clients
+     std::shared_ptr<WaitableMutexWrapper> mServiceLockWrapper;
+ 

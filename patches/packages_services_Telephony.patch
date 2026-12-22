@@ -1,0 +1,32 @@
+diff --git a/src/com/android/phone/CarrierConfigLoader.java b/src/com/android/phone/CarrierConfigLoader.java
+index 8d5b3307c57ebc4eabce62651f60ef7eeaf7f7c6..c8e4dd139285557b8e7e661bc22c733180381116 100644
+--- a/src/com/android/phone/CarrierConfigLoader.java
++++ b/src/com/android/phone/CarrierConfigLoader.java
+@@ -1112,11 +1112,26 @@ public class CarrierConfigLoader extends ICarrierConfigLoader.Stub {
+         return "carrierconfig-" + packageName + "-" + "nosim" + ".xml";
+     }
+ 
++    private static String sPonyOverlaySum;
++    private static synchronized String ponyOverlaySum() {
++        if (sPonyOverlaySum != null) return sPonyOverlaySum;
++        java.util.zip.CRC32 crc = new java.util.zip.CRC32();
++        try (FileInputStream in = new FileInputStream("/vendor/overlay/CarrierConfigOverlay/CarrierConfigOverlay.apk")) {
++            byte[] b = new byte[65536]; int n;
++            while ((n = in.read(b)) > 0) crc.update(b, 0, n);
++            sPonyOverlaySum = "-" + Long.toHexString(crc.getValue());
++        } catch (IOException e) {
++            sPonyOverlaySum = "";
++        }
++        return sPonyOverlaySum;
++    }
++
+     /** Return the current version code of a package, or null if the name is not found. */
+     private String getPackageVersion(String packageName) {
+         try {
+             PackageInfo info = mContext.getPackageManager().getPackageInfo(packageName, 0);
+-            return Long.toString(info.getLongVersionCode());
++            // K10o: our operator overlay changes without a new version or build date, so its checksum is part of the version: saved settings are dropped when it changes
++            return Long.toString(info.getLongVersionCode()) + ponyOverlaySum();
+         } catch (PackageManager.NameNotFoundException e) {
+             return null;
+         }

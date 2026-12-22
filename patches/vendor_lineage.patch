@@ -65,11 +65,33 @@ index b2c601aa8b11df7da892bcc7aae26d27abde6064..edc26570a7852e54a5311838d3f86dda
  
  # Tethering - allow without requiring a provisioning app
  # (for devices that check this)
+diff --git a/overlay/common/frameworks/base/core/res/res/values/config.xml b/overlay/common/frameworks/base/core/res/res/values/config.xml
+index e560b6f01f8cea8f65733b861473622e95fd9a4a..94652def4d09bfdf16b0d928557c84bf75dcc0c0 100644
+--- a/overlay/common/frameworks/base/core/res/res/values/config.xml
++++ b/overlay/common/frameworks/base/core/res/res/values/config.xml
+@@ -137,7 +137,8 @@
+     <string-array translatable="false" name="config_nonBlockableNotificationPackages">
+         <!-- AOSP apps -->
+         <item>com.android.dialer</item>
+-        <item>com.android.messaging</item>
++        <item>org.ponydroidos.phone</item>
++        <item>org.ponydroidos.messages</item>
+         <!-- Google apps -->
+         <item>com.google.android.deskclock:Firing</item>
+         <item>com.google.android.setupwizard</item>
 diff --git a/prebuilt/common/etc/apns-conf.xml b/prebuilt/common/etc/apns-conf.xml
-index 317099d3a7aa13e91439a38a0f35510a64843456..6536dccd593193a61f87e9b13a300fde4052fde8 100644
+index 317099d3a7aa13e91439a38a0f35510a64843456..bbd0610f1e4026632bc43c8aab505cd2e07dd802 100644
 --- a/prebuilt/common/etc/apns-conf.xml
 +++ b/prebuilt/common/etc/apns-conf.xml
-@@ -3876,4 +3876,1698 @@
+@@ -1083,6 +1083,7 @@
+   <apn carrier="Vodafone PT Internet" mcc="268" mnc="01" apn="net2.vodafone.pt" proxy="iproxy.vodafone.pt" port="80" mmsc="http://mms.vodafone.pt/servlets/mms" mmsproxy="iproxy.vodafone.pt" mmsport="80" type="default,supl,mms" />
+   <apn carrier="Vodafone PT WAP MMS" mcc="268" mnc="01" apn="vas.vodafone.pt" user="vas" password="vas" mmsc="http://mms/servlets/mms" mmsproxy="213.30.27.63" mmsport="8799" type="mms" />
+   <apn carrier="Vodafone PT WAP" mcc="268" mnc="01" apn="wap.vodafone.pt" user="wap" password="wap" proxy="172.16.19.50" port="8799" type="default,supl" />
++  <apn carrier="Digi.mobil" mcc="268" mnc="02" apn="internet" type="default,supl" />
+   <apn carrier="NOS/WTF Internet" mcc="268" mnc="03" apn="umts" type="default,supl,dun" />
+   <apn carrier="NOS MMS" mcc="268" mnc="03" apn="mms" mmsc="http://mmsc:10021/mmsc" mmsproxy="62.169.66.5" mmsport="8799" authtype="1" type="mms" />
+   <apn carrier="WTF MMS" mcc="268" mnc="03" apn="umts" mmsc="http://mmsc:10021/mmsc" mmsproxy="62.169.66.5" mmsport="8799" authtype="1" type="mms" />
+@@ -3876,4 +3877,1698 @@
    <apn carrier="Claro MMS" mcc="748" mnc="10" apn="mms.ctimovil.com.uy" proxy="" port="" mmsc="http://mms.ctimovil.com.uy" user="" password="" type="mms" />
    <apn carrier="Claro UY" mcc="748" mnc="10" apn="gprs.claro.com.uy" user="ctigpr" password="ctigpr999" type="default,supl" />
    <apn carrier="Claro UY MMS" mcc="748" mnc="10" apn="mms.ctimovil.com.uy" user="ctimms" password="ctimms999" mmsc="http://mms.ctimovil.com.uy" mmsproxy="170.051.255.240" mmsport="9201" type="mms" />
