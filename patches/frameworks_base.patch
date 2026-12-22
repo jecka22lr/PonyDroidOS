@@ -26,7 +26,7 @@ index befb67bcf26a79f40a5a2d1a7d657dbcbb549610..ed740b138293b38e29c1608bae6abf21
  // ===========================================================
  
 diff --git a/cmds/bootanimation/BootAnimation.cpp b/cmds/bootanimation/BootAnimation.cpp
-index 83f70166af68c298cbeb44c0482fa80144a42b0f..49f4ddd74ff2efe2d3a902f02aa239308b2b12c2 100644
+index 83f70166af68c298cbeb44c0482fa80144a42b0f..5e63b7625dc626a39a9c926b2b111ab2a956c023 100644
 --- a/cmds/bootanimation/BootAnimation.cpp
 +++ b/cmds/bootanimation/BootAnimation.cpp
 @@ -25,6 +25,9 @@
@@ -94,7 +94,7 @@ index 83f70166af68c298cbeb44c0482fa80144a42b0f..49f4ddd74ff2efe2d3a902f02aa23930
                  handleViewport(frameDuration);
  
                  eglSwapBuffers(mDisplay, mSurface);
-@@ -1457,4 +1479,123 @@ status_t BootAnimation::TimeCheckThread::readyToRun() {
+@@ -1457,4 +1479,124 @@ status_t BootAnimation::TimeCheckThread::readyToRun() {
  
  // ---------------------------------------------------------------------------
  
@@ -137,6 +137,7 @@ index 83f70166af68c298cbeb44c0482fa80144a42b0f..49f4ddd74ff2efe2d3a902f02aa23930
 +    } else if (sel == "handshake") {   // K9g: the hand-and-foot handshake
 +        files.push_back(mShuttingDown ? "/product/media/bootanimations/handshake-shutdown.zip"
 +                                      : "/product/media/bootanimations/handshake.zip");
++        files.push_back(mShuttingDown ? "/product/media/bootanimations/ponydroid-shutdown.zip" : "/product/media/bootanimations/ponydroid.zip");   // K10x
 +    } else if (sel == "crdroid") {
 +        if (!mShuttingDown) files.push_back(PRODUCT_BOOTANIMATION_FILE);
 +    } else {
