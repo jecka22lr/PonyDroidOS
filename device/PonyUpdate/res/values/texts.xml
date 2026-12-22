@@ -22,9 +22,9 @@
     <string name="download">Download</string>
     <string name="check_now">Check now</string>
     <string name="how_to_install_an_update">How to install an update</string>
-    <string name="on_a_computer_the_sd_card_fastboot">On a computer: the SD card fastboot routine, then flash system and product</string>
+    <string name="on_a_computer_the_sd_card_fastboot">On a computer: the SD card fastboot routine, then flash the images of the release</string>
     <string name="installing_an_update">Installing an update</string>
-    <string name="t_1_download_the_update_on_a_computer">1. Download the update on a computer (or copy it from here).\n2. Battery out, the microSD card with the FASTBOOT file in, USB to the computer.\n3. Flash system and product with fastboot, then reboot.\n4. Take the card out before Android starts.\n\nYour apps and data stay.</string>
+    <string name="t_1_download_the_update_on_a_computer">1. Download the update on a computer (or copy it from here).\n2. Battery out, the microSD card with the FASTBOOT file in, USB to the computer.\n3. Flash the images of the release with fastboot, as its notes say, then reboot.\n4. Take the card out before Android starts.\n\nYour apps and data stay.</string>
     <string name="options">Options</string>
     <string name="check_once_a_day">Check once a day</string>
     <string name="only_with_a_network_and_a_battery">Only with a network and a battery that isn\'t low</string>
