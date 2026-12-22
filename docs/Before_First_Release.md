@@ -20,6 +20,9 @@ Found on Dec 21 while preparing the public build. In order of how much trouble e
 12. **StarX-2401's permission.** Outer Lab builds on their kyf42-subdisplay, used with permission. Ask whether that covers publishing the source, and doing so under GPL 3.0.
 13. **Build `user`, not `userdebug`.** `userdebug` leaves adb root and `ro.debuggable=1` on. Never tried on this phone yet: test it before the release. See `docs/KERNEL-SECURITY.md`.
 
+14. **Boot screen.** `splash-ponydroid.img` has to be in the release next to the other images, with its own flash line. Without it a phone keeps showing GRATINA first. The file is 1.2 MB of our own picture behind the 512 byte header of the stock one.
+15. **Statistics to crDroid** are off since K10x. Check on a fresh install that nothing asks for them.
+
 ## On the day
 
 1. Answer the open points above. Add `LICENSE`.
@@ -28,6 +31,6 @@ Found on Dec 21 while preparing the public build. In order of how much trouble e
 4. Settings > General > Features: tick Sponsorships, so the Ko-fi button shows.
 5. Settings > Branches: protect `main`.
 6. Fill in "Installation" in the README and publish the release with checksums.
-7. Post about the first prerelease on XDA Developers (Jecka, Dec 22). Claude drafts it, Jecka posts it: features, known issues (4G bands, VoLTE, Wi-Fi calling), what a dump is and why to make one first, flashing steps, screenshots, credits, links to the source. A ROM with a kernel needs its kernel source linked. Read XDA's current forum rules before writing it, and look for a KYF42 or Kyocera section.
+7. Post about the first prerelease on XDA Developers (Jecka, Dec 22). Claude drafts it, Jecka posts it: features, VoLTE (works, depends on the carrier), known issues (4G bands, no Wi-Fi calling), what a dump is and why to make one first, flashing steps, screenshots, credits, links to the source. A ROM with a kernel needs its kernel source linked. Read XDA's current forum rules before writing it, and look for a KYF42 or Kyocera section.
 
 Tell buyers before they install: the KYF42 reports 4G bands 1, 3, 17 and 18 only. In Europe that means 1800 and 2100 MHz, no band 20 or 28, so 4G (and VoLTE) can be weak indoors.
