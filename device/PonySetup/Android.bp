@@ -1,6 +1,7 @@
 android_app {
     name: "PonySetup",
-    srcs: [":pony-tr", "src/**/*.java"],
+    srcs: [":pony-tr", ":pony-look", "src/**/*.java"],
+    static_libs: ["pony-look-res"],
     resource_dirs: ["res"],
     manifest: "AndroidManifest.xml",
     sdk_version: "current",

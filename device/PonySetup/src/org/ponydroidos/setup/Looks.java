@@ -33,8 +33,8 @@ final class Looks {
     static final String APPICONS = "/product/media/ponyicons/";
     static final String P_ROLES = "persist.sys.pony.appicons.roles";   // K8k2: 1 = other apps get their role's icon
     static final String P_LABELS = "persist.sys.pony.appicons.labels";   // K8l: 0 = apps keep their own names
-    static final String[] NAME_PREVIEW = {"com.android.deskclock", "com.android.dialer", "com.android.contacts",
-            "org.lineageos.recorder", "com.android.gallery3d", "com.android.calculator2"};
+    static final String[] NAME_PREVIEW = {"org.ponydroidos.clock", "com.android.dialer", "com.android.contacts",
+            "org.ponydroidos.recorder", "com.android.gallery3d", "org.ponydroidos.calculator"};
     static final String[] APPICON_PREVIEW = {"com.android.dialer", "com.android.messaging", "com.android.contacts",
             "org.lineageos.jelly", "com.android.gallery3d", "com.crdroid.music"};
 
@@ -85,12 +85,6 @@ final class Looks {
             {"a16b", tr(R.string.android_16), tr(R.string.roboto_android_16_icons_material_you_purple), "roboto", "org.ponydroidos.icons.android16b", "youpurple", 2, 1, "android-12.png", 0, 0, 0},
     };
     static final String WALLS = "/product/media/wallpapers/pony/";
-    static final String[][] WALLPAPERS = {
-            {"android-1x.jpg", tr(R.string.mono_lake), tr(R.string.android_1_0_to_2_3)}, {"android-3x.jpg", tr(R.string.honeycomb), tr(R.string.android_3_x)},
-            {"android-40.jpg", tr(R.string.phase_beam), tr(R.string.android_4_0)}, {"android-44.jpg", tr(R.string.jelly_bean_and_kitkat), tr(R.string.android_4_1_to_5_1)},
-            {"android-7.png", tr(R.string.nougat_to_10), tr(R.string.android_7_to_10)}, {"android-12.png", tr(R.string.material_you), tr(R.string.android_12_and_later)},
-    };
-
     interface Opts { List<Opt> get(); }
     interface Cur { int of(List<Opt> o); }
     interface Apply { void to(Opt o); }
@@ -337,6 +331,20 @@ final class Looks {
         }));
         pages.add(p);
 
+        p = new Page(tr(R.string.shade_title), tr(R.string.shade_pony_note));   // K10j
+        p.items.add(new Choice(tr(R.string.style), tr(R.string.shade_title), () -> {
+            List<Opt> l = new ArrayList<>();
+            Opt a = new Opt(tr(R.string.shade_pony), tr(R.string.shade_pony_note), "1"), b = new Opt(tr(R.string.android_11), tr(R.string.shade_android_note), "0");
+            a.view = cx -> shot(cx, R.drawable.shadeshot_pony); b.view = cx -> shot(cx, R.drawable.shadeshot_android);
+            l.add(a); l.add(b); return l;
+        }, o -> "0".equals(Sys.sysStr(c, "pony_shade")) ? 1 : 0, o -> Sys.sysStrPut(c, "pony_shade", (String) o.v)));
+        pages.add(p);
+
+        p = new Page(tr(R.string.settings_app), tr(R.string.settings_app_sum));   // K10k
+        p.items.add(new Choice(tr(R.string.style), tr(R.string.settings_app_sum), this::settingsStyleOpts,
+                o -> idx(o, nz(Sys.sysStr(c, "pony_settings_style"))), o -> Sys.sysStrPut(c, "pony_settings_style", (String) o.v)));
+        pages.add(p);
+
         p = new Page(tr(R.string.power_menu_and_volume), tr(R.string.the_menus_of_each_android_version));   // K9y
         p.items.add(new Choice(tr(R.string.style), tr(R.string.power_menu_and_volume_window), this::panelStyleOpts,
                 o -> idx(o, nz(Sys.sysStr(c, "pony_panel_style"))), o -> Sys.sysStrPut(c, "pony_panel_style", (String) o.v)));
@@ -357,7 +365,7 @@ final class Looks {
         p = new Page(tr(R.string.sounds), tr(R.string.ringtone_notification_and_alarm));
         p.items.add(new Choice(tr(R.string.sound_set), tr(R.string.a_ringtone_notification_and_alarm_that_go), () -> {
             List<Opt> l = new ArrayList<>();
-            for (String[] st : SOUND_SETS) l.add(new Opt(st[1], st[2], st[0]));
+            for (String[] st : SOUND_SETS) if (soundUri(st[3]) != null) l.add(new Opt(st[1], st[2], st[0]));   // K10i
             return l;
         }, o -> -1, o -> applySoundSet((String) o.v)));
         p.items.add(new Choice(tr(R.string.ringtone), null, () -> soundOpts(android.media.RingtoneManager.TYPE_RINGTONE),
@@ -368,7 +376,7 @@ final class Looks {
                 o -> idx(o, soundNow(android.media.RingtoneManager.TYPE_ALARM)), o -> setSound(android.media.RingtoneManager.TYPE_ALARM, (String) o.v)));
         Choice uis = new Choice(tr(R.string.system_sounds), tr(R.string.lock_unlock_charger_low_battery_dock_and), () -> {
             List<Opt> l = new ArrayList<>();
-            for (String[] u : UI_SETS) l.add(new Opt(u[1], u[2], u[0]));
+            for (String[] u : UI_SETS) if (!u[0].equals("kyocera") || Stock.hasSounds()) l.add(new Opt(u[1], u[2], u[0]));   // K10i
             return l;
         }, o -> idx(o, Sys.sysStr(c, "pony_ui_sounds")), o -> applyUiSounds((String) o.v));
         uis.restartsStatusBar = true;   // the lock screen reads its sounds when SystemUI starts
@@ -381,6 +389,12 @@ final class Looks {
         lidc.restartsStatusBar = true;
         p.items.add(lidc);
         p.items.add(new Choice(tr(R.string.key_tones_and_single_sounds), tr(R.string.key_tones_and_changing_one_sound_of), () -> open("org.ponydroidos.tweaks")));
+        pages.add(p);
+
+        // K10i: Kyocera's own files, from the user's dump
+        p = new Page(tr(R.string.kyocera_files), tr(R.string.stock_page_note));
+        p.items.add(new Choice(tr(R.string.stock_import), tr(R.string.stock_import_note), () -> { if (c instanceof SetupActivity) ((SetupActivity) c).pickStock(); }));
+        p.items.add(new Choice(tr(R.string.stock_remove), tr(R.string.stock_remove_note), () -> { if (c instanceof SetupActivity) ((SetupActivity) c).removeStock(); }));
         pages.add(p);
 
         // K9g: boot animation page
@@ -718,13 +732,6 @@ final class Looks {
     int integer(String pkg, String name, int def) {
         try { Resources r = res(pkg); int id = r == null ? 0 : r.getIdentifier(name, "integer", pkg); return id == 0 ? def : r.getInteger(id); }
         catch (Throwable e) { return def; }
-    }
-
-    List<Drawable> packIcons(String id) {
-        List<Drawable> d = new ArrayList<>();
-        d.addAll(drawables(id + ".android", "ic_signal_cellular_4_4_bar", "ic_wifi_signal_4"));
-        d.addAll(drawables(id + ".systemui", "ic_4g_mobiledata", "stat_sys_alarm", "stat_sys_ringer_vibrate"));
-        return d;
     }
 
     List<Opt> iconPackOpts() {
@@ -1260,7 +1267,9 @@ final class Looks {
         List<Opt> l = new ArrayList<>();
         for (String[] b : all) {
             if (shutdown && b[0].equals("crdroid")) continue;
-            final String zip = b[3] == null ? null : (b[3].startsWith("/") ? b[3] : BOOTS + b[3]);
+            String z = b[3] == null ? null : (b[3].startsWith("/") ? b[3] : BOOTS + b[3]);
+            if (b[0].equals("kyocera") && !new File(z).exists()) z = Stock.BOOT + b[3];   // K10i
+            final String zip = z;
             if (zip != null && !new File(zip).exists()) continue;
             Opt o = new Opt(b[1], b[2], b[0]);
             if (zip != null) o.view = cx -> {
@@ -1463,6 +1472,26 @@ final class Looks {
             {"a51", tr(R.string.android_5_1_lollipop), tr(R.string.white_menu_volume_card_at_the_top)},
             {"a71", tr(R.string.android_7_1_nougat), tr(R.string.menu_and_volume_card_at_the_top)},
     };
+    /** K10j: a picture as the preview. */
+    private android.view.View shot(Context cx, int id) {
+        android.widget.ImageView iv = new android.widget.ImageView(cx);
+        iv.setImageResource(id); iv.setAdjustViewBounds(true);
+        iv.setLayoutParams(new android.widget.LinearLayout.LayoutParams(-2, dp(136)));
+        return iv;
+    }
+    /** K10k: PANEL_STYLES has the same versions in the same order. */
+    List<Opt> settingsStyleOpts() {
+        List<Opt> l = new ArrayList<>();
+        for (String[] s : PANEL_STYLES) {
+            int note = s[0].isEmpty() ? R.string.settings_follow_sum : s[0].equals("a11") ? R.string.settings_a11_sum : s[0].equals("a51") ? R.string.settings_a51_sum
+                    : s[0].equals("a71") ? R.string.settings_a71_sum : s[0].startsWith("a1") || s[0].startsWith("a2") ? R.string.settings_flat_sum : R.string.settings_holo_sum;
+            Opt o = new Opt(s[1], tr(note), s[0]);
+            int shot = c.getResources().getIdentifier("setshot_" + (s[0].isEmpty() ? nz(Sys.sysStr(c, "pony_theme")) : s[0]), "drawable", c.getPackageName());
+            if (shot != 0) o.view = cx -> shot(cx, shot);
+            l.add(o);
+        }
+        return l;
+    }
     List<Opt> panelStyleOpts() {
         List<Opt> l = new ArrayList<>();
         for (String[] s : PANEL_STYLES) {
@@ -1571,12 +1600,13 @@ final class Looks {
         String col = type == android.media.RingtoneManager.TYPE_RINGTONE ? "is_ringtone"
                 : type == android.media.RingtoneManager.TYPE_ALARM ? "is_alarm" : "is_notification";
         List<Opt> l = new ArrayList<>();
-        android.net.Uri base = android.provider.MediaStore.Audio.Media.INTERNAL_CONTENT_URI;
+        java.util.Set<String> seen = new java.util.HashSet<>();   // K10i: the user's own sounds and the import too
+        for (android.net.Uri base : SOUND_PLACES)
         try (android.database.Cursor cu = c.getContentResolver().query(base, new String[]{"_id", "title", "_display_name"},
                 col + "=1", null, "title COLLATE NOCASE")) {
             while (cu != null && cu.moveToNext()) {
                 String file = cu.getString(2), title = cu.getString(1);
-                l.add(new Opt(soundLabel(file, title), soundSource(file), file));
+                if (seen.add(file)) l.add(new Opt(soundLabel(file, title), soundSource(file), file));
             }
         } catch (Throwable e) { Log.e(TAG, "sounds", e); }
         return l;
@@ -1608,11 +1638,22 @@ final class Looks {
 
     android.media.Ringtone mPreview;
 
+    static final android.net.Uri[] SOUND_PLACES = {android.provider.MediaStore.Audio.Media.INTERNAL_CONTENT_URI,
+            android.provider.MediaStore.Audio.Media.EXTERNAL_CONTENT_URI};
+
+    /** K10i: a sound by file name, the ROM's first. */
+    android.net.Uri soundUri(String file) {
+        for (android.net.Uri base : SOUND_PLACES)
+            try (android.database.Cursor cu = c.getContentResolver().query(base, new String[]{"_id"}, "_display_name=?", new String[]{file}, null)) {
+                if (cu != null && cu.moveToFirst()) return android.content.ContentUris.withAppendedId(base, cu.getLong(0));
+            } catch (Throwable e) { Log.e(TAG, "sound " + file, e); }
+        return null;
+    }
+
     boolean setSound(int type, String file) {
-        android.net.Uri base = android.provider.MediaStore.Audio.Media.INTERNAL_CONTENT_URI;
-        try (android.database.Cursor cu = c.getContentResolver().query(base, new String[]{"_id"}, "_display_name=?", new String[]{file}, null)) {
-            if (cu == null || !cu.moveToFirst()) return false;
-            android.net.Uri u = android.content.ContentUris.withAppendedId(base, cu.getLong(0));
+        try {
+            android.net.Uri u = soundUri(file);
+            if (u == null) return false;
             android.media.RingtoneManager.setActualDefaultRingtoneUri(c, type, u);
             try {
                 if (mPreview != null) mPreview.stop();
@@ -1734,8 +1775,6 @@ final class Looks {
 
     static final String SILENT = "/system/media/audio/ui/kc_silence";   // Tweaks' "Android stays quiet" path
 
-    static final String KC = "/system/media/audio/ui/";
-
     /** "lock": sounds when the phone locks and unlocks, the lid itself is quiet. "lid": sounds when the lid opens and
      *  closes, locking and unlocking are quiet. Never both, so closing the lid doesn't play two sounds. */
     String lidMode() {
@@ -1746,6 +1785,7 @@ final class Looks {
     /** K8j: one whole set. Android plays everything it can (lock, unlock, plug, unplug); Outer Lab only plays the lid,
      *  and only in "lid" mode. LineageOS's power notification sound is turned off so nothing doubles up. */
     void applyUiSounds(String id) {
+        if ("kyocera".equals(id) && !Stock.hasSounds()) id = "classic";   // K10i: a build without Kyocera's files
         boolean kyo = "kyocera".equals(id);
         String mode = lidMode();
         for (String[] u : UI_SETS) {
@@ -1753,15 +1793,16 @@ final class Looks {
             String lock = null, unlock = null;
             for (int i = 0; i < UI_KEYS.length; i++) {
                 String f = u[3 + i] != null && new File(u[3 + i]).exists() ? u[3 + i] : UI_DEFAULTS[i];
-                if (kyo && "lock_sound".equals(UI_KEYS[i])) f = KC + "kc_lid_close.mp3";
-                if (kyo && "charging_started_sound".equals(UI_KEYS[i])) f = KC + "kc_charge_on.mp3";
+                if (kyo && "unlock_sound".equals(UI_KEYS[i])) f = Stock.sound("kc_unlock.ogg");
+                if (kyo && "lock_sound".equals(UI_KEYS[i])) f = Stock.sound("kc_lid_close.mp3");
+                if (kyo && "charging_started_sound".equals(UI_KEYS[i])) f = Stock.sound("kc_charge_on.mp3");
                 if ("lock_sound".equals(UI_KEYS[i])) { lock = f; if ("lid".equals(mode)) f = SILENT; }
                 if ("unlock_sound".equals(UI_KEYS[i])) { unlock = f; if ("lid".equals(mode)) f = SILENT; }
                 try { android.provider.Settings.Global.putString(c.getContentResolver(), UI_KEYS[i], f); } catch (Throwable e) { Log.e(TAG, "ui sound", e); }
             }
             try {   // K8j: Android's unplug sound (SystemServer patch); old Android had none
                 android.provider.Settings.Global.putString(c.getContentResolver(), "pony_charging_stopped_sound",
-                        kyo ? KC + "kc_charge_off.mp3" : "silent");
+                        kyo ? Stock.sound("kc_charge_off.mp3") : "silent");
                 android.provider.Settings.Secure.putInt(c.getContentResolver(), "charging_sounds_enabled", 1);
             } catch (Throwable e) { Log.e(TAG, "ui sound", e); }
             Sys.lineageGlobalPut(c, "power_notifications_enabled", 0);
@@ -1773,59 +1814,6 @@ final class Looks {
             Sys.sysStrPut(c, "pony_lid_sound_close", !lid ? "off" : kyo ? "" : lock);
             Sys.sysStrPut(c, "pony_ui_sounds", id);
         }
-    }
-
-    // ------------------------------------------------------------ Kyocera wallpapers (KYF42Wallpapers partner package)
-    Resources partnerRes;
-    String partnerPkg;
-
-    boolean partner() {
-        if (partnerRes != null) return true;
-        try {
-            for (android.content.pm.ResolveInfo ri : c.getPackageManager().queryBroadcastReceivers(
-                    new Intent("com.android.launcher3.action.PARTNER_CUSTOMIZATION"), 0)) {
-                partnerPkg = ri.activityInfo.packageName;
-                partnerRes = c.getPackageManager().getResourcesForApplication(partnerPkg);
-                return true;
-            }
-        } catch (Throwable e) { Log.e(TAG, "partner", e); }
-        return false;
-    }
-
-    List<Opt> partnerWallOpts() {
-        List<Opt> l = new ArrayList<>();
-        if (!partner()) return l;
-        int arr = partnerRes.getIdentifier("partner_wallpapers", "array", partnerPkg);
-        if (arr == 0) arr = partnerRes.getIdentifier("wallpapers", "array", partnerPkg);
-        if (arr == 0) return l;
-        int n = 1;
-        for (String name : partnerRes.getStringArray(arr)) {
-            if (name.startsWith("pony_")) continue;        // the classic Android ones have their own list
-            Opt o = new Opt(tr(R.string.kyocera_2, n++), null, name);
-            int th = partnerRes.getIdentifier(name + "_small", "drawable", partnerPkg);
-            try {
-                if (th != 0) {
-                    android.graphics.Bitmap b = android.graphics.BitmapFactory.decodeResource(partnerRes, th);
-                    int h = dp(48), w = Math.max(1, b.getWidth() * h / Math.max(1, b.getHeight()));
-                    o.icons = new ArrayList<>(Arrays.asList((Drawable) new android.graphics.drawable.BitmapDrawable(c.getResources(),
-                            android.graphics.Bitmap.createScaledBitmap(b, w, h, true))));
-                    o.tintIcons = false;
-                }
-            } catch (Throwable ignored) { }
-            l.add(o);
-        }
-        return l;
-    }
-
-    void setPartnerWallpaper(String name) {
-        if (!partner()) return;
-        final int id = partnerRes.getIdentifier(name, "drawable", partnerPkg);
-        if (id == 0) return;
-        new Thread(() -> {
-            try (java.io.InputStream in = partnerRes.openRawResource(id)) {
-                android.app.WallpaperManager.getInstance(c).setStream(in);
-            } catch (Throwable e) { Log.e(TAG, "wallpaper " + name, e); }
-        }).start();
     }
 
     void applyVal(Choice ch, int v) {

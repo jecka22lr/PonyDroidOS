@@ -134,6 +134,68 @@ public class SetupActivity extends Activity {
         Toast.makeText(this, tr(R.string.restarting_the_status_bar_to_load_the), Toast.LENGTH_SHORT).show();
     }
 
+    // ---------------------------------------------------------------- K10i: Kyocera files
+    void pickStock() {
+        try {
+            startActivityForResult(new android.content.Intent(android.content.Intent.ACTION_OPEN_DOCUMENT)
+                    .addCategory(android.content.Intent.CATEGORY_OPENABLE).setType("*/*")
+                    .putExtra(android.provider.DocumentsContract.EXTRA_INITIAL_URI,
+                            android.net.Uri.parse("content://com.android.externalstorage.documents/document/primary%3ADownload")), 71);
+        } catch (Throwable e) { Log.e(TAG, "pick", e); }
+    }
+
+    @Override
+    protected void onActivityResult(int req, int res, android.content.Intent data) {
+        super.onActivityResult(req, res, data);
+        if (req != 71 || res != RESULT_OK || data == null || data.getData() == null) return;
+        final android.net.Uri from = data.getData();
+        final AlertDialog box = new AlertDialog.Builder(this).setTitle(tr(R.string.stock_working)).setMessage(tr(R.string.stock_files, 0)).setCancelable(false).create();
+        box.show();
+        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        final int before = getRequestedOrientation();
+        setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LOCKED);
+        final Context app = getApplicationContext();
+        new Thread(() -> {
+            final long[] last = {0};
+            final Stock s = new Stock(app, n -> {
+                long now = android.os.SystemClock.uptimeMillis();
+                if (now - last[0] < 200) return;
+                last[0] = now;
+                h.post(() -> { if (box.isShowing()) box.setMessage(tr(R.string.stock_files, n)); });
+            });
+            String why = null;
+            try { s.run(from); }
+            catch (Stock.Bad e) { why = tr(e.text); }
+            catch (Throwable e) { Log.e(TAG, "import", e); why = tr(R.string.stock_couldnt_read); }
+            final String bad = why;
+            if (s.icons > 0) Sys.setProp("sys.pony.icons.import", "1");   // ponyicons.sh puts them where the framework looks
+            h.post(() -> {
+                getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                setRequestedOrientation(before);
+                if (isDestroyed()) return;
+                box.dismiss();
+                StringBuilder t = new StringBuilder();
+                if (bad != null) t.append(bad);
+                else t.append(tr(R.string.stock_result, s.sounds, s.pictures, s.icons, s.stickers));
+                if (s.failed > 0) t.append("\n").append(tr(R.string.stock_failed_some, s.failed));
+                if (bad == null) t.append("\n\n").append(tr(R.string.stock_where));
+                new AlertDialog.Builder(this).setTitle(tr(bad == null ? R.string.stock_done : R.string.stock_failed)).setMessage(t)
+                        .setPositiveButton(android.R.string.ok, null).show();
+            });
+        }, "kisekae-stock").start();
+    }
+
+    void removeStock() {
+        if (!Stock.imported()) { Toast.makeText(this, tr(R.string.stock_none_yet), Toast.LENGTH_SHORT).show(); return; }
+        final Context app = getApplicationContext();
+        new AlertDialog.Builder(this).setMessage(tr(R.string.stock_remove_ask)).setNegativeButton(tr(R.string.cancel), null)
+                .setPositiveButton(tr(R.string.remove), (d, w) -> new Thread(() -> {
+                    Stock.remove(app);
+                    Sys.setProp("sys.pony.icons.import", "1");
+                    h.post(() -> Toast.makeText(app, tr(R.string.stock_removed), Toast.LENGTH_SHORT).show());
+                }, "kisekae-stock").start()).show();
+    }
+
     boolean fontPending() { return !Sys.prop(Looks.P_FONT, "roboto").equals(bootFont); }
 
     void finishSetup() {

@@ -26,7 +26,6 @@ final class Sys {
     static final String CAT_SHAPE = "android.theme.customization.adaptive_icon_shape";
     static final String CAT_SIGNAL = "android.theme.customization.signal_icon";
     static final String CAT_WIFI = "android.theme.customization.wifi_icon";
-    static final String CAT_SB = "org.ponydroidos.statusbar_icons";
     static final String[] ICON_PACK_TARGETS = {"android", "systemui", "settings", "launcher", "themepicker"};
     static final String ICON_PACK_CAT = "android.theme.customization.icon_pack.";
 

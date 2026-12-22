@@ -30,6 +30,8 @@ for d in "$DST"/* "$DST"/.[!.]*; do
     case "$(basename "$d")" in x_*) ;; *) rm -rf "$d" ;; esac
 done
 n=0
+# K10i: the menu icons imported in Kisekae > Kyocera files; the user's own PNGs go over them
+if [ -d /data/ponystock/icons/kyf42 ]; then mkdir -p "$DST/kyf42"; cp /data/ponystock/icons/kyf42/*.png "$DST/kyf42/"; fi
 for srcp in "$SRC"/*; do
     [ -d "$srcp" ] && [ ! -L "$srcp" ] || continue
     p=$(basename "$srcp")

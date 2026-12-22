@@ -6,7 +6,13 @@ service ponyicons_import /system/bin/ponyicons.sh
     oneshot
     disabled
 
+# K10i: Kyocera files the user imported. The boot animation reads its own from /cache, before /data is there
+on post-fs
+    chmod 0771 /cache
+
 on post-fs-data
+    mkdir /data/ponystock 0755 system system
+    mkdir /cache/ponystock 0755 system system
     mkdir /data/ponyicons 0755 system system
 
 on property:sys.pony.icons.import=1

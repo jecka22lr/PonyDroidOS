@@ -45,18 +45,6 @@
     <string name="roboto_android_10_icons_google_blue">Roboto, Android 10 icons, Google blue</string>
     <string name="roboto_android_13_icons_material_you_purple">Roboto, Android 13 icons, Material You purple</string>
     <string name="roboto_android_16_icons_material_you_purple">Roboto, Android 16 icons, Material You purple</string>
-    <string name="mono_lake">Mono Lake</string>
-    <string name="android_1_0_to_2_3">Android 1.0 to 2.3</string>
-    <string name="honeycomb">Honeycomb</string>
-    <string name="android_3_x">Android 3.x</string>
-    <string name="phase_beam">Phase Beam</string>
-    <string name="android_4_0">Android 4.0</string>
-    <string name="jelly_bean_and_kitkat">Jelly Bean and KitKat</string>
-    <string name="android_4_1_to_5_1">Android 4.1 to 5.1</string>
-    <string name="nougat_to_10">Nougat to 10</string>
-    <string name="android_7_to_10">Android 7 to 10</string>
-    <string name="material_you">Material You</string>
-    <string name="android_12_and_later">Android 12 and later</string>
     <string name="custom">Custom</string>
     <string name="themes">Themes</string>
     <string name="whole_phone_looks_in_one_go">Whole-phone looks in one go</string>
@@ -436,7 +424,6 @@
     <string name="the_original_lock_unlock_low_battery_and">The original lock, unlock, low battery and dock sounds</string>
     <string name="the_phones_own_unlock_and_charger_sounds">The phone\'s own unlock and charger sounds</string>
     <!-- 1 = n++ -->
-    <string name="kyocera_2">Kyocera %1$s</string>
 
     <!-- SetupActivity.java -->
     <string name="restarting_the_status_bar_to_load_the">Restarting the status bar to load the icons</string>
@@ -458,4 +445,48 @@
     <string name="kisekae_stays_in_your_apps_for_the">Kisekae stays in your apps for the rest: clock, battery, tiles, switches and animations.</string>
     <string name="restart_now_2">Restart now</string>
     <string name="finish">Finish</string>
+
+    <!-- Stock.java (K10i) -->
+    <string name="kyocera_files">Kyocera files</string>
+    <string name="stock_page_note">The phone\'s original sounds, wallpapers and icons, from your own dump</string>
+    <string name="stock_import">Import</string>
+    <string name="stock_import_note">Pick your dump of the phone, a system.img, or the zip made by the resource script</string>
+    <string name="stock_remove">Remove imported files</string>
+    <string name="stock_remove_note">Deletes what Import added. Your own files stay.</string>
+    <string name="stock_remove_ask">Remove the imported Kyocera files?</string>
+    <string name="remove">Remove</string>
+    <string name="cancel">Cancel</string>
+    <string name="stock_removed">Removed</string>
+    <string name="stock_none_yet">Nothing imported yet</string>
+    <string name="stock_working">Importing</string>
+    <!-- 1 = how many files so far -->
+    <string name="stock_files">%1$s files</string>
+    <string name="stock_done">Imported</string>
+    <!-- 1 = sounds; 2 = wallpapers; 3 = app icons; 4 = stickers -->
+    <string name="stock_result">Sounds: %1$s\nWallpapers: %2$s\nApp icons: %3$s\nStickers: %4$s</string>
+    <!-- 1 = how many files -->
+    <string name="stock_failed_some">Couldn\'t be saved: %1$s</string>
+    <string name="stock_where">Choose them in Kisekae: App icons, Sound set, System sounds and Boot animation. Wallpapers and stickers are in the gallery.\n\nThese files belong to Kyocera. Please don\'t share them.</string>
+    <string name="stock_failed">Import failed</string>
+    <string name="stock_not_a_dump">This file isn\'t a dump, a system image or a resource zip.</string>
+    <string name="stock_not_kyocera">There is no Kyocera system in this dump.</string>
+    <string name="stock_incomplete">The dump is incomplete or damaged.</string>
+    <string name="stock_nothing">There are no Kyocera files in there.</string>
+    <string name="stock_couldnt_read">Couldn\'t read the file. Is there enough free space?</string>
+
+    <!-- Notifications and quick settings (K10j) -->
+    <string name="shade_title">Notifications and quick settings</string>
+    <string name="shade_pony">Made for the keys</string>
+    <string name="shade_pony_note">Notifications sorted by app, nine tiles a page, every action on a key</string>
+    <string name="shade_android_note">Android 11\'s own, pulled down from the top</string>
+
+    <!-- The Settings app's look (K10k) -->
+    <string name="settings_app">Settings app</string>
+    <string name="settings_app_sum">The lists and bars of each Android version</string>
+    <string name="settings_follow_sum">Themes from 1.6 to 7.1 get their own Settings, the others Android 11\'s</string>
+    <string name="settings_a11_sum">Round icons and the search box on top</string>
+    <string name="settings_flat_sum">One plain list, always dark</string>
+    <string name="settings_holo_sum">Sections, switches in the list, always dark</string>
+    <string name="settings_a51_sum">Sections on cards, icons in the accent colour</string>
+    <string name="settings_a71_sum">Sections with a line of details under each entry</string>
 </resources>
