@@ -54,7 +54,7 @@ Kyocera's ringtones, wallpapers and stickers are not included. You can extract t
 
 The full list is in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-This project was made with AI assistance. It is not affiliated with Kyocera, KDDI or Google.
+This project was a mix of vibecoding, LLM-assisted code, and human code review and creation. It is not affiliated with Kyocera, KDDI or Google. I will more than gladly accept any and all replacements for AI generated assets or poor AI code with better, human-made assets and code (provided it is actually better).
 
 ## License
 
