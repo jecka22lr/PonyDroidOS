@@ -1,4 +1,3 @@
 # Android 4.4 KitKat app names (AOSP)
-com.android.contacts=People
+org.ponydroidos.contacts=People
 org.ponydroidos.recorder=Sound Recorder
-com.android.documentsui=Downloads

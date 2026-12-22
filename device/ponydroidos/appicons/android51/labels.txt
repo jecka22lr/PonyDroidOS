@@ -1,3 +1,2 @@
 # Android 5.1 app names (AOSP)
 org.ponydroidos.recorder=Sound Recorder
-com.android.documentsui=Downloads
