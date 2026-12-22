@@ -26,7 +26,7 @@ index befb67bcf26a79f40a5a2d1a7d657dbcbb549610..ed740b138293b38e29c1608bae6abf21
  // ===========================================================
  
 diff --git a/cmds/bootanimation/BootAnimation.cpp b/cmds/bootanimation/BootAnimation.cpp
-index 83f70166af68c298cbeb44c0482fa80144a42b0f..551911932ff45c4150cc8f4a3e0f28f19fd4ba1d 100644
+index 83f70166af68c298cbeb44c0482fa80144a42b0f..49f4ddd74ff2efe2d3a902f02aa239308b2b12c2 100644
 --- a/cmds/bootanimation/BootAnimation.cpp
 +++ b/cmds/bootanimation/BootAnimation.cpp
 @@ -25,6 +25,9 @@
@@ -94,7 +94,7 @@ index 83f70166af68c298cbeb44c0482fa80144a42b0f..551911932ff45c4150cc8f4a3e0f28f1
                  handleViewport(frameDuration);
  
                  eglSwapBuffers(mDisplay, mSurface);
-@@ -1457,4 +1479,120 @@ status_t BootAnimation::TimeCheckThread::readyToRun() {
+@@ -1457,4 +1479,123 @@ status_t BootAnimation::TimeCheckThread::readyToRun() {
  
  // ---------------------------------------------------------------------------
  
@@ -131,6 +131,9 @@ index 83f70166af68c298cbeb44c0482fa80144a42b0f..551911932ff45c4150cc8f4a3e0f28f1
 +    } else if (sel == "kyocera") {
 +        files.push_back(mShuttingDown ? "/product/media/bootanimations/kyocera-shutdown.zip"
 +                                      : "/product/media/bootanimations/kyocera.zip");
++        // K10i: imported in Kisekae (on /cache, mounted before /data); ours stands in if it's gone
++        files.push_back(mShuttingDown ? "/cache/ponystock/kyocera-shutdown.zip" : "/cache/ponystock/kyocera.zip");
++        files.push_back(mShuttingDown ? "/product/media/bootanimations/ponydroid-shutdown.zip" : "/product/media/bootanimations/ponydroid.zip");
 +    } else if (sel == "handshake") {   // K9g: the hand-and-foot handshake
 +        files.push_back(mShuttingDown ? "/product/media/bootanimations/handshake-shutdown.zip"
 +                                      : "/product/media/bootanimations/handshake.zip");
@@ -654,7 +657,7 @@ index 9cd568fe2aafe156d9d13502cfae223f0cbccc0f..00850bc9ba5c02670f1af8c36403b74a
          }
 diff --git a/core/java/android/content/pm/PonyIcons.java b/core/java/android/content/pm/PonyIcons.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..97cd9677824702f1835c0631689004767c0e9652
+index 0000000000000000000000000000000000000000..65547aeec1a99ac88e1f2725f4642fa1c3c48ec2
 --- /dev/null
 +++ b/core/java/android/content/pm/PonyIcons.java
 @@ -0,0 +1,178 @@
@@ -704,8 +707,8 @@ index 0000000000000000000000000000000000000000..97cd9677824702f1835c063168900476
 +            {Intent.CATEGORY_APP_MUSIC, "com.crdroid.music"},
 +            {Intent.CATEGORY_APP_GALLERY, "com.android.gallery3d"},
 +            {Intent.CATEGORY_APP_MESSAGING, "com.android.messaging"},
-+            {Intent.CATEGORY_APP_CALENDAR, "org.lineageos.etar"},
-+            {Intent.CATEGORY_APP_CALCULATOR, "com.android.calculator2"},
++            {Intent.CATEGORY_APP_CALENDAR, "org.ponydroidos.calendar"},
++            {Intent.CATEGORY_APP_CALCULATOR, "org.ponydroidos.calculator"},
 +            {Intent.CATEGORY_APP_CONTACTS, "com.android.contacts"},
 +    };
 +    /** Music players that do not advertise CATEGORY_APP_MUSIC on a launcher activity. */
@@ -1044,6 +1047,40 @@ index bc80dc9213bea16b58ac479a974c35ea8f5c9a90..f8364438f6fd9e63b398157d082d63a5
                      }
                  });
      }
+diff --git a/core/res/res/values/strings.xml b/core/res/res/values/strings.xml
+index 081f3968d09c6d79a624bfa98614a4191ecc10a8..9acd81b6b0be3d43b8d133818274aa0974797fb5 100644
+--- a/core/res/res/values/strings.xml
++++ b/core/res/res/values/strings.xml
+@@ -5077,6 +5077,13 @@
+ 
+     <!-- Message displayed in dialog when app is too old to run on this verison of android. [CHAR LIMIT=NONE] -->
+     <string name="deprecated_target_sdk_message">This app was built for an older version of Android and may not work properly. Try checking for updates, or contact the developer.</string>
++    <!-- K10k: shown once, before the first start of an app made for Android 5.1 or older. CLR is a key on the phone. -->
++    <string name="pony_old_app_message">This app was built for an older version of Android, but PonyDroidOS can run it anyway. Some parts of it may not work right.\n\nHold CLR to open the app\u2019s menu.\n\nRun this app?</string>
++    <!-- The same for an app that has no such menu -->
++    <string name="pony_old_app_message_plain">This app was built for an older version of Android, but PonyDroidOS can run it anyway. Some parts of it may not work right.\n\nRun this app?</string>
++    <string name="pony_old_app_run">Run</string>
++    <string name="pony_old_app_no">Don\u2019t run</string>
++
+     <!-- Title for button to see application detail in app store which it came from - it may allow user to update to newer version. [CHAR LIMIT=50] -->
+     <string name="deprecated_target_sdk_app_store">Check for update</string>
+ 
+diff --git a/core/res/res/values/symbols.xml b/core/res/res/values/symbols.xml
+index 687b032223e88150dbe1cc346b776266190eddc8..215539f174803f6b1816fbdfdb03aa1e36d819e6 100644
+--- a/core/res/res/values/symbols.xml
++++ b/core/res/res/values/symbols.xml
+@@ -2938,6 +2938,11 @@
+   <java-symbol type="string" name="work_mode_turn_on" />
+ 
+   <java-symbol type="string" name="deprecated_target_sdk_message" />
++  <!-- K10k -->
++  <java-symbol type="string" name="pony_old_app_message" />
++  <java-symbol type="string" name="pony_old_app_message_plain" />
++  <java-symbol type="string" name="pony_old_app_run" />
++  <java-symbol type="string" name="pony_old_app_no" />
+   <java-symbol type="string" name="deprecated_target_sdk_app_store" />
+ 
+   <!-- New SMS notification while phone is locked. -->
 diff --git a/graphics/java/android/graphics/drawable/PonyFocusHighlight.java b/graphics/java/android/graphics/drawable/PonyFocusHighlight.java
 new file mode 100644
 index 0000000000000000000000000000000000000000..cce02d8fe9fcdeaf1b3995376ad099159710b2e9
@@ -16887,6 +16924,215 @@ index 0000000000000000000000000000000000000000..d3ba02a795dfc011a52dc6a42a68c56d
 +
 +</vector>
 \ No newline at end of file
+diff --git a/packages/SystemUI/res/drawable/pony_pin_off.xml b/packages/SystemUI/res/drawable/pony_pin_off.xml
+new file mode 100644
+index 0000000000000000000000000000000000000000..f9eedbc4b467c486d71947737c68c8ba49169c30
+--- /dev/null
++++ b/packages/SystemUI/res/drawable/pony_pin_off.xml
+@@ -0,0 +1,33 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Copyright (C) 2018 The Android Open Source Project
++
++     Licensed under the Apache License, Version 2.0 (the "License");
++     you may not use this file except in compliance with the License.
++     You may obtain a copy of the License at
++
++          http://www.apache.org/licenses/LICENSE-2.0
++
++     Unless required by applicable law or agreed to in writing, software
++     distributed under the License is distributed on an "AS IS" BASIS,
++     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++     See the License for the specific language governing permissions and
++     limitations under the License.
++-->
++
++<vector xmlns:android="http://schemas.android.com/apk/res/android"
++        android:width="24.0dp"
++        android:height="24.0dp"
++        android:viewportWidth="24.0"
++        android:viewportHeight="24.0"
++        android:tint="?android:attr/textColorPrimary">
++
++    <path
++        android:strokeColor="#FFFFFFFF"
++        android:strokeAlpha=".008"
++        android:pathData="M0 0h24v24H0z" />
++    <path
++        android:fillColor="#FFFFFFFF"
++        android:pathData="M17 4v7l2 3v2h-6v5l-1 1-1-1v-5H5v-2l2-3V4c0-1.1 0.9 -2 2-2h6c1.11 0 2 0.89 2
++2zM9 4v7.75L7.5 14h9L15 11.75V4H9z" />
++
++</vector>
+\ No newline at end of file
+diff --git a/packages/SystemUI/res/drawable/pony_tile_wifi_0.xml b/packages/SystemUI/res/drawable/pony_tile_wifi_0.xml
+new file mode 100644
+index 0000000000000000000000000000000000000000..cab8be3d3482002d4438e1269f1fd88d241930db
+--- /dev/null
++++ b/packages/SystemUI/res/drawable/pony_tile_wifi_0.xml
+@@ -0,0 +1,25 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!--
++    Copyright (C) 2015 The Android Open Source Project
++
++    Licensed under the Apache License, Version 2.0 (the "License");
++    you may not use this file except in compliance with the License.
++    You may obtain a copy of the License at
++
++        http://www.apache.org/licenses/LICENSE-2.0
++
++    Unless required by applicable law or agreed to in writing, software
++    distributed under the License is distributed on an "AS IS" BASIS,
++    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++    See the License for the specific language governing permissions and
++    limitations under the License.
++-->
++<vector xmlns:android="http://schemas.android.com/apk/res/android"
++    android:width="24dp"
++    android:height="24dp"
++    android:viewportWidth="24"
++    android:viewportHeight="24">
++  <path
++      android:fillColor="@android:color/white"
++      android:pathData="M12,4c3.42,0,6.73,1.27,9.3,3.53L12,18.85L2.7,7.53C5.27,5.27,8.58,4,12,4 M12,2C7.25,2,2.97,4.08,0,7.39L12,22L24,7.39 C21.03,4.08,16.75,2,12,2L12,2z" />
++</vector>
+\ No newline at end of file
+diff --git a/packages/SystemUI/res/drawable/pony_tile_wifi_1.xml b/packages/SystemUI/res/drawable/pony_tile_wifi_1.xml
+new file mode 100644
+index 0000000000000000000000000000000000000000..54b68aeaaaee38250b3fd02a04fdc2836e73a6d9
+--- /dev/null
++++ b/packages/SystemUI/res/drawable/pony_tile_wifi_1.xml
+@@ -0,0 +1,28 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!--
++    Copyright (C) 2015 The Android Open Source Project
++
++    Licensed under the Apache License, Version 2.0 (the "License");
++    you may not use this file except in compliance with the License.
++    You may obtain a copy of the License at
++
++        http://www.apache.org/licenses/LICENSE-2.0
++
++    Unless required by applicable law or agreed to in writing, software
++    distributed under the License is distributed on an "AS IS" BASIS,
++    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++    See the License for the specific language governing permissions and
++    limitations under the License.
++-->
++<vector xmlns:android="http://schemas.android.com/apk/res/android"
++    android:width="24dp"
++    android:height="24dp"
++    android:viewportWidth="24"
++    android:viewportHeight="24">
++    <path
++        android:fillColor="@android:color/white"
++        android:pathData="M12,2.01c-4.75,0-9.03,2.08-12,5.39L12,22L24,7.4C21.03,4.09,16.75,2.01,12,2.01z M12,18.86L2.7,7.54 C5.27,5.28,8.58,4.01,12,4.01s6.73,1.27,9.3,3.53L12,18.86z" />
++    <path
++        android:fillColor="@android:color/white"
++        android:pathData="M16.42,16.63L12,22l-4.42-5.37c0.15-0.74,0.48-1.43,0.95-1.99C9.35,13.64,10.6,13,12,13s2.65,0.64,3.47,1.64 C15.94,15.2,16.27,15.89,16.42,16.63z" />
++</vector>
+\ No newline at end of file
+diff --git a/packages/SystemUI/res/drawable/pony_tile_wifi_2.xml b/packages/SystemUI/res/drawable/pony_tile_wifi_2.xml
+new file mode 100644
+index 0000000000000000000000000000000000000000..52f589502d39a017f90fd17792708871b73a24f2
+--- /dev/null
++++ b/packages/SystemUI/res/drawable/pony_tile_wifi_2.xml
+@@ -0,0 +1,28 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!--
++    Copyright (C) 2015 The Android Open Source Project
++
++    Licensed under the Apache License, Version 2.0 (the "License");
++    you may not use this file except in compliance with the License.
++    You may obtain a copy of the License at
++
++        http://www.apache.org/licenses/LICENSE-2.0
++
++    Unless required by applicable law or agreed to in writing, software
++    distributed under the License is distributed on an "AS IS" BASIS,
++    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++    See the License for the specific language governing permissions and
++    limitations under the License.
++-->
++<vector xmlns:android="http://schemas.android.com/apk/res/android"
++    android:width="24dp"
++    android:height="24dp"
++    android:viewportWidth="24"
++    android:viewportHeight="24">
++    <path
++        android:fillColor="@android:color/white"
++        android:pathData="M12,2C7.25,2,2.97,4.08,0,7.39L12,22L24,7.39C21.03,4.08,16.75,2,12,2z M12,18.85L2.7,7.53C5.27,5.27,8.58,4,12,4 s6.73,1.27,9.3,3.53L12,18.85z" />
++    <path
++        android:fillColor="@android:color/white"
++        android:pathData="M18.61,13.95L12,22l-6.61-8.05c0.33-0.61,0.74-1.17,1.22-1.66c1.36-1.42,3.27-2.3,5.39-2.3s4.03,0.88,5.39,2.3 C17.87,12.78,18.28,13.34,18.61,13.95z" />
++</vector>
+\ No newline at end of file
+diff --git a/packages/SystemUI/res/drawable/pony_tile_wifi_3.xml b/packages/SystemUI/res/drawable/pony_tile_wifi_3.xml
+new file mode 100644
+index 0000000000000000000000000000000000000000..8e51ed2f53b61c6283c1c54cab43dea8eae0d79e
+--- /dev/null
++++ b/packages/SystemUI/res/drawable/pony_tile_wifi_3.xml
+@@ -0,0 +1,28 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!--
++    Copyright (C) 2015 The Android Open Source Project
++
++    Licensed under the Apache License, Version 2.0 (the "License");
++    you may not use this file except in compliance with the License.
++    You may obtain a copy of the License at
++
++        http://www.apache.org/licenses/LICENSE-2.0
++
++    Unless required by applicable law or agreed to in writing, software
++    distributed under the License is distributed on an "AS IS" BASIS,
++    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++    See the License for the specific language governing permissions and
++    limitations under the License.
++-->
++<vector xmlns:android="http://schemas.android.com/apk/res/android"
++    android:width="24dp"
++    android:height="24dp"
++    android:viewportWidth="24"
++    android:viewportHeight="24">
++    <path
++        android:fillColor="@android:color/white"
++        android:pathData="M12,2C7.25,2,2.97,4.08,0,7.39L12,22L24,7.39C21.03,4.08,16.75,2,12,2z M12,18.85L2.7,7.53C5.27,5.27,8.58,4,12,4 s6.73,1.27,9.3,3.53L12,18.85z" />
++    <path
++        android:fillColor="@android:color/white"
++        android:pathData="M20.7,11.41L12,22L3.3,11.41c0.38-0.52,0.8-0.99,1.26-1.43C6.49,8.13,9.1,6.99,12,6.99s5.51,1.13,7.44,2.99 C19.9,10.41,20.33,10.89,20.7,11.41z" />
++</vector>
+\ No newline at end of file
+diff --git a/packages/SystemUI/res/drawable/pony_tile_wifi_4.xml b/packages/SystemUI/res/drawable/pony_tile_wifi_4.xml
+new file mode 100644
+index 0000000000000000000000000000000000000000..04b63af4a372cb964b5f711b1e82b9b0f356eff2
+--- /dev/null
++++ b/packages/SystemUI/res/drawable/pony_tile_wifi_4.xml
+@@ -0,0 +1,25 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!--
++    Copyright (C) 2015 The Android Open Source Project
++
++    Licensed under the Apache License, Version 2.0 (the "License");
++    you may not use this file except in compliance with the License.
++    You may obtain a copy of the License at
++
++        http://www.apache.org/licenses/LICENSE-2.0
++
++    Unless required by applicable law or agreed to in writing, software
++    distributed under the License is distributed on an "AS IS" BASIS,
++    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++    See the License for the specific language governing permissions and
++    limitations under the License.
++-->
++<vector xmlns:android="http://schemas.android.com/apk/res/android"
++    android:width="24dp"
++    android:height="24dp"
++    android:viewportWidth="24"
++    android:viewportHeight="24">
++    <path
++        android:fillColor="@android:color/white"
++        android:pathData="M24,7.39L12,22L0,7.39C2.97,4.08,7.25,2,12,2S21.03,4.08,24,7.39z" />
++</vector>
+\ No newline at end of file
 diff --git a/packages/SystemUI/res/drawable/stat_sys_headset_usb.xml b/packages/SystemUI/res/drawable/stat_sys_headset_usb.xml
 new file mode 100644
 index 0000000000000000000000000000000000000000..01fdf08d0b7c6079a0af1b7a32b9371f438a9f9b
@@ -18518,9 +18764,37 @@ index ad1627e4a6e547509c542324a9e449e72a717a87..672fb20cf8f23f0f4b34d349fad86f74
          android:layout_width="wrap_content"
          android:layout_height="wrap_content"
 diff --git a/packages/SystemUI/res/values/config.xml b/packages/SystemUI/res/values/config.xml
-index deb1097a2e077b512712ec9d4043317164ba2de3..91a6d95ef4632ff5322a35313dffc908d5e1bc17 100644
+index deb1097a2e077b512712ec9d4043317164ba2de3..15460ffaa074046d0546fe1600926669da6be812 100644
 --- a/packages/SystemUI/res/values/config.xml
 +++ b/packages/SystemUI/res/values/config.xml
+@@ -310,21 +310,21 @@
+         <item>com.android.systemui.usb.StorageNotification</item>
+         <item>com.android.systemui.power.PowerUI</item>
+         <item>com.android.systemui.media.RingtonePlayer</item>
+-        <item>com.android.systemui.keyboard.KeyboardUI</item>
++        <!-- K10j: not started here: keyboard.KeyboardUI -->
+         <item>com.android.systemui.pip.PipUI</item>
+         <item>com.android.systemui.shortcut.ShortcutKeyDispatcher</item>
+         <item>@string/config_systemUIVendorServiceComponent</item>
+-        <item>com.android.systemui.util.leak.GarbageMonitor$Service</item>
+-        <item>com.android.systemui.LatencyTester</item>
++        <!-- K10j: not started here: util.leak.GarbageMonitor$Service -->
++        <!-- K10j: not started here: LatencyTester -->
+         <item>com.android.systemui.globalactions.GlobalActionsComponent</item>
+         <item>com.android.systemui.ScreenDecorations</item>
+         <item>com.android.systemui.biometrics.AuthController</item>
+-        <item>com.android.systemui.biometrics.FODCircleViewImpl</item>
++        <!-- K10j: not started here: biometrics.FODCircleViewImpl -->
+         <item>com.android.systemui.SliceBroadcastRelayHandler</item>
+         <item>com.android.systemui.SizeCompatModeActivityController</item>
+-        <item>com.android.systemui.statusbar.notification.InstantAppNotifier</item>
++        <!-- K10j: not started here: statusbar.notification.InstantAppNotifier -->
+         <item>com.android.systemui.theme.ThemeOverlayController</item>
+-        <item>com.android.systemui.accessibility.WindowMagnification</item>
++        <!-- K10j: not started here: accessibility.WindowMagnification -->
+         <item>com.android.systemui.accessibility.SystemActions</item>
+         <item>com.android.systemui.toast.ToastUI</item>
+     </string-array>
 @@ -543,7 +543,6 @@
       -->
      <string-array name="config_statusBarIconBlackList" translatable="false">
@@ -18602,6 +18876,55 @@ index 0000000000000000000000000000000000000000..179ce186bbed400dbb93a06ad0c976cd
 +    <drawable name="pony_bat_l20">@android:color/transparent</drawable>
 +    <drawable name="pony_bat_ca20">@android:color/transparent</drawable>
 +    <drawable name="pony_bat_cb20">@android:color/transparent</drawable>
++</resources>
+diff --git a/packages/SystemUI/res/values/pony_shade_texts.xml b/packages/SystemUI/res/values/pony_shade_texts.xml
+new file mode 100644
+index 0000000000000000000000000000000000000000..75601c647c773f4c708f3284e3890df151d46785
+--- /dev/null
++++ b/packages/SystemUI/res/values/pony_shade_texts.xml
+@@ -0,0 +1,43 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- PonyDroidOS: the notifications and quick settings screens. Space is short: aim for one word where English has one. -->
++<resources>
++    <string name="pony_shade_notes">Notifications</string>
++    <string name="pony_shade_tiles">Quick settings</string>
++    <string name="pony_shade_empty">No notifications</string>
++    <string name="pony_shade_open">Open</string>
++    <string name="pony_shade_dismiss">Dismiss</string>
++    <string name="pony_shade_clear">Clear all</string>
++    <string name="pony_shade_send">Send</string>
++    <string name="pony_shade_now">now</string>
++    <string name="pony_shade_note_settings">Notification settings</string>
++    <string name="pony_shade_more">More settings</string>
++    <string name="pony_shade_edit">Arrange</string>
++    <string name="pony_shade_settings">Settings</string>
++    <string name="pony_shade_power">Power</string>
++    <string name="pony_shade_arrange">Arrange tiles</string>
++    <string name="pony_shade_add">Add a tile</string>
++    <string name="pony_shade_add_short">Add</string>
++    <string name="pony_shade_defaults">Back to the default tiles</string>
++    <!-- What a key does, shown at the bottom next to the key -->
++    <string name="pony_shade_k_switch">On/off</string>
++    <string name="pony_shade_k_holdok">Hold OK</string>
++    <string name="pony_shade_k_list">List</string>
++    <string name="pony_shade_k_more">More</string>
++    <string name="pony_shade_k_brightness">Brightness</string>
++    <string name="pony_shade_k_pick">Pick up</string>
++    <string name="pony_shade_k_move">Move</string>
++    <string name="pony_shade_k_drop">Put down</string>
++    <string name="pony_shade_k_remove">Remove</string>
++    <string name="pony_shade_k_done">Done</string>
++    <!-- K10p: under a pop-up notification, in place of its buttons -->
++    <string name="pony_shade_hu_hint">Notifications key: buttons and reply</string>
++    <!-- K10q: Recents -->
++    <string name="pony_recents_title">Recent apps</string>
++    <string name="pony_recents_none">No recent apps</string>
++    <string name="pony_recents_clear">Clear all</string>
++    <!-- some apps are pinned and stay open -->
++    <string name="pony_recents_clear_kept">Clear all but pinned</string>
++    <string name="pony_recents_close">Close %1$s</string>
++    <string name="pony_recents_pin">Pin %1$s</string>
++    <string name="pony_recents_unpin">Unpin %1$s</string>
 +</resources>
 diff --git a/packages/SystemUI/res/values/pony_statusbar.xml b/packages/SystemUI/res/values/pony_statusbar.xml
 new file mode 100644
@@ -19124,7 +19447,7 @@ index da7558c1826d61108eb89d46c123a8525e071474..3418a73b2bcfc077d7062f0c04746727
              mBatteryPercentView.setTextColor(singleToneColor);
          }
 diff --git a/packages/SystemUI/src/com/android/systemui/globalactions/GlobalActionsDialog.java b/packages/SystemUI/src/com/android/systemui/globalactions/GlobalActionsDialog.java
-index 0c1a156515f9198511188cebadef04662aa3c59a..1caf37abb14dd07531160dda9fc966a3b7f0acd3 100644
+index 0c1a156515f9198511188cebadef04662aa3c59a..e269dfd937d28e63f18787e96131e511faa6374c 100644
 --- a/packages/SystemUI/src/com/android/systemui/globalactions/GlobalActionsDialog.java
 +++ b/packages/SystemUI/src/com/android/systemui/globalactions/GlobalActionsDialog.java
 @@ -528,7 +528,10 @@ public class GlobalActionsDialog implements DialogInterface.OnDismissListener,
@@ -19293,7 +19616,15 @@ index 0c1a156515f9198511188cebadef04662aa3c59a..1caf37abb14dd07531160dda9fc966a3
                      if (mDialog != null) {
                          if (SYSTEM_DIALOG_REASON_DREAM.equals(msg.obj)) {
                              mDialog.completeDismiss();
-@@ -2772,12 +2892,17 @@ public class GlobalActionsDialog implements DialogInterface.OnDismissListener,
+@@ -2451,6 +2571,7 @@ public class GlobalActionsDialog implements DialogInterface.OnDismissListener,
+                     }
+                     break;
+                 case MESSAGE_REFRESH:
++                    if (mAdapter == null) break;   // K10q: only Android's own menu has a list, the themed one draws itself
+                     refreshSilentMode();
+                     mAdapter.notifyDataSetChanged();
+                     break;
+@@ -2772,12 +2893,17 @@ public class GlobalActionsDialog implements DialogInterface.OnDismissListener,
  
              View globalActionsParent = (View) mGlobalActionsLayout.getParent();
              globalActionsParent.setOnClickListener(v -> dismiss());
@@ -19311,6 +19642,29 @@ index 0c1a156515f9198511188cebadef04662aa3c59a..1caf37abb14dd07531160dda9fc966a3
  
              if (mBackgroundDrawable == null) {
                  mBackgroundDrawable = new ScrimDrawable();
+diff --git a/packages/SystemUI/src/com/android/systemui/glwallpaper/ImageWallpaperRenderer.java b/packages/SystemUI/src/com/android/systemui/glwallpaper/ImageWallpaperRenderer.java
+index 1a0356c4446d66264a37ebd51f52fe281bbabb7d..456c913a77acaee1b6b5a7e6bc4e4abbddf25b37 100644
+--- a/packages/SystemUI/src/com/android/systemui/glwallpaper/ImageWallpaperRenderer.java
++++ b/packages/SystemUI/src/com/android/systemui/glwallpaper/ImageWallpaperRenderer.java
+@@ -125,10 +125,14 @@ public class ImageWallpaperRenderer implements GLWallpaperRenderer {
+             mRefCount.incrementAndGet();
+             synchronized (mRefCount) {
+                 if (mBitmap == null) {
+-                    mBitmap = mWallpaperManager.getBitmap(false /* hardware */);
+-                    mWcgContent = mWallpaperManager.wallpaperSupportsWcg(
+-                            WallpaperManager.FLAG_SYSTEM);
+-                    mWallpaperManager.forgetLoadedWallpaper();
++                    // K10q: while the wallpaper changes there are two of these, and both could get the same cached picture:
++                    // the first one done recycled it under the other, which crashed SystemUI
++                    synchronized (WallpaperTexture.class) {
++                        mBitmap = mWallpaperManager.getBitmap(false /* hardware */);
++                        mWcgContent = mWallpaperManager.wallpaperSupportsWcg(
++                                WallpaperManager.FLAG_SYSTEM);
++                        mWallpaperManager.forgetLoadedWallpaper();
++                    }
+                     if (mBitmap != null) {
+                         mDimensions.set(0, 0, mBitmap.getWidth(), mBitmap.getHeight());
+                     } else {
 diff --git a/packages/SystemUI/src/com/android/systemui/keyguard/KeyguardViewMediator.java b/packages/SystemUI/src/com/android/systemui/keyguard/KeyguardViewMediator.java
 index 27373f64e8e8b7a58d7b4db90ec0706c4d40a8c5..1abc88cecef217fd2e40e7e86c09416a60931e21 100644
 --- a/packages/SystemUI/src/com/android/systemui/keyguard/KeyguardViewMediator.java
@@ -19333,6 +19687,62 @@ index 27373f64e8e8b7a58d7b4db90ec0706c4d40a8c5..1abc88cecef217fd2e40e7e86c09416a
  
          mHideAnimation = AnimationUtils.loadAnimation(mContext,
                  com.android.internal.R.anim.lock_screen_behind_enter);
+diff --git a/packages/SystemUI/src/com/android/systemui/log/dagger/LogModule.java b/packages/SystemUI/src/com/android/systemui/log/dagger/LogModule.java
+index 16f76deca6c6cddecbe7ba481f206c57020e07da..be745b719a62b2e751606458ef5e42fa8051eaa9 100644
+--- a/packages/SystemUI/src/com/android/systemui/log/dagger/LogModule.java
++++ b/packages/SystemUI/src/com/android/systemui/log/dagger/LogModule.java
+@@ -56,7 +56,7 @@ public class LogModule {
+     public static LogBuffer provideNotificationsLogBuffer(
+             LogcatEchoTracker bufferFilter,
+             DumpManager dumpManager) {
+-        LogBuffer buffer = new LogBuffer("NotifLog", 1000, 10, bufferFilter);
++        LogBuffer buffer = new LogBuffer("NotifLog", 50, 10, bufferFilter);   // K10j: was 1000
+         buffer.attach(dumpManager);
+         return buffer;
+     }
+@@ -68,7 +68,7 @@ public class LogModule {
+     public static LogBuffer provideNotificationSectionLogBuffer(
+             LogcatEchoTracker bufferFilter,
+             DumpManager dumpManager) {
+-        LogBuffer buffer = new LogBuffer("NotifSectionLog", 1000, 10, bufferFilter);
++        LogBuffer buffer = new LogBuffer("NotifSectionLog", 50, 10, bufferFilter);   // K10j: was 1000
+         buffer.attach(dumpManager);
+         return buffer;
+     }
+@@ -92,7 +92,7 @@ public class LogModule {
+     public static LogBuffer provideQuickSettingsLogBuffer(
+             LogcatEchoTracker bufferFilter,
+             DumpManager dumpManager) {
+-        LogBuffer buffer = new LogBuffer("QSLog", 500, 10, bufferFilter);
++        LogBuffer buffer = new LogBuffer("QSLog", 50, 10, bufferFilter);   // K10j: was 500
+         buffer.attach(dumpManager);
+         return buffer;
+     }
+@@ -104,7 +104,7 @@ public class LogModule {
+     public static LogBuffer provideBroadcastDispatcherLogBuffer(
+             LogcatEchoTracker bufferFilter,
+             DumpManager dumpManager) {
+-        LogBuffer buffer = new LogBuffer("BroadcastDispatcherLog", 500, 10, bufferFilter);
++        LogBuffer buffer = new LogBuffer("BroadcastDispatcherLog", 50, 10, bufferFilter);   // K10j: was 500
+         buffer.attach(dumpManager);
+         return buffer;
+     }
+diff --git a/packages/SystemUI/src/com/android/systemui/qs/tileimpl/QSTileImpl.java b/packages/SystemUI/src/com/android/systemui/qs/tileimpl/QSTileImpl.java
+index 251eaee7b6cb941344640ff24acfa9747ddc981f..69da9d371ee6f8958f9a3bd3b8a914dd5d1d732b 100644
+--- a/packages/SystemUI/src/com/android/systemui/qs/tileimpl/QSTileImpl.java
++++ b/packages/SystemUI/src/com/android/systemui/qs/tileimpl/QSTileImpl.java
+@@ -380,8 +380,9 @@ public abstract class QSTileImpl<TState extends State> implements QSTile, Lifecy
+      * {@link QSTileImpl#getLongClickIntent}
+      */
+     protected void handleLongClick() {
+-        Dependency.get(ActivityStarter.class).postStartActivityDismissingKeyguard(
+-                getLongClickIntent(), 0);
++        final Intent page = getLongClickIntent();
++        if (page == null) return;   // K10n: a tile without a page
++        Dependency.get(ActivityStarter.class).postStartActivityDismissingKeyguard(page, 0);
+     }
+ 
+     /**
 diff --git a/packages/SystemUI/src/com/android/systemui/qs/tiles/FlashlightTile.java b/packages/SystemUI/src/com/android/systemui/qs/tiles/FlashlightTile.java
 index 27ccd7cab226377e07cf37df2bb08ec8d8a7dbcf..512340e227d5ce9319811fb8eca9042a158d90bb 100644
 --- a/packages/SystemUI/src/com/android/systemui/qs/tiles/FlashlightTile.java
@@ -19487,10 +19897,10 @@ index 0cafda6144c21d2f8d5958b5fa44a06601708ee4..dfcbacab2048571d4e3937388ce29c6a
              // Always unbind the service (ie. if called through onNullBinding or onBindingDied)
 diff --git a/packages/SystemUI/src/com/android/systemui/recents/PonyRecents.java b/packages/SystemUI/src/com/android/systemui/recents/PonyRecents.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..39d64f43663b512a1c5a6bb701361d64ece0fb2c
+index 0000000000000000000000000000000000000000..1522495e129270dfa8e942bb042432be66e1fcd1
 --- /dev/null
 +++ b/packages/SystemUI/src/com/android/systemui/recents/PonyRecents.java
-@@ -0,0 +1,192 @@
+@@ -0,0 +1,197 @@
 +package com.android.systemui.recents;
 +
 +import android.app.Activity;
@@ -19517,6 +19927,7 @@ index 0000000000000000000000000000000000000000..39d64f43663b512a1c5a6bb701361d64
 +import android.widget.ListView;
 +import android.widget.TextView;
 +
++import com.android.systemui.R;
 +import com.android.systemui.shared.system.ActivityManagerWrapper;
 +
 +import java.util.ArrayList;
@@ -19539,16 +19950,16 @@ index 0000000000000000000000000000000000000000..39d64f43663b512a1c5a6bb701361d64
 +
 +    @Override protected void onCreate(Bundle b) {
 +        super.onCreate(b);
-+        setTitle("Recent apps");
++        setTitle(getString(R.string.pony_recents_title));
 +        float d = getResources().getDisplayMetrics().density;
 +        LinearLayout root = new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL);
 +        list = new ListView(this); list.setItemsCanFocus(true);
 +        adapter = new Adapter(); list.setAdapter(adapter);
 +        root.addView(list, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
-+        empty = new TextView(this); empty.setText("No recent apps"); empty.setGravity(Gravity.CENTER);
++        empty = new TextView(this); empty.setText(getString(R.string.pony_recents_none)); empty.setGravity(Gravity.CENTER);
 +        empty.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
 +        root.addView(empty, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
-+        clear = new Button(this); clear.setText("Clear all");
++        clear = new Button(this); clearText();
 +        clear.setOnClickListener(v -> {   // K10a: pinned apps stay
 +            if (keep().isEmpty()) ActivityManagerWrapper.getInstance().removeAllRecentTasks();
 +            else for (RecentTaskInfo t : tasks) if (!keep().contains(pkg(t))) ActivityManagerWrapper.getInstance().removeTask(t.taskId);
@@ -19579,7 +19990,7 @@ index 0000000000000000000000000000000000000000..39d64f43663b512a1c5a6bb701361d64
 +        list.setVisibility(none ? View.GONE : View.VISIBLE);
 +        empty.setVisibility(none ? View.VISIBLE : View.GONE);
 +        clear.setEnabled(!none);
-+        clear.setText(keep().isEmpty() ? "Clear all" : "Clear all but ★");
++        clearText();
 +        adapter.notifyDataSetChanged();
 +        if (!none) list.post(() -> { View first = list.getChildAt(0); if (first != null) first.requestFocus(); });
 +        else clear.requestFocus();
@@ -19627,7 +20038,7 @@ index 0000000000000000000000000000000000000000..39d64f43663b512a1c5a6bb701361d64
 +            close.setText("✕"); close.setGravity(Gravity.CENTER);
 +            close.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
 +            close.setFocusable(true); close.setClickable(true); close.setBackground(selectable());
-+            close.setContentDescription("Close " + name.getText());
++            close.setContentDescription(getString(R.string.pony_recents_close, name.getText()));
 +            close.setOnClickListener(x -> {
 +                ActivityManagerWrapper.getInstance().removeTask(t.taskId);
 +                int at = tasks.indexOf(t);
@@ -19640,29 +20051,33 @@ index 0000000000000000000000000000000000000000..39d64f43663b512a1c5a6bb701361d64
 +                    if (r instanceof ViewGroup && ((ViewGroup) r).getChildCount() > 2) ((ViewGroup) r).getChildAt(2).requestFocus();   // K10a: X is third now
 +                });
 +            });
-+            // K10a: the star pins it (Clear all and the End key leave it running)
-+            final TextView star = new TextView(PonyRecents.this);
-+            final boolean kept = keep().contains(pkg);
-+            star.setText(kept ? "★" : "☆"); star.setGravity(Gravity.CENTER);
-+            star.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
-+            star.setFocusable(true); star.setClickable(true); star.setBackground(selectable());
-+            star.setContentDescription((kept ? "Unpin " : "Pin ") + name.getText());
-+            star.setOnClickListener(x -> {
++            // K10a: the pin keeps it (Clear all and the End key leave it running). K10q: a pin, it was a star
++            final ImageView pin = new ImageView(PonyRecents.this);
++            pin.setScaleType(ImageView.ScaleType.FIT_CENTER); pin.setPadding((int) (11 * d), (int) (13 * d), (int) (11 * d), (int) (13 * d));
++            pin.setFocusable(true); pin.setClickable(true); pin.setBackground(selectable());
++            pinned(pin, keep().contains(pkg), name.getText());
++            pin.setOnClickListener(x -> {
 +                boolean now = !keep().contains(pkg);
-+                setKeep(pkg, now);
-+                star.setText(now ? "★" : "☆");
-+                star.setContentDescription((now ? "Unpin " : "Pin ") + name.getText());
-+                clear.setText(keep().isEmpty() ? "Clear all" : "Clear all but ★");
++                setKeep(pkg, now); pinned(pin, now, name.getText()); clearText();
 +            });
 +            row.addView(app, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-+            row.addView(star, new LinearLayout.LayoutParams((int) (44 * d), ViewGroup.LayoutParams.MATCH_PARENT));
++            row.addView(pin, new LinearLayout.LayoutParams((int) (44 * d), ViewGroup.LayoutParams.MATCH_PARENT));
 +            row.addView(close, new LinearLayout.LayoutParams((int) (52 * d), ViewGroup.LayoutParams.MATCH_PARENT));
 +            row.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);
 +            return row;
 +        }
 +    }
 +
-+    // K10a: the keep list, shared with the End key (lineage ActionUtils): ★ = pinned
++    /** K10q: pinned = Android's own pin, filled, in the accent colour; not pinned = its outline. */
++    private void pinned(ImageView v, boolean on, CharSequence app) {
++        android.content.res.TypedArray a = obtainStyledAttributes(new int[]{on ? android.R.attr.colorAccent : android.R.attr.textColorSecondary});
++        v.setImageResource(on ? com.android.internal.R.drawable.ic_chooser_pin : R.drawable.pony_pin_off);
++        v.setImageTintList(a.getColorStateList(0)); a.recycle();
++        v.setContentDescription(getString(on ? R.string.pony_recents_unpin : R.string.pony_recents_pin, app));
++    }
++    private void clearText() { clear.setText(getString(keep().isEmpty() ? R.string.pony_recents_clear : R.string.pony_recents_clear_kept)); }
++
++    // K10a: the keep list, shared with the End key (lineage ActionUtils)
 +    static final String KEEP = "pony_keep_apps";
 +    static String pkg(RecentTaskInfo t) { return t.baseIntent.getComponent().getPackageName(); }
 +    java.util.Set<String> keep() {
@@ -20757,10 +21172,10 @@ index 0000000000000000000000000000000000000000..d70c44d3ede5c5d43e0379bf754ad91d
 +}
 diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/PonyPanel.java b/packages/SystemUI/src/com/android/systemui/statusbar/PonyPanel.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..6862b2c4fe8bc90fae82da2851857eff2dacb882
+index 0000000000000000000000000000000000000000..63afa36866044ed6231917c15053d08fd673c42f
 --- /dev/null
 +++ b/packages/SystemUI/src/com/android/systemui/statusbar/PonyPanel.java
-@@ -0,0 +1,587 @@
+@@ -0,0 +1,658 @@
 +/*
 + * Copyright (C) 2026 PonyDroidOS
 + * SPDX-License-Identifier: GPL-3.0-or-later
@@ -20798,23 +21213,26 @@ index 0000000000000000000000000000000000000000..6862b2c4fe8bc90fae82da2851857eff
 + */
 +public abstract class PonyPanel extends View {
 +    public static final String SETTING = "pony_panel_style", THEME = "pony_theme";   // Settings.System
-+    public static final int NONE = 0, A16 = 16, A22 = 22, A23 = 23, A32 = 32, A40 = 40, A44 = 44, A51 = 51, A71 = 71;
++    public static final int NONE = 0, A16 = 16, A22 = 22, A23 = 23, A32 = 32, A40 = 40, A44 = 44, A51 = 51, A71 = 71, G05 = 105, G10 = 110, KYF = 120;
 +    private static final List<String> ERAS = Arrays.asList("a16", "a22", "a23", "a32", "a40", "a44", "a51", "a71");
++    private static final List<String> OURS = Arrays.asList("g2005", "g2010", "kyf42");   // K10q: drawn with PonyLook, no Android had them
 +    private static final String DROID = "/system/fonts/DroidSans.ttf", DROID_BOLD = "/system/fonts/DroidSans-Bold.ttf",
 +            ROBOTO = "/system/fonts/Roboto2011-Regular.ttf",
 +            ROBOTO2 = "/system/fonts/Roboto-Regular.ttf", ROBOTO2_MEDIUM = "/system/fonts/Roboto-Medium.ttf";
-+    static final int BLUE = 0xFF33B5E5;
 +
 +    /** "" or nothing = the theme's own; "a11" = Android 11's. */
 +    public static int style(Context c) {
 +        String s = Settings.System.getString(c.getContentResolver(), SETTING);
 +        if (s == null || s.isEmpty()) s = Settings.System.getString(c.getContentResolver(), THEME);
++        if (s != null && OURS.contains(s)) return new int[]{G05, G10, KYF}[OURS.indexOf(s)];
 +        return s != null && ERAS.contains(s) ? Integer.parseInt(s.substring(1)) : NONE;
 +    }
 +
 +    final int style;
 +    final float d;
-+    final boolean old, holo, night;
++    final boolean old, holo, night, ours;
++    final int hot;                          // the accent, in place of the era's own orange or blue
++    final org.ponydroidos.look.PonyLook look;
 +    final TextPaint text = new TextPaint(Paint.ANTI_ALIAS_FLAG | Paint.SUBPIXEL_TEXT_FLAG);
 +    final Paint shape = new Paint(Paint.ANTI_ALIAS_FLAG);
 +    private final HashMap<String, Drawable> mArt = new HashMap<>();
@@ -20826,6 +21244,22 @@ index 0000000000000000000000000000000000000000..6862b2c4fe8bc90fae82da2851857eff
 +        d = getResources().getDisplayMetrics().density;
 +        old = style <= A23; holo = style >= A32 && style <= A44;
 +        night = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
++        ours = style >= G05; hot = accent() | 0xFF000000;
++        look = ours ? new org.ponydroidos.look.PonyLook(c) : null;
++    }
++    static int mix(int a, int b, float f) {
++        return Color.rgb(Math.round(Color.red(a) + (Color.red(b) - Color.red(a)) * f), Math.round(Color.green(a) + (Color.green(b) - Color.green(a)) * f), Math.round(Color.blue(a) + (Color.blue(b) - Color.blue(a)) * f));
++    }
++    /** The art that marks something: orange up to 2.3, blue in Holo. */
++    private static boolean marks(String n) {
++        return n.endsWith("_focus") || n.endsWith("_selected") || n.equals("i_list_focused_holo") || n.equals("i_scrubber_primary_holo") || n.equals("i_thumb");
++    }
++    /** Its light and shadow kept, its colour swapped: orange is brightest in red, blue in blue. */
++    private android.graphics.ColorFilter recolour() {
++        float[] m = new float[20];
++        int from = old ? 0 : 2;
++        m[from] = Color.red(hot) / 255f; m[5 + from] = Color.green(hot) / 255f; m[10 + from] = Color.blue(hot) / 255f; m[18] = 1;
++        return new android.graphics.ColorMatrixColorFilter(m);
 +    }
 +
 +    Drawable art(String name) {
@@ -20834,6 +21268,7 @@ index 0000000000000000000000000000000000000000..6862b2c4fe8bc90fae82da2851857eff
 +            int id = getResources().getIdentifier("pony_panel_" + name, "drawable", getContext().getPackageName());
 +            if (id == 0) return null;
 +            a = getContext().getDrawable(id).mutate();
++            if (marks(name)) a.setColorFilter(recolour());
 +            mArt.put(name, a);
 +        }
 +        return a;
@@ -20859,7 +21294,7 @@ index 0000000000000000000000000000000000000000..6862b2c4fe8bc90fae82da2851857eff
 +    }
 +
 +    void pen(float size, int color, boolean bold) {
-+        String f = old ? bold ? DROID_BOLD : DROID : holo && style != A44 ? ROBOTO : bold ? ROBOTO2_MEDIUM : ROBOTO2;
++        String f = ours ? "sans-serif" : old ? bold ? DROID_BOLD : DROID : holo && style != A44 ? ROBOTO : bold ? ROBOTO2_MEDIUM : ROBOTO2;
 +        Typeface t = mFonts.get(f);
 +        if (t == null) {
 +            try { t = f.startsWith("/") ? new File(f).exists() ? Typeface.createFromFile(f) : Typeface.DEFAULT : Typeface.create(f, Typeface.NORMAL); }
@@ -20888,6 +21323,13 @@ index 0000000000000000000000000000000000000000..6862b2c4fe8bc90fae82da2851857eff
 +    int bar() {
 +        int id = getResources().getIdentifier("status_bar_height", "dimen", "android");
 +        return id == 0 ? (int) (24 * d) : getResources().getDimensionPixelSize(id);
++    }
++    void put(Canvas c, Drawable a, float l, float t, float r, float b) { a.setBounds(Math.round(l), Math.round(t), Math.round(r), Math.round(b)); a.draw(c); }
++    /** The ground of our own looks, with a thin accent edge. */
++    void box(Canvas c, float l, float t, float r, float b) {
++        shape.setShader(null); shape.setStyle(Paint.Style.FILL);
++        shape.setColor(hot); c.drawRect(l - 2 * d, t - 2 * d, r + 2 * d, b + 2 * d, shape);
++        shape.setColor(look.screen()); c.drawRect(l, t, r, b, shape);
 +    }
 +    /** Material's card: two dp corners and a shadow drawn by hand. */
 +    void card(Canvas c, float l, float t, float r, float b, int color, float corner) {
@@ -20930,8 +21372,6 @@ index 0000000000000000000000000000000000000000..6862b2c4fe8bc90fae82da2851857eff
 +            StringBuilder b = new StringBuilder(); for (Item i : items) b.append(i.label).append(", ");
 +            setContentDescription(b);
 +        }
-+        public void select(int i) { mSel = i; invalidate(); }
-+        public void ask(int i) { mAsk = mItems.get(i); invalidate(); }
 +
 +        private void pick(int i) {
 +            Item it = mItems.get(i);
@@ -20990,7 +21430,7 @@ index 0000000000000000000000000000000000000000..6862b2c4fe8bc90fae82da2851857eff
 +        @Override protected void onDraw(Canvas c) {
 +            mHits.clear();
 +            if (mAsk != null) { if (old) askOld(c); else askHolo(c); }
-+            else if (old) listOld(c); else if (holo) listHolo(c); else listMaterial(c);
++            else if (old) listOld(c); else if (holo) listHolo(c); else if (ours) listOurs(c); else listMaterial(c);
 +        }
 +
 +        /** Keeps the chosen line on the screen; gives back how tall the list may be. */
@@ -21023,9 +21463,10 @@ index 0000000000000000000000000000000000000000..6862b2c4fe8bc90fae82da2851857eff
 +                float iw = 32 * d;
 +                if (a != null) icon(c, a, x + 11 * d + iw / 2, t + row / 2, 0, 0); else icon(c, it.icon, x + 11 * d + iw / 2, t + row / 2, 28 * d, 0xFF707070);
 +                float tx = x + 20 * d + iw, max = x2 - tx - 6 * d;
-+                pen(22, Color.BLACK, false);
++                int ink = i == mSel ? org.ponydroidos.look.PonyLook.on(hot) : Color.BLACK;
++                pen(22, ink, false);
 +                line(c, it.label, tx, t + (it.status == null ? row / 2 : 22 * d), 0, max);
-+                if (it.status != null) { pen(14, 0xFF323232, false); line(c, it.status, tx, t + 46 * d, 0, max); }
++                if (it.status != null) { pen(14, i == mSel ? ink : 0xFF323232, false); line(c, it.status, tx, t + 46 * d, 0, max); }
 +                mHits.add(new RectF(x, t - mScroll, x2, t + row - mScroll));
 +            }
 +            c.restore();
@@ -21060,7 +21501,7 @@ index 0000000000000000000000000000000000000000..6862b2c4fe8bc90fae82da2851857eff
 +            for (int i = 0; i < 2; i++) {   // OK on the left, as it was before 4.0
 +                RectF q = new RectF(i == 0 ? a : half, t, i == 0 ? half : b, t + bh);
 +                frame(c, (i == 0) == mOk ? bs : bn, q.left, q.top, q.right, q.bottom);
-+                pen(18, Color.BLACK, false);
++                pen(18, (i == 0) == mOk ? org.ponydroidos.look.PonyLook.on(hot) : Color.BLACK, false);
 +                line(c, i == 0 ? "OK" : "Cancel", q.centerX(), q.centerY() - d, 1, q.width());
 +                mHits.add(q);
 +            }
@@ -21086,7 +21527,7 @@ index 0000000000000000000000000000000000000000..6862b2c4fe8bc90fae82da2851857eff
 +                    float cell = (x2 - x) / 3;
 +                    for (int s = 0; s < 3; s++) {
 +                        icon(c, art(era(SOUND[s])), x + cell * (s + 0.5f), t + row / 2 - 2 * d, 0, 0);
-+                        if (s == on) { shape.setStyle(Paint.Style.FILL); shape.setShader(null); shape.setColor(BLUE); c.drawRect(x + cell * s + 8 * d, t + row - 8 * d, x + cell * (s + 1) - 8 * d, t + row - 4 * d, shape); }
++                        if (s == on) { shape.setStyle(Paint.Style.FILL); shape.setShader(null); shape.setColor(hot); c.drawRect(x + cell * s + 8 * d, t + row - 8 * d, x + cell * (s + 1) - 8 * d, t + row - 4 * d, shape); }
 +                        if (s > 0) { shape.setColor(0x26FFFFFF); c.drawRect(x + cell * s, t + 12 * d, x + cell * s + Math.max(1, d), t + row - 12 * d, shape); }
 +                    }
 +                } else {
@@ -21112,8 +21553,8 @@ index 0000000000000000000000000000000000000000..6862b2c4fe8bc90fae82da2851857eff
 +            frame(c, bg, l, y, r, y + h);
 +            float x = l + p.left, x2 = r - p.right;
 +            y += p.top;
-+            pen(22, BLUE, false); line(c, mAsk.label, x + 16 * d, y + head / 2, 0, x2 - x - 32 * d);
-+            shape.setStyle(Paint.Style.FILL); shape.setShader(null); shape.setColor(BLUE); c.drawRect(x, y + head - 2 * d, x2, y + head, shape);
++            pen(22, hot, false); line(c, mAsk.label, x + 16 * d, y + head / 2, 0, x2 - x - 32 * d);
++            shape.setStyle(Paint.Style.FILL); shape.setShader(null); shape.setColor(hot); c.drawRect(x, y + head - 2 * d, x2, y + head, shape);
 +            pen(18, Color.WHITE, false);
 +            c.save(); c.translate(x + 16 * d, y + head + 20 * d); m.draw(c); c.restore();
 +            y += head + hm;
@@ -21128,6 +21569,31 @@ index 0000000000000000000000000000000000000000..6862b2c4fe8bc90fae82da2851857eff
 +                pen(16, Color.WHITE, false); line(c, i == 0 ? "OK" : "Cancel", q.centerX(), q.centerY(), 1, q.width());
 +                mHits.add(q);
 +            }
++        }
++
++        /** Garakei and the KYF42: a title, then the rows, in the same shapes as our apps. */
++        private void listOurs(Canvas c) {
++            float bw = wide(0.88f), l = (getWidth() - bw) / 2, r = l + bw, row = 52 * d, head = 40 * d;
++            float list = fit(mItems.size(), row, getHeight() - bar() - head - 24 * d), y = bar() + (getHeight() - bar() - head - list) / 2;
++            box(c, l, y, r, y + head + list);
++            put(c, look.titleBar(), l, y, r, y + head);
++            pen(18, look.barText, false); line(c, mTitle, l + 14 * d, y + head / 2, 0, bw - 28 * d);
++            y += head;
++            c.save(); c.clipRect(l, y, r, y + list); c.translate(0, -mScroll);
++            for (int i = 0; i < mItems.size(); i++) {
++                Item it = mItems.get(i);
++                float t = y + i * row;
++                boolean sel = i == mSel;
++                put(c, look.plate(look.CARD, false, sel), l, t, r, t + row);
++                Drawable a = it.art == null ? null : art(era(it.art));
++                int ink = look.onPlate(look.CARD, false, sel);
++                icon(c, a != null ? a : it.icon, l + 30 * d, t + row / 2, 26 * d, ink);
++                float tx = l + 58 * d, max = r - tx - 8 * d;
++                pen(18, ink, false); line(c, it.label, tx, t + (it.status == null ? row / 2 : 18 * d), 0, max);
++                if (it.status != null) { pen(13, look.dimOnPlate(look.CARD, false, sel), false); line(c, it.status, tx, t + 38 * d, 0, max); }
++                mHits.add(new RectF(l, t - mScroll, r, t + row - mScroll));
++            }
++            c.restore();
 +        }
 +
 +        private void listMaterial(Canvas c) {
@@ -21256,7 +21722,7 @@ index 0000000000000000000000000000000000000000..6862b2c4fe8bc90fae82da2851857eff
 +
 +        @Override protected void onDraw(Canvas c) {
 +            if (mAll.isEmpty()) return;
-+            if (old) panel(c); else if (holo) holo(c); else material(c);
++            if (old) panel(c); else if (holo) holo(c); else if (ours) ours(c); else material(c);
 +        }
 +
 +        /** 1.6 to 2.3: the panel of the volume keys with the seek bars of Settings > Sound. */
@@ -21270,7 +21736,7 @@ index 0000000000000000000000000000000000000000..6862b2c4fe8bc90fae82da2851857eff
 +            for (int i = 0; i < mAll.size(); i++) {
 +                Slider s = mAll.get(i);
 +                float y = mFirst + i * mRow + space * 0.3f, part = s.part();
-+                pen(18, i == mSel ? 0xFFFFB600 : Color.WHITE, false);
++                pen(18, i == mSel ? hot : Color.WHITE, false);
 +                line(c, NAMES[s.kind], mL - 14 * d, y + th / 2, 0, mR - mL - 20 * d);
 +                Drawable a = s.ring() && s.vibrate ? art(era("ic_vibrate")) : art(era(part == 0 ? "ic_volume_off_small" : "ic_volume_small"));
 +                icon(c, a, mR + 4 * d, y + th / 2, s.ring() && s.vibrate ? 24 * d : 0, 0);
@@ -21281,7 +21747,7 @@ index 0000000000000000000000000000000000000000..6862b2c4fe8bc90fae82da2851857eff
 +                c.drawRoundRect(b, 5 * d, 5 * d, shape);
 +                float at = mL + (mR - mL) * part;
 +                c.save(); c.clipRect(b.left, b.top, part == 0 ? b.left : at, b.bottom);
-+                shape.setShader(new LinearGradient(0, b.top, 0, b.bottom, new int[]{0xFFFFD300, 0xFFFFB600, 0xFFFFCB00}, new float[]{0, 0.75f, 1}, Shader.TileMode.CLAMP));
++                shape.setShader(new LinearGradient(0, b.top, 0, b.bottom, new int[]{mix(hot, 0xFFFFFFFF, .2f), hot, mix(hot, 0xFFFFFFFF, .12f)}, new float[]{0, 0.75f, 1}, Shader.TileMode.CLAMP));
 +                c.drawRoundRect(b, 5 * d, 5 * d, shape);
 +                c.restore(); shape.setShader(null);
 +                icon(c, art(era(i == mSel ? "seek_thumb_selected" : "seek_thumb_normal")), at, b.centerY(), 0, 0);
@@ -21299,8 +21765,8 @@ index 0000000000000000000000000000000000000000..6862b2c4fe8bc90fae82da2851857eff
 +                float cy = mFirst + (i + 0.5f) * mRow, part = s.part(), at = mL + (mR - mL) * part;
 +                if (i == mSel) {   // Holo's focused row
 +                    float a0 = x + p.left, b0 = x + w - p.right, t0 = mFirst + i * mRow, u0 = t0 + mRow;
-+                    shape.setShader(null); shape.setStyle(Paint.Style.FILL); shape.setColor(0x5533B5E5); c.drawRect(a0, t0, b0, u0, shape);
-+                    shape.setStyle(Paint.Style.STROKE); shape.setStrokeWidth(1.5f * d); shape.setColor(0xCC33B5E5); c.drawRect(a0 + d, t0 + d, b0 - d, u0 - d, shape);
++                    shape.setShader(null); shape.setStyle(Paint.Style.FILL); shape.setColor(hot & 0xFFFFFF | 0x55000000); c.drawRect(a0, t0, b0, u0, shape);
++                    shape.setStyle(Paint.Style.STROKE); shape.setStrokeWidth(1.5f * d); shape.setColor(hot & 0xFFFFFF | 0xCC000000); c.drawRect(a0 + d, t0 + d, b0 - d, u0 - d, shape);
 +                    shape.setStyle(Paint.Style.FILL);
 +                }
 +                String n = s.kind == ALARM ? part == 0 ? "ic_audio_alarm_mute" : "ic_audio_alarm" : s.kind == CALL ? "ic_audio_phone" : s.kind == BT ? "ic_audio_bt"
@@ -21312,6 +21778,26 @@ index 0000000000000000000000000000000000000000..6862b2c4fe8bc90fae82da2851857eff
 +                frame(c, "i_scrubber_track_holo_dark", mL, cy - th, mR, cy + th);
 +                if (at > mL + 2) { c.save(); c.clipRect(mL, 0, at, getHeight()); frame(c, "i_scrubber_primary_holo", mL, cy - fh, mR, cy + fh); c.restore(); }
 +                icon(c, art("i_thumb"), at, cy, 0, 0);
++            }
++        }
++
++        /** Garakei and the KYF42. */
++        private void ours(Canvas c) {
++            float w = wide(0.9f), l = (getWidth() - w) / 2, r = l + w;
++            box(c, l, 2 * d, r, getHeight() - 2 * d);
++            mFirst = (getHeight() - mAll.size() * mRow) / 2; mL = l + 58 * d; mR = r - 18 * d;
++            for (int i = 0; i < mAll.size(); i++) {
++                Slider s = mAll.get(i);
++                boolean sel = i == mSel;
++                float t = mFirst + i * mRow, part = s.part(), cy = t + mRow * 0.68f, h = 5 * d;
++                put(c, look.plate(look.CARD, false, sel), l, t, r, t + mRow);
++                int ink = look.onPlate(look.CARD, false, sel);
++                String n = s.kind == ALARM ? part == 0 ? "n_alarm_mute" : "n_alarm" : s.kind == CALL ? "n_voice" : s.kind == BT ? "n_bt_sco" : s.kind == SYSTEM ? "n_system"
++                        : s.ring() ? s.vibrate ? "n_ringer_vibrate" : part == 0 ? "n_ringer_mute" : "n_ringer" : part == 0 ? "n_media_mute" : "n_media";
++                icon(c, art(n), l + 30 * d, t + mRow / 2, 26 * d, ink);
++                pen(15, ink, false); line(c, NEW[s.kind], mL, t + mRow * 0.3f, 0, mR - mL);
++                put(c, look.plate(look.FIELD, false, false), mL, cy - h, mR, cy + h);
++                if (part > 0) put(c, look.plate(look.TILE, true, sel), mL, cy - h, Math.max(mL + 4 * d, mL + (mR - mL) * part), cy + h);
 +            }
 +        }
 +
@@ -21511,6 +21997,676 @@ index 0000000000000000000000000000000000000000..1f6b501cbca7124dc82428f1d13d9d9a
 +    }
 +
 +    private static int pic(Resources r, String n) { return r.getIdentifier(n, "drawable", PKG); }
++}
+diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/PonyShade.java b/packages/SystemUI/src/com/android/systemui/statusbar/PonyShade.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..21f1ae68df496258ed486492cf4d65c97a356dc6
+--- /dev/null
++++ b/packages/SystemUI/src/com/android/systemui/statusbar/PonyShade.java
+@@ -0,0 +1,664 @@
++/*
++ * Copyright (C) 2026 PonyDroidOS
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ */
++package com.android.systemui.statusbar;
++
++import android.content.Context;
++import android.content.res.TypedArray;
++import android.graphics.Bitmap;
++import android.graphics.Canvas;
++import android.graphics.Color;
++import android.graphics.Matrix;
++import android.graphics.Paint;
++import android.graphics.Path;
++import android.graphics.PorterDuff;
++import android.graphics.RectF;
++import android.graphics.Typeface;
++import android.graphics.drawable.Drawable;
++import android.text.InputType;
++import android.text.Layout;
++import android.text.StaticLayout;
++import android.text.TextPaint;
++import android.text.TextUtils;
++import android.text.format.DateFormat;
++import android.text.format.DateUtils;
++import android.view.Gravity;
++import android.view.KeyEvent;
++import android.view.MotionEvent;
++import android.view.View;
++import android.view.ViewGroup;
++import android.widget.Button;
++import android.widget.EditText;
++import android.widget.FrameLayout;
++import android.widget.ImageView;
++import android.widget.LinearLayout;
++import android.widget.ProgressBar;
++import android.widget.ScrollView;
++import android.widget.Switch;
++import android.widget.TextView;
++
++import com.android.systemui.R;
++
++import java.util.ArrayList;
++import java.util.Date;
++import java.util.List;
++import java.util.Locale;
++
++/**
++ * K10j: notifications and quick settings for a d-pad. Built when a key opens it and thrown away when it closes. One view
++ * draws the lists and tiles; only a notification's card and a tile's detail (Wi-Fi list) use real views. Colours and
++ * shapes come from the theme. Knows nothing of SystemUI: everything goes through Host, so a test app can show it too.
++ */
++public class PonyShade extends FrameLayout {
++    public static final int NOTES = 0, TILES = 1;
++    static final int COLS = 3, ROWS = 3, PER = COLS * ROWS;
++
++    public static class Tile {
++        public Object tag; public Drawable icon; public CharSequence label = "", sub = "";
++        public int state;           // 0 unavailable, 1 off, 2 on
++        public boolean detail;      // holding OK opens a list here, not a Settings page
++    }
++    public static class Note {
++        public Object tag; public String pkg = "", app = ""; public Drawable appIcon, icon; public int colour;
++        public CharSequence title = "", text = "", full = "";
++        public long when; public boolean clearable, opens;
++        public int progress = -1;   // per cent, -2 = busy
++        public Bitmap picture;
++        public List<CharSequence> actions = new ArrayList<>(); public List<Boolean> replies = new ArrayList<>();
++    }
++    public interface Host {
++        List<Tile> tiles();
++        List<Note> notes();
++        void press(Tile t);
++        void hold(Tile t);                              // detail list or Settings page
++        void open(Note n);
++        void dismiss(Note n);
++        void clearAll();
++        void action(Note n, int i, CharSequence reply); // reply = null for a plain button
++        void noteSettings(Note n);
++        int brightness();                               // 0 to 100
++        void brightness(int percent);
++        void settings();
++        void power();
++        List<Tile> spare();                             // tiles that could be added
++        void arranging();
++        void order(List<Tile> tiles);
++        void defaults();
++        void close();
++        Path shape();                                   // the icon shape, 100 x 100
++    }
++
++    private final Host host;
++    private final Board board;
++    private final float d;
++    private final int bg, fg, dim, accent, onAccent, face;
++    private final org.ponydroidos.look.PonyLook look;
++    private int screen;
++    private List<Tile> tiles = new ArrayList<>();
++    private List<Note> notes = new ArrayList<>();
++    private boolean quiet, adding;
++    private View over; private String overKey; private Runnable overBack;
++
++    public PonyShade(Context c, Host h, int screen) {
++        super(c);
++        host = h; this.screen = screen;
++        d = getResources().getDisplayMetrics().density;
++        TypedArray a = c.obtainStyledAttributes(new int[]{android.R.attr.colorBackground, android.R.attr.textColorPrimary, android.R.attr.colorAccent});
++        look = new org.ponydroidos.look.PonyLook(c);   // K10q
++        bg = look.era() ? look.screen() : a.getColor(0, 0xFF000000) | 0xFF000000;
++        android.content.res.ColorStateList t = a.getColorStateList(1);
++        fg = look.era() ? look.screenText() : t == null ? (luma(bg) > .5f ? 0xFF000000 : 0xFFFFFFFF) : t.getDefaultColor() | 0xFF000000;
++        accent = a.getColor(2, 0xFF80CBC4) | 0xFF000000;
++        a.recycle();
++        dim = mix(bg, fg, .66f); face = mix(bg, fg, .15f); onAccent = luma(accent) > .42f ? 0xFF000000 : 0xFFFFFFFF;
++        board = new Board(c);
++        addView(board, new LayoutParams(-1, -1));
++        setBackgroundColor(bg);
++        tiles = host.tiles(); notes = host.notes(); board.group(null);
++        board.sel = screen == TILES ? 0 : 0;
++        post(board::requestFocus);
++    }
++
++    static float luma(int c) { return (.299f * Color.red(c) + .587f * Color.green(c) + .114f * Color.blue(c)) / 255; }
++    static int mix(int a, int b, float f) {
++        return Color.rgb((int) (Color.red(a) + (Color.red(b) - Color.red(a)) * f), (int) (Color.green(a) + (Color.green(b) - Color.green(a)) * f),
++                (int) (Color.blue(a) + (Color.blue(b) - Color.blue(a)) * f));
++    }
++    private int dp(float x) { return Math.round(x * d); }
++    private String s(int id, Object... a) { try { return getResources().getString(id, a); } catch (RuntimeException e) { return ""; } }
++
++    public int screen() { return screen; }
++    /** The other key was pressed. */
++    public void show(int s) {
++        if (over != null) shut();
++        screen = s; board.edit = false; board.held = false; board.group(null); board.sel = 0; board.top = 0;
++        tiles = host.tiles(); board.requestFocus(); board.invalidate();
++    }
++    /** K10p: straight to one notification's card, its buttons and reply fields. */
++    public void cardFor(Object tag) {
++        if (screen != NOTES) show(NOTES);
++        notes = host.notes(); board.group(null); board.find(tag); board.invalidate();
++        for (Note n : notes) if (tag.equals(n.tag)) { if (over != null) shut(); card(n); return; }
++    }
++    public void tilesChanged() { if (!board.edit) { tiles = host.tiles(); board.clamp(); } board.invalidate(); }
++    public void notesChanged() {
++        Object at = board.at(); notes = host.notes(); board.group(board.pkg);
++        board.find(at); board.invalidate();
++        if (over != null && overKey != null) {       // the card's own notification is gone
++            boolean there = false; for (Note n : notes) there |= overKey.equals(String.valueOf(n.tag)); if (!there) shut();
++        }
++    }
++
++    // ---- cards over the board
++
++    /** A real view on top: a tile's detail. Back leads out. */
++    public void put(CharSequence title, View v, Boolean on, java.util.function.Consumer<Boolean> toggle, Runnable more, Runnable closed) {
++        LinearLayout l = new LinearLayout(getContext()); l.setOrientation(LinearLayout.VERTICAL);
++        LinearLayout head = new LinearLayout(getContext()); head.setGravity(Gravity.CENTER_VERTICAL); head.setPadding(dp(16), 0, dp(16), 0);
++        TextView t = label(title, 20, fg); t.setTypeface(Typeface.create("sans-serif-medium", 0));
++        head.addView(t, new LinearLayout.LayoutParams(0, -2, 1));
++        if (on != null) {
++            Switch w = new Switch(getContext()); w.setChecked(on); w.setTag("switch");
++            w.setOnCheckedChangeListener((b, c) -> { if (!quiet) toggle.accept(c); });
++            head.addView(w);
++        }
++        l.addView(head, new LinearLayout.LayoutParams(-1, dp(52)));
++        if (v.getParent() != null) ((ViewGroup) v.getParent()).removeView(v);
++        l.addView(v, new LinearLayout.LayoutParams(-1, 0, 1));
++        if (more != null) l.addView(button(s(R.string.pony_shade_more), more));
++        over(l, null, () -> { l.removeView(v); if (closed != null) closed.run(); });   // K10k: hand the list back to its tile
++        // the list first, the switch above it second; a Wi-Fi list may still be filling up
++        v.post(() -> v.requestFocus(FOCUS_DOWN));
++        v.postDelayed(() -> { if (over == l && !v.hasFocus() && !(l.findFocus() instanceof Button && !(l.findFocus() instanceof Switch))) v.requestFocus(FOCUS_DOWN); }, 700);
++    }
++    public void unput() { if (over != null && overKey == null) shut(); }
++    public void redraw() { board.invalidate(); }
++    /** The detail's switch moved by itself. */
++    public void toggled(boolean on) { if (over != null) { Switch w = over.findViewWithTag("switch"); if (w != null && w.isChecked() != on) { quiet = true; w.setChecked(on); quiet = false; } } }
++
++    private void over(View v, String key, Runnable closed) {
++        if (over != null) shut();
++        over = v; overKey = key; overBack = closed;
++        v.setBackgroundColor(bg); v.setClickable(true);
++        addView(v, new LayoutParams(-1, -1)); board.setFocusable(false); board.setVisibility(INVISIBLE);
++        v.post(() -> { if (over == v && v.findFocus() == null) v.requestFocus(FOCUS_DOWN); });
++    }
++    private void shut() {
++        View v = over; Runnable r = overBack; adding = false; over = null; overKey = null; overBack = null;
++        if (v != null) removeView(v);
++        board.setVisibility(VISIBLE); board.setFocusable(true); board.requestFocus(); board.invalidate();
++        if (r != null) r.run();
++    }
++
++    private TextView label(CharSequence x, float sp, int colour) {
++        TextView t = new TextView(getContext()); t.setText(x); t.setTextSize(sp); t.setTextColor(colour); return t;
++    }
++    private Button button(CharSequence x, Runnable r) {
++        if (look.era()) return eraButton(x, r);
++        Button b = new Button(getContext(), null, android.R.attr.borderlessButtonStyle);
++        b.setText(x); b.setAllCaps(false); b.setGravity(Gravity.CENTER_VERTICAL | Gravity.START); b.setTextSize(16); b.setPadding(dp(16), 0, dp(16), 0);
++        b.setMinHeight(dp(44)); b.setOnClickListener(v -> r.run()); return b;
++    }
++
++    /** K10q: a button as the theme's Android (or garakei) had them. */
++    private Button eraButton(CharSequence x, Runnable r) {
++        Button b = new Button(getContext()); b.setStateListAnimator(null); b.setText(x); b.setAllCaps(look.capitals()); b.setTextSize(look.capitals() ? 14 : 16); b.setTextColor(look.plateText(look.BUTTON));
++        b.setBackground(new android.graphics.drawable.InsetDrawable(look.plates(look.BUTTON), dp(10), dp(3), dp(10), dp(3)));
++        b.setPadding(dp(20), 0, dp(20), 0); b.setMinHeight(dp(46)); b.setMinimumHeight(dp(46)); b.setOnClickListener(v -> r.run()); return b;
++    }
++    /** One notification with everything on it. */
++    private void card(Note n) {
++        LinearLayout l = new LinearLayout(getContext()); l.setOrientation(LinearLayout.VERTICAL); l.setPadding(0, dp(10), 0, dp(10));
++        LinearLayout head = new LinearLayout(getContext()); head.setGravity(Gravity.CENTER_VERTICAL); head.setPadding(dp(16), 0, dp(16), dp(6));
++        ImageView i = new ImageView(getContext()); i.setImageDrawable(n.appIcon); head.addView(i, new LinearLayout.LayoutParams(dp(24), dp(24)));
++        TextView a = label(n.app + (n.when > 0 ? "  ·  " + when(n.when) : ""), 13, dim); a.setPadding(dp(8), 0, 0, 0); head.addView(a);
++        l.addView(head);
++        TextView t = label(n.title, 18, fg); t.setTypeface(Typeface.create("sans-serif-medium", 0)); t.setPadding(dp(16), 0, dp(16), dp(4)); l.addView(t);
++        CharSequence body = TextUtils.isEmpty(n.full) ? n.text : n.full;
++        if (!TextUtils.isEmpty(body)) { TextView b = label(body, 15, mix(bg, fg, .85f)); b.setPadding(dp(16), 0, dp(16), dp(8)); l.addView(b); }
++        if (n.picture != null) {
++            ImageView p = new ImageView(getContext()); p.setImageBitmap(n.picture); p.setAdjustViewBounds(true); p.setPadding(dp(16), 0, dp(16), dp(8));
++            l.addView(p, new LinearLayout.LayoutParams(-1, -2));
++        }
++        if (n.progress != -1) {
++            ProgressBar p = new ProgressBar(getContext(), null, android.R.attr.progressBarStyleHorizontal);
++            p.setIndeterminate(n.progress < 0); p.setMax(100); p.setProgress(n.progress); p.setPadding(dp(16), 0, dp(16), dp(8)); l.addView(p);
++        }
++        ScrollView sc = new ScrollView(getContext()); sc.setFocusable(false); sc.addView(l);
++        if (n.opens) l.addView(button(s(R.string.pony_shade_open), () -> host.open(n)));
++        for (int k = 0; k < n.actions.size(); k++) {
++            final int at = k;
++            if (!n.replies.get(k)) { l.addView(button(n.actions.get(k), () -> { host.action(n, at, null); if (over != null) shut(); })); continue; }
++            LinearLayout row = new LinearLayout(getContext()); row.setPadding(dp(12), 0, dp(4), 0);
++            EditText e = new EditText(getContext()); e.setHint(n.actions.get(k)); e.setTextSize(16); e.setMaxLines(4);
++            if (look.era()) { e.setBackground(look.plates(look.FIELD)); e.setTextColor(look.plateText(look.FIELD)); e.setHintTextColor(look.dimOnPlate(look.FIELD, false, false)); e.setPadding(dp(10), dp(9), dp(10), dp(9)); }
++            e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
++            Button send = button(s(R.string.pony_shade_send), () -> { if (e.length() > 0) { host.action(n, at, e.getText().toString()); shut(); } });
++            row.addView(e, new LinearLayout.LayoutParams(0, -2, 1)); row.addView(send, new LinearLayout.LayoutParams(-2, -2)); l.addView(row);
++        }
++        if (n.clearable) l.addView(button(s(R.string.pony_shade_dismiss), () -> { shut(); host.dismiss(n); }));
++        l.addView(button(s(R.string.pony_shade_note_settings), () -> host.noteSettings(n)));
++        over(sc, String.valueOf(n.tag), null);
++    }
++
++    /** Tiles that aren't on the screen yet. */
++    private void add() {
++        LinearLayout l = new LinearLayout(getContext()); l.setOrientation(LinearLayout.VERTICAL); l.setPadding(0, dp(10), 0, dp(10));
++        TextView t = label(s(R.string.pony_shade_add), 20, fg); t.setPadding(dp(16), dp(4), dp(16), dp(8)); l.addView(t);
++        ScrollView sc = new ScrollView(getContext()); sc.setFocusable(false); sc.addView(l);
++        for (Tile x : host.spare()) {
++            boolean used = false; for (Tile y : tiles) used |= String.valueOf(y.tag).equals(String.valueOf(x.tag));
++            if (used) continue;
++            Button b = button(x.label, () -> { shut(); tiles.add(x); board.sel = tiles.size() - 1; board.invalidate(); });
++            if (x.icon != null) {
++                Drawable i = copy(x.icon); i.setBounds(0, 0, dp(24), dp(24)); i.setTint(fg); b.setCompoundDrawablesRelative(i, null, null, null); b.setCompoundDrawablePadding(dp(14));
++            }
++            l.addView(b);
++        }
++        l.addView(button(s(R.string.pony_shade_defaults), () -> { shut(); board.edit = false; host.defaults(); }));
++        over(sc, null, null); adding = true;
++    }
++    /** K10n: the search for tiles found more while the list was already open. */
++    public void spareChanged() { if (adding) add(); }
++    private static Drawable copy(Drawable x) { Drawable.ConstantState c = x.getConstantState(); return (c == null ? x : c.newDrawable()).mutate(); }
++
++    private String when(long t) {
++        long ago = System.currentTimeMillis() - t;
++        if (ago < DateUtils.MINUTE_IN_MILLIS) return s(R.string.pony_shade_now);
++        return DateUtils.isToday(t) ? DateFormat.getTimeFormat(getContext()).format(new Date(t))
++                : DateUtils.formatDateTime(getContext(), t, DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_ABBREV_ALL | DateUtils.FORMAT_NO_YEAR);
++    }
++
++    @Override public boolean dispatchKeyEvent(KeyEvent e) {
++        int k = e.getKeyCode();
++        if (k == KeyEvent.KEYCODE_BACK || k == KeyEvent.KEYCODE_ESCAPE || (k == KeyEvent.KEYCODE_CLEAR || k == KeyEvent.KEYCODE_DEL) && !(findFocus() instanceof EditText)) {
++            if (e.getAction() == KeyEvent.ACTION_UP && !e.isCanceled()) { if (over != null) shut(); else if (!board.back()) host.close(); }
++            return true;
++        }
++        return super.dispatchKeyEvent(e);
++    }
++
++    // ---- the board
++
++    private class Board extends View {
++        final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG); final TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
++        final Typeface plain = Typeface.create("sans-serif", 0), medium = Typeface.create("sans-serif-medium", 0);
++        final Path shape = new Path(); final RectF r = new RectF();
++        int sel; float top; boolean edit, held, longOk; String pkg;
++        final List<Object[]> hits = new ArrayList<>();       // rect, action: for the pointer
++        final List<List<Note>> rows = new ArrayList<>();     // what the list shows: apps, or one app's notifications
++
++        Board(Context c) { super(c); setFocusable(true); setDefaultFocusHighlightEnabled(false); }
++
++        // -- list
++
++        void group(String only) {
++            pkg = null; rows.clear();
++            java.util.LinkedHashMap<String, List<Note>> m = new java.util.LinkedHashMap<>();
++            for (Note n : notes) {
++                String k = n.pkg + "/" + n.app; List<Note> l = m.get(k); if (l == null) m.put(k, l = new ArrayList<>()); l.add(n);
++            }
++            if (only != null && m.containsKey(only)) {
++                pkg = only; for (Note n : m.get(only)) { List<Note> l = new ArrayList<>(); l.add(n); rows.add(l); }
++            } else rows.addAll(m.values());
++            clamp();
++        }
++        Object at() { return screen == NOTES && sel < rows.size() && !rows.isEmpty() ? rows.get(sel).get(0).tag : null; }
++        void find(Object tag) {
++            if (tag != null) for (int i = 0; i < rows.size(); i++) for (Note n : rows.get(i)) if (tag.equals(n.tag)) { sel = i; return; }
++            clamp();
++        }
++        void clamp() {
++            if (screen == NOTES) sel = Math.max(0, Math.min(sel, rows.size() - 1));
++            else sel = Math.max(-1, Math.min(sel, tiles.size() + (edit ? 0 : 2)));
++        }
++
++        boolean back() {
++            if (screen == TILES && edit) { if (held) held = false; else { edit = false; host.order(tiles); } clamp(); invalidate(); return true; }
++            if (screen == NOTES && pkg != null) { Object t = at(); group(null); find(t); invalidate(); return true; }
++            return false;
++        }
++
++        // -- keys
++
++        @Override public boolean onKeyDown(int k, KeyEvent e) {
++            if (k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_ENTER) {
++                if (e.getRepeatCount() == 0) longOk = false;
++                else if (!longOk && (e.isLongPress() || e.getEventTime() - e.getDownTime() > 450)) { longOk = true; hold(); }
++                return true;
++            }
++            int n = tiles.size();
++            boolean up = k == KeyEvent.KEYCODE_DPAD_UP, down = k == KeyEvent.KEYCODE_DPAD_DOWN,
++                    left = k == KeyEvent.KEYCODE_DPAD_LEFT, right = k == KeyEvent.KEYCODE_DPAD_RIGHT;
++            if (k == KeyEvent.KEYCODE_STAR && e.getRepeatCount() == 0) { if (!edit) show(screen == NOTES ? TILES : NOTES); return true; }
++            if (screen == NOTES) {
++                if (up && sel > 0) sel--;
++                else if (down && sel < rows.size() - 1) sel++;
++                else if (left && pkg != null) back();
++                else if (right && !rows.isEmpty()) { List<Note> l = rows.get(sel); if (l.size() > 1) enter(l); else card(l.get(0)); }
++                else if (k == KeyEvent.KEYCODE_0 && e.getRepeatCount() == 0 && !rows.isEmpty()) for (Note x : new ArrayList<>(rows.get(sel))) { if (x.clearable) host.dismiss(x); }
++                else if (k == KeyEvent.KEYCODE_POUND && e.getRepeatCount() == 0) { if (clearable()) host.clearAll(); }
++                else if (!up && !down && !left && !right) return super.onKeyDown(k, e);
++                invalidate(); return true;
++            }
++            if (up || down || left || right) { move(up, down, left, right, n); invalidate(); return true; }
++            if (e.getRepeatCount() > 0) return super.onKeyDown(k, e);
++            if (k >= KeyEvent.KEYCODE_1 && k <= KeyEvent.KEYCODE_9 && !held) {
++                int i = page() * PER + k - KeyEvent.KEYCODE_1;
++                if (i < n) { sel = i; if (!edit) host.press(tiles.get(i)); invalidate(); }
++                return true;
++            }
++            if (k == KeyEvent.KEYCODE_0 && edit && sel >= 0 && sel < n && n > 1) { held = false; tiles.remove(sel); clamp(); invalidate(); return true; }
++            if (k == KeyEvent.KEYCODE_POUND) { if (edit) { held = false; back(); } else edit(); return true; }
++            return super.onKeyDown(k, e);
++        }
++        @Override public boolean onKeyUp(int k, KeyEvent e) {
++            if (k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_ENTER) { if (!longOk && !e.isCanceled()) ok(); longOk = false; return true; }
++            return super.onKeyUp(k, e);
++        }
++
++        int last() { return tiles.size() + (edit ? 1 : 0); }             // the Add place counts while arranging
++        int page() { return sel < 0 ? shown : sel >= last() ? shown : sel / PER; }
++        int shown;
++        void move(boolean up, boolean down, boolean left, boolean right, int n) {
++            int cells = last();
++            if (held) {
++                int to = sel + (left ? -1 : right ? 1 : up ? -COLS : COLS);
++                if (to >= 0 && to < n) { tiles.add(to, tiles.remove(sel)); sel = to; }
++                return;
++            }
++            if (sel < 0) {                                                // brightness
++                if (left || right) host.brightness(Math.max(0, Math.min(100, host.brightness() + (left ? -5 : 5))));
++                else if (down) sel = Math.min(shown * PER, cells - 1);
++                return;
++            }
++            if (sel >= cells) {                                           // the row of buttons below
++                int b = sel - cells;
++                if (left && b > 0) sel--; else if (right && b < 2) sel++;
++                else if (up) { int f = shown * PER, l = Math.min(f + PER, cells) - 1; sel = Math.min(l, l - (l - f) % COLS + b); }
++                return;
++            }
++            int col = sel % COLS, row = sel % PER / COLS;
++            if (left) { if (col > 0) sel--; else if (page() > 0) sel -= PER - COLS + 1; }
++            else if (right) { if (col < COLS - 1 && sel + 1 < cells) sel++; else if (col == COLS - 1 && (page() + 1) * PER < cells) sel = Math.min(cells - 1, sel + PER - COLS + 1); }
++            else if (up) { if (row > 0) sel -= COLS; else if (!edit) { shown = page(); sel = -1; } }
++            else if (row < ROWS - 1 && page() * PER + (row + 1) * COLS < cells) sel = Math.min(cells - 1, sel + COLS);
++            else if (!edit) { shown = page(); sel = cells + col; }
++        }
++
++        void ok() {
++            if (screen == NOTES) {
++                if (rows.isEmpty()) return;
++                List<Note> l = rows.get(sel);
++                if (l.size() > 1) enter(l); else if (l.get(0).opens) host.open(l.get(0)); else card(l.get(0));
++                return;
++            }
++            int n = tiles.size();
++            if (edit) { if (sel >= n) add(); else held = !held; invalidate(); return; }
++            if (sel < 0) return;
++            if (sel < n) host.press(tiles.get(sel));
++            else if (sel == n) edit(); else if (sel == n + 1) host.settings(); else host.power();
++        }
++        void hold() {
++            if (screen == NOTES) { if (!rows.isEmpty()) { List<Note> l = rows.get(sel); if (l.size() > 1) enter(l); else card(l.get(0)); } }
++            else if (!edit && sel >= 0 && sel < tiles.size()) host.hold(tiles.get(sel));
++            else longOk = false;
++        }
++        void edit() { host.arranging(); tiles = new ArrayList<>(tiles); edit = true; held = false; if (sel < 0 || sel >= tiles.size()) sel = shown * PER; invalidate(); }
++        void enter(List<Note> l) { String k = l.get(0).pkg + "/" + l.get(0).app; group(k); sel = 0; top = 0; invalidate(); }
++        boolean clearable() { for (Note n : notes) if (n.clearable) return true; return false; }
++
++        // -- the pointer
++
++        float downX, downY, lastY; boolean dragged; Runnable press;
++        @Override public boolean onTouchEvent(MotionEvent e) {
++            switch (e.getActionMasked()) {
++                case MotionEvent.ACTION_DOWN:
++                    downX = e.getX(); downY = lastY = e.getY(); dragged = false; longOk = false;
++                    Runnable at = hit(downX, downY); if (at != null) at.run(); invalidate();
++                    postDelayed(press = () -> { if (!dragged && at != null) { longOk = true; hold(); } }, 500); return true;
++                case MotionEvent.ACTION_MOVE:
++                    if (Math.abs(e.getY() - downY) > dp(12) || Math.abs(e.getX() - downX) > dp(12)) dragged = true;
++                    if (dragged && screen == NOTES) { drag -= e.getY() - lastY; free = true; invalidate(); }
++                    lastY = e.getY(); return true;
++                case MotionEvent.ACTION_UP:
++                    removeCallbacks(press);
++                    if (dragged && screen == TILES && Math.abs(e.getX() - downX) > dp(50)) {
++                        int to = page() + (e.getX() < downX ? 1 : -1); if (to >= 0 && to * PER < last()) { sel = to * PER; shown = to; invalidate(); }
++                    } else if (!dragged && !longOk && hit(e.getX(), e.getY()) != null && hitSel) ok();
++                    longOk = false; return true;
++                case MotionEvent.ACTION_CANCEL: removeCallbacks(press); return true;
++            }
++            return false;
++        }
++        float drag; boolean free, hitSel;
++        Runnable hit(float x, float y) {
++            for (Object[] h : hits) if (((RectF) h[0]).contains(x, y)) { hitSel = h[1] instanceof Integer; int i = hitSel ? (Integer) h[1] : 0;
++                return hitSel ? () -> sel = i : (Runnable) h[1]; }
++            return null;
++        }
++        void hit(float l, float t, float rr, float b, Object what) { hits.add(new Object[]{new RectF(l, t, rr, b), what}); }
++
++        // -- drawing
++
++        float text(Canvas c, CharSequence x, float px, float base, float width, float sp, int colour, Typeface f, Paint.Align al) {
++            tp.setTextSize(sp * getResources().getDisplayMetrics().scaledDensity); tp.setColor(colour); tp.setTypeface(f); tp.setTextAlign(Paint.Align.LEFT);
++            String t = TextUtils.ellipsize(x == null ? "" : x.toString().replace('\n', ' '), tp, Math.max(0, width), TextUtils.TruncateAt.END).toString();
++            float w = tp.measureText(t);
++            c.drawText(t, al == Paint.Align.CENTER ? px - w / 2 : al == Paint.Align.RIGHT ? px - w : px, base, tp); return w;
++        }
++        void round(Canvas c, float l, float t, float rr, float b, float rad, int colour) { p.setStyle(Paint.Style.FILL); p.setColor(colour); r.set(l, t, rr, b); c.drawRoundRect(r, rad, rad, p); }
++        /** Never larger than the picture itself: stretching is what made old icons blurry. */
++        float sharp(Drawable i, float size) {
++            android.graphics.Bitmap b = i instanceof android.graphics.drawable.BitmapDrawable ? ((android.graphics.drawable.BitmapDrawable) i).getBitmap() : null;
++            return b == null ? size : Math.min(size, Math.max(b.getWidth(), b.getHeight()));
++        }
++        void icon(Canvas c, Drawable i, float cx, float cy, float size, Integer tint) {
++            if (i == null) return;
++            int w = i.getIntrinsicWidth(), h = i.getIntrinsicHeight(); float s = w > 0 && h > 0 ? size / Math.max(w, h) : 0, hw = s > 0 ? w * s / 2 : size / 2, hh = s > 0 ? h * s / 2 : size / 2;
++            i.setBounds(Math.round(cx - hw), Math.round(cy - hh), Math.round(cx + hw), Math.round(cy + hh));
++            if (tint != null) i.setColorFilter(tint, PorterDuff.Mode.SRC_IN);
++            i.draw(c);
++        }
++
++        @Override protected void onDraw(Canvas c) {
++            hits.clear();
++            float w = getWidth(), h = getHeight(), pad = dp(14);
++            // the two screens' names; * goes to the other one
++            float x = pad, base = dp(27);
++            if (edit) text(c, s(R.string.pony_shade_arrange), x, base, w - 2 * pad, 18, fg, medium, Paint.Align.LEFT);
++            else if (look.era()) tabs(c, w);
++            else for (int i = 0; i < 2; i++) {
++                float a = x; String t = s(i == NOTES ? R.string.pony_shade_notes : R.string.pony_shade_tiles);
++                x += text(c, t, x, base, w * .6f, i == screen ? 18 : 14, i == screen ? fg : dim, i == screen ? medium : plain, Paint.Align.LEFT);
++                if (i == screen) round(c, a, dp(34), x, dp(36.5f), dp(1), accent);
++                final int to = i; hit(a, 0, x, dp(40), (Runnable) () -> show(to));
++                x += dp(14);
++            }
++            if (!edit && !look.era()) text(c, DateFormat.format(DateFormat.getBestDateTimePattern(Locale.getDefault(), "EEEdMMM"), new Date()), w - pad, base, w - pad - x, 12, dim, plain, Paint.Align.RIGHT);
++            float foot = h - dp(FOOT);
++            if (screen == TILES) tiles(c, w, dp(42), foot, pad); else list(c, w, dp(42), foot, pad);
++        }
++
++        // K10q: the key bar all our apps have, with room for a fourth key
++        static final int FOOT = 46;
++        private final Drawable bar = look.keyBar(), title = look.titleBar(), cell = look.selected();
++        private final Drawable[] plates = new Drawable[20];
++        /** A surface of the theme; kept, so drawing makes no garbage. */
++        void plate(Canvas c, int what, boolean lit, boolean on, float l, float t, float rr, float b) {
++            int i = what * 4 + (lit ? 2 : 0) + (on ? 1 : 0); if (plates[i] == null) plates[i] = look.plate(what, lit, on);
++            plates[i].setBounds(Math.round(l), Math.round(t), Math.round(rr), Math.round(b)); plates[i].draw(c);
++        }
++        void tabs(Canvas c, float w) {
++            title.setBounds(0, 0, Math.round(w), dp(40)); title.draw(c); float x = 0;
++            for (int i = 0; i < 2; i++) {
++                boolean on = i == screen; String t = s(i == NOTES ? R.string.pony_shade_notes : R.string.pony_shade_tiles); if (look.capitals()) t = t.toUpperCase(Locale.getDefault());
++                float sp = look.capitals() ? 12.5f : 14.5f; tp.setTextSize(sp * getResources().getDisplayMetrics().scaledDensity); tp.setTypeface(medium); float tw = Math.min(w * .5f, tp.measureText(t) + dp(22));
++                plate(c, look.TAB, on, false, x, 0, x + tw, dp(39)); int col = look.onPlate(look.TAB, on, false);
++                text(c, t, x + tw / 2, dp(25), tw - dp(6), sp, on ? col : look.dimOnPlate(look.TAB, false, false), medium, Paint.Align.CENTER);
++                if (on && !look.plain()) { p.setStyle(Paint.Style.FILL); p.setColor(accent); c.drawRect(x, dp(37), x + tw, dp(40), p); }
++                final int to = i; hit(x, 0, x + tw, dp(40), (Runnable) () -> show(to)); x += tw;
++            }
++            text(c, DateFormat.format(DateFormat.getBestDateTimePattern(Locale.getDefault(), "EEEdMMM"), new Date()), w - dp(8), dp(25), w - dp(14) - x, 11, look.barText, plain, Paint.Align.RIGHT);
++        }
++        void hints(Canvas c, float w, float y, Object... kv) {
++            int n = kv.length / 2; float sd = getResources().getDisplayMetrics().scaledDensity, sp = 17, all; float[] kw = new float[n], tw = new float[n];
++            for (; ; sp -= .5f) {   // as large as fits
++                all = 0;
++                for (int i = 0; i < n; i++) {
++                    tp.setTypeface(Typeface.DEFAULT_BOLD); tp.setTextSize(Math.min(16, sp) * sd); kw[i] = Math.max(dp(n > 3 ? 24 : 28), tp.measureText((String) kv[i * 2]) + dp(11));
++                    tp.setTypeface(plain); tp.setTextSize(sp * sd); tw[i] = tp.measureText(s((Integer) kv[i * 2 + 1])); all += kw[i] + dp(5) + tw[i];
++                }
++                if (all + (n + 1) * dp(6) <= w || sp <= 10) break;
++            }
++            bar.setBounds(0, Math.round(y), Math.round(w), Math.round(y) + dp(FOOT)); bar.draw(c);
++            float gap = Math.max(dp(3), (w - all) / (n + 1)), x = gap, mid = y + dp(FOOT) / 2f, kh = dp(28);
++            for (int i = 0; i < n; i++) {
++                round(c, x, mid - kh / 2, x + kw[i], mid + kh / 2, kh / 2 * look.round, accent);
++                text(c, (String) kv[i * 2], x + kw[i] / 2, mid + Math.min(16, sp) * sd * .36f, kw[i], Math.min(16, sp), onAccent, Typeface.DEFAULT_BOLD, Paint.Align.CENTER); x += kw[i] + dp(5);
++                text(c, s((Integer) kv[i * 2 + 1]), x, mid + sp * sd * .36f, w - x, sp, look.keyText(), plain, Paint.Align.LEFT); x += tw[i] + gap;
++            }
++        }
++
++        void tiles(Canvas c, float w, float y, float foot, float pad) {
++            int n = tiles.size(), cells = last();
++            if (!edit) {                                               // brightness
++                int b = host.brightness(); float mid = y + dp(20), l = pad + dp(34), rr = w - pad - dp(40), at = l + (rr - l) * b / 100f;
++                if (sel < 0) round(c, pad / 2, y + dp(1), w - pad / 2, y + dp(39), dp(8), face);
++                sun(c, pad + dp(14), mid, sel < 0 ? accent : dim);
++                round(c, l, mid - dp(2), rr, mid + dp(2), dp(2), mix(bg, fg, .3f)); round(c, l, mid - dp(2), at, mid + dp(2), dp(2), accent);
++                p.setColor(accent); c.drawCircle(at, mid, dp(sel < 0 ? 9 : 7), p);
++                text(c, b + "%", w - pad, mid + dp(4.5f), dp(40), 12, dim, plain, Paint.Align.RIGHT);
++                final float fl = l, fr = rr; hit(0, y, w, y + dp(40), (Runnable) () -> { sel = -1; if (downX > fl - dp(10)) host.brightness((int) Math.max(0, Math.min(100, (downX - fl) * 100 / (fr - fl)))); });
++                y += dp(44);
++            }
++            float bar = edit ? 0 : dp(50), dots = dp(16), cw = (w - pad) / COLS, ch = (foot - bar - dots - y) / ROWS;
++            int pg = shown = Math.max(0, Math.min(page(), (cells - 1) / PER)), pages = (cells + PER - 1) / PER;
++            float box = Math.min(dp(86), Math.min(cw - dp(22), ch - dp(52))), cellH = Math.min(ch, box + dp(54)), step = Math.min(ch, cellH + dp(14)), air = (ROWS * ch - (ROWS - 1) * step - cellH) / 2;
++            Path s = host.shape();
++            for (int i = pg * PER; i < Math.min(cells, pg * PER + PER); i++) {
++                boolean on = i == sel, plus = i == n; Tile t = plus ? null : tiles.get(i);
++                float cx = pad / 2 + cw * (i % COLS + .5f), ty = y + step * (i % PER / COLS) + dp(4) + air;
++                if (on && look.era() && !look.material()) { cell.setBounds(Math.round(cx - cw / 2) + dp(2), Math.round(ty) - dp(3), Math.round(cx + cw / 2) - dp(2), Math.round(ty + cellH) - dp(4)); cell.draw(c); }
++                else if (on) round(c, cx - cw / 2 + dp(3), ty - dp(4), cx + cw / 2 - dp(3), ty + cellH - dp(6), dp(12), held ? mix(bg, accent, .35f) : face);
++                float lift = held && on ? dp(5) : 0, cy = ty + dp(5) + box / 2 - lift;
++                boolean lit = t != null && t.state == 2;
++                if (look.era() && !plus) {
++                    float bw = look.material() ? box : Math.min(cw - dp(14), box * 1.12f), hb = box / 2;
++                    plate(c, look.TILE, lit, on, cx - bw / 2, cy - hb, cx + bw / 2, cy + hb);
++                    if (look.light()) round(c, cx - bw / 2 + dp(7), cy + hb - dp(9), cx + bw / 2 - dp(7), cy + hb - dp(5), dp(1.5f), lit ? accent : 0xFF1A1A1A);
++                    icon(c, t.icon, cx, cy - (look.light() ? dp(3) : 0), sharp(t.icon, box * .5f), t.state == 0 ? mix(bg, fg, .3f) : look.light() && !lit ? 0xFFBDBDBD : look.onPlate(look.TILE, lit, on));
++                } else {
++                shape.set(s); Matrix m = new Matrix(); m.setScale(box / 100, box / 100); m.postTranslate(cx - box / 2, cy - box / 2); shape.transform(m);
++                p.setStyle(Paint.Style.FILL); p.setColor(lit ? accent : on ? mix(bg, fg, .28f) : face);
++                if (plus) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(dp(1.5f)); p.setColor(dim); }
++                c.drawPath(shape, p);
++                if (on && !plus) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(dp(2)); p.setColor(lit ? fg : accent); c.drawPath(shape, p); }
++                p.setStyle(Paint.Style.FILL);
++                if (plus) text(c, "+", cx, cy + dp(10), box, 30, on ? accent : dim, plain, Paint.Align.CENTER);
++                else icon(c, t.icon, cx, cy, box * .46f, lit ? onAccent : t.state == 0 ? mix(bg, fg, .4f) : fg);
++                }
++                if (!edit && look.era() && !look.material()) text(c, String.valueOf(i % PER + 1), cx + Math.min(cw - dp(14), box * 1.12f) / 2 - dp(8), cy - box / 2 + dp(12), dp(12), 10, look.dimOnPlate(look.TILE, lit, on), plain, Paint.Align.CENTER);
++                else if (!edit) text(c, String.valueOf(i % PER + 1), cx + box / 2 + dp(5), cy - box / 2 + dp(7), dp(12), 10, on ? fg : mix(bg, fg, .45f), plain, Paint.Align.CENTER);
++                float ly = cy + lift + box / 2 + dp(5);
++                CharSequence label = plus ? s(R.string.pony_shade_add_short) : t.label; boolean two = plus || TextUtils.isEmpty(t.sub);
++                tp.setTextSize(13 * getResources().getDisplayMetrics().scaledDensity); tp.setTypeface(on ? medium : plain); tp.setTextAlign(Paint.Align.LEFT); tp.setColor(on && look.era() ? fg : lit ? mix(accent, fg, luma(bg) > .5f ? .25f : .1f) : t != null && t.state == 0 ? dim : fg);
++                String str = label == null ? "" : label.toString();
++                StaticLayout sl = StaticLayout.Builder.obtain(str, 0, str.length(), tp, (int) (cw - dp(10))).setAlignment(Layout.Alignment.ALIGN_CENTER)
++                        .setMaxLines(two ? 2 : 1).setEllipsize(TextUtils.TruncateAt.END).setIncludePad(false).build();
++                c.save(); c.translate(cx - (cw - dp(10)) / 2, ly); sl.draw(c); c.restore();
++                if (!two) text(c, t.sub, cx, ly + sl.getHeight() + dp(12), cw - dp(10), 11, dim, plain, Paint.Align.CENTER);
++                hit(cx - cw / 2, ty, cx + cw / 2, ty + cellH, i);
++            }
++            float dy = y + ch * ROWS + dp(8);
++            if (pages > 1) for (int i = 0; i < pages; i++) { p.setColor(i == pg ? accent : mix(bg, fg, .3f)); c.drawCircle(w / 2 + (i - (pages - 1) / 2f) * dp(13), dy, dp(i == pg ? 3.5f : 3), p); }
++            if (!edit) {
++                int[] t = {R.string.pony_shade_edit, R.string.pony_shade_settings, R.string.pony_shade_power};
++                float by = foot - bar + dp(6), bw = (w - pad) / 3;
++                for (int i = 0; i < 3; i++) {
++                    boolean on = sel == cells + i; float l = pad / 2 + bw * i + dp(3);
++                    if (look.era()) plate(c, look.BUTTON, false, on, l, by, l + bw - dp(6), by + dp(38)); else round(c, l, by, l + bw - dp(6), by + dp(38), dp(8), on ? accent : face);
++                    text(c, look.capitals() ? s(t[i]).toUpperCase(Locale.getDefault()) : s(t[i]), l + bw / 2 - dp(3), by + dp(24), bw - dp(14), look.capitals() ? 13 : 14, look.era() ? look.onPlate(look.BUTTON, false, on) : on ? onAccent : fg, on ? medium : plain, Paint.Align.CENTER);
++                    hit(l, by, l + bw, by + dp(40), cells + i);
++                }
++                boolean det = sel >= 0 && sel < n && tiles.get(sel).detail;
++                if (sel < 0) hints(c, w, foot, "◀ ▶", R.string.pony_shade_k_brightness, "✱", R.string.pony_shade_notes);
++                else if (sel >= cells) hints(c, w, foot, "OK", R.string.pony_shade_open, "✱", R.string.pony_shade_notes);
++                else hints(c, w, foot, "OK", R.string.pony_shade_k_switch, s(R.string.pony_shade_k_holdok), det ? R.string.pony_shade_k_list : R.string.pony_shade_settings, "✱", R.string.pony_shade_notes);
++            } else if (held) hints(c, w, foot, "✛", R.string.pony_shade_k_move, "OK", R.string.pony_shade_k_drop, "0", R.string.pony_shade_k_remove);
++            else hints(c, w, foot, "OK", sel == n ? R.string.pony_shade_add_short : R.string.pony_shade_k_pick, "0", R.string.pony_shade_k_remove, "#", R.string.pony_shade_k_done);
++        }
++        void sun(Canvas c, float x, float y, int colour) {
++            p.setStyle(Paint.Style.FILL); p.setColor(colour); c.drawCircle(x, y, dp(4), p); p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(dp(1.6f)); p.setStrokeCap(Paint.Cap.ROUND);
++            for (int i = 0; i < 8; i++) { double a = i * Math.PI / 4; c.drawLine(x + (float) Math.cos(a) * dp(6.5f), y + (float) Math.sin(a) * dp(6.5f), x + (float) Math.cos(a) * dp(9), y + (float) Math.sin(a) * dp(9), p); }
++            p.setStyle(Paint.Style.FILL);
++        }
++
++        float rowH(int i) { return dp(rows.get(i).get(0).progress != -1 && rows.get(i).size() == 1 ? 78 : 70); }
++
++        void list(Canvas c, float w, float y, float foot, float pad) {
++            if (rows.isEmpty()) {
++                text(c, s(R.string.pony_shade_empty), w / 2, (y + foot) / 2, w - 2 * pad, 16, dim, plain, Paint.Align.CENTER);
++                hints(c, w, foot, "✱", R.string.pony_shade_tiles); return;
++            }
++            if (pkg != null) {
++                Note n = rows.get(0).get(0); icon(c, n.appIcon, pad + dp(11), y + dp(15), dp(22), null);
++                text(c, n.app, pad + dp(30), y + dp(20), w - 2 * pad - dp(30), 14, dim, medium, Paint.Align.LEFT); hit(0, y, w, y + dp(30), (Runnable) this::back); y += dp(32);
++            }
++            float all = 0, selTop = 0; for (int i = 0; i < rows.size(); i++) { if (i == sel) selTop = all; all += rowH(i); }
++            float room = foot - y;
++            if (free) { top += drag; drag = 0; free = false; }
++            else { if (selTop < top) top = selTop; if (selTop + rowH(sel) > top + room) top = selTop + rowH(sel) - room; }
++            top = Math.max(0, Math.min(top, all - room));
++            c.save(); c.clipRect(0, y, w, foot);
++            float ry = y - top;
++            for (int i = 0; i < rows.size(); i++) {
++                float rh = rowH(i); if (ry + rh > y && ry < foot) row(c, rows.get(i), i == sel, w, ry, rh, pad); 
++                if (ry + rh > y && ry < foot) hit(0, Math.max(y, ry), w, Math.min(foot, ry + rh), i);
++                ry += rh;
++            }
++            c.restore();
++            if (all > room) { float bh = room * room / all, by = y + top * room / all; round(c, w - dp(3), by, w - dp(1), by + bh, dp(1), mix(bg, fg, .4f)); }
++            List<Note> l = rows.get(sel); boolean one = l.size() == 1, can = false; for (Note n : l) can |= n.clearable;
++            ArrayList<Object> k = new ArrayList<>();
++            k.add("OK"); k.add(R.string.pony_shade_open); if (one) { k.add("▶"); k.add(R.string.pony_shade_k_more); }
++            if (can) { k.add("0"); k.add(R.string.pony_shade_dismiss); } if (clearable()) { k.add("#"); k.add(R.string.pony_shade_clear); }
++            hints(c, w, foot, k.toArray());
++        }
++
++        void row(Canvas c, List<Note> l, boolean on, float w, float y, float h, float pad) {
++            Note n = l.get(0); boolean app = pkg == null; int count = l.size();
++            // K10q: the row in the theme's own surface
++            final int bg, fg, dim; boolean era = look.era();
++            if (era) { fg = look.onPlate(look.CARD, false, on); bg = luma(fg) < .5f ? 0xFFE8E8E8 : PonyShade.this.bg; dim = look.dimOnPlate(look.CARD, false, on); plate(c, look.CARD, false, on, look.flush() ? 0 : pad / 2, y + (look.flush() ? 0 : dp(2)), look.flush() ? w : w - pad / 2, y + h - (look.flush() ? 1 : dp(2))); }
++            else { bg = PonyShade.this.bg; fg = PonyShade.this.fg; dim = PonyShade.this.dim; round(c, pad / 2, y + dp(2), w - pad / 2, y + h - dp(2), dp(8), on ? mix(bg, fg, .2f) : mix(bg, fg, .07f)); }
++            if (on && !era) round(c, pad / 2, y + dp(2), pad / 2 + dp(3.5f), y + h - dp(2), dp(2), accent);
++            float ix = pad + dp(app ? 20 : 13), cy = y + dp(35);
++            if (app) icon(c, n.appIcon, ix, cy, dp(38), null);
++            else icon(c, n.icon, ix, cy, dp(22), tint(n));
++            float x = ix + dp(app ? 28 : 20), end = w - pad - dp(2);
++            String t = n.when > 0 ? when(n.when) : ""; float tw = text(c, t, end, y + dp(19), dp(90), 11, dim, plain, Paint.Align.RIGHT);
++            if (app) {
++                text(c, n.app, x, y + dp(19), end - x - tw - dp(8), 12, dim, plain, Paint.Align.LEFT);
++                float cut = 0;
++                if (count > 1) { String k = String.valueOf(count); tp.setTextSize(12 * getResources().getDisplayMetrics().scaledDensity); tp.setTypeface(medium); cut = Math.max(dp(22), tp.measureText(k) + dp(12));
++                    round(c, end - cut, y + dp(31), end, y + dp(51), dp(10), era && on ? fg : accent); text(c, k, end - cut / 2, y + dp(45.5f), cut, 12, era && on ? luma(fg) > .5f ? 0xFF000000 : 0xFFFFFFFF : onAccent, medium, Paint.Align.CENTER); cut += dp(8); }
++                text(c, n.title, x, y + dp(38), end - x - cut, 15, fg, medium, Paint.Align.LEFT);
++                text(c, n.text, x, y + dp(56), end - x - cut, 13, dim, plain, Paint.Align.LEFT);
++            } else {
++                text(c, n.title, x, y + dp(25), end - x - tw - dp(8), 15, fg, medium, Paint.Align.LEFT);
++                text(c, n.text, x, y + dp(47), end - x, 13, dim, plain, Paint.Align.LEFT);
++            }
++            if (n.progress != -1 && count == 1) {
++                float a = x, b = end, py = y + h - dp(12); round(c, a, py, b, py + dp(3), dp(1.5f), mix(bg, fg, .3f));
++                round(c, a, py, n.progress < 0 ? b : a + (b - a) * n.progress / 100f, py + dp(3), dp(1.5f), n.progress < 0 ? mix(bg, accent, .5f) : accent);
++            }
++        }
++        /** The app's colour if it can be read on this background, else the accent. */
++        Integer tint(Note n) {
++            if (n.colour == -1) return null;      // an era icon with its own colours
++            int c = n.colour | 0xFF000000; return n.colour == 0 || Math.abs(luma(c) - luma(bg)) < .3f ? accent : c;
++        }
++    }
 +}
 diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/PonyTorch.java b/packages/SystemUI/src/com/android/systemui/statusbar/PonyTorch.java
 new file mode 100644
@@ -21784,6 +22940,38 @@ index 6dbcc44e385b7723e5bc8ca02570e8ee598347af..0b9ad06f7d0a872d2de42a5b56951bb2
          mIn.setImageTintList(color);
          mOut.setImageTintList(color);
          mDotView.setDecorColor(areaTint);
+diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/notification/row/NotificationContentView.java b/packages/SystemUI/src/com/android/systemui/statusbar/notification/row/NotificationContentView.java
+index 411c02e3be1df6fa8135bc0ca01e674de2335783..7ff1ea392a9401dc70365fd30a9e2c3ed766a5c7 100644
+--- a/packages/SystemUI/src/com/android/systemui/statusbar/notification/row/NotificationContentView.java
++++ b/packages/SystemUI/src/com/android/systemui/statusbar/notification/row/NotificationContentView.java
+@@ -506,6 +506,7 @@ public class NotificationContentView extends FrameLayout {
+             }
+             return;
+         }
++        ponyKeyHint(child);   // K10p
+         addView(child);
+         mHeadsUpChild = child;
+         mHeadsUpWrapper = NotificationViewWrapper.wrap(getContext(), child,
+@@ -515,6 +516,19 @@ public class NotificationContentView extends FrameLayout {
+         }
+     }
+ 
++    /** K10p: a pop-up's buttons can't take focus on the keypad: the notifications key opens them in our notifications screen. */
++    private void ponyKeyHint(View child) {
++        if (android.provider.Settings.System.getInt(getContext().getContentResolver(), "pony_shade", 1) != 1) return;
++        View a = child.findViewById(com.android.internal.R.id.actions);
++        if (!(a instanceof ViewGroup) || ((ViewGroup) a).getChildCount() == 0) return;
++        ViewGroup g = (ViewGroup) a; g.removeAllViews();
++        android.widget.TextView t = new android.widget.TextView(getContext());
++        t.setText(com.android.systemui.R.string.pony_shade_hu_hint); t.setTextSize(13);
++        t.setTextColor(com.android.settingslib.Utils.getColorAttrDefaultColor(getContext(), android.R.attr.colorAccent));
++        t.setGravity(android.view.Gravity.CENTER_VERTICAL); t.setSingleLine(true);
++        g.addView(t, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
++    }
++
+     @Override
+     public void onViewAdded(View child) {
+         super.onViewAdded(child);
 diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/notification/row/wrapper/NotificationHeaderViewWrapper.java b/packages/SystemUI/src/com/android/systemui/statusbar/notification/row/wrapper/NotificationHeaderViewWrapper.java
 index 8e5cf996c5c51b0bbf63cab21468af85affffd65..358070a667924f2d6cf3469744f1ed54d99a28de 100644
 --- a/packages/SystemUI/src/com/android/systemui/statusbar/notification/row/wrapper/NotificationHeaderViewWrapper.java
@@ -22349,8 +23537,427 @@ index 0000000000000000000000000000000000000000..fe4bf0d52854b182c30dc53dc78c3226
 +        return n;
 +    }
 +}
+diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/phone/PonyShadeHost.java b/packages/SystemUI/src/com/android/systemui/statusbar/phone/PonyShadeHost.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..ce543ddd8f516fc2b12ae717d8741bb5f65049b3
+--- /dev/null
++++ b/packages/SystemUI/src/com/android/systemui/statusbar/phone/PonyShadeHost.java
+@@ -0,0 +1,401 @@
++/*
++ * Copyright (C) 2026 PonyDroidOS
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ */
++package com.android.systemui.statusbar.phone;
++
++import android.app.ActivityManager;
++import android.app.Dialog;
++import android.app.Notification;
++import android.app.PendingIntent;
++import android.app.RemoteInput;
++import android.content.BroadcastReceiver;
++import android.content.Context;
++import android.content.Intent;
++import android.content.IntentFilter;
++import android.content.pm.ApplicationInfo;
++import android.content.pm.PackageManager;
++import android.graphics.Path;
++import android.graphics.drawable.Drawable;
++import android.graphics.drawable.Icon;
++import android.hardware.display.DisplayManager;
++import android.os.Bundle;
++import android.os.Handler;
++import android.os.Looper;
++import android.os.Parcelable;
++import android.os.PowerManager;
++import android.os.RemoteException;
++import android.os.UserHandle;
++import android.provider.Settings;
++import android.service.notification.NotificationListenerService;
++import android.service.notification.StatusBarNotification;
++import android.text.SpannableStringBuilder;
++import android.text.TextUtils;
++import android.util.Log;
++import android.util.MathUtils;
++import android.util.PathParser;
++import android.view.Gravity;
++import android.view.View;
++import android.view.Window;
++import android.view.WindowManager;
++import android.widget.ImageView;
++
++import com.android.internal.os.BackgroundThread;
++import com.android.internal.statusbar.IStatusBarService;
++import com.android.internal.statusbar.NotificationVisibility;
++import com.android.settingslib.display.BrightnessUtils;
++import com.android.settingslib.graph.SignalDrawable;
++import com.android.systemui.Dependency;
++import com.android.systemui.plugins.ActivityStarter;
++import com.android.systemui.plugins.qs.DetailAdapter;
++import com.android.systemui.plugins.qs.QSTile;
++import com.android.systemui.qs.QSTileHost;
++import com.android.systemui.qs.customize.TileQueryHelper;
++import com.android.systemui.statusbar.PonyBar;
++import com.android.systemui.statusbar.PonyShade;
++import com.android.systemui.statusbar.notification.NotificationEntryListener;
++import com.android.systemui.statusbar.notification.NotificationEntryManager;
++import com.android.systemui.statusbar.notification.collection.NotificationEntry;
++
++import java.util.ArrayList;
++import java.util.HashMap;
++import java.util.HashSet;
++import java.util.List;
++
++/**
++ * K10j: puts PonyShade in a window of its own over the unlocked phone and feeds it with SystemUI's tiles and
++ * notifications. Nothing of it exists while it's closed. The lock screen keeps Android's shade, and Settings.System
++ * pony_shade = 0 brings that back everywhere.
++ */
++public final class PonyShadeHost implements PonyShade.Host {
++    private static final String TAG = "PonyShade", SETTING = "pony_shade";
++    private static PonyShadeHost sOpen;
++
++    private final Context mContext;       // SystemUI's, for icons
++    private final StatusBar mBar;
++    private final QSTileHost mQs;
++    private final Handler mMain = new Handler(Looper.getMainLooper());
++    private final NotificationEntryManager mEntries = Dependency.get(NotificationEntryManager.class);
++    private final IStatusBarService mService = Dependency.get(IStatusBarService.class);
++    private final HashMap<QSTile, QSTile.Callback> mTiles = new HashMap<>();
++    private final HashMap<String, Drawable> mIcons = new HashMap<>();
++    private Dialog mDialog;
++    private PonyShade mView;
++    private QSTile mDetail;               // the tile whose list is showing
++    private float mBright = -1;
++    private List<TileQueryHelper.TileInfo> mSpare = new ArrayList<>();
++    private boolean mAsked;
++
++    /** A key asked for the shade. False = let Android's own open. */
++    static boolean open(Context c, StatusBar bar, QSTileHost qs, int screen, String card) {   // K10p: card = a notification to open at once
++        if (Settings.System.getIntForUser(c.getContentResolver(), SETTING, 1, UserHandle.USER_CURRENT) != 1) return false;
++        if (sOpen != null) {
++            if (card != null) sOpen.mView.cardFor(card);
++            else if (sOpen.mView.screen() == screen) sOpen.close(); else sOpen.mView.show(screen);
++            return true;
++        }
++        PonyShadeHost h = new PonyShadeHost(c, bar, qs);
++        try { h.show(screen); if (card != null) h.mView.cardFor(card); return true; }
++        catch (RuntimeException e) { Log.e(TAG, "falling back to Android's shade", e); h.close(); return false; }
++    }
++    /** Whatever closes Android's shade closes this one. */
++    public static void shut() {
++        if (sOpen == null) return;
++        if (Looper.myLooper() == Looper.getMainLooper()) sOpen.close();
++        else new Handler(Looper.getMainLooper()).post(() -> { if (sOpen != null) sOpen.close(); });
++    }
++
++    private PonyShadeHost(Context c, StatusBar bar, QSTileHost qs) { mContext = c; mBar = bar; mQs = qs; }
++
++    private void show(int screen) {
++        sOpen = this;
++        mDialog = new Dialog(mContext, android.R.style.Theme_DeviceDefault_DayNight) {
++            @Override public void onBackPressed() { PonyShadeHost.this.close(); }
++        };
++        Window w = mDialog.getWindow();
++        w.requestFeature(Window.FEATURE_NO_TITLE);
++        w.setType(WindowManager.LayoutParams.TYPE_STATUS_BAR_SUB_PANEL);
++        w.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
++        w.addFlags(WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN | WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL);
++        w.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE | WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
++        w.setWindowAnimations(0);
++        int bar = mContext.getResources().getDimensionPixelSize(com.android.internal.R.dimen.status_bar_height);
++        WindowManager.LayoutParams p = w.getAttributes();
++        p.setTitle("PonyShade"); p.gravity = Gravity.TOP | Gravity.FILL_HORIZONTAL; p.y = bar;
++        p.setFitInsetsTypes(0);
++        android.graphics.Point size = new android.graphics.Point(); mContext.getDisplay().getRealSize(size);
++        p.width = WindowManager.LayoutParams.MATCH_PARENT; p.height = size.y - bar;
++        w.setAttributes(p);
++        w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
++        watchTiles();
++        mView = new PonyShade(mDialog.getContext(), this, screen);
++        mDialog.setContentView(mView);
++        mDialog.setOnDismissListener(d -> close());
++        mEntries.addNotificationEntryListener(mNews);
++        IntentFilter f = new IntentFilter(Intent.ACTION_CLOSE_SYSTEM_DIALOGS); f.addAction(Intent.ACTION_SCREEN_OFF); f.addAction(Intent.ACTION_CONFIGURATION_CHANGED);
++        mContext.registerReceiver(mClose, f);
++        mDialog.show();
++        final int n = mEntries.getActiveNotificationsCount();
++        BackgroundThread.getHandler().post(() -> { try { mService.onPanelRevealed(true, n); } catch (RemoteException e) { } });   // stops the light and the sound
++    }
++
++    @Override public void close() {
++        if (sOpen == this) sOpen = null;
++        if (mDialog == null) return;
++        Dialog d = mDialog; mDialog = null;
++        mMain.removeCallbacksAndMessages(null);
++        try { mContext.unregisterReceiver(mClose); } catch (RuntimeException e) { }
++        mEntries.removeNotificationEntryListener(mNews);
++        for (HashMap.Entry<QSTile, QSTile.Callback> t : mTiles.entrySet()) { t.getKey().removeCallback(t.getValue()); t.getKey().setListening(this, false); }
++        mTiles.clear(); mIcons.clear();
++        if (mDetail != null) { mDetail.setDetailListening(false); mDetail = null; }
++        if (mView != null) { mView.unput(); mView = null; }
++        d.setOnDismissListener(null); d.dismiss();
++        BackgroundThread.getHandler().post(() -> { try { mService.onPanelHidden(); } catch (RemoteException e) { } });
++    }
++
++    private final BroadcastReceiver mClose = new BroadcastReceiver() {
++        @Override public void onReceive(Context c, Intent i) { close(); }
++    };
++
++    // ---- tiles
++
++    private void watchTiles() {
++        HashSet<QSTile> now = new HashSet<>(mQs.getTiles());
++        for (QSTile t : new ArrayList<>(mTiles.keySet())) if (!now.contains(t)) mTiles.remove(t);      // SystemUI destroyed it
++        for (QSTile t : now) {
++            if (mTiles.containsKey(t)) continue;
++            QSTile.Callback cb = new QSTile.Callback() {
++                @Override public void onStateChanged(QSTile.State s) { mMain.removeCallbacks(mTilesNews); mMain.postDelayed(mTilesNews, 30); }
++                @Override public void onShowDetail(boolean show) { mMain.post(() -> { if (mView == null || mDialog == null) return; if (show) detail(t); else if (mDetail == t) mView.unput(); }); }
++                @Override public void onToggleStateChanged(boolean on) { mMain.post(() -> { if (mDetail == t && mView != null) mView.toggled(on); }); }
++                @Override public void onScanStateChanged(boolean on) { }
++                @Override public void onAnnouncementRequested(CharSequence a) { }
++            };
++            mTiles.put(t, cb);
++            t.addCallback(cb); t.setListening(this, true); t.refreshState();
++        }
++    }
++    private final Runnable mTilesNews = () -> { if (mView != null) mView.tilesChanged(); };
++
++    @Override public List<PonyShade.Tile> tiles() {
++        if (mDialog != null) watchTiles();
++        List<PonyShade.Tile> out = new ArrayList<>();
++        for (QSTile t : mQs.getTiles()) out.add(tile(t.getTileSpec(), t.getState(), t.getTileLabel(), t));
++        return out;
++    }
++    private static final int[] TILE_WIFI = {com.android.systemui.R.drawable.pony_tile_wifi_0, com.android.systemui.R.drawable.pony_tile_wifi_1, com.android.systemui.R.drawable.pony_tile_wifi_2, com.android.systemui.R.drawable.pony_tile_wifi_3, com.android.systemui.R.drawable.pony_tile_wifi_4};
++    private PonyShade.Tile tile(String spec, QSTile.State s, CharSequence name, QSTile t) {
++        PonyShade.Tile o = new PonyShade.Tile();
++        o.tag = spec; o.label = TextUtils.isEmpty(s.label) ? name : s.label; o.sub = s.secondaryLabel; o.state = s.state;
++        QSTile.Icon i = s.iconSupplier != null ? s.iconSupplier.get() : s.icon;
++        if (i != null && "wifi".equals(spec)) for (int n = 0; n < TILE_WIFI.length; n++)   // K10q: the status bar's small picture, in the tile's size
++            if (i.equals(com.android.systemui.qs.tileimpl.QSTileImpl.ResourceIcon.get(com.android.systemui.statusbar.policy.WifiIcons.QS_WIFI_SIGNAL_STRENGTH[1][n]))) { i = com.android.systemui.qs.tileimpl.QSTileImpl.ResourceIcon.get(TILE_WIFI[n]); break; }
++        if (i != null) try {
++            Drawable was = i.getDrawable(mContext);
++            Drawable.ConstantState cs = was == null || was instanceof SignalDrawable ? null : was.getConstantState();
++            o.icon = cs == null ? was : cs.newDrawable(mContext.getResources()).mutate();
++            if (cs != null) { o.icon.setLevel(was.getLevel()); o.icon.setState(was.getState()); }
++        } catch (RuntimeException e) { Log.w(TAG, "icon of " + spec, e); }
++        o.detail = t != null && s.dualTarget;
++        return o;
++    }
++    private QSTile find(PonyShade.Tile x) { for (QSTile t : mQs.getTiles()) if (t.getTileSpec().equals(x.tag)) return t; return null; }
++
++    @Override public void press(PonyShade.Tile x) { QSTile t = find(x); if (t != null) t.click(); }
++    @Override public void hold(PonyShade.Tile x) {
++        QSTile t = find(x); if (t == null) return;
++        if (x.detail && ((com.android.systemui.qs.tileimpl.QSTileImpl<?>) t).getDetailAdapter() != null) detail(t);
++        else if (t.getState().handlesLongClick || ((com.android.systemui.qs.tileimpl.QSTileImpl<?>) t).getLongClickIntent() != null) { close(); t.longClick(); }   // K10n: opening a page that isn't there crashed SystemUI
++    }
++    private void detail(QSTile t) {
++        DetailAdapter a = ((com.android.systemui.qs.tileimpl.QSTileImpl<?>) t).getDetailAdapter();
++        if (a == null || mDetail == t) return;
++        mDetail = t;
++        t.setDetailListening(true);
++        // tiles keep their list for next time: it mustn't know this window, or the window stays in memory with it (K10k)
++        View v = a.createDetailView(new android.view.ContextThemeWrapper(mContext, android.R.style.Theme_DeviceDefault_DayNight), null, mView);
++        Intent more = a.getSettingsIntent();
++        mView.put(a.getTitle(), v, a.getToggleState(), a::setToggleState,
++                more == null ? null : () -> { close(); Dependency.get(ActivityStarter.class).postStartActivityDismissingKeyguard(more, 0); },
++                () -> { t.setDetailListening(false); if (mDetail == t) mDetail = null; });
++    }
++
++    @Override public List<PonyShade.Tile> spare() {
++        List<PonyShade.Tile> out = new ArrayList<>();
++        for (TileQueryHelper.TileInfo i : mSpare) out.add(tile(i.spec, i.state, i.spec, null));
++        return out;
++    }
++    /** Arranging began: finding out which tiles exist takes a moment, so it starts now. */
++    @Override public void arranging() {
++        if (mAsked) return;
++        mAsked = true;
++        TileQueryHelper q = new TileQueryHelper(mContext, mContext.getMainExecutor(), r -> BackgroundThread.getHandler().post(r));
++        q.setListener(l -> { mSpare = new ArrayList<>(l); if (mView != null) mView.spareChanged(); });
++        q.queryTiles(mQs);
++    }
++    @Override public void order(List<PonyShade.Tile> l) {
++        List<String> was = new ArrayList<>(), now = new ArrayList<>();
++        for (QSTile t : mQs.getTiles()) was.add(t.getTileSpec());
++        for (PonyShade.Tile t : l) now.add((String) t.tag);
++        if (!was.equals(now)) mQs.changeTiles(was, now);
++        mMain.postDelayed(mTilesNews, 400);
++    }
++    @Override public void defaults() {
++        List<String> was = new ArrayList<>(); for (QSTile t : mQs.getTiles()) was.add(t.getTileSpec());
++        mQs.changeTiles(was, QSTileHost.getDefaultSpecs(mContext));
++        mMain.postDelayed(mTilesNews, 400);
++    }
++
++    @Override public int brightness() {
++        PowerManager pm = mContext.getSystemService(PowerManager.class);
++        if (mBright < 0) mBright = Settings.System.getFloatForUser(mContext.getContentResolver(), Settings.System.SCREEN_BRIGHTNESS_FLOAT,
++                pm.getBrightnessConstraint(PowerManager.BRIGHTNESS_CONSTRAINT_TYPE_DEFAULT), UserHandle.USER_CURRENT);
++        return Math.round(BrightnessUtils.convertLinearToGammaFloat(mBright, min(pm), max(pm)) * 100f / BrightnessUtils.GAMMA_SPACE_MAX);
++    }
++    private static float min(PowerManager pm) { return pm.getBrightnessConstraint(PowerManager.BRIGHTNESS_CONSTRAINT_TYPE_MINIMUM); }
++    private static float max(PowerManager pm) { return pm.getBrightnessConstraint(PowerManager.BRIGHTNESS_CONSTRAINT_TYPE_MAXIMUM); }
++    @Override public void brightness(int percent) {
++        PowerManager pm = mContext.getSystemService(PowerManager.class);
++        final float v = MathUtils.min(BrightnessUtils.convertGammaToLinearFloat(percent * BrightnessUtils.GAMMA_SPACE_MAX / 100, min(pm), max(pm)), 1f);
++        mBright = v;
++        mContext.getSystemService(DisplayManager.class).setTemporaryBrightness(v);
++        BackgroundThread.getHandler().post(() -> Settings.System.putFloatForUser(mContext.getContentResolver(), Settings.System.SCREEN_BRIGHTNESS_FLOAT, v, UserHandle.USER_CURRENT));
++        if (mView != null) mView.redraw();
++    }
++
++    @Override public void settings() { close(); Dependency.get(ActivityStarter.class).postStartActivityDismissingKeyguard(new Intent(Settings.ACTION_SETTINGS), 0); }
++    @Override public void power() { close(); try { android.view.WindowManagerGlobal.getWindowManagerService().showGlobalActions(); } catch (RemoteException e) { } }
++    @Override public Path shape() {
++        try { return PathParser.createPathFromPathData(mContext.getResources().getString(com.android.internal.R.string.config_icon_mask)); }
++        catch (RuntimeException e) { Path p = new Path(); p.addRoundRect(0, 0, 100, 100, 26, 26, Path.Direction.CW); return p; }
++    }
++
++    // ---- notifications
++
++    private final NotificationEntryListener mNews = new NotificationEntryListener() {
++        @Override public void onNotificationAdded(NotificationEntry e) {
++            // K10n: a call or an alarm shows itself under this window, so make room (not right here: the list of listeners is in use)
++            if (e.getSbn().getNotification().fullScreenIntent != null) mMain.post(PonyShadeHost.this::close); else news();
++        }
++        @Override public void onPostEntryUpdated(NotificationEntry e) { news(); }
++        @Override public void onEntryRemoved(NotificationEntry e, NotificationVisibility v, boolean byUser, int reason) { news(); }
++        @Override public void onNotificationRankingUpdated(NotificationListenerService.RankingMap m) { news(); }
++    };
++    private void news() { mMain.removeCallbacks(mNotesNews); mMain.postDelayed(mNotesNews, 80); }
++    private final Runnable mNotesNews = () -> { if (mView != null) mView.notesChanged(); };
++
++    @Override public List<PonyShade.Note> notes() {
++        List<NotificationEntry> all = mEntries.getVisibleNotifications();
++        HashSet<String> parents = new HashSet<>();
++        for (NotificationEntry e : all) if (e.getSbn().isGroup() && !e.getSbn().getNotification().isGroupSummary()) parents.add(e.getSbn().getGroupKey());
++        List<PonyShade.Note> out = new ArrayList<>();
++        for (NotificationEntry e : all) {
++            StatusBarNotification s = e.getSbn();
++            if (s.getNotification().isGroupSummary() && parents.contains(s.getGroupKey())) continue;   // its children say it all
++            try { out.add(note(s, e.isClearable())); } catch (RuntimeException x) { Log.w(TAG, s.getKey(), x); }
++        }
++        return out;
++    }
++
++    private PonyShade.Note note(StatusBarNotification s, boolean clearable) {
++        Notification n = s.getNotification(); Bundle x = n.extras;
++        PonyShade.Note o = new PonyShade.Note();
++        o.tag = s.getKey(); o.pkg = s.getPackageName(); o.clearable = clearable; o.opens = n.contentIntent != null || n.fullScreenIntent != null;
++        o.when = n.showsTime() || n.when > 0 && n.extras.getBoolean(Notification.EXTRA_SHOW_WHEN) ? n.when : 0;
++        PackageManager pm = mContext.getPackageManager();
++        try {
++            ApplicationInfo a = pm.getApplicationInfoAsUser(s.getPackageName(), PackageManager.MATCH_UNINSTALLED_PACKAGES, s.getUserId());
++            o.app = "android".equals(s.getPackageName()) || "com.android.systemui".equals(s.getPackageName())
++                    ? mContext.getString(com.android.internal.R.string.android_system_label) : String.valueOf(pm.getApplicationLabel(a));   // K10k: one name, one card
++            String k = "app:" + s.getPackageName(); o.appIcon = mIcons.get(k);
++            if (o.appIcon == null) mIcons.put(k, o.appIcon = appIcon(pm, a, s));
++        } catch (PackageManager.NameNotFoundException e) { o.app = s.getPackageName(); }
++        CharSequence sub = x.getCharSequence(Notification.EXTRA_SUBSTITUTE_APP_NAME); if (!TextUtils.isEmpty(sub)) o.app = sub.toString();
++        String k = s.getKey() + s.getPostTime(); o.icon = mIcons.get(k); o.colour = n.color == Notification.COLOR_DEFAULT ? 0 : n.color | 0xFF000000;
++        if (n.getSmallIcon() != null) {
++            if (o.icon == null) { try { o.icon = n.getSmallIcon().loadDrawable(s.getPackageContext(mContext)); } catch (RuntimeException e) { } if (o.icon != null) mIcons.put(k, o.icon = o.icon.mutate()); }
++            ImageView v = new ImageView(mContext); v.setImageDrawable(o.icon);
++            if (o.icon != null && PonyBar.ownColors(v, n.getSmallIcon())) o.colour = -1;
++        }
++        if (o.appIcon == null) o.appIcon = o.icon;
++        CharSequence title = x.getCharSequence(Notification.EXTRA_TITLE), text = x.getCharSequence(Notification.EXTRA_TEXT), big = x.getCharSequence(Notification.EXTRA_BIG_TEXT);
++        o.title = TextUtils.isEmpty(title) ? TextUtils.isEmpty(n.tickerText) ? o.app : n.tickerText : title;
++        o.text = text == null ? "" : text; o.full = big == null ? o.text : big;
++        CharSequence[] lines = x.getCharSequenceArray(Notification.EXTRA_TEXT_LINES);
++        if (lines != null && lines.length > 0) { o.full = TextUtils.join("\n", lines); if (TextUtils.isEmpty(o.text)) o.text = lines[0]; }
++        Parcelable[] talk = x.getParcelableArray(Notification.EXTRA_MESSAGES);
++        if (talk != null && talk.length > 0) {
++            SpannableStringBuilder b = new SpannableStringBuilder(); CharSequence last = null;
++            for (Notification.MessagingStyle.Message m : Notification.MessagingStyle.Message.getMessagesFromBundleArray(talk)) {
++                if (m.getText() == null) continue;
++                CharSequence who = m.getSenderPerson() == null ? null : m.getSenderPerson().getName();
++                if (b.length() > 0) b.append('\n'); if (!TextUtils.isEmpty(who) && !TextUtils.equals(who, o.title)) b.append(who).append(": "); b.append(m.getText()); last = m.getText();
++            }
++            if (b.length() > 0) { o.full = b; if (TextUtils.isEmpty(o.text)) o.text = last; }
++        }
++        int max = x.getInt(Notification.EXTRA_PROGRESS_MAX);
++        if (x.getBoolean(Notification.EXTRA_PROGRESS_INDETERMINATE)) o.progress = -2;
++        else if (max > 0) o.progress = Math.max(0, Math.min(100, (int) (x.getInt(Notification.EXTRA_PROGRESS) * 100L / max)));
++        o.picture = x.getParcelable(Notification.EXTRA_PICTURE);
++        if (n.actions != null) for (Notification.Action a : n.actions) { o.actions.add(TextUtils.isEmpty(a.title) ? "•" : a.title); o.replies.add(input(a) != null); }
++        return o;
++    }
++    /** The icon the home screen shows for it, so it has the era's art; Android's own things get Settings' icon. */
++    private Drawable appIcon(PackageManager pm, ApplicationInfo a, StatusBarNotification s) {
++        String p = "android".equals(a.packageName) || "com.android.systemui".equals(a.packageName) ? "com.android.settings" : a.packageName;
++        try {
++            Intent i = pm.getLaunchIntentForPackage(p);
++            Drawable d = i != null && i.getComponent() != null ? pm.getActivityIcon(i.getComponent()) : pm.getApplicationIcon(a);
++            return d.getConstantState() == null ? d : d.getConstantState().newDrawable().mutate();
++        } catch (PackageManager.NameNotFoundException | RuntimeException e) { return null; }
++    }
++    private static RemoteInput input(Notification.Action a) {
++        if (a.getRemoteInputs() != null) for (RemoteInput r : a.getRemoteInputs()) if (r.getAllowFreeFormInput()) return r;
++        return null;
++    }
++
++    private NotificationEntry entry(PonyShade.Note n) { return mEntries.getActiveNotificationUnfiltered((String) n.tag); }
++    private NotificationVisibility seen(NotificationEntry e) { return NotificationVisibility.obtain(e.getKey(), e.getRanking().getRank(), mEntries.getActiveNotificationsCount(), true); }
++
++    @Override public void open(PonyShade.Note x) {
++        NotificationEntry e = entry(x); if (e == null) return;
++        Notification n = e.getSbn().getNotification();
++        PendingIntent p = n.contentIntent != null ? n.contentIntent : n.fullScreenIntent; if (p == null) return;
++        NotificationVisibility v = seen(e); String key = e.getKey();
++        close();
++        BackgroundThread.getHandler().post(() -> {
++            try { ActivityManager.getService().resumeAppSwitches(); } catch (RemoteException r) { }
++            try { p.send(); } catch (PendingIntent.CanceledException c) { Log.w(TAG, "nothing to open for " + key); }
++            try { mService.onNotificationClick(key, v); } catch (RemoteException r) { }     // clears it if it wants that
++        });
++    }
++    @Override public void dismiss(PonyShade.Note x) {
++        NotificationEntry e = entry(x); if (e != null) mEntries.performRemoveNotification(e.getSbn(), NotificationListenerService.REASON_CANCEL);
++    }
++    @Override public void clearAll() {
++        BackgroundThread.getHandler().post(() -> { try { mService.onClearAllNotifications(ActivityManager.getCurrentUser()); } catch (RemoteException e) { } });
++    }
++    @Override public void action(PonyShade.Note x, int i, CharSequence reply) {
++        NotificationEntry e = entry(x); if (e == null) return;
++        Notification.Action[] all = e.getSbn().getNotification().actions; if (all == null || i >= all.length || all[i].actionIntent == null) return;
++        Notification.Action a = all[i]; NotificationVisibility v = seen(e); String key = e.getKey();
++        if (a.actionIntent.isActivity()) close();
++        BackgroundThread.getHandler().post(() -> {
++            try {
++                if (reply != null) {
++                    Intent fill = new Intent().addFlags(Intent.FLAG_RECEIVER_FOREGROUND); Bundle b = new Bundle(); RemoteInput r = input(a); b.putString(r.getResultKey(), reply.toString());
++                    RemoteInput.addResultsToIntent(a.getRemoteInputs(), fill, b); RemoteInput.setResultsSource(fill, RemoteInput.SOURCE_FREE_FORM_INPUT);
++                    a.actionIntent.send(mContext, 0, fill);
++                    mService.onNotificationDirectReplied(key);
++                } else { ActivityManager.getService().resumeAppSwitches(); a.actionIntent.send(); mService.onNotificationActionClick(key, i, a, v, false); }
++            } catch (PendingIntent.CanceledException | RemoteException c) { Log.w(TAG, "action of " + key, c); }
++        });
++    }
++    @Override public void noteSettings(PonyShade.Note x) {
++        NotificationEntry e = entry(x); if (e == null) return;
++        Intent i = new Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, x.pkg)
++                .putExtra(Settings.EXTRA_CHANNEL_ID, e.getChannel().getId()).putExtra("app_uid", e.getSbn().getUid());
++        close(); Dependency.get(ActivityStarter.class).postStartActivityDismissingKeyguard(i, 0);
++    }
++}
+diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/phone/ShadeControllerImpl.java b/packages/SystemUI/src/com/android/systemui/statusbar/phone/ShadeControllerImpl.java
+index 333061547d7edb870da2c38535196acc107b3a84..ac4e57a308c8cc3db0df73f3ad241958c7130bed 100644
+--- a/packages/SystemUI/src/com/android/systemui/statusbar/phone/ShadeControllerImpl.java
++++ b/packages/SystemUI/src/com/android/systemui/statusbar/phone/ShadeControllerImpl.java
+@@ -107,6 +107,7 @@ public class ShadeControllerImpl implements ShadeController {
+     @Override
+     public void animateCollapsePanels(int flags, boolean force, boolean delayed,
+             float speedUpFactor) {
++        PonyShadeHost.shut();   // K10j
+         if (!force && mStatusBarStateController.getState() != StatusBarState.SHADE) {
+             runPostCollapseRunnables();
+             return;
 diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/phone/StatusBar.java b/packages/SystemUI/src/com/android/systemui/statusbar/phone/StatusBar.java
-index 3d253feaf818895ce1df6e7b52c32d83e81c79c9..c5c28208b8cd111dc4e0869dd0b60fbf5ecfe785 100644
+index 3d253feaf818895ce1df6e7b52c32d83e81c79c9..bde2e691e1f510d967d21569f00bcc6f2c2a5c94 100644
 --- a/packages/SystemUI/src/com/android/systemui/statusbar/phone/StatusBar.java
 +++ b/packages/SystemUI/src/com/android/systemui/statusbar/phone/StatusBar.java
 @@ -1020,6 +1020,8 @@ public class StatusBar extends SystemUI implements DemoMode,
@@ -22375,6 +23982,47 @@ index 3d253feaf818895ce1df6e7b52c32d83e81c79c9..c5c28208b8cd111dc4e0869dd0b60fbf
      }
  
      void makeExpandedVisible(boolean force) {
+@@ -2433,6 +2434,7 @@ public class StatusBar extends SystemUI implements DemoMode,
+         if (!mCommandQueue.panelsEnabled()) {
+             return ;
+         }
++        if (ponyShade(com.android.systemui.statusbar.PonyShade.NOTES)) return;   // K10j
+ 
+         mNotificationPanelViewController.expandWithoutQs();
+ 
+@@ -2448,6 +2450,7 @@ public class StatusBar extends SystemUI implements DemoMode,
+ 
+         // Settings are not available in setup
+         if (!mUserSetup) return;
++        if (subPanel == null && ponyShade(com.android.systemui.statusbar.PonyShade.TILES)) return;   // K10j
+ 
+         if (subPanel != null) {
+             mQSPanel.openDetails(subPanel);
+@@ -2457,6 +2460,16 @@ public class StatusBar extends SystemUI implements DemoMode,
+         if (false) postStartTracing();
+     }
+ 
++    /** K10j: our own notifications / quick settings, on the unlocked phone only. */
++    private boolean ponyShade(int screen) {
++        // K10p: with a pop-up showing, the notifications key opens its card (the pop-up's own buttons can't take focus)
++        NotificationEntry hu = screen == com.android.systemui.statusbar.PonyShade.NOTES && mHeadsUpManager.hasPinnedHeadsUp() ? mHeadsUpManager.getTopEntry() : null;
++        boolean ok = mUserSetup && mState == StatusBarState.SHADE && !isKeyguardShowing() && (!mPanelExpanded || hu != null) && !mBouncerShowing
++                && PonyShadeHost.open(mContext, this, mQSPanel == null ? null : mQSPanel.getHost(), screen, hu == null ? null : hu.getKey());
++        if (ok && hu != null) mHeadsUpManager.releaseAllImmediately();
++        return ok;
++    }
++
+     public void animateCollapseQuickSettings() {
+         if (mState == StatusBarState.SHADE) {
+             mStatusBarView.collapsePanel(true, false /* delayed */, 1.0f /* speedUpFactor */);
+@@ -3347,6 +3360,7 @@ public class StatusBar extends SystemUI implements DemoMode,
+                 }
+             }
+             if (dismissShade) {
++                PonyShadeHost.shut();   // K10j
+                 if (mExpandedVisible && !mBouncerShowing) {
+                     mShadeController.animateCollapsePanels(CommandQueue.FLAG_EXCLUDE_RECENTS_PANEL,
+                             true /* force */, true /* delayed*/);
 diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/phone/StatusBarKeyguardViewManager.java b/packages/SystemUI/src/com/android/systemui/statusbar/phone/StatusBarKeyguardViewManager.java
 index c7fa543efd8e36451e18b4753aa3dfc8851f9000..9273758613ca8fa2a52763afbf1a77cb6c50951f 100644
 --- a/packages/SystemUI/src/com/android/systemui/statusbar/phone/StatusBarKeyguardViewManager.java
@@ -22424,6 +24072,19 @@ index c7fa543efd8e36451e18b4753aa3dfc8851f9000..9273758613ca8fa2a52763afbf1a77cb
          } else {
              mStatusBar.showKeyguard();
              if (hideBouncerWhenShowing) {
+diff --git a/packages/SystemUI/src/com/android/systemui/util/leak/GarbageMonitor.java b/packages/SystemUI/src/com/android/systemui/util/leak/GarbageMonitor.java
+index b12224bf583d1f421a1d06fc4015294ec8ebba97..7009c27389baa0e8b7b1dd7e0d3472194613fe9b 100644
+--- a/packages/SystemUI/src/com/android/systemui/util/leak/GarbageMonitor.java
++++ b/packages/SystemUI/src/com/android/systemui/util/leak/GarbageMonitor.java
+@@ -82,7 +82,7 @@ public class GarbageMonitor implements Dumpable {
+     public static final boolean HEAP_TRACKING_ENABLED = Build.IS_DEBUGGABLE;
+ 
+     // Tell QSTileHost.java to toss this into the default tileset?
+-    public static final boolean ADD_MEMORY_TILE_TO_DEFAULT_ON_DEBUGGABLE_BUILDS = true;
++    public static final boolean ADD_MEMORY_TILE_TO_DEFAULT_ON_DEBUGGABLE_BUILDS = false;   // K10j
+ 
+     // whether to use ActivityManager.setHeapLimit (and post a notification to the user asking
+     // to dump the heap). Off by default unless you set the appropriate sysprop on userdebug
 diff --git a/packages/SystemUI/src/com/android/systemui/volume/VolumeDialogImpl.java b/packages/SystemUI/src/com/android/systemui/volume/VolumeDialogImpl.java
 index 0948646747840d63752d803805d1373cd199870d..8308718940c021899827b60122d2c5577c3f7e51 100644
 --- a/packages/SystemUI/src/com/android/systemui/volume/VolumeDialogImpl.java
@@ -22618,6 +24279,376 @@ index 0948646747840d63752d803805d1373cd199870d..8308718940c021899827b60122d2c557
              mDialog.dismiss();
              mConfigChanged = true;
          }
+diff --git a/packages/SystemUI/src/org/ponydroidos/look/KeyBar.java b/packages/SystemUI/src/org/ponydroidos/look/KeyBar.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..f161b4b5dee6d1d6943d5d85a8276ecdd90cb5fb
+--- /dev/null
++++ b/packages/SystemUI/src/org/ponydroidos/look/KeyBar.java
+@@ -0,0 +1,48 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Copyright (C) 2026 PonyDroidOS
++package org.ponydroidos.look;
++
++import android.content.Context;
++import android.graphics.Typeface;
++import android.graphics.drawable.GradientDrawable;
++import android.text.TextUtils;
++import android.util.AttributeSet;
++import android.util.TypedValue;
++import android.view.Gravity;
++import android.view.View;
++import android.widget.LinearLayout;
++import android.widget.TextView;
++
++/** The bar at the bottom that says which key does what: up to three keys, each on a plate in the accent colour. */
++public final class KeyBar extends LinearLayout {
++    private final PonyLook k;
++    public KeyBar(Context c) { this(c, null); }
++    public KeyBar(Context c, AttributeSet a) {
++        super(c, a); k = new PonyLook(c);
++        setGravity(Gravity.CENTER_VERTICAL); setMinimumHeight(dp(52)); setPadding(dp(4), dp(6), dp(4), dp(5)); setBackground(k.keyBar());
++        for (int i = 0; i < 3; i++) addView(cell(), new LayoutParams(0, dp(40), 1));
++    }
++    private int dp(float x) { return Math.round(x * k.d); }
++
++    private LinearLayout cell() {
++        LinearLayout l = new LinearLayout(getContext()); l.setGravity(Gravity.CENTER); l.setPadding(dp(3), 0, dp(3), 0);
++        TextView key = new TextView(getContext()), what = new TextView(getContext());
++        key.setTextSize(17); key.setTypeface(key.getTypeface(), Typeface.BOLD); key.setGravity(Gravity.CENTER); key.setSingleLine(); key.setIncludeFontPadding(false);
++        key.setMinWidth(dp(30)); key.setPadding(dp(6), 0, dp(6), 0);
++        GradientDrawable g = new GradientDrawable(); g.setColor(k.accent); g.setCornerRadius(dp(15) * k.round); key.setBackground(g); key.setTextColor(PonyLook.on(k.accent));
++        what.setTextColor(k.keyText()); what.setMaxLines(1); what.setEllipsize(TextUtils.TruncateAt.END); what.setGravity(Gravity.CENTER_VERTICAL); what.setIncludeFontPadding(false);
++        what.setAutoSizeTextTypeUniformWithConfiguration(12, 18, 1, TypedValue.COMPLEX_UNIT_SP);
++        l.addView(key, new LayoutParams(-2, dp(30)));
++        LayoutParams p = new LayoutParams(0, dp(30), 1); p.setMarginStart(dp(6)); l.addView(what, p);
++        return l;
++    }
++
++    /** Key and job in turns: "OK", "Play", "#", "Stop". A null key leaves its place empty. */
++    public void set(CharSequence... s) {
++        for (int i = 0; i < 3; i++) {
++            LinearLayout l = (LinearLayout) getChildAt(i); CharSequence key = i * 2 + 1 < s.length ? s[i * 2] : null;
++            l.setVisibility(key == null ? View.INVISIBLE : View.VISIBLE); if (key == null) continue;
++            ((TextView) l.getChildAt(0)).setText(key); ((TextView) l.getChildAt(1)).setText(s[i * 2 + 1]);
++        }
++    }
++}
+diff --git a/packages/SystemUI/src/org/ponydroidos/look/KeyPlate.java b/packages/SystemUI/src/org/ponydroidos/look/KeyPlate.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..e81d008cad40d50a93645898e7f2c33b749b28d8
+--- /dev/null
++++ b/packages/SystemUI/src/org/ponydroidos/look/KeyPlate.java
+@@ -0,0 +1,22 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Copyright (C) 2026 PonyDroidOS
++package org.ponydroidos.look;
++
++import android.graphics.Canvas;
++import android.graphics.Paint;
++import android.graphics.Typeface;
++import android.text.style.ReplacementSpan;
++
++/** A key's name inside a text, on the same accent plate as in the key bar. */
++public final class KeyPlate extends ReplacementSpan {
++    private final PonyLook k; private final float px;
++    public KeyPlate(PonyLook k, float sp, android.content.res.Resources r) { this.k = k; px = sp * r.getDisplayMetrics().scaledDensity; }
++    private Paint paint(Paint p) { Paint q = new Paint(p); q.setTextSize(px); q.setTypeface(Typeface.create(p.getTypeface(), Typeface.BOLD)); return q; }
++    private float wide(Paint q, CharSequence s, int a, int b) { return Math.max(px * 1.45f, q.measureText(s, a, b) + px * .6f); }
++    @Override public int getSize(Paint p, CharSequence s, int a, int b, Paint.FontMetricsInt f) { if (f != null) p.getFontMetricsInt(f); return Math.round(wide(paint(p), s, a, b)); }
++    @Override public void draw(Canvas c, CharSequence s, int a, int b, float x, int top, int y, int bottom, Paint p) {
++        Paint q = paint(p); float w = wide(q, s, a, b), mid = y + (p.ascent() + p.descent()) / 2, h = px * .74f, r = px * .5f * k.round;
++        q.setColor(k.accent); c.drawRoundRect(x, mid - h, x + w, mid + h, r, r, q);
++        q.setColor(PonyLook.on(k.accent)); c.drawText(s, a, b, x + (w - q.measureText(s, a, b)) / 2, mid - (q.ascent() + q.descent()) / 2, q);
++    }
++}
+diff --git a/packages/SystemUI/src/org/ponydroidos/look/PonyLook.java b/packages/SystemUI/src/org/ponydroidos/look/PonyLook.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..096d2622ad5af18a81bae97bc95fe4cde319f4ef
+--- /dev/null
++++ b/packages/SystemUI/src/org/ponydroidos/look/PonyLook.java
+@@ -0,0 +1,282 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Copyright (C) 2026 PonyDroidOS
++package org.ponydroidos.look;
++
++import android.app.ActionBar;
++import android.app.Activity;
++import android.app.Application;
++import android.content.Context;
++import android.content.res.Configuration;
++import android.content.res.TypedArray;
++import android.graphics.Canvas;
++import android.graphics.Color;
++import android.graphics.ColorFilter;
++import android.graphics.LinearGradient;
++import android.graphics.Paint;
++import android.graphics.PixelFormat;
++import android.graphics.Rect;
++import android.graphics.Shader;
++import android.graphics.drawable.ColorDrawable;
++import android.graphics.drawable.Drawable;
++import android.graphics.drawable.StateListDrawable;
++import android.os.Bundle;
++import android.provider.Settings;
++import android.view.ViewGroup;
++import android.view.Window;
++
++/**
++ * The look of the theme applied in Kisekae, for our own apps: title bar, colours, list highlight and key bar as that
++ * version of Android (or a garakei) had them. The accent colour stands in for each version's own highlight.
++ * install() dresses every screen of an app; the colours and sizes are in res/values/pony_look.xml.
++ */
++public final class PonyLook {
++    public static final String THEME = "pony_theme";
++    static final int STOCK = 0, GREY = 1, GINGER = 2, HOLO = 3, MATERIAL = 4, G2005 = 5, G2010 = 6, KYOCERA = 7;
++
++    public final int accent, text, dim, bg, barText;
++    /** Corner size of small plates, 0 = square, 1 = round. */
++    public final float round;
++    final int kind; final float d; final boolean night;
++
++    public PonyLook(Context c) {
++        kind = kind(era(c)); d = c.getResources().getDisplayMetrics().density;
++        TypedArray a = c.obtainStyledAttributes(new int[]{android.R.attr.colorAccent, android.R.attr.textColorPrimary, android.R.attr.textColorSecondary, android.R.attr.colorBackground});
++        accent = a.getColor(0, 0xFF607D8B) | 0xFF000000; text = a.getColor(1, 0xFFFFFFFF); dim = a.getColor(2, 0xFFB0B0B0); bg = a.getColor(3, 0xFF000000) | 0xFF000000; a.recycle();
++        night = Color.luminance(bg) < 0.4f;
++        barText = kind == STOCK ? text : 0xFFFFFFFF;
++        round = kind == HOLO ? 0.12f : kind == G2005 ? 0 : kind == STOCK || kind == MATERIAL ? 0.35f : 0.3f;
++    }
++
++    static String era(Context c) { String s = Settings.System.getString(c.getContentResolver(), THEME); return s == null ? "" : s; }
++    static int kind(String era) {
++        switch (era) {
++            case "a16": case "a22": return GREY;
++            case "a23": return GINGER;
++            case "a32": case "a40": case "a44": return HOLO;
++            case "a51": case "a71": return MATERIAL;
++            case "g2005": return G2005;
++            case "g2010": return G2010;
++            case "kyf42": return KYOCERA;
++            default: return STOCK;
++        }
++    }
++    private static final String[] STYLES = {null, "Grey", "Ginger", "Holo", "Material", "G2005", "G2010", "Kyocera"};
++    /** Everything but today's Android and 5.1 / 7.1 is a dark look, whatever the dark mode switch says. */
++    static boolean dark(int kind) { return kind != STOCK && kind != MATERIAL; }
++
++    // ---- the bars
++
++    /** Behind a title or a row of tabs. */
++    public Drawable titleBar() {
++        switch (kind) {
++            case GREY: return new Bar(new int[]{0xFF8E8E8E, 0xFF686868, 0xFF525252}, new float[]{0, .5f, 1}, 0xFF3A3A3A, d, false);
++            case GINGER: return new Bar(new int[]{0xFF3A3A3A, 0xFF1A1A1A}, null, 0xFF000000, d, false);
++            case HOLO: return new Bar(new int[]{0xFF000000, 0xFF000000}, null, accent, 2 * d, false);
++            case MATERIAL: return new ColorDrawable(0xFF263238);
++            case G2005: return new Bar(new int[]{shade(accent, .3f), shade(accent, .3f)}, null, accent, 2 * d, false);
++            case G2010: return gloss(false);
++            case KYOCERA: return new Bar(new int[]{0xFF2A2A2E, 0xFF050506}, null, 0x66FFFFFF, d, false);
++            default: return new ColorDrawable(bg);
++        }
++    }
++    /** Behind the key names at the bottom. */
++    public Drawable keyBar() {
++        switch (kind) {
++            case GREY: return new Bar(new int[]{0xFF686868, 0xFF303030}, null, 0xFF9A9A9A, d, true);
++            case GINGER: return new Bar(new int[]{0xFF303030, 0xFF080808}, null, 0xFF4A4A4A, d, true);
++            case HOLO: return new Bar(new int[]{0xFF000000, 0xFF000000}, null, accent, 2 * d, true);
++            case G2005: return new Bar(new int[]{shade(accent, .3f), shade(accent, .3f)}, null, accent, 2 * d, true);
++            case G2010: return gloss(true);
++            case KYOCERA: return new Bar(new int[]{0xFF2A2A2E, 0xFF050506}, null, 0x66FFFFFF, d, true);
++            default: int b = mix(bg, night ? 0xFFFFFFFF : 0xFF000000, night ? .07f : .05f); return new Bar(new int[]{b, b}, null, mix(b, night ? 0xFFFFFFFF : 0xFF000000, .12f), d, true);
++        }
++    }
++    /** The text on keyBar(). */
++    public int keyText() { return kind == STOCK || kind == MATERIAL ? text : 0xFFFFFFFF; }
++    private Drawable gloss(boolean top) {
++        return new Bar(new int[]{shade(accent, .62f), shade(accent, .42f), shade(accent, .22f), shade(accent, .34f)}, new float[]{0, .5f, .501f, 1}, 0x99FFFFFF, d, top);
++    }
++
++    /** What marks the row the d-pad is on. */
++    public Drawable selected() {
++        switch (kind) {
++            case GREY: case GINGER: return new Bar(new int[]{mix(0xFF000000, accent, .72f), mix(0xFF000000, accent, .45f)}, null, 0, 0, false);
++            case G2010: return gloss(false);
++            case G2005: return new ColorDrawable(shade(accent, .55f));
++            case HOLO: return new ColorDrawable(accent & 0xFFFFFF | 0x80000000);
++            default: return new ColorDrawable(accent & 0xFFFFFF | 0x4D000000);
++        }
++    }
++    /** For ListView.setSelector and as the background of rows that take the focus. */
++    public Drawable selector() {
++        StateListDrawable s = new StateListDrawable();
++        for (int st : new int[]{android.R.attr.state_pressed, android.R.attr.state_focused, android.R.attr.state_selected}) s.addState(new int[]{st}, selected());
++        s.addState(new int[0], new ColorDrawable(0));
++        return s;
++    }
++
++    // ---- surfaces: rows and cards, buttons, tiles, tabs, text fields
++
++    public static final int CARD = 0, BUTTON = 1, TILE = 2, TAB = 3, FIELD = 4;
++    /** False for today's Android: its screens keep their own shapes. */
++    public boolean era() { return kind != STOCK; }
++    public boolean material() { return kind == MATERIAL; }
++    /** 1.x to 2.3 show a tile's state with a light under it, like their Power Control widget. */
++    public boolean light() { return kind == GREY || kind == GINGER; }
++    public boolean capitals() { return kind == HOLO || kind == MATERIAL; }
++    /** Rows run edge to edge, tabs are marked by their own shape instead of a line. */
++    public boolean flush() { return kind == GREY || kind == GINGER; }
++    public boolean plain() { return kind == GREY || kind == G2005 || kind == G2010; }
++    /** Behind a whole screen that paints itself. */
++    public int screen() {
++        switch (kind) {
++            case STOCK: return bg;
++            case MATERIAL: return night ? 0xFF263238 : 0xFFECEFF1;
++            case G2005: return shade(accent, .1f);
++            default: return 0xFF000000;
++        }
++    }
++    public int screenText() { return kind == STOCK ? text | 0xFF000000 : kind == MATERIAL && !night ? 0xFF212121 : 0xFFFFFFFF; }
++
++    /** lit = switched on, sel = the d-pad is on it. */
++    public Drawable plate(int what, boolean lit, boolean sel) {
++        int w = 0xFFFFFFFF, k = 0xFF000000, a = accent;
++        switch (kind) {
++            case GREY: case GINGER: {
++                boolean g = kind == GREY;
++                if (sel && what != FIELD) return new Plate(new int[]{mix(k, a, what == CARD ? .8f : .95f), mix(k, a, what == CARD ? .55f : .7f)}, null, what == CARD || what == TAB ? 0 : 3 * d, what == CARD ? 0 : mix(k, a, .4f), d);
++                if (what == CARD) return g ? new Plate(new int[]{0xFFF6F6F6, 0xFFDADADA}, null, 0, 0, 0) : new Plate(new int[]{0xFF303030, 0xFF1B1B1B}, null, 0, 0, 0);
++                if (what == BUTTON) return new Plate(g ? new int[]{0xFFF2F2F2, 0xFFB4B4B4} : new int[]{0xFFDADADA, 0xFF9E9E9E}, null, 3 * d, 0xFF555555, d);
++                if (what == TILE) return new Plate(g ? new int[]{0xFF727272, 0xFF3C3C3C} : new int[]{0xFF383838, 0xFF121212}, null, 4 * d, g ? 0xFF9A9A9A : 0xFF505050, d);
++                if (what == TAB) return lit ? new Plate(g ? new int[]{0xFFF2F2F2, 0xFFBDBDBD} : new int[]{0xFF5A5A5A, 0xFF2E2E2E}, null, 0, 0, 0) : new ColorDrawable(0);
++                return new Plate(new int[]{0xFFE2E2E2, 0xFFFFFFFF}, null, 2 * d, sel ? a : 0xFF8A8A8A, (sel ? 2 : 1) * d);
++            }
++            case HOLO:
++                if (what == TAB) return new ColorDrawable(0);
++                if (what == FIELD) return new Plate(new int[]{0xFF141414, 0xFF141414}, null, 0, sel ? a : 0xFF606060, (sel ? 2 : 1) * d);
++                if (sel) return new Plate(new int[]{mix(k, a, .5f), mix(k, a, .5f)}, null, what == BUTTON ? 2 * d : 0, what == BUTTON ? a : 0, d);
++                int h = what == CARD ? 0xFF1A1A1A : what == TILE ? 0xFF262626 : 0xFF3A3A3A; return new Plate(new int[]{h, h}, null, what == BUTTON ? 2 * d : 0, what == BUTTON ? 0xFF565656 : 0, d);
++            case MATERIAL: {
++                int paper = night ? 0xFF37474F : 0xFFFFFFFF;
++                if (what == TAB) return new ColorDrawable(0);
++                if (what == FIELD) return new Plate(new int[]{paper, paper}, null, 2 * d, sel ? a : mix(paper, screenText(), .3f), (sel ? 2 : 1) * d);
++                if (what == CARD) { int q = sel ? mix(paper, a, .35f) : paper; return new Plate(new int[]{q, q}, null, 2 * d, 0, 0); }
++                return sel ? new Plate(new int[]{a & 0xFFFFFF | 0x55000000, a & 0xFFFFFF | 0x55000000}, null, what == TILE ? 200 * d : 2 * d, 0, 0) : new ColorDrawable(0);
++            }
++            case G2005: {
++                int f = what == FIELD ? shade(a, .08f) : lit ? a : sel ? shade(a, .55f) : shade(a, .2f);
++                return new Plate(new int[]{f, f}, null, 0, sel || lit ? sel && lit ? w : a : shade(a, .6f), (sel ? 2 : 1) * d);
++            }
++            case G2010: {
++                float[] at = {0, .5f, .501f, 1};
++                if (what == FIELD) return new Plate(new int[]{0xFF101010, 0xFF2A2A2A}, null, 5 * d, sel ? a : 0xFF8A8A8A, (sel ? 2 : 1) * d);
++                if (what == TAB && !lit) return new ColorDrawable(0);
++                if (lit || sel) return new Plate(new int[]{mix(a, w, .45f), a, shade(a, .72f), mix(shade(a, .85f), w, .12f)}, at, what == TAB ? 0 : 7 * d, sel && lit ? w : 0x99FFFFFF, (sel && lit ? 2 : 1) * d);
++                return new Plate(new int[]{0xFF5C5C60, 0xFF3A3A3E, 0xFF1C1C1F, 0xFF2E2E32}, at, 7 * d, 0x55FFFFFF, d);
++            }
++            case KYOCERA:
++                if (what == TAB) return lit ? new Plate(new int[]{0xFF45454B, 0xFF1C1C1F}, null, 0, 0, 0) : new ColorDrawable(0);
++                if (what == FIELD) return new Plate(new int[]{0xFF0A0A0B, 0xFF1A1A1C}, null, 2 * d, sel ? a : 0x66FFFFFF, (sel ? 2 : 1) * d);
++                if (lit) return new Plate(new int[]{mix(a, w, .15f), shade(a, .7f)}, null, 3 * d, sel ? w : 0x66FFFFFF, (sel ? 2 : 1) * d);
++                if (sel) return new Plate(new int[]{shade(a, .62f), shade(a, .32f)}, null, 3 * d, a, d);
++                return new Plate(new int[]{0xFF2E2E33, 0xFF141416}, null, 3 * d, 0x33FFFFFF, d);
++            default: int m = sel ? mix(bg, accent, .35f) : lit ? accent : mix(bg, text | 0xFF000000, .12f); return new Plate(new int[]{m, m}, null, 8 * d, 0, 0);
++        }
++    }
++    /** The text or icon on a plate. */
++    public int onPlate(int what, boolean lit, boolean sel) {
++        switch (kind) {
++            case GREY: if (what == CARD || what == TAB && lit) return sel ? 0xFFFFFFFF : 0xFF000000;
++            case GINGER: return what == BUTTON || what == FIELD ? sel && what == BUTTON ? on(accent) : 0xFF000000 : 0xFFFFFFFF;
++            case HOLO: return what == TILE ? lit ? sel ? 0xFFFFFFFF : accent : 0xFF9A9A9A : 0xFFFFFFFF;
++            case MATERIAL: return what == BUTTON ? night ? accent : shade(accent, .8f) : what == TILE && !lit ? mix(screen(), screenText(), .45f) : what == TAB ? 0xFFFFFFFF : screenText();
++            case G2005: return lit ? on(accent) : 0xFFFFFFFF;
++            case G2010: return lit || sel ? on(accent) : 0xFFFFFFFF;
++            case KYOCERA: return lit && what != TAB ? on(accent) : 0xFFFFFFFF;
++            default: return lit && !sel ? on(accent) : text | 0xFF000000;
++        }
++    }
++    /** The quieter text on it. */
++    public int dimOnPlate(int what, boolean lit, boolean sel) { int t = onPlate(what, lit, sel); return mix(t, Color.luminance(t) > .5f ? 0xFF000000 : 0xFFFFFFFF, sel ? .12f : .32f); }
++    /** For a Button or EditText. */
++    public Drawable plates(int what) {
++        StateListDrawable s = new StateListDrawable();
++        for (int st : new int[]{android.R.attr.state_pressed, android.R.attr.state_focused}) s.addState(new int[]{st}, plate(what, false, true));
++        s.addState(new int[0], plate(what, false, false)); return s;
++    }
++    public android.content.res.ColorStateList plateText(int what) {
++        return new android.content.res.ColorStateList(new int[][]{{android.R.attr.state_pressed}, {android.R.attr.state_focused}, {}}, new int[]{onPlate(what, false, true), onPlate(what, false, true), onPlate(what, false, false)});
++    }
++
++    /** Colours from top to bottom in a rounded box with an edge. */
++    static final class Plate extends Drawable {
++        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.DITHER_FLAG); private final int[] colors; private final float[] at; private final float rad, w; private final int edge; private Shader s;
++        Plate(int[] colors, float[] at, float rad, int edge, float w) { this.colors = colors; this.at = at; this.rad = rad; this.edge = edge; this.w = edge == 0 ? 0 : w; }
++        @Override protected void onBoundsChange(Rect b) { s = new LinearGradient(0, b.top, 0, Math.max(b.top + 1, b.bottom), colors, at, Shader.TileMode.CLAMP); }
++        @Override public void draw(Canvas c) {
++            Rect b = getBounds(); float h = w / 2, r = Math.min(rad, Math.min(b.width(), b.height()) / 2f);
++            p.setStyle(Paint.Style.FILL); p.setColor(0xFF000000); p.setShader(s); c.drawRoundRect(b.left + h, b.top + h, b.right - h, b.bottom - h, r, r, p); p.setShader(null);
++            if (w > 0) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(w); p.setColor(edge); c.drawRoundRect(b.left + h, b.top + h, b.right - h, b.bottom - h, r, r, p); }
++        }
++        @Override public void setAlpha(int a) { }
++        @Override public void setColorFilter(ColorFilter f) { }
++        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
++    }
++
++    static int shade(int c, float f) { return mix(0xFF000000, c, f); }
++    static int mix(int a, int b, float f) {
++        return Color.rgb(Math.round(Color.red(a) + (Color.red(b) - Color.red(a)) * f), Math.round(Color.green(a) + (Color.green(b) - Color.green(a)) * f), Math.round(Color.blue(a) + (Color.blue(b) - Color.blue(a)) * f));
++    }
++    /** Black or white, whichever reads better on c. */
++    public static int on(int c) { return Color.luminance(c) > .3f ? 0xFF000000 : 0xFFFFFFFF; }
++
++    /** Colours from top to bottom with a line along one edge. */
++    static final class Bar extends Drawable {
++        private final Paint p = new Paint(Paint.DITHER_FLAG); private final int[] colors; private final float[] at; private final int line; private final float h; private final boolean top;
++        Bar(int[] colors, float[] at, int line, float h, boolean top) { this.colors = colors; this.at = at; this.line = line; this.h = h; this.top = top; }
++        @Override protected void onBoundsChange(Rect b) { p.setShader(new LinearGradient(0, b.top, 0, Math.max(b.top + 1, b.bottom), colors, at, Shader.TileMode.CLAMP)); }
++        @Override public void draw(Canvas c) {
++            Rect b = getBounds(); p.setColor(0xFF000000); c.drawRect(b, p); if (h <= 0) return;
++            Shader s = p.getShader(); p.setShader(null); p.setColor(line);
++            if (top) c.drawRect(b.left, b.top, b.right, b.top + h, p); else c.drawRect(b.left, b.bottom - h, b.right, b.bottom, p);
++            p.setShader(s);
++        }
++        @Override public void setAlpha(int a) { }
++        @Override public void setColorFilter(ColorFilter f) { }
++        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
++    }
++
++    // ---- dressing the screens
++
++    /** Call once from Application.onCreate. */
++    public static void install(Application app) { app.registerActivityLifecycleCallbacks(new Dresser()); }
++
++    private static final class Dresser implements Application.ActivityLifecycleCallbacks {
++        private final java.util.WeakHashMap<Activity, String> worn = new java.util.WeakHashMap<>();
++
++        /** Before the screen is built, so everything it creates already has the colours. */
++        @Override public void onActivityPreCreated(Activity a, Bundle b) {
++            String era = era(a); int k = kind(era); worn.put(a, era);
++            if (k == STOCK) return;
++            TypedArray t = a.obtainStyledAttributes(new int[]{android.R.attr.windowIsFloating, android.R.attr.windowNoDisplay, android.R.attr.windowIsTranslucent, android.R.attr.windowNoTitle});
++            boolean skip = t.getBoolean(0, false) || t.getBoolean(1, false) || t.getBoolean(2, false), bare = t.getBoolean(3, false); t.recycle();
++            if (skip) return;
++            boolean night = (a.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
++            if (dark(k) && !night) a.getTheme().applyStyle(bare ? android.R.style.Theme_DeviceDefault_NoActionBar : android.R.style.Theme_DeviceDefault, true);
++            int s = a.getResources().getIdentifier("PonyLook." + STYLES[k], "style", a.getPackageName());
++            if (s != 0) a.getTheme().applyStyle(s, true);
++        }
++        @Override public void onActivityPostCreated(Activity a, Bundle b) {
++            ActionBar bar = a.getActionBar(); if (bar == null || kind(era(a)) == STOCK) return;
++            PonyLook l = new PonyLook(a); bar.setBackgroundDrawable(l.titleBar()); bar.setElevation(l.kind == MATERIAL ? 4 * l.d : 0);
++        }
++        /** The theme was changed in Kisekae while the app was open. */
++        @Override public void onActivityStarted(Activity a) { String w = worn.get(a); if (w != null && !w.equals(era(a))) a.recreate(); }
++        @Override public void onActivityCreated(Activity a, Bundle b) { }
++        @Override public void onActivityResumed(Activity a) { }
++        @Override public void onActivityPaused(Activity a) { }
++        @Override public void onActivityStopped(Activity a) { }
++        @Override public void onActivitySaveInstanceState(Activity a, Bundle b) { }
++        @Override public void onActivityDestroyed(Activity a) { worn.remove(a); }
++    }
++}
 diff --git a/services/core/java/com/android/server/am/ProcessList.java b/services/core/java/com/android/server/am/ProcessList.java
 index f1e4ae5ceecd880baafc9b7147437c6117839554..41edc8aca3afa2fae07ac84c0630eb435ca80585 100644
 --- a/services/core/java/com/android/server/am/ProcessList.java
@@ -22707,7 +24738,7 @@ index badd2f9d56658f1d0fa42b659e16f41aa53b424c..792a2079529338b5b1efe06fcb4e0c34
              Trace.traceBegin(TRACE_TAG_PACKAGE_MANAGER, "installPackages");
              installPackagesLI(requests);
 diff --git a/services/core/java/com/android/server/policy/PhoneWindowManager.java b/services/core/java/com/android/server/policy/PhoneWindowManager.java
-index c969771f091e5b2cdbfb58bf63472077ae2cfae7..98ca76b2b03dcfe3a378c316efa37770c1b2fff2 100644
+index c969771f091e5b2cdbfb58bf63472077ae2cfae7..0f11ab50358b4139b2971e2e98baa38f2901497b 100644
 --- a/services/core/java/com/android/server/policy/PhoneWindowManager.java
 +++ b/services/core/java/com/android/server/policy/PhoneWindowManager.java
 @@ -592,6 +592,10 @@ public class PhoneWindowManager implements WindowManagerPolicy {
@@ -22721,16 +24752,31 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..98ca76b2b03dcfe3a378c316efa37770
  
      // Behavior of POWER button while in-call and screen on.
      // (See Settings.Secure.INCALL_POWER_BUTTON_BEHAVIOR.)
-@@ -1535,7 +1539,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -1072,7 +1076,9 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+         // Reset back key state for long press
+         mBackKeyHandled = false;
+ 
+-        if (hasLongPressOnBackBehavior() && !mHandler.hasMessages(MSG_BACK_LONG_PRESS)) {
++        // K10k: CLR in an old app has a hold action even with nothing on Back's
++        if ((hasLongPressOnBackBehavior() || (event.getScanCode() == 355 && ponyOldTop()))
++                && !mHandler.hasMessages(MSG_BACK_LONG_PRESS)) {
+             Message msg = mHandler.obtainMessage(MSG_BACK_LONG_PRESS, event);
+             msg.setAsynchronous(true);
+             mHandler.sendMessageDelayed(msg,
+@@ -1535,7 +1541,11 @@ public class PhoneWindowManager implements WindowManagerPolicy {
          performHapticFeedback(HapticFeedbackConstants.LONG_PRESS, false,
                  "Back - Long Press");
          if (!unpinActivity(false)) {
 -            performKeyAction(mBackLongPressAction, event);
++            if (event.getScanCode() == 355 && ponyOldTop()) {   // K10k: CLR held in an old app = its Menu key
++                triggerVirtualKeypress(KeyEvent.KEYCODE_MENU);
++                return;
++            }
 +            ponyRun(ponyKeyOr("back_long", "c9:cursor"), event);   // PonyDroidOS K2b
          }
      }
  
-@@ -1595,7 +1599,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -1595,7 +1605,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
      }
  
      private boolean hasLongPressOnBackBehavior() {
@@ -22739,7 +24785,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..98ca76b2b03dcfe3a378c316efa37770
      }
  
      private void interceptScreenshotChord() {
-@@ -1687,6 +1691,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -1687,6 +1697,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
          @Override
          public void run() {
              mEndCallKeyHandled = true;
@@ -22747,7 +24793,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..98ca76b2b03dcfe3a378c316efa37770
              performHapticFeedback(HapticFeedbackConstants.LONG_PRESS, false,
                      "End Call - Long Press - Show Global Actions");
              showGlobalActionsInternal();
-@@ -1708,6 +1713,9 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -1708,6 +1719,9 @@ public class PhoneWindowManager implements WindowManagerPolicy {
          @Override
          public void run() {
              if (!mPocketLockShowing) {
@@ -22757,7 +24803,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..98ca76b2b03dcfe3a378c316efa37770
                  mDefaultDisplayPolicy.takeScreenshot(mScreenshotType, mScreenshotSource,
                          uri -> { mClickPartialScreenshotAllowed = false; });
              }
-@@ -1920,7 +1928,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -1920,7 +1934,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
                  ActionUtils.killForegroundApp(mContext, mCurrentUserId);
                  break;
              case TORCH:
@@ -22766,7 +24812,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..98ca76b2b03dcfe3a378c316efa37770
                  break;
              case SCREENSHOT:
                  takeScreenshot(TAKE_SCREENSHOT_FULLSCREEN, 0, SCREENSHOT_KEY_OTHER);
-@@ -2055,6 +2063,11 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -2055,6 +2069,11 @@ public class PhoneWindowManager implements WindowManagerPolicy {
                              || mHomeDoubleTapAction == Action.APP_SWITCH)) {
                      preloadRecentApps();
                  }
@@ -22778,7 +24824,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..98ca76b2b03dcfe3a378c316efa37770
              } else if (longPress) {
                  if (!keyguardOn && !mHomeConsumed &&
                          mHomeLongPressAction != Action.NOTHING) {
-@@ -2509,7 +2522,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -2509,7 +2528,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
          synchronized (mLock) {
              mEndcallBehavior = Settings.System.getIntForUser(resolver,
                      Settings.System.END_BUTTON_BEHAVIOR,
@@ -22787,7 +24833,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..98ca76b2b03dcfe3a378c316efa37770
                      UserHandle.USER_CURRENT);
              mIncallPowerBehavior = Settings.Secure.getIntForUser(resolver,
                      Settings.Secure.INCALL_POWER_BUTTON_BEHAVIOR,
-@@ -3143,6 +3156,315 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -3143,6 +3162,328 @@ public class PhoneWindowManager implements WindowManagerPolicy {
  
      // TODO(b/117479243): handle it in InputPolicy
      /** {@inheritDoc} */
@@ -22829,6 +24875,18 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..98ca76b2b03dcfe3a378c316efa37770
 +            return si != null && si.topActivity != null ? si.topActivity.getPackageName() : null;
 +        } catch (Exception e) {
 +            return null;
++        }
++    }
++
++    /** K10k: made for phones with a Menu key (before Android 4.0)? */
++    private boolean ponyOldTop() {
++        final String top = ponyTopPackage();
++        if (top == null) return false;
++        try {
++            return mContext.getPackageManager().getApplicationInfoAsUser(top, 0, mCurrentUserId)   // K10n: USER_CURRENT is no user here
++                    .targetSdkVersion < android.os.Build.VERSION_CODES.ICE_CREAM_SANDWICH;
++        } catch (Exception e) {
++            return false;
 +        }
 +    }
 +
@@ -22913,7 +24971,8 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..98ca76b2b03dcfe3a378c316efa37770
 +                    : Integer.toString(k - KeyEvent.KEYCODE_0);
 +            return "/system/media/audio/ui/pony_retro_" + n + ".wav";
 +        }
-+        return "/system/media/audio/ui/kc_tick.ogg";
++        final String own = "/data/ponystock/ui/kc_tick.ogg";   // K10i: imported in Kisekae
++        return new java.io.File(own).exists() ? own : "/system/media/audio/ui/kc_tick.ogg";
 +    }
 +
 +    private String ponyPlayTone(int k, boolean typing) {
@@ -23103,7 +25162,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..98ca76b2b03dcfe3a378c316efa37770
      @Override
      public long interceptKeyBeforeDispatching(IBinder focusedToken, KeyEvent event,
              int policyFlags) {
-@@ -3157,6 +3479,58 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -3157,6 +3498,58 @@ public class PhoneWindowManager implements WindowManagerPolicy {
          final boolean longPress = (flags & KeyEvent.FLAG_LONG_PRESS) != 0;
          final boolean virtualKey = event.getDeviceId() == KeyCharacterMap.VIRTUAL_KEYBOARD;
  
@@ -23162,7 +25221,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..98ca76b2b03dcfe3a378c316efa37770
          if (DEBUG_INPUT) {
              Log.d(TAG, "interceptKeyTi keyCode=" + keyCode + " down=" + down + " repeatCount="
                      + repeatCount + " keyguardOn=" + keyguardOn + " canceled=" + canceled);
-@@ -3318,6 +3692,10 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -3318,6 +3711,10 @@ public class PhoneWindowManager implements WindowManagerPolicy {
                      }
                      if (repeatCount == 0) {
                          mAppSwitchLongPressed = false;
@@ -23173,7 +25232,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..98ca76b2b03dcfe3a378c316efa37770
                      } else if (longPress) {
                          if (!keyguardOn && mAppSwitchLongPressAction != Action.NOTHING) {
                              if (mAppSwitchLongPressAction != Action.APP_SWITCH) {
-@@ -4212,6 +4590,19 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -4212,6 +4609,19 @@ public class PhoneWindowManager implements WindowManagerPolicy {
      }
  
      /** {@inheritDoc} */
@@ -23193,7 +25252,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..98ca76b2b03dcfe3a378c316efa37770
      @Override
      public void notifyLidSwitchChanged(long whenNanos, boolean lidOpen) {
          // lid changed state
-@@ -4223,6 +4614,10 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -4223,6 +4633,10 @@ public class PhoneWindowManager implements WindowManagerPolicy {
          mDefaultDisplayPolicy.setLidState(newLidState);
          applyLidSwitchState();
          updateRotation(true);
@@ -23204,7 +25263,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..98ca76b2b03dcfe3a378c316efa37770
  
          if (lidOpen) {
              wakeUp(SystemClock.uptimeMillis(), mAllowTheaterModeWakeFromLidSwitch,
-@@ -4658,6 +5053,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -4658,6 +5072,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
  
              case KeyEvent.KEYCODE_ENDCALL: {
                  result &= ~ACTION_PASS_TO_USER;
@@ -23212,7 +25271,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..98ca76b2b03dcfe3a378c316efa37770
                  if (down) {
                      TelecomManager telecomManager = getTelecommService();
                      boolean hungUp = false;
-@@ -4675,6 +5071,9 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -4675,6 +5090,9 @@ public class PhoneWindowManager implements WindowManagerPolicy {
                      if (!mEndCallKeyHandled) {
                          mHandler.removeCallbacks(mEndCallLongPress);
                          if (!canceled) {
@@ -23222,7 +25281,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..98ca76b2b03dcfe3a378c316efa37770
                              if ((mEndcallBehavior
                                      & Settings.System.END_BUTTON_BEHAVIOR_HOME) != 0) {
                                  if (goHome()) {
-@@ -5861,6 +6260,41 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -5861,6 +6279,41 @@ public class PhoneWindowManager implements WindowManagerPolicy {
      /** {@inheritDoc} */
      @Override
      public void systemBooted() {
@@ -23264,7 +25323,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..98ca76b2b03dcfe3a378c316efa37770
          bindKeyguard();
          synchronized (mLock) {
              mSystemBooted = true;
-@@ -5876,7 +6310,40 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -5876,7 +6329,40 @@ public class PhoneWindowManager implements WindowManagerPolicy {
  
      @Override
      public boolean canDismissBootAnimation() {
@@ -23306,7 +25365,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..98ca76b2b03dcfe3a378c316efa37770
      }
  
      ProgressDialog mBootMsgDialog = null;
-@@ -6075,6 +6542,8 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -6075,6 +6561,8 @@ public class PhoneWindowManager implements WindowManagerPolicy {
          final int lidState = mDefaultDisplayPolicy.getLidState();
          if (mLidControlsDisplayFold && mDisplayFoldController != null) {
              mDisplayFoldController.requestDeviceFolded(lidState == LID_CLOSED);
@@ -23315,7 +25374,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..98ca76b2b03dcfe3a378c316efa37770
          } else if (lidState == LID_CLOSED) {
              int lidBehavior = getLidBehavior();
              switch (lidBehavior) {
-@@ -6540,7 +7009,23 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -6540,7 +7028,23 @@ public class PhoneWindowManager implements WindowManagerPolicy {
          }
      }
  
@@ -23510,6 +25569,84 @@ index 0ef4e147ed0da30df05bae07abffb31dbdcb307d..257ae956af161ec8dfaa4a478d3fcc13
          final Task task = r.getTask();
          if (task.isActivityTypeStandard()) {
              if (mCurAppTimeTracker != r.appTimeTracker) {
+diff --git a/services/core/java/com/android/server/wm/AppWarnings.java b/services/core/java/com/android/server/wm/AppWarnings.java
+index 21b68095ef67f3dab67fcbc70b29132685a37219..681de172c25d38d5af7f27e7972828b4174822b6 100644
+--- a/services/core/java/com/android/server/wm/AppWarnings.java
++++ b/services/core/java/com/android/server/wm/AppWarnings.java
+@@ -290,7 +290,13 @@ class AppWarnings {
+         if (ar != null && !hasPackageFlag(
+                 ar.packageName, FLAG_HIDE_DEPRECATED_SDK)) {
+             mDeprecatedTargetSdkVersionDialog = new DeprecatedTargetSdkVersionDialog(
+-                    AppWarnings.this, mUiContext, ar.info.applicationInfo);
++                    AppWarnings.this, mUiContext, ar.info.applicationInfo, () -> {
++                        // K10k: "Don't run" closes the app again and asks the next time
++                        synchronized (mAtm.mGlobalLock) {
++                            final Task task = ar.getTask();
++                            if (task != null) mAtm.removeTask(task.mTaskId);
++                        }
++                    });
+             mDeprecatedTargetSdkVersionDialog.show();
+         }
+     }
+diff --git a/services/core/java/com/android/server/wm/DeprecatedTargetSdkVersionDialog.java b/services/core/java/com/android/server/wm/DeprecatedTargetSdkVersionDialog.java
+index 37244bd5bd06d7d3a1da6700166cb26e47680d98..67f600c0d115a95e0640ff3c2451768cc66c3559 100644
+--- a/services/core/java/com/android/server/wm/DeprecatedTargetSdkVersionDialog.java
++++ b/services/core/java/com/android/server/wm/DeprecatedTargetSdkVersionDialog.java
+@@ -21,7 +21,6 @@ import static com.android.server.wm.ActivityTaskManagerDebugConfig.TAG_WITH_CLAS
+ 
+ import android.app.AlertDialog;
+ import android.content.Context;
+-import android.content.Intent;
+ import android.content.pm.ApplicationInfo;
+ import android.content.pm.PackageItemInfo;
+ import android.content.pm.PackageManager;
+@@ -30,7 +29,6 @@ import android.view.Window;
+ import android.view.WindowManager;
+ 
+ import com.android.internal.R;
+-import com.android.server.utils.AppInstallerUtil;
+ 
+ public class DeprecatedTargetSdkVersionDialog {
+     private static final String TAG = TAG_WITH_CLASS_NAME ? "DeprecatedTargetSdkVersionDialog" : TAG_ATM;
+@@ -39,7 +37,7 @@ public class DeprecatedTargetSdkVersionDialog {
+     private final String mPackageName;
+ 
+     public DeprecatedTargetSdkVersionDialog(final AppWarnings manager, Context context,
+-            ApplicationInfo appInfo) {
++            ApplicationInfo appInfo, Runnable close) {   // K10k: close = "Don't run"
+         mPackageName = appInfo.packageName;
+ 
+         final PackageManager pm = context.getPackageManager();
+@@ -47,24 +45,18 @@ public class DeprecatedTargetSdkVersionDialog {
+                 PackageItemInfo.DEFAULT_MAX_LABEL_SIZE_PX,
+                 PackageItemInfo.SAFE_LABEL_FLAG_FIRST_LINE
+                         | PackageItemInfo.SAFE_LABEL_FLAG_TRIM);
+-        final CharSequence message = context.getString(R.string.deprecated_target_sdk_message);
++        final CharSequence message = context.getString(appInfo.targetSdkVersion < 14
++                ? R.string.pony_old_app_message : R.string.pony_old_app_message_plain);
+ 
+         final AlertDialog.Builder builder = new AlertDialog.Builder(context)
+-                .setPositiveButton(R.string.ok, (dialog, which) ->
++                .setPositiveButton(R.string.pony_old_app_run, (dialog, which) ->
+                     manager.setPackageFlag(
+                             mPackageName, AppWarnings.FLAG_HIDE_DEPRECATED_SDK, true))
++                .setNegativeButton(R.string.pony_old_app_no, (dialog, which) -> close.run())
++                .setOnCancelListener(dialog -> close.run())
+                 .setMessage(message)
+                 .setTitle(label);
+ 
+-        // If we might be able to update the app, show a button.
+-        final Intent installerIntent = AppInstallerUtil.createIntent(context, appInfo.packageName);
+-        if (installerIntent != null) {
+-            builder.setNeutralButton(R.string.deprecated_target_sdk_app_store,
+-                    (dialog, which) -> {
+-                        context.startActivity(installerIntent);
+-                    });
+-        }
+-
+         // Ensure the content view is prepared.
+         mDialog = builder.create();
+         mDialog.create();
 diff --git a/services/core/java/com/android/server/wm/DisplayPolicy.java b/services/core/java/com/android/server/wm/DisplayPolicy.java
 index 8a502cac5391bd5013bd3ac9b079b027a3176be4..ff48663a11a404bff506613b4cd525aa835da086 100644
 --- a/services/core/java/com/android/server/wm/DisplayPolicy.java
@@ -23558,3 +25695,78 @@ index 8a502cac5391bd5013bd3ac9b079b027a3176be4..ff48663a11a404bff506613b4cd525aa
      RefreshRatePolicy getRefreshRatePolicy() {
          return mRefreshRatePolicy;
      }
+diff --git a/services/core/java/com/android/server/wm/WindowManagerService.java b/services/core/java/com/android/server/wm/WindowManagerService.java
+index c0d5dc97f7c84ca3287be2071e241a62887374ec..9f100646688d0b119e684ec232bd8658faaffff9 100644
+--- a/services/core/java/com/android/server/wm/WindowManagerService.java
++++ b/services/core/java/com/android/server/wm/WindowManagerService.java
+@@ -1693,7 +1693,7 @@ public class WindowManagerService extends IWindowManager.Stub
+                     outStableInsets, outDisplayCutout)) {
+                 res |= WindowManagerGlobal.ADD_FLAG_ALWAYS_CONSUME_SYSTEM_BARS;
+             }
+-            outInsetsState.set(win.getInsetsState(), win.isClientLocal());
++            outInsetsState.set(win.getCompatInsetsState(), win.isClientLocal());   // K10k
+ 
+             if (mInTouchMode) {
+                 res |= WindowManagerGlobal.ADD_FLAG_IN_TOUCH_MODE;
+@@ -2424,7 +2424,7 @@ public class WindowManagerService extends IWindowManager.Stub
+                     outStableInsets);
+             outCutout.set(win.getWmDisplayCutout().getDisplayCutout());
+             outBackdropFrame.set(win.getBackdropFrame(win.getFrameLw()));
+-            outInsetsState.set(win.getInsetsState(), win.isClientLocal());
++            outInsetsState.set(win.getCompatInsetsState(), win.isClientLocal());   // K10k
+             if (DEBUG) {
+                 Slog.v(TAG_WM, "Relayout given client " + client.asBinder()
+                         + ", requestedWidth=" + requestedWidth
+diff --git a/services/core/java/com/android/server/wm/WindowState.java b/services/core/java/com/android/server/wm/WindowState.java
+index 7360e3677def63305613ddcc16c40cfcd063e319..8b5f983482d7e15ca45d76d4631e388971fc97ca 100644
+--- a/services/core/java/com/android/server/wm/WindowState.java
++++ b/services/core/java/com/android/server/wm/WindowState.java
+@@ -1542,6 +1542,30 @@ class WindowState extends WindowContainer<WindowState> implements WindowManagerP
+         return getDisplayContent().getInsetsPolicy().getInsetsForDispatch(this);
+     }
+ 
++    /** K10k: the same in the app's own pixels. Old apps are drawn at 320 pixels and scaled up; with
++     *  the real sizes they left 1.5 times the status bar's height free (Android 12 does this too). */
++    InsetsState getCompatInsetsState() {
++        final InsetsState real = getInsetsState();
++        if (mInvGlobalScale == 1.0f || !inSizeCompatMode()) return real;
++        final InsetsState state = new InsetsState(real, true /* copySources */);
++        final Rect r = new Rect(state.getDisplayFrame());
++        r.scale(mInvGlobalScale);
++        state.setDisplayFrame(r);
++        for (int i = 0; i < InsetsState.SIZE; i++) {
++            final InsetsSource source = state.peekSource(i);
++            if (source == null) continue;
++            r.set(source.getFrame());
++            r.scale(mInvGlobalScale);
++            source.setFrame(r);
++            if (source.getVisibleFrame() != null) {
++                r.set(source.getVisibleFrame());
++                r.scale(mInvGlobalScale);
++                source.setVisibleFrame(r);
++            }
++        }
++        return state;
++    }
++
+     @Override
+     public int getDisplayId() {
+         final DisplayContent displayContent = getDisplayContent();
+@@ -3668,7 +3692,7 @@ class WindowState extends WindowContainer<WindowState> implements WindowManagerP
+     void notifyInsetsChanged() {
+         ProtoLog.d(WM_DEBUG_IME, "notifyInsetsChanged for %s ", this);
+         try {
+-            mClient.insetsChanged(getInsetsState());
++            mClient.insetsChanged(getCompatInsetsState());
+         } catch (RemoteException e) {
+             Slog.w(TAG, "Failed to deliver inset state change w=" + this, e);
+         }
+@@ -3683,7 +3707,7 @@ class WindowState extends WindowContainer<WindowState> implements WindowManagerP
+         final InsetsStateController stateController =
+                 getDisplayContent().getInsetsStateController();
+         try {
+-            mClient.insetsControlChanged(getInsetsState(),
++            mClient.insetsControlChanged(getCompatInsetsState(),
+                     stateController.getControlsForDispatch(this));
+         } catch (RemoteException e) {
+             Slog.w(TAG, "Failed to deliver inset state change to w=" + this, e);

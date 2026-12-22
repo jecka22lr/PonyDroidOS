@@ -109,7 +109,7 @@ index eef3d99bc3a1f27d4cdf4321037c930d931ca0ef..d95a19a5ae07f188f7591cccc5d08402
  	mutex_unlock(&kc_wled_lock);
  	return ret;
 diff --git a/drivers/leds/leds-lp5569kc.c b/drivers/leds/leds-lp5569kc.c
-index 70fd13fb1ba2f2008f44658d20672879eb8e58a6..bc63c54d51d29655638ffe2c10141aa927cef017 100644
+index 70fd13fb1ba2f2008f44658d20672879eb8e58a6..880aebc4e63e227bdf864ff838a92b799063faea 100644
 --- a/drivers/leds/leds-lp5569kc.c
 +++ b/drivers/leds/leds-lp5569kc.c
 @@ -428,263 +428,24 @@ struct kclight_data {
@@ -672,13 +672,13 @@ index c908150c268df049a33d0139b6c0e7bb585858d6..96d65bd72a1f9ea24995c854577b8f0b
 +	static unsigned long pony_lasts[64];
 +	unsigned long *last = &pony_lasts[tz->id & 63];
 +	if (!pony_thermal_uevents && !tz->notify_event && trip >= 0 &&
-+	    tz->ops && tz->ops->get_trip_temp && !tz->ops->get_trip_temp(tz, trip, &trip_temp) &&
++	    tz->ops->get_trip_temp && !tz->ops->get_trip_temp(tz, trip, &trip_temp) &&
 +	    (tz->temperature >= trip_temp) == (tz->last_temperature >= trip_temp)) {
 +		if (*last && time_before(jiffies, *last + 15 * HZ))
 +			return 0;
 +	}
 +	if (!pony_thermal_uevents)
-+		*last = jiffies;
++		*last = jiffies ? jiffies : 1;
  
  	mutex_lock(&tz->lock);
  	thermal_prop[0] = kasprintf(GFP_KERNEL, "NAME=%s", tz->type);

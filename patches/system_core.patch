@@ -1,3 +1,29 @@
+diff --git a/init/Android.bp b/init/Android.bp
+index e6235330146052d1ce1c2270d3e298674c45208b..2ff6f006bd09fd6dddd9ce78c31c23711a187516 100644
+--- a/init/Android.bp
++++ b/init/Android.bp
+@@ -94,7 +94,7 @@ cc_defaults {
+         "-Wthread-safety",
+         "-DALLOW_FIRST_STAGE_CONSOLE=0",
+         "-DALLOW_LOCAL_PROP_OVERRIDE=0",
+-        "-DALLOW_PERMISSIVE_SELINUX=0",
++        "-DALLOW_PERMISSIVE_SELINUX=1",   // PonyDroidOS: user builds too, the kernel command line decides
+         "-DREBOOT_BOOTLOADER_ON_PANIC=0",
+         "-DWORLD_WRITABLE_KMSG=0",
+         "-DDUMP_ON_UMOUNT_FAILURE=0",
+diff --git a/init/Android.mk b/init/Android.mk
+index 96b87316d49a6754c0de5e0aee43f0c44dc21380..6fad2cf0bbb740202b749488c5787e6050e9c64c 100644
+--- a/init/Android.mk
++++ b/init/Android.mk
+@@ -18,7 +18,7 @@ else
+ init_options += \
+     -DALLOW_FIRST_STAGE_CONSOLE=0 \
+     -DALLOW_LOCAL_PROP_OVERRIDE=0 \
+-    -DALLOW_PERMISSIVE_SELINUX=0 \
++    -DALLOW_PERMISSIVE_SELINUX=1 \
+     -DREBOOT_BOOTLOADER_ON_PANIC=0 \
+     -DWORLD_WRITABLE_KMSG=0 \
+     -DDUMP_ON_UMOUNT_FAILURE=0
 diff --git a/init/property_service.cpp b/init/property_service.cpp
 index 2968007d819304ebf7034dae473fdb70a08e9eb6..4257b2aa2bbcd2fc11d332b55a8575e94a7dd8ff 100644
 --- a/init/property_service.cpp

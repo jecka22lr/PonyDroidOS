@@ -54,6 +54,26 @@ index 9d9f4c75b2e79f0c3efff0cab56c351d7871e6b0..518ab628fdabd34f7760d2c8a0d4b3ce
              }
          }
  
+diff --git a/src/com/android/documentsui/Model.java b/src/com/android/documentsui/Model.java
+index 49e3c9b26e03978e237db1c9fc38d043ce392efc..cfd754d94c3cf16fd26e6dc83a6741cce4d3f1f0 100644
+--- a/src/com/android/documentsui/Model.java
++++ b/src/com/android/documentsui/Model.java
+@@ -186,11 +186,10 @@ public class Model {
+             return null;
+         }
+ 
+-        if (!mCursor.moveToPosition(pos)) {
+-            if (DEBUG) {
+-                Log.d(TAG,
+-                    "Unabled to move cursor to position " + pos + " for modelId: " + modelId);
+-            }
++        try {   // K10i: PonyDroidOS: closed under us, a fresh list is on its way
++            if (!mCursor.moveToPosition(pos)) return null;
++        } catch (android.database.StaleDataException e) {
++            Log.w(TAG, "list closed while showing it");
+             return null;
+         }
+ 
 diff --git a/src/com/android/documentsui/NavigationViewManager.java b/src/com/android/documentsui/NavigationViewManager.java
 index 204971dce858566ed2c3e5bae9c4241c644020bf..b02e90fbefed46ed334283f114effdb20c455b87 100644
 --- a/src/com/android/documentsui/NavigationViewManager.java
@@ -95,3 +115,28 @@ index a70a805dd7715645da23ac86060d6e34a9079231..c395ac5fe8caa0a76c1dde7db6edb8cb
              default:
                  // Instead of duplicating the switch-case in #isNavigationKeyCode, best just to
                  // leave it here.
+diff --git a/src/com/android/documentsui/dirlist/DocumentsAdapter.java b/src/com/android/documentsui/dirlist/DocumentsAdapter.java
+index 3694e93a5798e268c7c5fd108d456611753998b5..2351db23dd6a3e6ece2bdd7235efe85cebed0e15 100644
+--- a/src/com/android/documentsui/dirlist/DocumentsAdapter.java
++++ b/src/com/android/documentsui/dirlist/DocumentsAdapter.java
+@@ -75,7 +75,7 @@ public abstract class DocumentsAdapter extends RecyclerView.Adapter<DocumentHold
+     boolean isDirectory(Model model, int position) {
+         String modelId = getStableIds().get(position);
+         Cursor cursor = model.getItem(modelId);
+-        return isDirectory(cursor);
++        return cursor != null && isDirectory(cursor);   // K10i: PonyDroidOS
+     }
+ 
+     /**
+diff --git a/src/com/android/documentsui/dirlist/ModelBackedDocumentsAdapter.java b/src/com/android/documentsui/dirlist/ModelBackedDocumentsAdapter.java
+index f76360790be6dbbf2325d4aa8166aaa92b22683e..d080a784b7880841e23c0694438b0c8d7209d353 100644
+--- a/src/com/android/documentsui/dirlist/ModelBackedDocumentsAdapter.java
++++ b/src/com/android/documentsui/dirlist/ModelBackedDocumentsAdapter.java
+@@ -127,6 +127,7 @@ final class ModelBackedDocumentsAdapter extends DocumentsAdapter {
+     public void onBindViewHolder(DocumentHolder holder, int position) {
+         String modelId = mModelIds.get(position);
+         Cursor cursor = mEnv.getModel().getItem(modelId);
++        if (cursor == null) return;   // K10i: PonyDroidOS: the fresh list binds it again
+         holder.bind(cursor, modelId);
+ 
+         final String docMimeType = getCursorString(cursor, Document.COLUMN_MIME_TYPE);
