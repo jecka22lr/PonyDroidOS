@@ -43,7 +43,6 @@ final class PonyFaces {
             "Silkscreen.ttf", "DotGothic16.ttf", "PonyPixel.ttf"};   // K8a
 
     /** Face 0 is the classic clock in the user's font; the rest bring their own font unless ownFont is off. */
-    static Scenes.Scene face(int f, Typeface userTf) { return face(f, userTf, true); }
     static Scenes.Scene face(int f, Typeface userTf, boolean ownFont) {
         if (f <= 0 || f >= FACES.length) return new Scenes.Clock(userTf);
         return new Face(f, FACE_FONTS[f] == null || !ownFont ? userTf : Lib.font(FACE_FONTS[f]));

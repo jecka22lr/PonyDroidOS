@@ -23,6 +23,11 @@
     <string name="keys_and_gestures">Keys and gestures</string>
     <string name="side_key">Side key</string>
     <string name="gestures">Gestures</string>
+    <!-- K10o: Outer Lab section for everything that uses the motion sensor -->
+    <string name="experimental">Experimental</string>
+    <string name="experimental_motion_note">These use the motion sensor. They are off by default: in a pocket they can go off by themselves.</string>
+    <string name="lid_closed_and_battery">Lid closed: deep standby</string>
+    <string name="side_key_and_lid">Side key and lid</string>
     <string name="lid_closed_gestures_and_battery">Lid closed: gestures and battery</string>
     <string name="calls_and_notifications">Calls and notifications</string>
     <string name="calls">Calls</string>

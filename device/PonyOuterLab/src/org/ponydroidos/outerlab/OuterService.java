@@ -304,12 +304,15 @@ public class OuterService extends Service implements SideKey.Listener {
 
     /** Stealth mode (QS tile / Outer Lab switch): panel and side LED off until switched off. */
     /** PonyDroidOS K2: Kyocera-style lid and unplug sounds (picked in Tweaks; "" = Kyocera, "off", or a file). */
+    /** K10i: a Kyocera sound: the user's import (Kisekae > Kyocera files), else the ROM's. */
+    static String stock(String kc) { String f = "/data/ponystock/ui/" + kc; return new java.io.File(f).exists() ? f : "/system/media/audio/ui/" + kc; }
+
     private void playLidSound(boolean open) {
         String v = android.provider.Settings.System.getString(getContentResolver(),
                 open ? "pony_lid_sound_open" : "pony_lid_sound_close");
         if ("off".equals(v)) return;
         playSound(v == null || v.isEmpty()
-                ? "/system/media/audio/ui/" + (open ? "kc_lid_open.mp3" : "kc_lid_close.mp3") : v);
+                ? stock(open ? "kc_lid_open.mp3" : "kc_lid_close.mp3") : v);
     }
 
     private final android.content.BroadcastReceiver mPonyPowerRx = new android.content.BroadcastReceiver() {
@@ -326,8 +329,8 @@ public class OuterService extends Service implements SideKey.Listener {
             }
             String v = android.provider.Settings.System.getString(cr, key);
             boolean sys = !"pony_unplug_sound".equals(key);   // plug + unlock: unset/"android" = Android plays its own
-            if (v == null || "off".equals(v) || (sys && "android".equals(v))) { if (!sys && v == null) playSound("/system/media/audio/ui/" + kc); return; }
-            playSound(v.isEmpty() || "kyocera".equals(v) ? "/system/media/audio/ui/" + kc : v);
+            if (v == null || "off".equals(v) || (sys && "android".equals(v))) { if (!sys && v == null) playSound(stock(kc)); return; }
+            playSound(v.isEmpty() || "kyocera".equals(v) ? stock(kc) : v);
         }
     };
 
@@ -389,64 +392,50 @@ public class OuterService extends Service implements SideKey.Listener {
         updateWake();
     }
 
-    // PonyDroidOS: keep Private DNS out of the way while a VPN is up, so VPN-provided split DNS works
+    // Private DNS server out of the way while a VPN is up, so the VPN's own (split) DNS works. Off unless switched on in Tweaks.
     private static final String K_VPN_SPLIT = "pony_vpn_split_dns";
     private android.net.ConnectivityManager mVpnCm;
-    private android.net.ConnectivityManager.NetworkCallback mVpnCb;
-    private boolean mVpnActive, mVpnDnsSaved;
+    private final java.util.HashSet<android.net.Network> mVpns = new java.util.HashSet<>();
+    private final android.net.ConnectivityManager.NetworkCallback mVpnCb = new android.net.ConnectivityManager.NetworkCallback() {
+        @Override public void onAvailable(android.net.Network n) { mVpns.add(n); vpnDns(); }
+        @Override public void onLost(android.net.Network n) { mVpns.remove(n); vpnDns(); }
+    };
     private final android.database.ContentObserver mVpnDnsObs = new android.database.ContentObserver(mH) {
-        @Override public void onChange(boolean self) { vpnDns(mVpnActive); }
+        @Override public void onChange(boolean self) { vpnDns(); }
     };
 
     private void vpnDnsStart() {
         try {
-            mVpnCm = getSystemService(android.net.ConnectivityManager.class);
-            if (mVpnCm == null) return;
-            mVpnCb = new android.net.ConnectivityManager.NetworkCallback() {
-                @Override public void onAvailable(android.net.Network n) { mVpnActive = true; vpnDns(true); }
-                @Override public void onLost(android.net.Network n) { mVpnActive = false; vpnDns(false); }
-            };
-            mVpnCm.registerNetworkCallback(new android.net.NetworkRequest.Builder()
-                    .addTransportType(android.net.NetworkCapabilities.TRANSPORT_VPN).build(), mVpnCb);
             getContentResolver().registerContentObserver(android.provider.Settings.System.getUriFor(K_VPN_SPLIT), false, mVpnDnsObs);
-            if (mP.getBoolean("vpn_dns_saved", false)) mVpnDnsSaved = true;
+            mVpnCm = getSystemService(android.net.ConnectivityManager.class);
+            // K10l: a plain request only matches networks that are NOT a VPN, so clear those defaults
+            mVpnCm.registerNetworkCallback(new android.net.NetworkRequest.Builder().clearCapabilities()
+                    .addTransportType(android.net.NetworkCapabilities.TRANSPORT_VPN).build(), mVpnCb, mH);
         } catch (Throwable e) { log("vpn dns: " + e); }
+        mH.postDelayed(this::vpnDns, 3000);   // K10l: the phone went off with a VPN up and none came back: restore
     }
 
     private void vpnDnsStop() {
-        try { if (mVpnCm != null && mVpnCb != null) mVpnCm.unregisterNetworkCallback(mVpnCb); } catch (Throwable ignored) { }
+        try { mVpnCm.unregisterNetworkCallback(mVpnCb); } catch (Throwable ignored) { }
         try { getContentResolver().unregisterContentObserver(mVpnDnsObs); } catch (Throwable ignored) { }
-        vpnDnsRestore();
+        mVpns.clear(); vpnDns();
     }
 
-    private void vpnDns(boolean vpn) {
+    private void vpnDns() {
         try {
-            boolean want = android.provider.Settings.System.getInt(getContentResolver(), K_VPN_SPLIT, 1) == 1;
-            if (!vpn || !want) {
-                if (mVpnDnsSaved) vpnDnsRestore();
-                return;
-            }
-            if (mVpnDnsSaved || mP.getBoolean("vpn_dns_saved", false)) { mVpnDnsSaved = true; return; }
             android.content.ContentResolver cr = getContentResolver();
+            boolean want = !mVpns.isEmpty() && android.provider.Settings.System.getInt(cr, K_VPN_SPLIT, 0) == 1;
+            boolean saved = mP.getBoolean("vpn_dns_saved", false);
             String mode = android.provider.Settings.Global.getString(cr, "private_dns_mode");
-            String spec = android.provider.Settings.Global.getString(cr, "private_dns_specifier");
-            mP.edit().putString("vpn_dns_mode", mode == null ? "opportunistic" : mode)
-                    .putString("vpn_dns_spec", spec == null ? "" : spec).putBoolean("vpn_dns_saved", true).apply();
-            mVpnDnsSaved = true;
-            android.provider.Settings.Global.putString(cr, "private_dns_mode", "off");
-            log("vpn dns: private DNS off while VPN is up");
-        } catch (Throwable e) { log("vpn dns: " + e); }
-    }
-
-    private void vpnDnsRestore() {
-        if (!mVpnDnsSaved) return;
-        mVpnDnsSaved = false;
-        try {
-            android.content.ContentResolver cr = getContentResolver();
-            android.provider.Settings.Global.putString(cr, "private_dns_mode", mP.getString("vpn_dns_mode", "opportunistic"));
-            android.provider.Settings.Global.putString(cr, "private_dns_specifier", mP.getString("vpn_dns_spec", ""));
-            mP.edit().remove("vpn_dns_mode").remove("vpn_dns_spec").remove("vpn_dns_saved").apply();
-            log("vpn dns: private DNS restored");
+            if (want && !saved && "hostname".equals(mode)) {   // K10l: Automatic doesn't get in a VPN's way, only a fixed server does
+                mP.edit().putBoolean("vpn_dns_saved", true).commit();
+                android.provider.Settings.Global.putString(cr, "private_dns_mode", "off");   // the server name stays in its own setting
+                log("vpn dns: private DNS off while the VPN is up");
+            } else if (!want && saved) {
+                if ("off".equals(mode)) android.provider.Settings.Global.putString(cr, "private_dns_mode", "hostname");   // else: changed by hand meanwhile
+                mP.edit().remove("vpn_dns_saved").apply();
+                log("vpn dns: private DNS back");
+            }
         } catch (Throwable e) { log("vpn dns: " + e); }
     }
 
@@ -1054,7 +1043,7 @@ public class OuterService extends Service implements SideKey.Listener {
     private String hpSound(boolean in) {
         android.content.ContentResolver cr = getContentResolver();
         String v = android.provider.Settings.System.getString(cr, in ? "pony_plug_sound" : "pony_unplug_sound");
-        String kc = "/system/media/audio/ui/" + (in ? "kc_charge_on.mp3" : "kc_charge_off.mp3");
+        String kc = stock(in ? "kc_charge_on.mp3" : "kc_charge_off.mp3");
         if ("off".equals(v)) return "";
         if (v == null || "android".equals(v)) {
             if (!in) return kc;

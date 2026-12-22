@@ -287,11 +287,11 @@ final class Games {
 
     // ================================================================ Floaty: tap to float, dodge the gaps
     static final class Floaty extends Game {
-        float y, v, px; float[] gx = new float[3], gy = new float[3]; boolean[] passed = new boolean[3];
+        float y, v; float[] gx = new float[3], gy = new float[3]; boolean[] passed = new boolean[3];
         static final int GAP = 9;   // K8r: half the gap (was 7, with a sprite 12 px tall)
         Floaty() { super("floaty", "FLOATY", false); }
         @Override void reset() {
-            y = H / 2f; v = 0; score = 0; px = 0;
+            y = H / 2f; v = 0; score = 0;
             for (int i = 0; i < 3; i++) { gx[i] = W + i * 50; gy[i] = 11 + r.nextInt(H - 21); passed[i] = false; }
         }
         @Override void tap(long ms) { if (!over) { v = -55; Sfx.play(Sfx.FLAP); } }
@@ -379,16 +379,15 @@ final class Games {
 
     // ================================================================ Quick draw: press when ! shows, not before
     static final class QuickDraw extends Game {
-        long start = -1, goAt, drawnAt = -1; boolean went;
+        long start = -1, goAt; boolean went;
         QuickDraw() { super("quickdraw", "QUICK DRAW", true); }
         @Override String fmt(int v) { return String.format(Locale.ROOT, "%.3f S", v / 1000f); }
-        @Override void reset() { start = -1; drawnAt = -1; score = -1; went = false; }
+        @Override void reset() { start = -1; score = -1; went = false; }
         @Override void tap(long ms) {
             if (start < 0 || over) return;
             over = true;
             if (ms < goAt) { score = -1; result = "TOO SOON!"; return; }
             score = (int) (ms - goAt);
-            drawnAt = ms;
             result = String.format(Locale.ROOT, "%.3f S", score / 1000f);
         }
         static void cat(Canvas c, Paint p, float x, float y, boolean flip) {   // a little blocky cat, 10x9

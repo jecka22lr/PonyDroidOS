@@ -327,7 +327,6 @@ public class Gallery extends Activity {
         final Canvas fc = new Canvas(frame);
         final Paint sp = new Paint(), up = new Paint(), lp = new Paint();
         final Rect src = new Rect(0, 0, Scenes.W, Scenes.H), dst = new Rect();
-        final long t0 = SystemClock.uptimeMillis();
         Tile() {
             super(Gallery.this);
             up.setFilterBitmap(false);

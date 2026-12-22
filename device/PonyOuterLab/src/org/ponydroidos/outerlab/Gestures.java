@@ -49,7 +49,7 @@ final class Gestures implements SensorEventListener {
     private final Runnable disarm = () -> { chopArmed = false; update(); };
 
     private void update() {
-        boolean want = acc != null && ((ringing && (p.getBoolean("gest_flip", true) || p.getBoolean("gest_pickup", true))) || chopArmed);
+        boolean want = acc != null && ((ringing && (p.getBoolean("gest_flip", false) || p.getBoolean("gest_pickup", false))) || chopArmed);
         if (want == listening) return;
         listening = want;
         if (want) sm.registerListener(this, acc, chopArmed ? SensorManager.SENSOR_DELAY_GAME : SensorManager.SENSOR_DELAY_UI, h);
@@ -72,8 +72,8 @@ final class Gestures implements SensorEventListener {
         }
         if (!ringing) return;
         switch (motion.feed(x, y, z, now)) {
-            case RingMotion.TURNED: if (p.getBoolean("gest_flip", true)) silence(); break;
-            case RingMotion.LIFTED: if (p.getBoolean("gest_pickup", true) && !quietened) quieten(); break;
+            case RingMotion.TURNED: if (p.getBoolean("gest_flip", false)) silence(); break;
+            case RingMotion.LIFTED: if (p.getBoolean("gest_pickup", false) && !quietened) quieten(); break;
         }
     }
 

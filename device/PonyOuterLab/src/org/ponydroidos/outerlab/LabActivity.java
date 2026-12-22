@@ -104,10 +104,11 @@ public class LabActivity extends Activity {
             {tr(R.string.screens), tr(R.string.outer_screen), tr(R.string.my_screens), tr(R.string.screen_changes), tr(R.string.resting_screen), tr(R.string.galleries), tr(R.string.bouncing_ball), tr(R.string.starfield),
                     tr(R.string.now_playing), tr(R.string.lyrics), tr(R.string.notifications_mode), tr(R.string.blinker)},
             {tr(R.string.launcher_and_apps), tr(R.string.launcher), tr(R.string.games), tr(R.string.recorder), tr(R.string.find_my_phone)},
-            {tr(R.string.keys_and_gestures), tr(R.string.side_key), tr(R.string.gestures), tr(R.string.lid_closed_gestures_and_battery)},
+            {tr(R.string.side_key_and_lid), tr(R.string.side_key), tr(R.string.lid_closed_and_battery)},
             {tr(R.string.calls_and_notifications), tr(R.string.calls), tr(R.string.ringing_led), tr(R.string.main_call_screen), tr(R.string.notifications)},
             {tr(R.string.lights), tr(R.string.brightness), tr(R.string.side_led), tr(R.string.stealth)},
             {tr(R.string.battery_and_charging), tr(R.string.power_use), tr(R.string.charging), tr(R.string.headphones)},
+            {tr(R.string.experimental), tr(R.string.experimental)},   // K10o
             {tr(R.string.about), tr(R.string.log), tr(R.string.info)}};
     private final java.util.LinkedHashMap<String, java.util.List<View>> mCatViews = new java.util.LinkedHashMap<>();
     private final java.util.List<View> mCatRows = new java.util.ArrayList<>();
@@ -533,13 +534,7 @@ public class LabActivity extends Activity {
         spinnerPref(tr(R.string.animation_speed_scrolling_text_starfield_ball), "anim_speed",
                 new String[]{"0.25x", "0.5x", tr(R.string.normal), "2x", "4x", "8x"}, 2, () -> with(OuterService::applyScene));   // K7h
 
-        header(tr(R.string.lid_closed_gestures_and_battery));   // PonyDroidOS K7e
-        checkPref(tr(R.string.raise_to_peek_picking_the_phone_up), "peek", true, () -> with(OuterService::pmRefresh));
-        spinnerPref(tr(R.string.shake), "shake", PonyMotion.SHAKE, 0, () -> with(OuterService::pmRefresh));
-        spinnerPref(tr(R.string.double_tap_the_lid_to_wake), "tapwake", PonyMotion.TAPWAKE, 1, () -> with(OuterService::pmRefresh));
-        numPref("  " + tr(R.string.for_a_while_minutes_after_the_outer), "tapwake_min", 1, 120, 2, () -> with(OuterService::pmRefresh));
-        checkPref("  " + tr(R.string.always_while_charging), "tapwake_chg", true, () -> with(OuterService::pmRefresh));
-        spinnerPref(tr(R.string.tap_strength), "tap_sens", PonyMotion.TAPSENS, 1, () -> with(OuterService::pmRefresh));
+        header(tr(R.string.lid_closed_and_battery));   // PonyDroidOS K7e (K10o: the motion switches moved to Experimental)
         checkPref(tr(R.string.deep_standby_radios_off_after_the_lid), "ds_on", false, () -> with(OuterService::pmRefresh));
         numPref(tr(R.string.deep_standby_after_minutes), "ds_after", 5, 240, 30, () -> { });
         checkPref("  " + tr(R.string.wi_fi_off), "ds_wifi", true, () -> { });
@@ -667,9 +662,16 @@ public class LabActivity extends Activity {
         small(tr(R.string.side_key_tap_next_hold_open_hold));
         header(tr(R.string.games));   // K8r: game sounds
         checkPref(tr(R.string.game_sounds_only_with_the_ringer_on), "game_sounds", true, NOTHING);
-        header(tr(R.string.gestures));   // K9c: gestures
-        checkPref(tr(R.string.face_down_silences_a_ringing_call), "gest_flip", true, NOTHING);
-        checkPref(tr(R.string.picking_the_phone_up_makes_the_ring), "gest_pickup", true, NOTHING);
+        header(tr(R.string.experimental));   // K10o: everything that uses the motion sensor, off by default
+        small(tr(R.string.experimental_motion_note));
+        checkPref(tr(R.string.raise_to_peek_picking_the_phone_up), "peek", false, () -> with(OuterService::pmRefresh));
+        spinnerPref(tr(R.string.shake), "shake", PonyMotion.SHAKE, 0, () -> with(OuterService::pmRefresh));
+        spinnerPref(tr(R.string.double_tap_the_lid_to_wake), "tapwake", PonyMotion.TAPWAKE, 0, () -> with(OuterService::pmRefresh));
+        numPref("  " + tr(R.string.for_a_while_minutes_after_the_outer), "tapwake_min", 1, 120, 2, () -> with(OuterService::pmRefresh));
+        checkPref("  " + tr(R.string.always_while_charging), "tapwake_chg", true, () -> with(OuterService::pmRefresh));
+        spinnerPref(tr(R.string.tap_strength), "tap_sens", PonyMotion.TAPSENS, 1, () -> with(OuterService::pmRefresh));
+        checkPref(tr(R.string.face_down_silences_a_ringing_call), "gest_flip", false, NOTHING);   // K9c
+        checkPref(tr(R.string.picking_the_phone_up_makes_the_ring), "gest_pickup", false, NOTHING);
         small(tr(R.string.torch_give_a_key_torch_gesture_chop));
         header(tr(R.string.recorder));   // K8q: recorder and find my phone
         checkPref(tr(R.string.privacy_mode_recording_once_then_the_panel), "rec_privacy", false, NOTHING);

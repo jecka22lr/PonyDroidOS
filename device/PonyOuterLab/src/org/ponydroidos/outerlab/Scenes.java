@@ -6,7 +6,6 @@ import android.graphics.Color;
 import android.graphics.ColorMatrixColorFilter;
 import android.graphics.Movie;
 import android.graphics.Paint;
-import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 
@@ -387,7 +386,6 @@ final class Scenes {
         final Paint inv = new Paint();
         final Random r = new Random();
         int idx; long since = -1, last = -1; float clock;
-        String error = "";
 
         Blinker(List<String> files, int tiles, boolean random, int holdMs) {
             this.files = files; this.tiles = Math.max(1, Math.min(3, tiles));
@@ -407,7 +405,6 @@ final class Scenes {
                 String f = files.get((idx + i) % files.size());
                 names[i] = f.substring(f.lastIndexOf('/') + 1);
                 movies[i] = Movie.decodeFile(f);
-                if (movies[i] == null) error = "can't decode " + names[i];
             }
         }
 
@@ -941,6 +938,4 @@ final class Scenes {
             }
         }
     }
-
-    static Rect sRect = new Rect();
 }

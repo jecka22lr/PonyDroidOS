@@ -70,14 +70,14 @@ final class PonyMotion {
         }
         lastResting = restingClosed;
 
-        boolean wantTilt = running && closed && resting && p.getBoolean("peek", true) && tilt != null;
+        boolean wantTilt = running && closed && resting && p.getBoolean("peek", false) && tilt != null;
         if (wantTilt != tiltOn) {
             if (wantTilt) tiltOn = sm.registerListener(tiltL, tilt, SensorManager.SENSOR_DELAY_NORMAL, h);
             else { sm.unregisterListener(tiltL); tiltOn = false; }
             svc.log(tiltOn ? "peek: armed" : "peek: off");
         }
 
-        int tw = p.getInt("tapwake", 1);
+        int tw = p.getInt("tapwake", 0);   // K10o: off by default
         boolean charging = PonyScenes.charging;
         boolean tapArmed = running && closed && resting && tw != 0
                 && (tw == 2 || (tw == 1 && now < armedUntil) || (charging && p.getBoolean("tapwake_chg", true)));

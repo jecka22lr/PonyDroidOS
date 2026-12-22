@@ -67,7 +67,7 @@ final class Launcher {
     // ================================================================ the menu scene
     static final class Menu extends Scenes.Scene {
         final Folder folder; final int style; final Typeface font, bigFont, jpFont, prettyFont;
-        int idx, prevIdx; long movedAt = -1; int dir = 1;
+        int idx; long movedAt = -1; int dir = 1;
         boolean moveStarts;
         long firstMs = -1;   // when this menu was (last) put on screen
         void reshow() { firstMs = -1; }   // the slide starts on the next frame drawn, not at the last (maybe 1 s old) one
@@ -83,7 +83,7 @@ final class Launcher {
         Item cur() { return folder.items.get(idx); }
         int count() { return folder.items.size(); }
 
-        @Override void onTap() { prevIdx = idx; idx = (idx + 1) % count(); dir = 1; moveStarts = true; }
+        @Override void onTap() { idx = (idx + 1) % count(); dir = 1; moveStarts = true; }
         @Override boolean ownsTap() { return true; }
         @Override boolean ownsDoubleTap() { return true; }
         @Override void onDoubleTap() { }
