@@ -28,6 +28,7 @@ import java.util.List;
 /** Android's alarm clock requests from other apps (SET_ALARM, SHOW_ALARMS, SET_TIMER and the rest), the same rules as
  *  DeskClock's HandleApiCalls (AOSP, Apache 2.0), without voice answers. */
 public class Api extends Activity {
+    /** What other apps may ask a clock: set an alarm or timer, show or stop them. This is Android's own list. */
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         Prefs.init(this);
@@ -50,11 +51,13 @@ public class Api extends Activity {
         }
     }
 
+    /** Opens a page of the clock. */
     private void open(int tab, Intent extra) {
         Intent i = extra != null ? extra : new Intent();
         startActivity(i.setClass(this, Clock.class).putExtra(Clock.EXTRA_TAB, tab).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
     }
 
+    /** Sets an alarm for another app, or opens the editor when the time is missing. */
     private void setAlarm(Intent i) {
         if (!i.hasExtra(AlarmClock.EXTRA_HOUR)) { open(Clock.TAB_ALARMS, new Intent().putExtra(Clock.EXTRA_NEW_ALARM, true)); return; }
         int hour = i.getIntExtra(AlarmClock.EXTRA_HOUR, -1), minutes = i.getIntExtra(AlarmClock.EXTRA_MINUTES, 0);
@@ -90,6 +93,7 @@ public class Api extends Activity {
         if (!skipUi) open(Clock.TAB_ALARMS, new Intent().putExtra(Clock.EXTRA_ALARM_ID, alarm.id));
     }
 
+    /** The days the other app wants. */
     private static Weekdays days(Intent i) {
         if (!i.hasExtra(AlarmClock.EXTRA_DAYS)) return Weekdays.NONE;
         ArrayList<Integer> l = i.getIntegerArrayListExtra(AlarmClock.EXTRA_DAYS);
@@ -97,6 +101,7 @@ public class Api extends Activity {
         int[] d = i.getIntArrayExtra(AlarmClock.EXTRA_DAYS);
         return d == null ? Weekdays.NONE : Weekdays.fromCalendarDays(d);
     }
+    /** The sound the other app wants. */
     private static Uri sound(Intent i, Uri def) {
         String s = i.getStringExtra(AlarmClock.EXTRA_RINGTONE);
         if (s == null) return def;
@@ -104,6 +109,7 @@ public class Api extends Activity {
         return Uri.parse(s);
     }
 
+    /** Sets a timer for another app, or opens the page when the length is missing. */
     private void setTimer(Intent i) {
         if (!i.hasExtra(AlarmClock.EXTRA_LENGTH)) { open(Clock.TAB_TIMER, new Intent().putExtra(Clock.EXTRA_NEW_TIMER, true)); return; }
         long ms = 1000L * i.getIntExtra(AlarmClock.EXTRA_LENGTH, 0);
@@ -128,6 +134,7 @@ public class Api extends Activity {
         else if (first.getAlarmTime().getTimeInMillis() - System.currentTimeMillis() < 24 * 3600000L) AlarmStateManager.setPreDismissState(this, first);
         else open(Clock.TAB_ALARMS, null);
     }
+    /** Lets the ringing alarm sleep on. */
     private void snoozeAlarm() {
         for (AlarmInstance x : AlarmInstance.getInstancesByState(getContentResolver(), AlarmInstance.FIRED_STATE))
             AlarmStateManager.setSnoozeState(this, x, true);

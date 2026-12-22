@@ -26,8 +26,10 @@ final class Engine {
     private final List<String> t; private final boolean degrees; private final UnifiedReal ans, mem;
     private int i; private boolean percent;   // the last thing read was a plain percentage
 
+    /** Works out one line of the calculator. The numbers are exact, so nothing gets lost in rounding. */
     private Engine(List<String> t, boolean degrees, UnifiedReal ans, UnifiedReal mem) { this.t = t; this.degrees = degrees; this.ans = ans; this.mem = mem; }
 
+    /** Works out the whole line, or fails when it makes no sense. */
     static UnifiedReal eval(List<String> tokens, boolean degrees, UnifiedReal ans, UnifiedReal mem) {
         Engine e = new Engine(tokens, degrees, ans, mem);
         UnifiedReal r = e.sum();
@@ -35,10 +37,14 @@ final class Engine {
         return r;
     }
 
+    /** What comes next, "" at the end. */
     private String peek() { return i < t.size() ? t.get(i) : ""; }
+    /** Goes past it if it is this. */
     private boolean take(String s) { if (!peek().equals(s)) return false; i++; return true; }
+    /** Whether it is part of a number. */
     private static boolean digit(String s) { return s.length() == 1 && (s.charAt(0) >= '0' && s.charAt(0) <= '9' || s.charAt(0) == '.'); }
 
+    /** Plus and minus, which come last. A percent belongs to what is before it: 200 + 10 % is 220. */
     private UnifiedReal sum() {
         UnifiedReal a = product();
         while (true) {
@@ -51,6 +57,7 @@ final class Engine {
         }
     }
 
+    /** Times and divided. The sign may be left out, as in 2π. */
     private UnifiedReal product() {
         percent = false;
         UnifiedReal a = signed();
@@ -62,19 +69,23 @@ final class Engine {
             else return a;
         }
     }
+    /** Whether something can begin here without a times sign. */
     private static boolean starts(String p) { return digit(p) || p.equals("(") || p.equals("π") || p.equals("e") || p.equals("Ans") || p.equals("M") || FUNCTIONS.contains(p); }
 
+    /** A sign in front. */
     private UnifiedReal signed() {
         if (take("−")) { UnifiedReal r = signed().negate(); percent = false; return r; }
         if (take("+")) return signed();
         return power();
     }
 
+    /** Powers. */
     private UnifiedReal power() {
         UnifiedReal a = postfix();
         if (take("^")) { UnifiedReal b = signed(); percent = false; return pow(a, b); }   // 2^3^2 = 2^9
         return a;
     }
+    /** A to the power of b, exact as long as possible. */
     private static UnifiedReal pow(UnifiedReal a, UnifiedReal b) {
         if (a.definitelyZero() && b.signum() < 0) throw new UnifiedReal.ZeroDivisionException();
         double x = Math.abs(a.doubleValue()), n = Math.abs(b.doubleValue());
@@ -85,6 +96,7 @@ final class Engine {
     /** Refuses at once what would take minutes: more than 10^100000, or 10^3000 for numbers that go on forever. */
     private static void digits(double n, boolean rational) { if (!(n <= (rational ? 100000 : 3000))) throw new CR.PrecisionOverflowException(); }
 
+    /** What is written behind: !, %, ² and so on. */
     private UnifiedReal postfix() {
         UnifiedReal a = atom(); percent = false;
         while (true) {
@@ -97,6 +109,7 @@ final class Engine {
         }
     }
 
+    /** A number, a letter such as π, brackets or a function. */
     private UnifiedReal atom() {
         String p = peek();
         if (digit(p)) return number();
@@ -128,6 +141,7 @@ final class Engine {
                 UnifiedReal a = x.exp(), b = x.negate().exp(); return a.subtract(b).divide(a.add(b));
         }
     }
+    /** The third root. */
     private static UnifiedReal root3(UnifiedReal x) {
         BoundedRational r = x.boundedRationalValue();   // 27 gives 3, not 2.99999
         if (r != null) {
@@ -136,9 +150,13 @@ final class Engine {
         }
         return x.pow(UnifiedReal.ONE.divide(new UnifiedReal(3)));
     }
+    /** A logarithm needs something above zero. */
     private static void positive(UnifiedReal x) { if (x.definitelyZero() || x.signum(-200) <= 0) throw new ArithmeticException("log"); }
+    /** These functions only know -1 to 1. */
     private static void range(UnifiedReal x) { double d = x.doubleValue(); if (d > 1 || d < -1) throw new ArithmeticException("range"); }
+    /** Degrees to what the functions count in. */
     private UnifiedReal angle(UnifiedReal x) { return degrees ? x.multiply(UnifiedReal.RADIANS_PER_DEGREE) : x; }
+    /** And back to degrees. */
     private UnifiedReal back(UnifiedReal x) { return degrees ? x.divide(UnifiedReal.RADIANS_PER_DEGREE) : x; }
 
     /** Up to the closing bracket. At the end of the line it may be missing. */
@@ -148,6 +166,7 @@ final class Engine {
         return r;
     }
 
+    /** Reads a number, with its power of ten if it has one. */
     private UnifiedReal number() {
         StringBuilder b = new StringBuilder();
         while (digit(peek())) b.append(t.get(i++));
@@ -164,6 +183,7 @@ final class Engine {
         if (dot >= 0) b.deleteCharAt(dot);
         return ten(new UnifiedReal(new BigInteger(b.toString())), exp - places);
     }
+    /** Times ten to the power of e. */
     private static UnifiedReal ten(UnifiedReal v, int e) {
         if (e == 0) return v;
         UnifiedReal p = new UnifiedReal(BigInteger.TEN.pow(Math.abs(e)));
@@ -198,15 +218,18 @@ final class Engine {
         else if (m.abs().compareTo(BigDecimal.ONE) < 0) { e--; m = round(ten(v, -e), DIGITS - 3); }
         return front(m, e, point, group);
     }
+    /** A number as something times ten to a power. */
     private static String front(BigDecimal m, int e, char point, char group) {
         StringBuilder up = new StringBuilder();
         for (char ch : String.valueOf(e).toCharArray()) up.append(ch == '-' ? '⁻' : "⁰¹²³⁴⁵⁶⁷⁸⁹".charAt(ch - '0'));
         return pretty(m.stripTrailingZeros().toPlainString(), point, group) + "×10" + up;
     }
+    /** Rounds to so many places. */
     private static BigDecimal round(UnifiedReal v, int places) {
         BigDecimal x = new BigDecimal(v.toStringTruncated(places + 4)).setScale(places, RoundingMode.HALF_UP).stripTrailingZeros();
         return x.scale() < 0 ? x.setScale(0) : x;
     }
+    /** Puts the point and the group marks in as the language has them. */
     private static String pretty(String s, char point, char group) {
         boolean neg = s.startsWith("-"); if (neg) s = s.substring(1);
         int dot = s.indexOf('.'); String a = dot < 0 ? s : s.substring(0, dot), b = dot < 0 ? "" : s.substring(dot + 1);
@@ -224,12 +247,14 @@ final class Engine {
 
     // ---- keeping a number over a restart
 
+    /** A number as text to keep; a fraction stays exact. */
     static String save(UnifiedReal v) {
         BoundedRational r = v.boundedRationalValue();
         if (r != null) { String s = r.toString(); if (s.length() < 400) return s; }
         double d = Math.abs(v.doubleValue());
         return d < 1e30 && d > 1e-30 ? v.toStringTruncated(60) : null;
     }
+    /** And back again. */
     static UnifiedReal load(String s) {
         try {
             if (s == null || s.isEmpty()) return UnifiedReal.ZERO;

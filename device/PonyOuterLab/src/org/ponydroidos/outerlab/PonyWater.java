@@ -28,6 +28,7 @@ final class PonyWater {
     /** The last water drawn on the engine thread, so plug-in -> charging -> unplug carry the same water. */
     private static volatile Water last;
 
+    /** Water made of drops that push each other, so it follows the phone when it is tilted. */
     static final class Water extends Scenes.Scene {
         final int mode; final long holdMs; final boolean ltr, outline; final Typeface tf;
         final float[] px = new float[MAXN], py = new float[MAXN], vx = new float[MAXN], vy = new float[MAXN],
@@ -50,6 +51,7 @@ final class PonyWater {
         @Override String name() { return mode == 2 ? "Unplugged" : "Charging"; }
         @Override void onDoubleTap() { if (mode != 0) finished = true; }
 
+        /** How many drops belong to this battery level. */
         private int target() {
             int lvl = Math.max(0, Math.min(100, PonyScenes.level < 0 ? 50 : PonyScenes.level));
             return Math.round(NFULL * lvl / 100f);
@@ -74,13 +76,16 @@ final class PonyWater {
             }
         }
 
+        /** Adds a drop. */
         private void add(float x, float y, float dvx, float dvy) {
             if (n >= MAXN) return;
             px[n] = x; py[n] = y; vx[n] = dvx; vy[n] = dvy; n++;
         }
 
+        /** Removes a drop; the last one takes its place. */
         private void remove(int i) { n--; px[i] = px[n]; py[i] = py[n]; vx[i] = vx[n]; vy[i] = vy[n]; }
 
+        /** Sorts the drops into squares, so each only has to look at its neighbours. */
         private void grid() {
             java.util.Arrays.fill(head, -1);
             for (int i = 0; i < n; i++) {
@@ -89,11 +94,13 @@ final class PonyWater {
             }
         }
 
+        /** The square a place is in. */
         private static int cell(float x, float y) {
             int cx = Math.max(0, Math.min(GX - 1, (int) (x / CS))), cy = Math.max(0, Math.min(GY - 1, (int) (y / CS)));
             return cy * GX + cx;
         }
 
+        /** One step: gravity, drops pushing each other, walls. */
         private void step(float ax, float ay) {
             for (int i = 0; i < n; i++) { vx[i] += ax; vy[i] += ay; }
             // viscosity: neighbours moving toward each other slow down (goopy, calm surface)
@@ -157,6 +164,7 @@ final class PonyWater {
             }
         }
 
+        /** Draws the water, taking as many steps as time went by. */
         @Override void draw(Canvas c, Paint p, long ms) {
             if (start < 0) start = ms;
             if (n < 0) init();
@@ -232,5 +240,6 @@ final class PonyWater {
         }
     }
 
+    /** Whether a scene needs the tilt sensor for its water. */
     static boolean isLiquid(Scenes.Scene s) { return s instanceof Water || s instanceof PonyScenes.Fluid; }
 }

@@ -31,9 +31,11 @@ object PonyStorage {
 
     private val DIRS = arrayOf("Recordings", "Music/Recordings")
 
+    /** Our settings. */
     fun prefs(context: Context): SharedPreferences =
         context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
+    /** Whether recordings go to the memory card when there is one. */
     fun useSd(context: Context): Boolean = prefs(context).getBoolean(KEY_SD, true)
 
     /** A mounted volume: its root folder and its MediaStore volume name. */
@@ -57,9 +59,11 @@ object PonyStorage {
         return out
     }
 
+    /** The memory cards. */
     fun cardRoots(context: Context): List<File> = cards(context).map { it.root }
 
     @Suppress("DEPRECATION")
+    /** The phone's own storage. */
     fun primaryRoot(): File = Environment.getExternalStorageDirectory()
 
     /** Volumes in the order a recording tries them, like Outer Lab: card first (if on), then internal. */

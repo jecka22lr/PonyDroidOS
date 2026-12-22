@@ -32,8 +32,10 @@ final class WorldPage extends Page {
     private ListView lv;
     private final Adapter adapter = new Adapter();
 
+    /** The page with the cities. */
     WorldPage(Clock a) { super(a); }
 
+    /** Builds the page. */
     @Override View build() {
         LinearLayout l = new LinearLayout(a);
         l.setOrientation(LinearLayout.VERTICAL);
@@ -52,14 +54,17 @@ final class WorldPage extends Page {
         l.addView(lv, new LinearLayout.LayoutParams(-1, 0, 1));
         return l;
     }
+    /** Puts the d-pad in the list. */
     @Override void focus() { lv.requestFocus(); }
 
+    /** Reads the cities again. */
     @Override void reload() {
         zones.clear();
         zones.addAll(Prefs.getCities());
         adapter.notifyDataSetChanged();
         tick();
     }
+    /** Shows the time here and there. */
     @Override long tick() {
         Date now = new Date();
         here.setText(DateFormat.getTimeFormat(a).format(now));
@@ -69,12 +74,15 @@ final class WorldPage extends Page {
         return 1000;
     }
 
+    /** The highlighted city, or null. */
     private String selected() {
         int p = lv.getSelectedItemPosition();
         return p >= 0 && p < zones.size() ? zones.get(p) : null;
     }
 
+    /** Asks for a city. */
     private void add() { a.startActivityForResult(new Intent(a, Cities.class), PICK); }
+    /** Adds the picked city. */
     void added(String zone) {
         if (zone == null) return;
         List<String> l = Prefs.getCities();
@@ -83,6 +91,7 @@ final class WorldPage extends Page {
         reload();
         lv.setSelection(l.indexOf(zone));
     }
+    /** Takes a city out. */
     private void remove(String zone) {
         List<String> l = Prefs.getCities();
         l.remove(zone);
@@ -90,6 +99,7 @@ final class WorldPage extends Page {
         Toast.makeText(a, tr(R.string.city_removed, Cities.name(zone)), Toast.LENGTH_SHORT).show();
         reload(); keys();
     }
+    /** Moves a city up or down. */
     private void move(String zone, int by) {
         List<String> l = Prefs.getCities();
         int i = l.indexOf(zone), j = i + by;
@@ -99,6 +109,7 @@ final class WorldPage extends Page {
         reload(); lv.setSelection(j);
     }
 
+    /** What the keys do here. */
     @Override boolean key(int code) {
         if (code == KeyEvent.KEYCODE_DPAD_CENTER || code == KeyEvent.KEYCODE_ENTER) {
             if (selected() == null) add();
@@ -108,11 +119,13 @@ final class WorldPage extends Page {
         return digit(code);
     }
 
+    /** Says at the bottom what the keys do. */
     @Override void keys() {
         ui.keys(a.keyBar, ui.key("✱", tr(R.string.menu)), selected() == null ? ui.key("OK", tr(R.string.add_city)) : null,
                 selected() == null ? null : ui.key("#", tr(R.string.remove)));
     }
 
+    /** The star menu. */
     @Override void menu(List<String> names, List<Runnable> acts) {
         names.add(tr(R.string.add_city)); acts.add(this::add);
         String z = selected();
@@ -123,14 +136,17 @@ final class WorldPage extends Page {
         names.add(tr(R.string.remove)); acts.add(() -> remove(z));
     }
 
+    /** The text with all keys. */
     @Override String help() { return tr(R.string.help_world); }
 
+    /** Turns the cities into rows, with one for adding below them. */
     private final class Adapter extends BaseAdapter {
         @Override public int getCount() { return zones.size() + 1; }
         @Override public Object getItem(int p) { return null; }
         @Override public long getItemId(int p) { return p; }
         @Override public int getViewTypeCount() { return 2; }
         @Override public int getItemViewType(int p) { return p < zones.size() ? 0 : 1; }
+        /** Fills a row. */
         @Override public View getView(int p, View v, ViewGroup parent) {
             if (p == zones.size()) {
                 TextView t = v instanceof TextView ? (TextView) v : ui.text(16, ui.text);
@@ -149,6 +165,7 @@ final class WorldPage extends Page {
             ((TextView) r.getChildAt(1)).setText(f.format(new Date(now)));
             return r;
         }
+        /** Builds a row. */
         private LinearLayout row() {
             LinearLayout r = new LinearLayout(a);
             r.setGravity(Gravity.CENTER_VERTICAL);

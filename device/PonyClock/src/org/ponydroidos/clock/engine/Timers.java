@@ -39,7 +39,9 @@ public final class Timers {
         /** What is left now, negative once it went off. */
         public long left() { return state == RUNNING || state == EXPIRED ? end - SystemClock.elapsedRealtime() : remaining; }
 
+        /** A timer as one line of text. */
         String save() { return id + "|" + state + "|" + length + "|" + remaining + "|" + end + "|" + endWall + "|" + Uri.encode(label); }
+        /** A timer back from such a line. */
         static Timer load(String s) {
             String[] p = s.split("\\|", -1);
             Timer t = new Timer();
@@ -49,8 +51,10 @@ public final class Timers {
         }
     }
 
+    /** Only functions, nothing to make. */
     private Timers() {}
 
+    /** All timers. */
     public static synchronized List<Timer> all() {
         List<Timer> l = new ArrayList<>();
         for (String s : Prefs.sp().getString("timers", "").split(";")) {
@@ -59,15 +63,18 @@ public final class Timers {
         }
         return l;
     }
+    /** Stores them. */
     private static synchronized void save(List<Timer> l) {
         StringBuilder b = new StringBuilder();
         for (Timer t : l) b.append(t.save()).append(';');
         Prefs.sp().edit().putString("timers", b.toString()).commit();
     }
+    /** A timer by its number, or null. */
     public static Timer get(int id) {
         for (Timer t : all()) if (t.id == id) return t;
         return null;
     }
+    /** Stores one timer and tells everybody. */
     private static void put(Context c, Timer t) {
         List<Timer> l = all();
         boolean found = false;
@@ -77,6 +84,7 @@ public final class Timers {
         changed(c);
     }
 
+    /** Makes a timer. */
     public static Timer add(Context c, long length, String label) {
         Timer t = new Timer();
         int id = Prefs.sp().getInt("timer_next", 1);
@@ -85,6 +93,7 @@ public final class Timers {
         put(c, t);
         return t;
     }
+    /** Deletes a timer. */
     public static void delete(Context c, int id) {
         List<Timer> l = all();
         for (int i = l.size() - 1; i >= 0; i--) if (l.get(i).id == id) l.remove(i);
@@ -92,11 +101,13 @@ public final class Timers {
         save(l);
         changed(c);
     }
+    /** Names a timer. */
     public static void setLabel(Context c, int id, String label) {
         Timer t = get(id);
         if (t != null) { t.label = label; put(c, t); }
     }
 
+    /** Starts a timer. Android wakes us at its end, nothing has to run meanwhile. */
     public static void start(Context c, int id) {
         Timer t = get(id);
         if (t == null || t.state == RUNNING) return;
@@ -104,17 +115,20 @@ public final class Timers {
         t.state = RUNNING; t.end = SystemClock.elapsedRealtime() + t.remaining; t.endWall = System.currentTimeMillis() + t.remaining;
         put(c, t);
     }
+    /** Pauses a timer. */
     public static void pause(Context c, int id) {
         Timer t = get(id);
         if (t == null || t.state != RUNNING) return;
         t.remaining = Math.max(0, t.left()); t.state = PAUSED;
         put(c, t);
     }
+    /** Starts, pauses or resets a timer, whichever fits. */
     public static void toggle(Context c, int id) {
         Timer t = get(id);
         if (t == null) return;
         if (t.state == RUNNING) pause(c, id); else if (t.state == EXPIRED) reset(c, id); else start(c, id);
     }
+    /** Back to its full length. */
     public static void reset(Context c, int id) {
         Timer t = get(id);
         if (t == null) return;
@@ -130,10 +144,12 @@ public final class Timers {
         else t.remaining = Math.min(MAX, t.remaining + 60000);
         put(c, t);
     }
+    /** Stops all that ring. */
     public static void stopAllExpired(Context c) {
         for (Timer t : all()) if (t.state == EXPIRED) { t.state = RESET; t.remaining = t.length; putQuiet(t); }
         changed(c);
     }
+    /** Stores one timer without telling anybody. */
     private static void putQuiet(Timer t) {
         List<Timer> l = all();
         for (int i = 0; i < l.size(); i++) if (l.get(i).id == t.id) l.set(i, t);
@@ -150,12 +166,14 @@ public final class Timers {
         changed(c);
     }
 
+    /** The timers that ended. */
     public static List<Timer> expired() {
         List<Timer> l = new ArrayList<>();
         for (Timer t : all()) if (t.state == EXPIRED) l.add(t);
         return l;
     }
 
+    /** After a restart the time left is worked out from the date and time. */
     static void afterReboot(Context c) {
         for (Timer t : all()) {
             if (t.state != RUNNING && t.state != EXPIRED) continue;
@@ -182,14 +200,17 @@ public final class Timers {
         refresh(c);
         c.sendBroadcast(new Intent(Clock.ACTION_CHANGED).setPackage(c.getPackageName()));
     }
+    /** Cancels the plan for its end. */
     private static void cancel(Context c, int id) {
         PendingIntent p = expiry(c, id, PendingIntent.FLAG_NO_CREATE);
         if (p != null) { c.getSystemService(AlarmManager.class).cancel(p); p.cancel(); }
     }
+    /** The plan for its end. */
     private static PendingIntent expiry(Context c, int id, int flags) {
         return PendingIntent.getBroadcast(c, id, new Intent(ACTION_EXPIRED, Uri.parse("timer:" + id)).setClass(c, ClockReceiver.class)
                 .putExtra(EXTRA_ID, id).addFlags(Intent.FLAG_RECEIVER_FOREGROUND), flags | PendingIntent.FLAG_UPDATE_CURRENT);
     }
+    /** A button in the notification. */
     static PendingIntent action(Context c, String action, int id) {
         return PendingIntent.getBroadcast(c, id, new Intent(action, Uri.parse("timer:" + id)).setClass(c, ClockReceiver.class).putExtra(EXTRA_ID, id),
                 PendingIntent.FLAG_UPDATE_CURRENT);

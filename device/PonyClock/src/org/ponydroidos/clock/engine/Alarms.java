@@ -12,6 +12,7 @@ import java.util.List;
 /** Adding, changing and removing alarms, the same steps as DeskClock's AlarmUpdateHandler (AOSP, Apache 2.0) without its
  *  snackbars. Runs on the caller's thread: the database is tiny. */
 public final class Alarms {
+    /** What our screens may do with alarms, on top of Android's own alarm code. */
     private Alarms() {}
 
     /** Every alarm, sorted by time of day. */
@@ -44,11 +45,13 @@ public final class Alarms {
         return alarm.enabled ? setup(c, alarm) : null;
     }
 
+    /** Deletes an alarm with everything that was planned for it. */
     public static void delete(Context c, Alarm alarm) {
         AlarmStateManager.deleteAllInstances(c, alarm.id);
         Alarm.deleteAlarm(c.getContentResolver(), alarm.id);
     }
 
+    /** Plans the next time it rings. */
     private static AlarmInstance setup(Context c, Alarm alarm) {
         AlarmInstance i = alarm.createInstanceAfter(Calendar.getInstance());
         i = AlarmInstance.addInstance(c.getContentResolver(), i);

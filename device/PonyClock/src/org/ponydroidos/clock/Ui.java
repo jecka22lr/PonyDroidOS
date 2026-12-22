@@ -19,6 +19,7 @@ final class Ui {
     final float density;
     final PonyLook look;
 
+    /** The colours and sizes that all pages share. */
     Ui(Context c) {
         this.c = c;
         TypedArray a = c.obtainStyledAttributes(new int[]{android.R.attr.colorAccent, android.R.attr.textColorPrimary,
@@ -29,11 +30,13 @@ final class Ui {
         density = c.getResources().getDisplayMetrics().density;
     }
 
+    /** Screen pixels for a size that is the same on every screen. */
     int dp(float x) { return Math.round(x * density); }
 
     /** The row the d-pad is on, as the applied theme marks it. */
     Drawable focus() { return look.selector(); }
 
+    /** A text of this size and colour. */
     TextView text(float sp, int color) {
         TextView t = new TextView(c);
         t.setTextSize(sp); t.setTextColor(color);
@@ -42,6 +45,7 @@ final class Ui {
 
     /** A key and what it does, for keys(). */
     static String[] key(String key, String what) { return new String[]{key, what}; }
+    /** The bar with the key names. */
     KeyBar keyBar() { return new KeyBar(c); }
     /** Up to three keys: left, middle, right. null leaves a place empty. */
     static void keys(KeyBar bar, String[] a, String[] b, String[] d) {
@@ -61,5 +65,6 @@ final class Ui {
         TextView s = text(14, dim); s.setSingleLine(); s.setEllipsize(android.text.TextUtils.TruncateAt.END); r.addView(s);
         return r;
     }
+    /** Changes the small text of a row. */
     static void summary(View row, CharSequence s) { ((TextView) ((LinearLayout) row).getChildAt(1)).setText(s); }
 }

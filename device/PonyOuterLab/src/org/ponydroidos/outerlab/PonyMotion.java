@@ -42,6 +42,7 @@ final class PonyMotion {
     private boolean tiltOn, accOn; private int accRate;
     private boolean lastResting; private long armedUntil;
 
+    /** Picking up, tapping and the deep sleep. All of it is off until it is switched on. */
     PonyMotion(OuterService s, SharedPreferences prefs, Handler handler) {
         svc = s; p = prefs; h = handler;
         sm = s.getSystemService(SensorManager.class);
@@ -55,6 +56,7 @@ final class PonyMotion {
         if (!lidKnownClosed()) restoreRadios("service start");
     }
 
+    /** Whether the lid is closed. */
     private boolean lidKnownClosed() { return svc.pmLidClosed(); }
 
     // ---------------------------------------------------------------- sensors
@@ -94,6 +96,7 @@ final class PonyMotion {
         svc.engine.bgCores = closed;
     }
 
+    /** Stops everything. */
     void stop() {
         if (tiltOn) sm.unregisterListener(tiltL);
         if (accOn) sm.unregisterListener(accL);
@@ -171,6 +174,7 @@ final class PonyMotion {
         @Override public void onReceive(Context c, Intent i) { enterStandby(); }
     };
 
+    /** After a while with the lid closed: switches off the radios that were chosen, unless they are in use. */
     private void enterStandby() {
         if (!svc.pmLidClosed() || !p.getBoolean("ds_on", false)) return;
         if (NowPlaying.playing || svc.pmInCall() || btAudio()) {
@@ -202,6 +206,7 @@ final class PonyMotion {
         svc.log("deep standby: off" + (off.length() == 0 ? " (nothing to turn off)" : off));
     }
 
+    /** Switches on again what we switched off, and only that. */
     private void restoreRadios(String why) {
         boolean w = p.getBoolean("ds_r_wifi", false), b = p.getBoolean("ds_r_bt", false), d = p.getBoolean("ds_r_data", false);
         if (!w && !b && !d) return;
@@ -215,11 +220,13 @@ final class PonyMotion {
         svc.log("deep standby: radios back (" + why + ")");
     }
 
+    /** Bluetooth, or null. */
     private android.bluetooth.BluetoothAdapter bt() {
         android.bluetooth.BluetoothManager bm = svc.getSystemService(android.bluetooth.BluetoothManager.class);
         return bm == null ? null : bm.getAdapter();
     }
 
+    /** Whether Bluetooth is playing sound. */
     private boolean btAudio() {
         try {
             android.bluetooth.BluetoothAdapter ba = bt();

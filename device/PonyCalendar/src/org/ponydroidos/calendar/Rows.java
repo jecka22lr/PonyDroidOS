@@ -33,9 +33,12 @@ final class Rows extends BaseAdapter {
     @Override public long getItemId(int i) { return i; }
     @Override public int getViewTypeCount() { return 2; }
     @Override public int getItemViewType(int i) { return items.get(i) instanceof LocalDate ? 0 : 1; }
+    /** Days are headings and can't be picked. */
     @Override public boolean areAllItemsEnabled() { return false; }
+    /** Only appointments can be picked. */
     @Override public boolean isEnabled(int i) { return items.get(i) instanceof Cal.Inst; }
 
+    /** Fills a row: a day, or an appointment with the colour of its calendar. */
     @Override public View getView(int pos, View v, ViewGroup parent) {
         Object o = items.get(pos);
         if (o instanceof LocalDate) {
@@ -82,12 +85,14 @@ final class Rows extends BaseAdapter {
         h.sub.setText(sub); h.sub.setVisibility(sub.isEmpty() ? View.GONE : View.VISIBLE);
         return v;
     }
+    /** Which day a row belongs to. */
     private int dayOf(int pos) {
         for (int p = pos; p >= 0; p--) if (items.get(p) instanceof LocalDate) return Cal.julian((LocalDate) items.get(p));
         return forDay;
     }
     int forDay;
 
+    /** The parts of one row. */
     private static final class Holder { View bar; TextView time, title, sub; }
 
     /** A list the d-pad can use, with our focus look. */
@@ -98,6 +103,7 @@ final class Rows extends BaseAdapter {
         return l;
     }
 
+    /** Opens an appointment, on the right day when it repeats. */
     static void open(Activity a, Cal.Inst i) {
         a.startActivity(new Intent(a, EventActivity.class).putExtra("id", i.id).putExtra("begin", i.begin).putExtra("end", i.end));
     }

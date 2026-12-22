@@ -40,10 +40,12 @@ class LevelView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
         invalidate()
     }
 
+    /** Forgets the levels. */
     fun clear() {
         levels.fill(0f); head = 0; invalidate()
     }
 
+    /** Draws the last levels as bars. */
     override fun onDraw(canvas: Canvas) {
         val w = width.toFloat(); val h = height.toFloat(); val mid = h / 2f
         val n = levels.size

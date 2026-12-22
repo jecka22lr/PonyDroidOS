@@ -26,6 +26,7 @@ import java.util.Locale
 /** Native Settings screen (DeviceDefault), writing straight into upstream's PrefsV2. */
 class PonySettingsActivity : Activity() {
 
+    /** Shows the one page there is. */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         actionBar?.setDisplayHomeAsUpEnabled(false)
@@ -34,6 +35,7 @@ class PonySettingsActivity : Activity() {
         }
     }
 
+    /** The list of settings. */
     class Fragment : PreferenceFragment() {
         private lateinit var prefs: PrefsV2
         private lateinit var rate: ListPreference
@@ -42,6 +44,7 @@ class PonySettingsActivity : Activity() {
         private lateinit var format: ListPreference
         private lateinit var where: Preference
 
+        /** Adds the rows. */
         override fun onCreate(savedInstanceState: Bundle?) {
             super.onCreate(savedInstanceState)
             val ctx = activity
@@ -99,6 +102,7 @@ class PonySettingsActivity : Activity() {
             naming.hashCode()
         }
 
+        /** Shows where recordings go. */
         private fun updateWhere() {
             val ctx = activity ?: return
             Thread {
@@ -124,6 +128,7 @@ class PonySettingsActivity : Activity() {
             }
         }
 
+        /** Offers only what fits the chosen format. */
         private fun rebuildChoices() {
             val cfg = prefs.settingRecordingFormat.config
             fill(rate, cfg.supportedSampleRates.map { it.name },
@@ -138,6 +143,7 @@ class PonySettingsActivity : Activity() {
             format.summary = prefs.settingRecordingFormat.value.uppercase(Locale.ROOT)
         }
 
+        /** Puts choices in a setting. */
         private fun fill(p: ListPreference, values: List<String>, labels: List<String>, current: String) {
             p.entryValues = values.toTypedArray()
             p.entries = labels.toTypedArray()
@@ -146,6 +152,7 @@ class PonySettingsActivity : Activity() {
             p.summary = if (i >= 0) labels[i] else ""
         }
 
+        /** A setting with a list of choices. */
         private fun list(
             cat: PreferenceCategory, title: Int, values: List<String>, labels: List<String>, current: String,
             set: (String) -> Unit,

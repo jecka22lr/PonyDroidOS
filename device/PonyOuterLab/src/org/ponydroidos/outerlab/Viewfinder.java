@@ -17,6 +17,7 @@ final class Viewfinder extends Scenes.Scene {
     private final int[] px = new int[W * H];
     private volatile byte[] frame; private volatile int fw, fh; volatile boolean mirror;
 
+    /** A new picture from the camera. */
     void setFrame(byte[] g, int w, int h) { frame = g; fw = w; fh = h; }
 
     @Override int fps() { return 30; }   // the camera sends up to 30 a second
@@ -25,6 +26,7 @@ final class Viewfinder extends Scenes.Scene {
     @Override boolean ownsDoubleTap() { return true; }
     @Override void onDoubleTap() { }
 
+    /** Turns the greys of the picture into dots and draws them. */
     @Override void draw(Canvas c, Paint p, long ms) {
         byte[] g = frame; int w = fw, h = fh;
         if (g == null || w <= 0 || h <= 0) { c.drawColor(0xFF000000); return; }

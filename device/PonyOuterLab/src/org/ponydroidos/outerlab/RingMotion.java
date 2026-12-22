@@ -38,5 +38,6 @@ final class RingMotion {
         if (!lifted && off && t - liftSince >= LIFT) { lifted = true; return LIFTED; }
         return NOTHING;
     }
+    /** The position, for the log. */
     String at() { return String.format(java.util.Locale.ROOT, "%.1f %.1f %.1f", gx, gy, gz); }
 }

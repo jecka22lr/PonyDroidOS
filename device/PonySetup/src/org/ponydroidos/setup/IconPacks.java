@@ -34,6 +34,7 @@ final class IconPacks {
             "com.fede.launcher.THEME_ICONPACK"};
     private static final int PX = 144;   // 48 dp at xxhdpi: sharp on this hdpi screen, small on disk
 
+    /** A folder name for an icon pack, made from its package. */
     static String id(String pkg) {
         String s = "x_" + pkg.toLowerCase().replaceAll("[^a-z0-9]", "_");
         return s.length() > 80 ? s.substring(0, 80) : s;
@@ -85,6 +86,7 @@ final class IconPacks {
         return m;
     }
 
+    /** A picture from an icon pack. */
     static Drawable drawable(Context pack, String name) {
         try {
             Resources r = pack.getResources();
@@ -153,6 +155,7 @@ final class IconPacks {
         return s;
     }
 
+    /** Stores one icon as a file, so the pack itself needn't be loaded any more. */
     private static boolean save(Context pack, String name, File to) {
         Drawable d = drawable(pack, name);
         if (d == null) return false;
@@ -164,6 +167,7 @@ final class IconPacks {
         } catch (Throwable e) { return false; }
     }
 
+    /** Deletes a folder and what is in it. */
     static void wipe(File f) {
         File[] fs = f.listFiles();
         if (fs != null) for (File x : fs) x.delete();

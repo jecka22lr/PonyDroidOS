@@ -56,6 +56,7 @@ public class Ring extends Activity implements SensorEventListener {
         @Override public void run() { show(); main.postDelayed(this, 1000 - System.currentTimeMillis() % 1000 + 5); }
     };
     private final BroadcastReceiver done = new BroadcastReceiver() {
+        /** It was stopped somewhere else, for example in the notification. */
         @Override public void onReceive(Context c, Intent i) {
             if (timer) { if (Timers.expired().isEmpty()) finish(); else show(); }
             else if (AlarmService.ALARM_DONE_ACTION.equals(i.getAction())) {
@@ -65,6 +66,7 @@ public class Ring extends Activity implements SensorEventListener {
         }
     };
 
+    /** Shows over the lock screen that an alarm or timer rings. */
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
@@ -103,8 +105,10 @@ public class Ring extends Activity implements SensorEventListener {
         load(getIntent());
     }
 
+    /** Another one rings. */
     @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); load(i); }
 
+    /** Finds out what rings. */
     private void load(Intent i) {
         timer = i.getBooleanExtra(EXTRA_TIMER, false);
         handled = false;
@@ -127,11 +131,13 @@ public class Ring extends Activity implements SensorEventListener {
         show();
     }
 
+    /** A line that says what a key does. */
     private void keyRow(String key, String what) {
         TextView t = ui.text(16, ui.dim); t.setGravity(Gravity.CENTER); t.setPadding(0, ui.dp(4), 0, ui.dp(4)); t.setText(key + ": " + what);
         keyList.addView(t);
     }
 
+    /** Shows what rings and for how long. */
     private void show() {
         now.setText(DateFormat.getTimeFormat(this).format(new Date()));
         if (timer) {
@@ -146,6 +152,7 @@ public class Ring extends Activity implements SensorEventListener {
         }
     }
 
+    /** On the screen: listen, and use the sensor only if turning the phone over is switched on. */
     @Override protected void onResume() {
         super.onResume();
         IntentFilter f = new IntentFilter(AlarmService.ALARM_DONE_ACTION);
@@ -164,6 +171,7 @@ public class Ring extends Activity implements SensorEventListener {
             if (n == null || n.mAlarmState != AlarmInstance.FIRED_STATE) finish();
         } else if (timer && Timers.expired().isEmpty()) finish();
     }
+    /** Off the screen: stop all that. */
     @Override protected void onPause() {
         super.onPause();
         unregisterReceiver(done);
@@ -174,6 +182,7 @@ public class Ring extends Activity implements SensorEventListener {
 
     // ---- what the keys do
 
+    /** Stops it. */
     private void stop() {
         if (handled) return;
         handled = true;
@@ -182,6 +191,7 @@ public class Ring extends Activity implements SensorEventListener {
         Toast.makeText(this, tr(timer ? R.string.timer_stopped : R.string.alarm_stopped), Toast.LENGTH_SHORT).show();
         finish();
     }
+    /** Lets it ring again later; a timer gets a minute more. */
     private void snooze() {
         if (handled) return;
         if (timer) {
@@ -194,10 +204,12 @@ public class Ring extends Activity implements SensorEventListener {
         if (instance != null) AlarmStateManager.setSnoozeState(this, instance, true);
         finish();
     }
+    /** Does what is set for the other keys. */
     private void act(int what) {
         if (what == Prefs.DO_DISMISS) stop(); else if (what == Prefs.DO_SNOOZE) snooze();
     }
 
+    /** Which key does what. */
     @Override public boolean dispatchKeyEvent(KeyEvent e) {
         int k = e.getKeyCode();
         boolean up = e.getAction() == KeyEvent.ACTION_UP;
@@ -224,6 +236,7 @@ public class Ring extends Activity implements SensorEventListener {
 
     private boolean faceUp;
     private int samples;
+    /** Turned from face up to face down. */
     @Override public void onSensorChanged(SensorEvent ev) {
         float z = ev.values[2], g = SensorManager.STANDARD_GRAVITY;
         if (!faceUp) {
@@ -234,13 +247,16 @@ public class Ring extends Activity implements SensorEventListener {
             if (samples >= 3) { getSystemService(SensorManager.class).unregisterListener(this); act(Prefs.getFlipAction()); }
         }
     }
+    /** Not needed. */
     @Override public void onAccuracyChanged(Sensor s, int a) {}
 
     /** Slow rings of the accent colour behind the time. Drawn by hand: the ROM turns animations off. */
     private final class Pulse extends View {
         boolean run;
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        /** The rings behind the time. */
         Pulse(Context c) { super(c); p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(ui.dp(3)); }
+        /** Draws them. */
         @Override protected void onDraw(Canvas c) {
             float t = (SystemClock.uptimeMillis() % 2000) / 2000f;
             float cx = getWidth() / 2f, cy = getHeight() * 0.26f, max = getWidth() * 0.48f;

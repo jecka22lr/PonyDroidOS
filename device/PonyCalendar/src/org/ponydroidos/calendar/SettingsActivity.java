@@ -17,13 +17,16 @@ import android.provider.Settings;
 
 /** Settings, as a plain Android settings screen. */
 public class SettingsActivity extends Activity {
+    /** Shows the one page there is. */
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         setTitle(tr(R.string.settings));
         if (b == null) getFragmentManager().beginTransaction().replace(android.R.id.content, new Prefs()).commit();
     }
 
+    /** The list of settings. */
     public static class Prefs extends PreferenceFragment {
+        /** Adds the rows. */
         @Override public void onCreate(Bundle b) {
             super.onCreate(b);
             getPreferenceManager().setSharedPreferencesName("calendar");
@@ -56,11 +59,13 @@ public class SettingsActivity extends Activity {
             s.addPreference(about);
         }
 
+        /** A setting with a list of choices. */
         private static ListPreference list(Context c, String key, String title, String def, String[] names, String[] values) {
             ListPreference l = new ListPreference(c); l.setKey(key); l.setTitle(title); l.setDialogTitle(title); l.setDefaultValue(def);
             l.setEntries(names); l.setEntryValues(values); l.setSummary("%s"); l.setPersistent(true);
             return l;
         }
+        /** A setting for the usual reminder. */
         private static ListPreference reminders(Context c, String key, String title, String def, int[] mins, boolean allDay) {
             String[] n = new String[mins.length], v = new String[mins.length];
             for (int i = 0; i < mins.length; i++) { n[i] = Ev.reminder(mins[i], allDay); v[i] = String.valueOf(mins[i]); }

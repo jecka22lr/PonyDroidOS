@@ -11,6 +11,7 @@ import android.content.Context;
 public class CheckJob extends JobService {
     static final int ID = 42;
 
+    /** Plans a look once a day, or none when that is switched off. */
     static void schedule(Context c) {
         JobScheduler js = c.getSystemService(JobScheduler.class);
         if (!Check.prefs(c).getBoolean("auto", true)) { js.cancel(ID); return; }
@@ -20,10 +21,12 @@ public class CheckJob extends JobService {
                 .setRequiresBatteryNotLow(true).setPersisted(true).build());
     }
 
+    /** Time to look. */
     @Override public boolean onStartJob(JobParameters p) {
         new Thread(() -> { Check.run(this, true); jobFinished(p, false); }).start();
         return true;
     }
 
+    /** Android had to stop it: try again later. */
     @Override public boolean onStopJob(JobParameters p) { return true; }
 }

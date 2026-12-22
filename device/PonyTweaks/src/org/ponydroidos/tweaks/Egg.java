@@ -29,6 +29,7 @@ public class Egg extends Activity {
     private LinearLayout mRoot;
     private ScrollView mScroll;
 
+    /** You found it. */
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         mRoot = new LinearLayout(this);
@@ -38,6 +39,7 @@ public class Egg extends Activity {
         show();
     }
 
+    /** Shows a page. */
     private void show() {
         mRoot.removeAllViews();
         mRoot.setBackgroundColor(Color.BLACK);
@@ -107,6 +109,7 @@ public class Egg extends Activity {
         return sb;
     }
 
+    /** Reads the text. */
     private String readBible() {
         try (InputStream in = getResources().openRawResource(R.raw.egg_cockbreaker)) {
             ByteArrayOutputStream out = new ByteArrayOutputStream();
@@ -119,6 +122,7 @@ public class Egg extends Activity {
         }
     }
 
+    /** The keys: scroll, and on to the next page. */
     @Override public boolean onKeyDown(int keyCode, KeyEvent event) {
         if (mPage == CAP.length - 1 && (keyCode == KeyEvent.KEYCODE_DPAD_CENTER || keyCode == KeyEvent.KEYCODE_ENTER)) { show(); return true; }
         if (keyCode == KeyEvent.KEYCODE_DPAD_RIGHT) { mPage = (mPage + 1) % CAP.length; show(); return true; }

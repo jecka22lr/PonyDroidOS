@@ -34,9 +34,11 @@ public class DayActivity extends Activity {
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private final ContentObserver watch = new ContentObserver(main) {
+        /** Something in the calendar changed: read again, at once or when we are back on the screen. */
         @Override public void onChange(boolean self) { if (resumed) load(); else stale = true; }
     };
 
+    /** Shows one day. */
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         day = LocalDate.ofEpochDay(getIntent().getLongExtra("day", LocalDate.now().toEpochDay()));
@@ -51,10 +53,14 @@ public class DayActivity extends Activity {
         load();
         getContentResolver().registerContentObserver(CalendarContract.CONTENT_URI, true, watch);
     }
+    /** Back on the screen: read again if something changed. */
     @Override protected void onResume() { super.onResume(); resumed = true; if (stale) { stale = false; load(); } }
+    /** Off the screen. */
     @Override protected void onPause() { super.onPause(); resumed = false; }
+    /** Stops watching. */
     @Override protected void onDestroy() { super.onDestroy(); getContentResolver().unregisterContentObserver(watch); worker.shutdownNow(); }
 
+    /** Reads the day away from the screen. A newer call makes this one worthless ("turn"). */
     private void load() {
         String t = Cal.dayTitle(this, day);
         setTitle(day.equals(LocalDate.now()) ? tr(R.string.today_is, t) : t);
@@ -71,8 +77,10 @@ public class DayActivity extends Activity {
         });
     }
 
+    /** Goes to another day. */
     private void go(LocalDate d) { day = d; list.setSelection(0); load(); }
 
+    /** Left and right go a day back and on, star opens the menu, hash makes an appointment. */
     @Override public boolean dispatchKeyEvent(KeyEvent e) {
         int k = e.getKeyCode();
         boolean ours = k == KeyEvent.KEYCODE_DPAD_LEFT || k == KeyEvent.KEYCODE_DPAD_RIGHT || k == KeyEvent.KEYCODE_STAR || k == KeyEvent.KEYCODE_POUND || k == KeyEvent.KEYCODE_0;
@@ -87,7 +95,9 @@ public class DayActivity extends Activity {
         }
         return true;
     }
+    /** A new appointment on this day. */
     private void newEvent() { startActivity(new Intent(this, EditActivity.class).putExtra("day", day.toEpochDay())); }
+    /** The star menu. */
     private void menu() {
         Cal.menu(this, Cal.dayTitle(this, day), new String[]{tr(R.string.new_event), tr(R.string.agenda), tr(R.string.keys)}, i -> {
             if (i == 0) newEvent();

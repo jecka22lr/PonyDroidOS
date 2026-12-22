@@ -18,6 +18,7 @@ import java.util.List;
  * Last track is kept in prefs so the mode still has something after a reboot.
  */
 final class NowPlaying {
+    /** Told when the song, or playing itself, changed. */
     interface Listener { void onChanged(boolean playingChanged); }
 
     static volatile String title = "", artist = "", album = "", albumArtist = "", app = "";
@@ -35,6 +36,7 @@ final class NowPlaying {
         return Math.max(0, p);
     }
 
+    /** Whether the song has lyrics. */
     static boolean hasLyrics() { return !lyricsLrc.isEmpty() || !lyricsPlain.isEmpty(); }
 
     private final Context mCtx;
@@ -45,6 +47,7 @@ final class NowPlaying {
     private MediaSessionManager mMsm;
     String error = "";
 
+    /** Remembers the last song, so it can be shown after a restart. */
     NowPlaying(Context c, Listener l) {
         mCtx = c;
         mL = l;
@@ -58,6 +61,7 @@ final class NowPlaying {
 
     private final MediaSessionManager.OnActiveSessionsChangedListener mSessions = this::bind;
 
+    /** Starts following the music apps. */
     void start() {
         try {
             mMsm = mCtx.getSystemService(MediaSessionManager.class);
@@ -69,12 +73,14 @@ final class NowPlaying {
         }
     }
 
+    /** Stops following them. */
     void stop() {
         if (mMsm != null) mMsm.removeOnActiveSessionsChangedListener(mSessions);
         for (MediaController c : mControllers) c.unregisterCallback(mCb);
         mControllers.clear();
     }
 
+    /** Follows these players instead of the ones before. */
     private void bind(List<MediaController> list) {
         for (MediaController c : mControllers) c.unregisterCallback(mCb);
         mControllers.clear();
@@ -94,6 +100,7 @@ final class NowPlaying {
 
     private final Runnable mTestEnd = this::endTest;
 
+    /** Ends the pretend song from the settings. */
     private void endTest() {
         sTest = false;
         playing = false;
@@ -172,8 +179,10 @@ final class NowPlaying {
         mL.onChanged(was != playing);
     }
 
+    /** A text, "" instead of nothing. */
     private static String str(Object o) { return o == null ? "" : o.toString(); }
 
+    /** A text about the song, "" when it has none. */
     private static String str(MediaMetadata m, String k) {
         CharSequence v = m.getText(k);
         return v == null ? "" : v.toString();

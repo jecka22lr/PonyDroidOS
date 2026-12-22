@@ -22,8 +22,10 @@ public final class TimerService extends Service {
     private final Runnable mSilence = this::silence;
     private boolean mPlaying;
 
+    /** Nobody connects to this. */
     @Override public IBinder onBind(Intent i) { return null; }
 
+    /** Rings for the timers that ended. */
     @Override public int onStartCommand(Intent intent, int flags, int startId) {
         Prefs.init(this);
         sRunning = true;
@@ -56,6 +58,7 @@ public final class TimerService extends Service {
         if (mWake != null && mWake.isHeld()) mWake.release();
     }
 
+    /** Stops the sound. */
     @Override public void onDestroy() {
         sRunning = false;
         mMain.removeCallbacks(mSilence);

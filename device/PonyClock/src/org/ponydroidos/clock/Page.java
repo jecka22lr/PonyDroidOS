@@ -13,6 +13,7 @@ abstract class Page {
     final Ui ui;
     View root;
 
+    /** One of the four pages of the clock. */
     Page(Clock a) { this.a = a; this.ui = a.ui; }
 
     abstract View build();
@@ -20,6 +21,7 @@ abstract class Page {
     void reload() {}
     /** Called every second while the tab is up, more often when it returns a shorter wait. */
     long tick() { return 1000; }
+    /** The page came on the screen. */
     void shown() {}
     /** A short press. OK, #, digits and CLR arrive here on release. */
     boolean key(int code) { return false; }
@@ -34,5 +36,6 @@ abstract class Page {
     /** The tab gets the d-pad. */
     void focus() { root.requestFocus(); }
 
+    /** Whether this is a number key. */
     static boolean digit(int code) { return code >= KeyEvent.KEYCODE_0 && code <= KeyEvent.KEYCODE_9; }
 }

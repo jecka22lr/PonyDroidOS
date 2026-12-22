@@ -29,17 +29,20 @@ import java.util.Locale;
 /** PonyDroidOS K8q: Recorder, Weather and Find my phone. */
 final class Applets2 {
     static final int W = Scenes.W, H = Scenes.H;
+    /** The small font. */
     static Typeface small() { return Lib.font("Silkscreen.ttf"); }
 
     // ================================================================ Recorder
     /** Voice recorder. Tap = pause / resume, hold = stop and save (to Recordings). Privacy mode: RECORDING once,
      *  then the panel stays dark; a tap shows the state for a moment. */
     static final class Recorder extends Launcher.Applet {
+        /** The voice recorder. */
         Recorder() { super("recorder", "Recorder", "ボイスレコーダー"); }
         @Override String info() { return "Tap pause, hold save"; }
         @Override Scenes.Scene open(OuterService svc) { return new RecScene(svc); }
     }
 
+    /** Recording. In privacy mode it says so once, then the screen goes dark. */
     static final class RecScene extends Scenes.Scene implements Applets.Closer, Applets.Busy {
         final OuterService svc; final boolean privacy;
         MediaRecorder mr; Uri uri; ParcelFileDescriptor pfd;
@@ -47,6 +50,7 @@ final class Applets2 {
         long startMs = -1, pausedTotal, pausedAt, lastMs, peekUntil = -1, privacyFrom = -1;
         final float[] levels = new float[40]; int li;
 
+        /** Opens a file and starts recording. */
         RecScene(OuterService svc) {
             this.svc = svc;
             privacy = svc.prefs().getBoolean("rec_privacy", false);
@@ -119,6 +123,7 @@ final class Applets2 {
 
         @Override public void close() { release(true); }
 
+        /** Stops and closes everything, and keeps or deletes the file. */
         void release(boolean keep) {
             try { if (mr != null) { mr.stop(); } } catch (Throwable e) { keep = false; }
             try { if (mr != null) mr.release(); } catch (Throwable ignored) { }
@@ -138,6 +143,7 @@ final class Applets2 {
             }
         }
 
+        /** Shows the time, or why it doesn't work. */
         @Override void draw(Canvas c, Paint p, long ms) {
             lastMs = ms;
             if (startMs < 0) { startMs = ms; privacyFrom = ms + 2500; }
@@ -176,10 +182,12 @@ final class Applets2 {
     /** Weather where you are, fetched only when the card opens (Open-Meteo, no account; position rounded to
      *  about 1 km). Shows the last result at once. Tap = fetch again. */
     static final class Weather extends Launcher.Applet {
+        /** The weather. */
         Weather() { super("weather", "Weather", "天気"); }
         @Override Scenes.Scene open(OuterService svc) { return new WeatherScene(svc); }
     }
 
+    /** The weather card. It fetches when it is opened or tapped, never by itself. */
     static final class WeatherScene extends Scenes.Scene {
         final OuterService svc;
         volatile String status = "";
@@ -192,6 +200,7 @@ final class Applets2 {
         @Override int fps() { return fetching ? 8 : 0; }
         @Override boolean still() { return !fetching; }
 
+        /** Fetches in the background. */
         void fetch() {
             if (fetching) return;
             fetching = true;
@@ -202,6 +211,7 @@ final class Applets2 {
             }, "outer-weather").start();
         }
 
+        /** Asks where we are, then the weather there. The place is rounded, so nobody learns where exactly. */
         void load() throws Exception {
             LocationManager lm = svc.getSystemService(LocationManager.class);
             Location best = null;
@@ -251,6 +261,7 @@ final class Applets2 {
             return "";
         }
 
+        /** Draws the icon for a weather code. */
         static void icon(Canvas c, Paint p, int code, float x, float y) {
             p.reset(); p.setColor(Color.WHITE); p.setStyle(Paint.Style.FILL);
             String k = kind(code);
@@ -276,6 +287,7 @@ final class Applets2 {
             if (k.equals("FOG")) for (int i = 0; i < 3; i++) c.drawRect(x + 2, y + 21 + i * 2, x + 22, y + 22 + i * 2, p);
         }
 
+        /** Shows the last weather and how old it is. */
         @Override void draw(Canvas c, Paint p, long ms) {
             SharedPreferences sp = svc.prefs();
             long at = sp.getLong("wx_at", 0);
@@ -307,6 +319,7 @@ final class Applets2 {
     /** "If found, please call": your name and number. Tap arms / disarms ring-by-text, if a secret word is set
      *  (Outer Lab > Find my phone): a text with that word rings at full volume, even on silent. */
     static final class FindPhone extends Launcher.Applet {
+        /** Whose phone this is, for whoever finds it. */
         FindPhone() { super("findphone", "Find my phone", "持ち主"); }
         @Override Scenes.Scene open(OuterService svc) {
             return new Scenes.Scene() {
@@ -360,6 +373,7 @@ final class Applets2 {
     // ================================================================ Torch (K9i, Jecka Dec 20: a launcher entry)
     /** The flash LED: on when opened, tap toggles it, leaving the applet turns it off. */
     static final class TorchApplet extends Launcher.Applet {
+        /** The torch. */
         TorchApplet() { super("torch", "Torch", "ライト"); }
         @Override String info() { return "Tap: on / off"; }
         @Override Scenes.Scene open(final OuterService s) {
@@ -374,6 +388,7 @@ final class Applets2 {
         /** K9x: torch: a white panel at full brightness next to the camera light. */
         final class TorchScene extends Scenes.Scene implements Applets.Busy {
             final OuterService s; long hintUntil = android.os.SystemClock.uptimeMillis() + 1500;
+            /** Shows whether it is on. */
             TorchScene(OuterService s) { this.s = s; }
                 // stays on 15 min after the last key, then the launcher closes as usual and the light goes off
                 @Override public boolean busy() { return lit && svc.launcherIdleMs() < 15 * 60_000; }
@@ -406,6 +421,7 @@ final class Applets2 {
                 @Override boolean ownsTap() { return true; }
                 @Override boolean ownsDoubleTap() { return true; }
         }
+        /** Leaving switches the torch off. */
         @Override void close() {
             lit = false;
             if (svc == null) return;
@@ -419,6 +435,7 @@ final class Applets2 {
      *  becomes the viewfinder, the side key shoots (tap), records (hold) and leaves (double tap). */
     static final class CameraApplet extends Launcher.Applet {
         final boolean video;
+        /** Opens the camera for a photo or video. */
         CameraApplet(boolean video) { super(video ? "video" : "camera", video ? "Video" : "Photo", video ? "ビデオ" : "カメラ"); this.video = video; }
         @Override String info() { return video ? "Hold to record" : "Tap to shoot"; }
         @Override Scenes.Scene open(OuterService svc) {

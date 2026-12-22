@@ -8,8 +8,10 @@ import android.service.quicksettings.TileService;
 
 /** Quick Settings tile: sunlight boost on/off at the level chosen in Tweaks. Ends when the screen goes off. */
 public class SunlightTile extends TileService {
+    /** Quick settings opened: show how it is now. */
     @Override public void onStartListening() { update(); }
 
+    /** Switches the extra brightness. */
     @Override public void onClick() {
         int level = Sys.prefs(this).getInt("boost_level", 1);
         // K10a: an active tile isn't told when the kernel ends the boost at screen off, so follow what the tile shows
@@ -19,6 +21,7 @@ public class SunlightTile extends TileService {
         update();
     }
 
+    /** Draws the tile. */
     private void update() {
         Tile t = getQsTile();
         if (t == null) return;

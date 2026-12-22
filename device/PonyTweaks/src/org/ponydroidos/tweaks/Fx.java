@@ -12,6 +12,7 @@ import android.provider.Settings;
 final class Fx {
     static final String SILENT = "/system/media/audio/ui/kc_silence";   // doesn't exist: Android's own copy stays quiet
 
+    /** Plays a short sound at the volume set for effects. */
     static void play(Context c, String path, boolean ignoreMute) {
         ContentResolver cr = c.getContentResolver();
         int vol = Settings.System.getInt(cr, "pony_fx_volume", 70);

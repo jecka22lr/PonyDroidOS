@@ -25,9 +25,12 @@ public final class Stopwatch {
     public static final String ACTION_TOGGLE = "org.ponydroidos.clock.STOPWATCH_TOGGLE", ACTION_LAP = "org.ponydroidos.clock.STOPWATCH_LAP",
             ACTION_RESET = "org.ponydroidos.clock.STOPWATCH_RESET";
 
+    /** Only functions, nothing to make. */
     private Stopwatch() {}
 
+    /** Where the stopwatch is kept. */
     private static SharedPreferences sp() { return Prefs.sp(); }
+    /** Whether it is reset, runs or is paused. */
     public static int state() { return sp().getInt("sw_state", RESET); }
 
     /** Time on the stopwatch in ms. */
@@ -36,18 +39,22 @@ public final class Stopwatch {
         return state() == RUNNING ? acc + SystemClock.elapsedRealtime() - sp().getLong("sw_start", 0) : acc;
     }
 
+    /** Starts it. Only the start is stored, so nothing has to run meanwhile. */
     public static void start(Context c) {
         if (state() == RUNNING) return;
         sp().edit().putInt("sw_state", RUNNING).putLong("sw_start", SystemClock.elapsedRealtime())
                 .putLong("sw_wall", System.currentTimeMillis()).commit();
         refresh(c);
     }
+    /** Pauses it. */
     public static void pause(Context c) {
         if (state() != RUNNING) return;
         sp().edit().putLong("sw_acc", total()).putInt("sw_state", PAUSED).commit();
         refresh(c);
     }
+    /** Starts or pauses it. */
     public static void toggle(Context c) { if (state() == RUNNING) pause(c); else start(c); }
+    /** Back to zero. */
     public static void reset(Context c) {
         sp().edit().putInt("sw_state", RESET).putLong("sw_acc", 0).putString("sw_laps", "").commit();
         refresh(c);
@@ -59,6 +66,7 @@ public final class Stopwatch {
         for (String s : sp().getString("sw_laps", "").split(",")) if (!s.isEmpty()) l.add(Long.parseLong(s));
         return l;
     }
+    /** Notes a lap, up to 99. */
     public static void lap(Context c) {
         if (state() != RUNNING) return;
         List<Long> l = laps();
@@ -68,6 +76,7 @@ public final class Stopwatch {
         refresh(c);
     }
 
+    /** After a restart the running time is worked out from the date and time. */
     static void afterReboot(Context c) {
         if (state() == RUNNING) {   // the uptime started over: carry the time over by the wall clock
             long ran = Math.max(0, System.currentTimeMillis() - sp().getLong("sw_wall", System.currentTimeMillis()));
@@ -100,6 +109,7 @@ public final class Stopwatch {
         nm.notify(NOTIFICATION_ID, b.build());
     }
 
+    /** A button in the notification. */
     private static PendingIntent broadcast(Context c, String action) {
         return PendingIntent.getBroadcast(c, 0, new Intent(action).setClass(c, ClockReceiver.class), PendingIntent.FLAG_UPDATE_CURRENT);
     }

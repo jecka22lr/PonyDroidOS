@@ -42,7 +42,9 @@ public class MainActivity extends Activity implements LocationListener {
     private String note = "";
 
     private final GnssStatus.Callback gnssCb = new GnssStatus.Callback() {
+        /** The first position: this is how long it took. */
         @Override public void onFirstFix(int ttffMillis) { ttffMs = ttffMillis; }
+        /** Which satellites there are, how strong, and how many are used. */
         @Override public void onSatelliteStatusChanged(GnssStatus s) {
             int n = s.getSatelliteCount(), used = 0; float best = 0, sumUsed = 0;
             int gps = 0, glo = 0, bds = 0, gal = 0, qz = 0, other = 0;
@@ -70,6 +72,7 @@ public class MainActivity extends Activity implements LocationListener {
         @Override public void run() { render(); h.postDelayed(this, 1000); }
     };
 
+    /** Builds the screen: one text, and it stays lit. */
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -85,6 +88,7 @@ public class MainActivity extends Activity implements LocationListener {
         lm = getSystemService(LocationManager.class);
     }
 
+    /** Asks for permission if needed, then starts. */
     @Override protected void onResume() {
         super.onResume();
         if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)
@@ -97,16 +101,19 @@ public class MainActivity extends Activity implements LocationListener {
         start();
     }
 
+    /** Allowed or not. */
     @Override public void onRequestPermissionsResult(int rc, String[] p, int[] r) {
         if (r.length > 0 && r[0] == PackageManager.PERMISSION_GRANTED) { note = ""; start(); }
         else { note = tr(R.string.location_permission_denied); render(); }
     }
 
+    /** Off the screen: GPS off. */
     @Override protected void onPause() {
         super.onPause();
         stop();
     }
 
+    /** Starts GPS. */
     private void start() {
         if (running) return;
         if (!lm.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
@@ -126,6 +133,7 @@ public class MainActivity extends Activity implements LocationListener {
         h.post(tick);
     }
 
+    /** Stops GPS. */
     private void stop() {
         if (!running) return;
         lm.removeUpdates(this);
@@ -134,6 +142,7 @@ public class MainActivity extends Activity implements LocationListener {
         running = false;
     }
 
+    /** Starts again; "cold" first throws away everything GPS remembered. */
     private void restart(boolean cold) {
         stop();
         if (cold) {
@@ -151,10 +160,14 @@ public class MainActivity extends Activity implements LocationListener {
         start();
     }
 
+    /** A new position. */
     @Override public void onLocationChanged(Location l) { last = l; }
+    /** Location was switched on. */
     @Override public void onProviderEnabled(String p) { note = ""; }
+    /** Location was switched off. */
     @Override public void onProviderDisabled(String p) { note = tr(R.string.location_turned_off); }
 
+    /** The keys for starting again. */
     @Override public boolean onKeyDown(int code, KeyEvent e) {
         if (code == KeyEvent.KEYCODE_DPAD_CENTER || code == KeyEvent.KEYCODE_ENTER
                 || code == KeyEvent.KEYCODE_5) { restart(true); return true; }
@@ -162,6 +175,7 @@ public class MainActivity extends Activity implements LocationListener {
         return super.onKeyDown(code, e);
     }
 
+    /** Writes everything on the screen. */
     private void render() {
         StringBuilder sb = new StringBuilder();
         long secs = running ? (SystemClock.elapsedRealtime() - startMs) / 1000 : 0;

@@ -51,12 +51,15 @@ public class Clock extends Activity {
         }
     };
     private final BroadcastReceiver changes = new BroadcastReceiver() {
+        /** A timer, city or the time itself changed. */
         @Override public void onReceive(Context c, Intent i) { reloadAll(); }
     };
     private final ContentObserver alarms = new ContentObserver(main) {
+        /** An alarm changed. */
         @Override public void onChange(boolean self) { pages[TAB_ALARMS].reload(); if (tab == TAB_ALARMS) pages[tab].keys(); }
     };
 
+    /** Builds the four pages. */
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
@@ -85,8 +88,10 @@ public class Clock extends Activity {
         open(getIntent(), true);
     }
 
+    /** Opened again while running, for another page. */
     @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); open(i, false); }
 
+    /** Goes to the page and thing that were asked for. */
     private void open(Intent i, boolean first) {
         int t = i.getIntExtra(EXTRA_TAB, -1);
         long alarm = i.getLongExtra(EXTRA_ALARM_ID, Alarm.INVALID_ID);
@@ -99,6 +104,7 @@ public class Clock extends Activity {
         i.removeExtra(EXTRA_NEW_TIMER); i.removeExtra(EXTRA_NEW_ALARM); i.removeExtra(EXTRA_ALARM_ID);
     }
 
+    /** Shows a page. */
     void show(int t) {
         if (t == tab) { pages[t].focus(); return; }
         if (tab >= 0) pages[tab].root.setVisibility(View.GONE);
@@ -123,10 +129,13 @@ public class Clock extends Activity {
         main.removeCallbacks(ticker); main.post(ticker);
     }
 
+    /** Shows the time again right away, for a page that needs it more often now. */
     void retick() { main.removeCallbacks(ticker); main.post(ticker); }
 
+    /** Reads everything again. */
     void reloadAll() { for (Page p : pages) p.reload(); if (tab >= 0) pages[tab].keys(); }
 
+    /** On the screen: listen for changes and let the time run. */
     @Override protected void onStart() {
         super.onStart();
         IntentFilter f = new IntentFilter(ACTION_CHANGED);
@@ -136,12 +145,14 @@ public class Clock extends Activity {
         reloadAll();
         main.removeCallbacks(ticker); main.post(ticker);
     }
+    /** Off the screen: stop both, so nothing runs that nobody sees. */
     @Override protected void onStop() {
         super.onStop();
         unregisterReceiver(changes);
         getContentResolver().unregisterContentObserver(alarms);
         main.removeCallbacks(ticker);
     }
+    /** The city that was picked. */
     @Override protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
         if (req == WorldPage.PICK && res == RESULT_OK && data != null) ((WorldPage) pages[TAB_WORLD]).added(data.getStringExtra(Cities.EXTRA_ZONE));
@@ -150,6 +161,7 @@ public class Clock extends Activity {
     // ---- keys
 
     private boolean held;
+    /** All keys come by here first and then go to the page. */
     @Override public boolean dispatchKeyEvent(KeyEvent e) {
         int k = e.getKeyCode();
         boolean down = e.getAction() == KeyEvent.ACTION_DOWN;
@@ -177,6 +189,7 @@ public class Clock extends Activity {
         return true;
     }
 
+    /** The star menu: what the page has, then what is always there. */
     void menu() {
         List<String> names = new ArrayList<>();
         List<Runnable> acts = new ArrayList<>();

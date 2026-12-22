@@ -30,8 +30,10 @@ final class TimerPage extends Page {
     private ListView lv;
     private final Adapter adapter = new Adapter();
 
+    /** The page with the timers. */
     TimerPage(Clock a) { super(a); }
 
+    /** Builds the page. */
     @Override View build() {
         LinearLayout l = new LinearLayout(a);
         l.setOrientation(LinearLayout.VERTICAL);
@@ -52,8 +54,10 @@ final class TimerPage extends Page {
         l.addView(lv, new LinearLayout.LayoutParams(-1, 0, 1));
         return l;
     }
+    /** Puts the d-pad in the list. */
     @Override void focus() { lv.requestFocus(); }
 
+    /** Reads the timers again and stays on the same one. */
     @Override void reload() {
         Timers.Timer keep = selected();
         boolean onNew = keep == null && lv.getSelectedItemPosition() == list.size();
@@ -64,25 +68,32 @@ final class TimerPage extends Page {
         else if (onNew || list.isEmpty()) lv.setSelection(list.size());
         show();
     }
+    /** Begins at the first timer, or at the row for a new one. */
     @Override void shown() { if (lv.getSelectedItemPosition() < 0) lv.setSelection(list.isEmpty() ? 0 : list.size()); }
 
+    /** Begins a new timer. */
     void newTimer() { entry = ""; lv.setSelection(list.size()); show(); keys(); }
+    /** Goes to a timer. */
     private void select(int id) { for (int i = 0; i < list.size(); i++) if (list.get(i).id == id) { lv.setSelection(i); return; } }
+    /** The highlighted timer, or null on the row for a new one. */
     private Timers.Timer selected() {
         int p = lv == null ? -1 : lv.getSelectedItemPosition();
         return p >= 0 && p < list.size() ? list.get(p) : null;
     }
 
+    /** The typed digits as a time; the last two are the seconds. */
     private long entryMs() {
         String e = ("000000" + entry).substring(entry.length());
         int h = Integer.parseInt(e.substring(0, 2)), m = Integer.parseInt(e.substring(2, 4)), s = Integer.parseInt(e.substring(4));
         return (h * 3600L + m * 60L + s) * 1000L;
     }
+    /** The typed digits as text. */
     private String entryText() {
         String e = ("000000" + entry).substring(entry.length());
         return e.substring(0, 2) + "h " + e.substring(2, 4) + "m " + e.substring(4) + "s";
     }
 
+    /** Shows the highlighted timer big, or what is being typed. */
     private void show() {
         Timers.Timer t = selected();
         if (t == null) {
@@ -98,6 +109,7 @@ final class TimerPage extends Page {
         }
     }
 
+    /** Lets the timers run on the screen. */
     @Override long tick() {
         show();
         for (int i = 0; i < lv.getChildCount(); i++) {
@@ -108,6 +120,7 @@ final class TimerPage extends Page {
         return t != null && t.state == Timers.RUNNING ? 250 : 1000;
     }
 
+    /** Digits type a new timer; OK starts or pauses. */
     @Override boolean key(int code) {
         Timers.Timer t = selected();
         boolean ok = code == KeyEvent.KEYCODE_DPAD_CENTER || code == KeyEvent.KEYCODE_ENTER;
@@ -139,16 +152,19 @@ final class TimerPage extends Page {
         }
         return false;
     }
+    /** Holding CLR throws away what was typed. */
     @Override boolean hold(int code) {
         if (code == KeyEvent.KEYCODE_BACK && selected() == null && !entry.isEmpty()) { entry = ""; show(); keys(); return true; }
         return false;
     }
 
+    /** Deletes a timer. */
     private void delete(Timers.Timer t) {
         Timers.delete(a, t.id);
         reload();
     }
 
+    /** Says at the bottom what the keys do. */
     @Override void keys() {
         Timers.Timer t = selected();
         if (t == null) {
@@ -160,6 +176,7 @@ final class TimerPage extends Page {
         ui.keys(a.keyBar, ui.key("✱", tr(R.string.menu)), ui.key("OK", tr(mid)), ui.key("#", tr(t.state == Timers.RESET ? R.string.delete : R.string.reset)));
     }
 
+    /** The star menu. */
     @Override void menu(List<String> names, List<Runnable> acts) {
         names.add(tr(R.string.new_timer)); acts.add(this::newTimer);
         Timers.Timer t = selected();
@@ -169,6 +186,7 @@ final class TimerPage extends Page {
         names.add(tr(R.string.delete_timer)); acts.add(() -> delete(t));
     }
 
+    /** Asks for a name. */
     private void label(Timers.Timer t) {
         EditText e = new EditText(a);
         e.setSingleLine(); e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
@@ -183,14 +201,17 @@ final class TimerPage extends Page {
         d.show();
     }
 
+    /** The text with all keys. */
     @Override String help() { return tr(R.string.help_timer); }
 
+    /** Turns the timers into rows, with one for a new timer below them. */
     private final class Adapter extends BaseAdapter {
         @Override public int getCount() { return list.size() + 1; }
         @Override public Object getItem(int p) { return p < list.size() ? list.get(p) : null; }
         @Override public long getItemId(int p) { return p < list.size() ? list.get(p).id : -1; }
         @Override public int getViewTypeCount() { return 2; }
         @Override public int getItemViewType(int p) { return p < list.size() ? 0 : 1; }
+        /** Fills a row. */
         @Override public View getView(int p, View v, ViewGroup parent) {
             if (p == list.size()) {
                 TextView t = v instanceof TextView ? (TextView) v : ui.text(16, ui.text);
@@ -202,6 +223,7 @@ final class TimerPage extends Page {
             bind(r, list.get(p));
             return r;
         }
+        /** Builds a row. */
         private LinearLayout row() {
             LinearLayout r = new LinearLayout(a);
             r.setGravity(Gravity.CENTER_VERTICAL);
@@ -213,6 +235,7 @@ final class TimerPage extends Page {
             r.addView(info, new LinearLayout.LayoutParams(0, -2, 1));
             return r;
         }
+        /** Puts a timer in a row. */
         void bind(LinearLayout r, Timers.Timer t) {
             TextView time = (TextView) r.getChildAt(0), info = (TextView) r.getChildAt(1);
             time.setText(Timers.format(t.left()));

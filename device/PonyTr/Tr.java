@@ -9,6 +9,7 @@ public class Tr extends Application {
     private static Context sApp;
     private String mLocale;
 
+    /** Remembers the app, so texts can be asked for from anywhere in it. */
     @Override protected void attachBaseContext(Context base) {
         super.attachBaseContext(base);
         sApp = this; mLocale = locale(getResources().getConfiguration());
@@ -20,8 +21,10 @@ public class Tr extends Application {
         if (!locale(c).equals(mLocale)) android.os.Process.killProcess(android.os.Process.myPid());
     }
 
+    /** The languages of the phone, for noticing a change. */
     private static String locale(Configuration c) { return c.getLocales().toLanguageTags(); }
 
+    /** A text in the language of the phone. */
     public static String tr(int id) { return sApp.getString(id); }
 
     /** Blanks are filled as plain text. A translation with a broken blank shows the raw text instead of crashing. */

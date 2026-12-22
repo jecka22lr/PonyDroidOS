@@ -10,13 +10,16 @@ import android.service.notification.StatusBarNotification;
 
 /** Feeds real notifications into the lab (grant with cmd notification allow_listener). */
 public class OuterNotifListener extends NotificationListenerService {
+    /** Gets each new notification. */
     interface Sink { void onPosted(Drawable icon, String app, String title, String body); }
     static volatile Sink sink;
     static volatile boolean connected;
     static volatile OuterNotifListener instance;
     static volatile long seenBefore;   // PonyDroidOS K6j: posted before this = already seen (stealth ended)
 
+    /** Android connected us to the notifications. */
     @Override public void onListenerConnected() { connected = true; instance = this; }
+    /** Android disconnected us. */
     @Override public void onListenerDisconnected() { connected = false; instance = null; }
 
     /** Active notifications worth showing on the outer screen, newest first. */
@@ -52,16 +55,19 @@ public class OuterNotifListener extends NotificationListenerService {
         return k;
     }
 
+    /** Dismisses a notification. */
     static void dismiss(String key) {
         OuterNotifListener l = instance;
         if (l != null) try { l.cancelNotification(key); } catch (RuntimeException ignored) { }
     }
 
+    /** Leaves out what isn't news: running things, our own, and headings of groups. */
     boolean wanted(StatusBarNotification sbn) {
         return !sbn.isOngoing() && !getPackageName().equals(sbn.getPackageName())
                 && (sbn.getNotification().flags & Notification.FLAG_GROUP_SUMMARY) == 0;
     }
 
+    /** Takes what we show out of a notification. */
     Scenes.NotifItem item(StatusBarNotification sbn) {
         Notification n = sbn.getNotification();
         Bundle x = n.extras;
@@ -81,6 +87,7 @@ public class OuterNotifListener extends NotificationListenerService {
                 text == null ? "" : text.toString().replace('\n', ' '), sbn.getKey());
     }
 
+    /** A new notification: pass it on. */
     @Override
     public void onNotificationPosted(StatusBarNotification sbn) {
         Sink s = sink;

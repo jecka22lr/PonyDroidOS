@@ -48,6 +48,7 @@ final class PonyFaces {
         return new Face(f, FACE_FONTS[f] == null || !ownFont ? userTf : Lib.font(FACE_FONTS[f]));
     }
 
+    /** One watch face. The newer ones are in Faces2. */
     static final class Face extends Scenes.Scene {
         final int f; final Typeface tf;
         final SimpleDateFormat hm = new SimpleDateFormat("HH:mm", Locale.getDefault());
@@ -57,6 +58,7 @@ final class PonyFaces {
         Face(int f, Typeface tf) { this.f = f; this.tf = tf; }
         final Faces2 k2 = new Faces2();   // K7d
         private SharedPreferences mPrefs;
+        /** The settings, when the service runs. */
         private SharedPreferences prefs() {
             if (mPrefs == null) { OuterService s = OuterService.instance; if (s != null) mPrefs = Lib.prefs(s); }
             return mPrefs;
@@ -143,6 +145,7 @@ final class PonyFaces {
             }
             c.drawRect(cx - 1, cy - 1, cx + 1, cy + 1, p);
         }
+        /** Draws the face. */
         @Override void draw(Canvas c, Paint p, long ms) {
             Date now = new Date();
             Calendar cal = Calendar.getInstance();
@@ -287,9 +290,11 @@ final class PonyFaces {
     static final class ChargeInfo extends Scenes.Scene {
         final boolean max; final int mask; final Typeface tf;
         final SimpleDateFormat hm = new SimpleDateFormat("HH:mm", Locale.getDefault());
+        /** The numbers about charging: all of them, or the ones picked. */
         ChargeInfo(boolean max, int mask, Typeface tf) { this.max = max; this.mask = max ? 31 : (mask == 0 ? I_PCT : mask); this.tf = tf; }
         @Override boolean still() { return true; }
         @Override String name() { return max ? "Charging (maximal)" : "Charging (minimal)"; }
+        /** Draws them. */
         @Override void draw(Canvas c, Paint p, long ms) {
             int lvl = PonyScenes.level < 0 ? 50 : PonyScenes.level;
             String pct = lvl + "%";

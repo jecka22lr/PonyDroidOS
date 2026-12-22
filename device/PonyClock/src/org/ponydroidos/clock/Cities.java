@@ -29,6 +29,7 @@ public class Cities extends Activity {
     static final String EXTRA_ZONE = "zone";
     private static final String T9 = "22233344455566677778889999";
 
+    /** A city with its time zone, and the digits that spell its name. */
     private static final class City { String zone, name, country, keys; }
     private final List<City> all = new ArrayList<>(), shown = new ArrayList<>();
     private String typed = "";
@@ -37,6 +38,7 @@ public class Cities extends Activity {
     private ListView lv;
     private final Adapter adapter = new Adapter();
 
+    /** Shows all cities; typing on the number keys narrows them down. */
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         ui = new Ui(this);
@@ -82,6 +84,7 @@ public class Cities extends Activity {
         return b.toString();
     }
 
+    /** Shows the cities whose words begin with the typed digits. */
     private void filter() {
         shown.clear();
         for (City c : all) if (typed.isEmpty() || c.keys.contains(" " + typed)) shown.add(c);
@@ -91,12 +94,14 @@ public class Cities extends Activity {
         search.setTextColor(typed.isEmpty() ? ui.dim : ui.accent);
     }
 
+    /** Gives the city back to the clock. */
     private void pick(int pos) {
         if (pos < 0 || pos >= shown.size()) return;
         setResult(RESULT_OK, new Intent().putExtra(EXTRA_ZONE, shown.get(pos).zone));
         finish();
     }
 
+    /** Digits search, CLR takes one off. */
     @Override public boolean dispatchKeyEvent(KeyEvent e) {
         int k = e.getKeyCode();
         boolean down = e.getAction() == KeyEvent.ACTION_DOWN;
@@ -115,6 +120,7 @@ public class Cities extends Activity {
         return super.dispatchKeyEvent(e);
     }
 
+    /** The name of a city in the language of the phone. */
     static String name(String zone) {
         String n = TimeZoneNames.getInstance(ULocale.getDefault()).getExemplarLocationName(zone);
         return n != null ? n : zone.substring(zone.lastIndexOf('/') + 1).replace('_', ' ');
@@ -138,10 +144,12 @@ public class Cities extends Activity {
         return o;
     }
 
+    /** Turns the cities into rows. */
     private final class Adapter extends BaseAdapter {
         @Override public int getCount() { return shown.size(); }
         @Override public Object getItem(int p) { return shown.get(p); }
         @Override public long getItemId(int p) { return p; }
+        /** Fills a row: name, country and difference in time. */
         @Override public View getView(int p, View v, ViewGroup parent) {
             LinearLayout r;
             if (v instanceof LinearLayout) r = (LinearLayout) v;

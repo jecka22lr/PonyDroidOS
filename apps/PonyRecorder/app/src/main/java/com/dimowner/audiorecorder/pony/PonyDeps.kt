@@ -20,6 +20,7 @@ import dagger.hilt.components.SingletonComponent
 /** The upstream singletons the keypad screens use, without making them Hilt activities. */
 @EntryPoint
 @InstallIn(SingletonComponent::class)
+/** The parts of the original recorder that our screens use. */
 interface PonyDeps {
     fun prefs(): PrefsV2
     fun records(): RecordsDataSource

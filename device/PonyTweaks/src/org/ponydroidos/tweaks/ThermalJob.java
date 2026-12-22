@@ -19,6 +19,7 @@ public class ThermalJob extends JobService {
     static final int ID = 4201;
     static final String CH = "thermal";
 
+    /** Plans or stops looking at the temperature. */
     static void schedule(Context c, boolean on) {
         JobScheduler js = c.getSystemService(JobScheduler.class);
         if (!on) { js.cancel(ID); return; }
@@ -26,6 +27,7 @@ public class ThermalJob extends JobService {
                 .setPeriodic(15 * 60 * 1000L).setPersisted(true).build());
     }
 
+    /** Looks at the temperature and warns when it is too high. */
     @Override public boolean onStartJob(JobParameters p) {
         SharedPreferences sp = Sys.prefs(this);
         long now = System.currentTimeMillis();
@@ -56,5 +58,6 @@ public class ThermalJob extends JobService {
         return false;
     }
 
+    /** Android had to stop it: the next time will do. */
     @Override public boolean onStopJob(JobParameters p) { return false; }
 }

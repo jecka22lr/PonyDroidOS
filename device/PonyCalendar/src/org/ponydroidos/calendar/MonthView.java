@@ -29,6 +29,7 @@ public class MonthView extends View {
     private final int accent, onAccent, text, dim, line;
     private final RectF r = new RectF();
 
+    /** The month, drawn by hand: 42 text fields would be slow and heavy. */
     public MonthView(Context c) {
         super(c);
         accent = Cal.accent(c); onAccent = Cal.on(accent); text = Cal.primary(c); dim = Cal.secondary(c); line = Cal.alpha(dim, 0x30);
@@ -37,13 +38,16 @@ public class MonthView extends View {
         setYearMonth(sel);
     }
 
+    /** Which month to show. */
     void setYearMonth(LocalDate d) { year = d.getYear(); month = d.getMonthValue(); }
+    /** The first day in the grid, often still in the month before. */
     LocalDate gridStart() {
         LocalDate f = LocalDate.of(year, month, 1);
         int back = (f.getDayOfWeek().getValue() - first.getValue() + 7) % 7;
         return f.minusDays(back);
     }
 
+    /** Draws the names of the days, the days and the dots of their appointments. */
     @Override protected void onDraw(Canvas c) {
         int w = getWidth(), h = getHeight(), left = weekNumbers ? Cal.dp(getContext(), 22) : 0;
         float head = Cal.dp(getContext(), 22), cw = (w - left) / 7f, ch = (h - head) / 6f;

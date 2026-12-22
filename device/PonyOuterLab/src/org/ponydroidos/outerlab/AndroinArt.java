@@ -7,10 +7,13 @@ package org.ponydroidos.outerlab;
 final class AndroinArt {
     final int w, h;
     final int[] px;
+    /** A drawing of dots, made once for each size. */
     AndroinArt(int w, int h) { this.w = w; this.h = h; px = new int[w * h]; }
 
+    /** Sets one dot, if it is inside. */
     private void set(int x, int y, int v) { if (x >= 0 && y >= 0 && x < w && y < h) px[y * w + x] = v; }
 
+    /** Fills an ellipse, or its upper half. */
     private void fillEllipse(float cx, float cy, float rx, float ry, int v, boolean topHalfOnly) {
         for (int y = (int) Math.floor(cy - ry); y <= (int) Math.ceil(cy + ry); y++) {
             if (topHalfOnly && y > cy) break;
@@ -51,6 +54,7 @@ final class AndroinArt {
         }
     }
 
+    /** Draws a line, or a dotted one. */
     private void line(float x0, float y0, float x1, float y1, int v, int dotEvery) {
         int n = (int) Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)));
         for (int i = 0; i <= n; i++) {

@@ -79,6 +79,7 @@ class RecordingsActivity : Activity() {
         }
     }
 
+    /** Shows the recordings. */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.pony_recordings)
@@ -95,22 +96,26 @@ class RecordingsActivity : Activity() {
         refreshRows()
     }
 
+    /** On the screen: read them again. */
     override fun onStart() {
         super.onStart()
         deps.player().addPlayerCallback(callback)
         load(sync = true)
     }
 
+    /** Off the screen: stop playing. */
     override fun onStop() {
         super.onStop()
         deps.player().removePlayerCallback(callback)
     }
 
+    /** Lets go of everything. */
     override fun onDestroy() {
         super.onDestroy()
         scope.cancel()
     }
 
+    /** Reads the recordings, first looking for new files if asked. */
     private fun load(sync: Boolean, select: Long = -1) {
         scope.launch {
             val first = withContext(Dispatchers.IO) { read() }
@@ -129,6 +134,7 @@ class RecordingsActivity : Activity() {
             .filter { it.id != recording && File(it.path).exists() }
     }
 
+    /** Shows them and goes to one of them. */
     private fun show(records: List<Record>, select: Long) {
         val keepId = if (select >= 0) select else items.getOrNull(list.selectedItemPosition)?.id ?: -1
         items = records
@@ -142,6 +148,7 @@ class RecordingsActivity : Activity() {
 
     private var keysPlaying: Boolean? = null
 
+    /** Shows again how far it has played. */
     private fun refreshRows() {
         val playing = deps.player().isPlaying()
         if (keysPlaying != playing) {
@@ -158,8 +165,10 @@ class RecordingsActivity : Activity() {
         }
     }
 
+    /** The highlighted recording. */
     private fun selected(): Record? = items.getOrNull(list.selectedItemPosition)
 
+    /** Plays or pauses. */
     private fun playPause(pos: Int) {
         val r = items.getOrNull(pos) ?: return
         val player = deps.player()
@@ -174,6 +183,7 @@ class RecordingsActivity : Activity() {
         refreshRows()
     }
 
+    /** Goes back or on. */
     private fun seek(delta: Long) {
         val player = deps.player()
         if (playingPath == null || !(player.isPlaying() || player.isPaused())) return
@@ -183,6 +193,7 @@ class RecordingsActivity : Activity() {
         player.seek((now + delta).coerceIn(0, (max - 500).coerceAtLeast(0)))
     }
 
+    /** Stops playing. */
     private fun stopPlayback() {
         deps.player().stop()
     }
@@ -192,11 +203,13 @@ class RecordingsActivity : Activity() {
         getString(R.string.pony_m_delete), getString(R.string.pony_m_open)
     )
 
+    /** The star menu. */
     private fun menu() {
         val r = selected() ?: return
         PonyUi.menu(this, r.name, actions) { act(it, r) }
     }
 
+    /** Does what was picked in it. */
     private fun act(i: Int, r: Record) {
         when (i) {
             0 -> rename(r)
@@ -207,10 +220,12 @@ class RecordingsActivity : Activity() {
         }
     }
 
+    /** Gets an address other apps can read. */
     private fun uriFor(r: Record, then: (Uri?) -> Unit) {
         scope.launch { then(withContext(Dispatchers.IO) { PonySync.mediaUri(this@RecordingsActivity, r.path) }) }
     }
 
+    /** What kind of sound the file is. */
     private fun mime(r: Record): String = when (File(r.path).extension.lowercase(Locale.ROOT)) {
         "wav" -> "audio/x-wav"
         "3gp" -> "audio/3gpp"
@@ -221,6 +236,7 @@ class RecordingsActivity : Activity() {
         else -> "audio/mp4"
     }
 
+    /** Shares it. */
     private fun share(r: Record) = uriFor(r) { uri ->
         if (uri == null) { Toast.makeText(this, R.string.pony_cant_play, Toast.LENGTH_SHORT).show(); return@uriFor }
         val send = Intent(Intent.ACTION_SEND).setType(mime(r)).putExtra(Intent.EXTRA_STREAM, uri)
@@ -228,6 +244,7 @@ class RecordingsActivity : Activity() {
         startActivity(Intent.createChooser(send, r.name))
     }
 
+    /** Opens it in another app. */
     private fun openWith(r: Record) = uriFor(r) { uri ->
         if (uri == null) return@uriFor
         val view = Intent(Intent.ACTION_VIEW).setDataAndType(uri, mime(r)).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
@@ -236,6 +253,7 @@ class RecordingsActivity : Activity() {
         }
     }
 
+    /** Shows how long, how big and where it is. */
     private fun details(r: Record) {
         val f = File(r.path)
         val ch = if (r.channelCount == 2) getString(R.string.pony_stereo) else getString(R.string.pony_mono)
@@ -254,6 +272,7 @@ class RecordingsActivity : Activity() {
             .show()
     }
 
+    /** Asks for a new name. */
     private fun rename(r: Record) {
         val edit = EditText(this)
         edit.setText(r.name)
@@ -279,6 +298,7 @@ class RecordingsActivity : Activity() {
         edit.requestFocus()
     }
 
+    /** Renames it. */
     private fun doRename(r: Record, name: String) {
         if (name.isEmpty() || name == r.name) return
         if (r.path == playingPath) stopPlayback()
@@ -289,6 +309,7 @@ class RecordingsActivity : Activity() {
         }
     }
 
+    /** Asks before deleting. */
     private fun confirmDelete(r: Record) {
         AlertDialog.Builder(this, R.style.PonyTheme_Dialog)
             .setTitle(R.string.pony_m_delete)
@@ -298,6 +319,7 @@ class RecordingsActivity : Activity() {
             .show().getButton(AlertDialog.BUTTON_NEGATIVE).requestFocus()   // no deleting by a double press
     }
 
+    /** Deletes it. */
     private fun delete(r: Record) {
         if (r.path == playingPath) stopPlayback()
         scope.launch {
@@ -327,6 +349,7 @@ class RecordingsActivity : Activity() {
     }
 
     @Deprecated("Deprecated in Java")
+    /** Android's answer about a file that isn't ours. */
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode != REQ_DELETE) return
@@ -341,6 +364,7 @@ class RecordingsActivity : Activity() {
         }
     }
 
+    /** The keys we handle ourselves. */
     private fun mine(keyCode: Int) = when (keyCode) {
         KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_POUND,
         KeyEvent.KEYCODE_STAR, KeyEvent.KEYCODE_MENU,
@@ -348,6 +372,7 @@ class RecordingsActivity : Activity() {
         else -> false
     }
 
+    /** All keys come by here first. */
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         val code = event.keyCode
         if (!mine(code)) return super.dispatchKeyEvent(event)
@@ -365,6 +390,7 @@ class RecordingsActivity : Activity() {
         return true
     }
 
+    /** Fills a row. */
     private fun bind(v: View, r: Record) {
         val name = v.findViewById<TextView>(R.id.pony_row_name)
         val sub = v.findViewById<TextView>(R.id.pony_row_sub)

@@ -55,6 +55,7 @@ public class SetupActivity extends Activity {
     String bootFont;
     final Handler h = new Handler(Looper.getMainLooper());
 
+    /** Shows the first page, or the welcome after installing. */
     @Override
     protected void onCreate(Bundle b) {
         try {
@@ -86,6 +87,7 @@ public class SetupActivity extends Activity {
         } catch (Throwable ignored) { }
     }
 
+    /** Back on the screen. */
     @Override
     protected void onResume() {
         super.onResume();
@@ -93,29 +95,35 @@ public class SetupActivity extends Activity {
         looks.askPending();   // K9z: a wallpaper question the old screen could not finish
     }
 
+    /** The height of the status bar is only known once the window is there. */
     @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
         if (hasFocus) fitBelowStatusBar();
     }
 
+    /** Whether this is the first start of the phone. */
     boolean firstRun() { return Settings.Global.getInt(getContentResolver(), DONE, 0) == 0; }
 
+    /** Shows the arrow in the title bar when there is a page to go back to. */
     void upButton() {
         ActionBar ab = getActionBar();
         if (ab != null) ab.setDisplayHomeAsUpEnabled(getFragmentManager().getBackStackEntryCount() > 0);
     }
 
+    /** Opens another page. */
     void push(Fragment f) {
         getFragmentManager().beginTransaction().replace(android.R.id.content, f).addToBackStack(null).commit();
     }
 
+    /** The arrow in the title bar. */
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         if (item.getItemId() == android.R.id.home) { onBackPressed(); return true; }
         return super.onOptionsItemSelected(item);
     }
 
+    /** There is nothing to go back to during the first start. */
     @Override
     public boolean onKeyDown(int code, KeyEvent e) {
         if (code == KeyEvent.KEYCODE_BACK && firstRun() && getFragmentManager().getBackStackEntryCount() == 0) return true;
@@ -128,6 +136,7 @@ public class SetupActivity extends Activity {
         h.postDelayed(this::fitBelowStatusBar, 1500);   // the bar comes back a moment later
         h.postDelayed(this::fitBelowStatusBar, 4000);
     };
+    /** Restarts the status bar a little later, as it has to happen after the overlays were switched. */
     void restartStatusBarSoon() {
         h.removeCallbacks(sysuiRestart);
         h.postDelayed(sysuiRestart, 2000);   // let the overlay switch reach every app first
@@ -144,6 +153,7 @@ public class SetupActivity extends Activity {
         } catch (Throwable e) { Log.e(TAG, "pick", e); }
     }
 
+    /** The Kyocera file that was picked: reads it away from the screen. */
     @Override
     protected void onActivityResult(int req, int res, android.content.Intent data) {
         super.onActivityResult(req, res, data);
@@ -185,6 +195,7 @@ public class SetupActivity extends Activity {
         }, "kisekae-stock").start();
     }
 
+    /** Asks, then removes everything that came from the Kyocera file. */
     void removeStock() {
         if (!Stock.imported()) { Toast.makeText(this, tr(R.string.stock_none_yet), Toast.LENGTH_SHORT).show(); return; }
         final Context app = getApplicationContext();
@@ -196,14 +207,17 @@ public class SetupActivity extends Activity {
                 }, "kisekae-stock").start()).show();
     }
 
+    /** Whether a new font waits for a restart. */
     boolean fontPending() { return !Sys.prop(Looks.P_FONT, "roboto").equals(bootFont); }
 
+    /** Ends the first start. */
     void finishSetup() {
         try { Settings.Global.putInt(getContentResolver(), DONE, 1); } catch (Throwable e) { Log.w(TAG, "done flag", e); }
         disableFirstRun(this);
         finish();
     }
 
+    /** Switches off the welcome, so it doesn't come again. */
     static void disableFirstRun(Context c) {
         try {
             c.getPackageManager().setComponentEnabledSetting(new ComponentName(c, "org.ponydroidos.setup.FirstRun"),
@@ -211,11 +225,13 @@ public class SetupActivity extends Activity {
         } catch (Throwable e) { Log.w(TAG, "disable first run", e); }
     }
 
+    /** Restarts the phone. */
     void reboot() {
         try { ((PowerManager) getSystemService(POWER_SERVICE)).reboot(null); }
         catch (Throwable e) { Log.e(TAG, "reboot", e); }
     }
 
+    /** Asks whether to restart now. */
     void askRestart() {
         new AlertDialog.Builder(this)
                 .setTitle(tr(R.string.restart_now))
@@ -227,6 +243,7 @@ public class SetupActivity extends Activity {
 
     // ================================================================ home
     public static class HomeFragment extends PreferenceFragment {
+        /** Shows the list of pages. */
         @Override
         public void onResume() {
             super.onResume();
@@ -258,12 +275,14 @@ public class SetupActivity extends Activity {
 
     // ================================================================ page
     public static class PageFragment extends PreferenceFragment {
+        /** A page by its number. */
         static PageFragment of(int page) {
             PageFragment f = new PageFragment();
             Bundle b = new Bundle(); b.putInt("page", page); f.setArguments(b);
             return f;
         }
 
+        /** Shows the rows of a page. */
         @Override
         public void onResume() {
             super.onResume();
@@ -290,6 +309,7 @@ public class SetupActivity extends Activity {
 
     // ================================================================ picker
     public static class PickerFragment extends Fragment {
+        /** A list of choices; step is its place in the first start, if it is part of that. */
         static PickerFragment of(int page, String choice, int step) {
             PickerFragment f = new PickerFragment();
             Bundle b = new Bundle(); b.putInt("page", page); b.putString("choice", choice); b.putInt("step", step); f.setArguments(b);
@@ -302,6 +322,7 @@ public class SetupActivity extends Activity {
         BaseAdapter ad;
         ListView list;
 
+        /** Builds the list of choices. */
         @Override
         public View onCreateView(LayoutInflater inf, ViewGroup parent, Bundle b) {
             SetupActivity a = (SetupActivity) getActivity();
@@ -374,13 +395,16 @@ public class SetupActivity extends Activity {
             }, "kisekae-apply").start();
         }
 
+        /** Turns the choices into rows. */
         final class Adapter extends BaseAdapter {
             final Context cx;
+            /** The rows are drawn with the look of this screen. */
             Adapter(Context c) { cx = c; }
             @Override public int getCount() { return opts.size(); }
             @Override public Object getItem(int i) { return opts.get(i); }
             @Override public long getItemId(int i) { return i; }
 
+            /** Fills a row: the name and its preview. */
             @Override
             public View getView(int i, View old, ViewGroup parent) {
                 Looks.Opt o = opts.get(i);
@@ -450,6 +474,7 @@ public class SetupActivity extends Activity {
                 return row;
             }
 
+            /** The name of a choice. */
             TextView title(Context cx, Looks.Opt o) {
                 TextView t = new TextView(cx);
                 t.setText(o.label);
@@ -461,6 +486,7 @@ public class SetupActivity extends Activity {
 
     // ================================================================ first run done
     public static class DoneFragment extends PreferenceFragment {
+        /** Shows the last page of the first start. */
         @Override
         public void onResume() {
             super.onResume();
@@ -500,17 +526,20 @@ public class SetupActivity extends Activity {
         return b;
     }
 
+    /** A look of the theme. */
     static int attr(Context c, int a) {
         TypedValue tv = new TypedValue();
         c.getTheme().resolveAttribute(a, tv, true);
         return tv.resourceId;
     }
 
+    /** A size of the theme. */
     static int dimAttr(Context c, int a, int defDp) {
         TypedValue tv = new TypedValue();
         if (c.getTheme().resolveAttribute(a, tv, true)) return (int) tv.getDimension(c.getResources().getDisplayMetrics());
         return px(c, defDp);
     }
 
+    /** Screen pixels for a size that is the same on every screen. */
     static int px(Context c, int dp) { return Math.round(dp * c.getResources().getDisplayMetrics().density); }
 }

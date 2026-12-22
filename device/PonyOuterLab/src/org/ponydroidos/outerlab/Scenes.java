@@ -36,6 +36,7 @@ final class Scenes {
     static final int EDGE = 12;   // px of the edge fade
     private static final int[] BAYER4 = {0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5};
 
+    /** Everything that can be on the outer screen. Those below only say what is different about them. */
     abstract static class Scene {
         boolean finished;
         float speedMul = 1f;
@@ -50,6 +51,7 @@ final class Scenes {
         }
         /** Tap cycles x2, x4, x8, x0.25, x0.5, then back to normal. */
         void onTap() { speedIdx = (speedIdx + 1) % SPEEDS.length; speedMul = SPEEDS[speedIdx]; }
+        /** What a double tap does. */
         void onDoubleTap() { finished = true; }
         /** True when the picture only changes about once a second (clock, plain text): drawn at 1 fps then. */
         boolean still() { return false; }
@@ -59,11 +61,13 @@ final class Scenes {
         boolean ownsTap() { return false; }
         /** True for scenes with their own double-tap meaning (Blinker: random GIF, Notifications: dismiss). */
         boolean ownsDoubleTap() { return false; }
+        /** The name for the log. */
         String name() { return getClass().getSimpleName(); }
         /** Looks fine either way up: lid flips are deferred until the next mode change. */
         boolean orientationFree() { return false; }
     }
 
+    /** Gets the paint ready for text. */
     static Paint text(Paint p, Typeface tf, float size) {
         p.reset();
         p.setAntiAlias(false);
@@ -76,6 +80,7 @@ final class Scenes {
     /** Static, vertically centred lines. */
     static final class Text extends Scene {
         final String[] lines; final Typeface tf; final float size;
+        /** A text of one or more lines. */
         Text(String s, Typeface tf, float size) { lines = s.split("\\\\n|\n"); this.tf = tf; this.size = size; }
         final Scroll blink = new Scroll();
         @Override boolean still() {
@@ -104,6 +109,7 @@ final class Scenes {
         final String s; final Typeface tf; final float size; final float pxPerSec;
         float x = W; long last = -1;
         long holdUntil;   // K8q: a moment on the beginning before it scrolls
+        /** A text that runs by. */
         Marquee(String s, Typeface tf, float size, float pxPerSec) {
             this.s = s; this.tf = tf; this.size = size; this.pxPerSec = pxPerSec;
         }
@@ -127,7 +133,9 @@ final class Scenes {
         }
     }
 
+    /** How a notification comes in. */
     enum Intro { NONE, WIPE, SLIDE, SPARKLE, BLINK, IRIS }
+    /** How a notification is laid out. */
     enum Layout { TWO_LINES, ONE_LINE, CARD }
 
     /** Horizontal scroller for one line of text inside [x0, x1). */
@@ -167,6 +175,7 @@ final class Scenes {
         String[] words; String wordsOf; int word = -1; boolean gap;
         float wordStart = -1, clock; long lastNow = -1;
 
+        /** Shows a long text word by word instead of moving it. */
         private boolean drawBlink(Canvas c, Paint p, String s, float x0, float x1, float baseline) {
             if (!s.equals(wordsOf)) { wordsOf = s; words = s.trim().split("\\s+"); word = -1; wordStart = -1; gap = true; }
             long real = android.os.SystemClock.uptimeMillis();
@@ -196,6 +205,7 @@ final class Scenes {
             return passed;
         }
 
+        /** Room to draw in before it goes on the screen. */
         private void ensure(int bw) {
             if (buf == null || buf.getWidth() != bw) {
                 buf = Bitmap.createBitmap(bw, H, Bitmap.Config.ARGB_8888);
@@ -204,6 +214,7 @@ final class Scenes {
             }
         }
 
+        /** Moves a text with soft edges. */
         private boolean drawFade(Canvas c, Paint p, String s, float x0, float x1, float baseline, float dx, float w) {
             long now = android.os.SystemClock.uptimeMillis();
             if (phaseStart < 0) { phaseStart = now; phase = 0; off = 0; }
@@ -262,6 +273,7 @@ final class Scenes {
         b.setPixels(px, 0, w, 0, 0, w, h);
     }
 
+    /** An icon as a picture of this size. */
     static Bitmap iconBitmap(Drawable d, int size) {
         Bitmap b = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
         if (d != null) {
@@ -289,6 +301,7 @@ final class Scenes {
             this.intro = intro; this.layout = layout; this.showApp = showApp; this.pxPerSec = pxPerSec;
         }
 
+        /** The first line: app and title. */
         String head() {
             if (!showApp || app.isEmpty()) return title.isEmpty() ? app : title;
             return title.isEmpty() ? app : app + " · " + title;
@@ -305,6 +318,7 @@ final class Scenes {
             if (!introDone) drawIntro(c, p, t / (float) INTRO_MS);
         }
 
+        /** Draws the notification in its layout. */
         private void drawContent(Canvas c, Paint p, float dx) {
             boolean done;
             switch (layout) {
@@ -340,6 +354,7 @@ final class Scenes {
             if (done && shown > MIN_MS) finished = true;
         }
 
+        /** Draws how it comes in; k goes from 0 to 1. */
         private void drawIntro(Canvas c, Paint p, float k) {
             Paint m = new Paint();
             m.setColor(Color.BLACK);
@@ -387,6 +402,7 @@ final class Scenes {
         final Random r = new Random();
         int idx; long since = -1, last = -1; float clock;
 
+        /** Shows GIFs, up to three beside each other. */
         Blinker(List<String> files, int tiles, boolean random, int holdMs) {
             this.files = files; this.tiles = Math.max(1, Math.min(3, tiles));
             this.random = random; this.holdMs = holdMs;
@@ -398,6 +414,7 @@ final class Scenes {
             load();
         }
 
+        /** Loads the present ones. */
         private void load() {
             for (int i = 0; i < tiles; i++) {
                 movies[i] = null;
@@ -408,6 +425,7 @@ final class Scenes {
             }
         }
 
+        /** Goes so many further. */
         void step(int n) {
             if (files.isEmpty()) return;
             if (random) idx = r.nextInt(files.size());
@@ -459,6 +477,7 @@ final class Scenes {
         final String[] tpl; final Typeface tf; final float pxPerSec;
         final Scroll[] sc;
         long last = -1;
+        /** What is playing, with lines the user can write. */
         NowPlayingScene(String[] tpl, Typeface tf, float pxPerSec) {
             this.tpl = tpl; this.tf = tf; this.pxPerSec = pxPerSec;
             sc = new Scroll[tpl.length];
@@ -490,6 +509,7 @@ final class Scenes {
         }
     }
 
+    /** The clock. */
     static final class Clock extends Scene {
         final Typeface tf;
         final SimpleDateFormat time = new SimpleDateFormat("HH:mm", Locale.getDefault());
@@ -598,7 +618,9 @@ final class Scenes {
         @Override boolean orientationFree() { return true; }
         final int shape; final float r; final boolean box; final Bitmap img;
         float x = 10, y = 10, vx = 60, vy = 40; long last = -1;
+        /** A ball as it was at first. */
         Ball() { this(0, 3, true, null); }
+        /** A ball with a shape, a size and maybe a picture. */
         Ball(int shape, int radius, boolean box, String imgPath) {
             this.shape = shape; this.r = Math.max(1, Math.min(MAX_R, radius)); this.box = box;
             img = shape == SH_IMAGE ? loadShapeImage(imgPath, (int) (this.r * 2)) : null;
@@ -627,7 +649,9 @@ final class Scenes {
         final float[] sx, sy, sz;
         final Bitmap[] imgs = new Bitmap[MAX_SIZE + 1];
         final Random r = new Random(); long last = -1;
+        /** Stars as they were at first. */
         Stars() { this(60, 0, 2, 60, null); }
+        /** Stars with a number, shape, size and speed. */
         Stars(int count, int shape, int maxSize, int speed, String imgPath) {
             n = Math.max(1, Math.min(200, count)); this.shape = shape;
             this.maxSize = Math.max(1, Math.min(MAX_SIZE, maxSize)); this.speed = speed;
@@ -669,6 +693,7 @@ final class Scenes {
     /** One parsed LRC file: sorted times (ms) and lines. */
     static final class Lrc {
         final long[] t; final String[] l;
+        /** Lyrics with their times. */
         Lrc(long[] t, String[] l) { this.t = t; this.l = l; }
         private static final java.util.regex.Pattern TAG =
                 java.util.regex.Pattern.compile("\\[(\\d{1,3}):(\\d{1,2})(?:[.:](\\d{1,3}))?\\]");
@@ -705,6 +730,7 @@ final class Scenes {
             return new Lrc(t, l);
         }
 
+        /** Which line belongs to this moment. */
         int at(long pos) {
             int lo = 0, hi = t.length - 1, r = -1;
             while (lo <= hi) { int mid = (lo + hi) >>> 1; if (t[mid] <= pos) { r = mid; lo = mid + 1; } else hi = mid - 1; }
@@ -725,12 +751,14 @@ final class Scenes {
         Scroll cur = new Scroll(), nxt = new Scroll();
         String src; Lrc lrc; String[] plain; int lastIdx = -2; long last = -1;
 
+        /** Lyrics; without them it shows what is playing. */
         Lyrics(Typeface tf, float pxPerSec, boolean showNext, long userOffset, String[] npTpl) {
             this.tf = tf; this.pxPerSec = pxPerSec; this.showNext = showNext; this.userOffset = userOffset;
             fallback = new NowPlayingScene(npTpl, tf, pxPerSec);
         }
         @Override String name() { return lrc != null ? "Lyrics (synced)" : plain != null ? "Lyrics (plain)" : "Lyrics -> Now playing"; }
 
+        /** Reads the lyrics when the song changed. */
         private void load() {
             String l = NowPlaying.lyricsLrc, p = NowPlaying.lyricsPlain;
             String key = l + "\u0000" + p;
@@ -786,13 +814,16 @@ final class Scenes {
 
     // ------------------------------------------------------------ notifications mode
 
+    /** What we show of a notification. */
     static final class NotifItem {
         final android.graphics.drawable.Drawable icon; final String app, title, body, key;
+        /** A notification with its texts. */
         NotifItem(android.graphics.drawable.Drawable icon, String app, String title, String body, String key) {
             this.icon = icon; this.app = app; this.title = title; this.body = body; this.key = key;
         }
     }
 
+    /** Where the notifications come from. */
     interface NotifSource {
         List<NotifItem> snapshot();
         void dismiss(String key);
@@ -826,18 +857,21 @@ final class Scenes {
         @Override void onDoubleTap() { dismissReq = true; }
         @Override boolean ownsDoubleTap() { return card != null; }
 
+        /** Starts again with the first. */
         private void restart() {
             items = srcs.snapshot();
             idx = -1;
             next();
         }
 
+        /** The next one. */
         private void next() {
             idx++;
             endStart = -1;
             card = idx < items.size() ? item(items.get(idx)) : null;
         }
 
+        /** One notification as a scene. */
         private Scene item(NotifItem n) {
             Scene sc = new Notification(n.icon, n.app, n.title, n.body, tf, intro, layout, showApp, pxPerSec);
             sc.style = style;
@@ -877,6 +911,7 @@ final class Scenes {
             done();
         }
 
+        /** After the last one. */
         private void done() {
             if (thenNext && onDone != null) { Runnable r = onDone; r.run(); }
             restart();
@@ -887,6 +922,7 @@ final class Scenes {
     static final class ImageCard extends Scene {
         @Override boolean still() { return true; }
         Bitmap img; final Paint inv = new Paint(); boolean invert; String error = "";
+        /** A picture from a file. */
         ImageCard(String path) {
             Bitmap b = android.graphics.BitmapFactory.decodeFile(path);
             if (b == null) { error = "can't decode " + path; return; }
@@ -914,9 +950,11 @@ final class Scenes {
         volatile long answeredAt = -1;
         final Scroll name = new Scroll();
         long last = -1;
+        /** The card for a call. */
         CallCard(Typeface tf, float pxPerSec) { this.tf = tf; this.pxPerSec = pxPerSec; }
         @Override String name() { return ringing ? "Incoming call" : "In call"; }
         @Override void onDoubleTap() { }
+        /** Draws who calls, or how long it has been. */
         @Override void draw(Canvas c, Paint p, long ms) {
             float dx = last < 0 ? 0 : (ms - last) * pxPerSec / 1000f;
             last = ms;

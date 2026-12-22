@@ -29,6 +29,7 @@ final class Check {
     static final String DEFAULT_REPO = "jecka22lr/PonyDroidOS";
     static final String CHANNEL = "updates";
 
+    /** What we remember between looks. */
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("update", Context.MODE_PRIVATE); }
 
     /** Returns null when it worked, else what went wrong. */
@@ -66,6 +67,7 @@ final class Check {
         finally { if (h != null) h.disconnect(); }
     }
 
+    /** Says that there is a new build. */
     static void notifyNew(Context c, String name) {
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         nm.createNotificationChannel(new NotificationChannel(CHANNEL, tr(R.string.system_updates), NotificationManager.IMPORTANCE_DEFAULT));

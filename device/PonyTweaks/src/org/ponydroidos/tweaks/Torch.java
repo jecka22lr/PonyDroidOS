@@ -24,6 +24,7 @@ public class Torch extends Activity {
     private boolean mSawDown;
     private long mResumedAt;   // K10e: the lock screen's stray pause
 
+    /** The torch is a white screen at full brightness, also over the lock screen. */
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         setShowWhenLocked(true);
@@ -51,13 +52,16 @@ public class Torch extends Activity {
     /** the same key action again = off */
     @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); finish(); }
 
+    /** Remember that this press began here. */
     @Override public boolean onKeyDown(int k, KeyEvent e) { mSawDown = true; return true; }
 
+    /** Any key ends it. */
     @Override public boolean onKeyUp(int k, KeyEvent e) {
         if (mSawDown) finish();   // not the key up of the press that opened it
         return true;
     }
 
+    /** Remember when it came on. */
     @Override protected void onResume() { super.onResume(); mResumedAt = android.os.SystemClock.uptimeMillis(); }
 
     /** K10e: leaving the torch turns it off, but the lock screen pauses it once right after it starts: ignore that */
@@ -66,7 +70,9 @@ public class Torch extends Activity {
         if (android.os.SystemClock.uptimeMillis() - mResumedAt > 1000) finish();
     }
 
+    /** Gone from the screen: the torch is over. */
     @Override protected void onStop() { super.onStop(); if (!isChangingConfigurations()) finish(); }
 
+    /** Stops what was still planned. */
     @Override protected void onDestroy() { mHandler.removeCallbacksAndMessages(null); super.onDestroy(); }
 }

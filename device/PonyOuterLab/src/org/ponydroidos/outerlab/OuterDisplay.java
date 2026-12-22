@@ -38,6 +38,7 @@ final class OuterDisplay {
     static volatile int brightness = -1;
     static final String BRIGHT = SYS + "pony_brightness";
 
+    /** Whether the kernel lets us change the brightness. */
     static boolean brightnessAvailable() { return new java.io.File(BRIGHT).exists(); }
 
     /** The kernel re-sends it after every panel power-on too; this covers older kernels' first open. */
@@ -46,6 +47,7 @@ final class OuterDisplay {
         if (b >= 0 && brightnessAvailable()) writeSys(BRIGHT, Integer.toString(b));
     }
 
+    /** Opens the screen. */
     synchronized boolean open() {
         if (mFb != null) return true;
         try {
@@ -61,6 +63,7 @@ final class OuterDisplay {
         }
     }
 
+    /** Closes the screen. */
     synchronized void close() {
         if (mFb != null) {
             try { mFb.close(); } catch (IOException ignored) { }
@@ -72,6 +75,7 @@ final class OuterDisplay {
      *  lookup every time, and the render + LED threads write ~76 times a second. */
     private static final java.util.HashMap<String, FileOutputStream> sOpen = new java.util.HashMap<>();
 
+    /** Writes to a system file; tries twice. */
     static synchronized boolean writeSys(String path, String value) {
         byte[] b = value.getBytes();
         for (int attempt = 0; attempt < 2; attempt++) {
@@ -92,10 +96,12 @@ final class OuterDisplay {
     /** Stealth mode: panel and side LED dark until switched off again (calls optionally still shown). */
     static volatile boolean stealth, stealthCalls, callUp;
     static volatile boolean stealthNotifs, notifUp;   // PonyDroidOS K5c: stealth can let notifications through
+    /** Whether stealth keeps the screen dark right now. */
     static boolean hidden() { return stealth && !(stealthCalls && callUp) && !(stealthNotifs && notifUp); }
 
     private volatile boolean mPowered = true;
 
+    /** Switches the panel itself. */
     void power(boolean on) {
         writeSys(SYS + "blank", on ? "0" : "4");
     }
@@ -113,6 +119,7 @@ final class OuterDisplay {
         }
     }
 
+    /** Whether the panel is on. */
     boolean powered() { return mPowered; }
 
     /** Push a 128x36 bitmap (any colours; thresholded on luminance). */

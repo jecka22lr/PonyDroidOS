@@ -74,6 +74,7 @@ object PonySync {
         }
     }
 
+    /** Adds a recording that was put in the folder by something else. */
     private suspend fun add(records: com.dimowner.audiorecorder.v2.data.RecordsDataSource, f: File): Boolean {
         return try {
             val info = AudioDecoder.readRecordInfo(f)

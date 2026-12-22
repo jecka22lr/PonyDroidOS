@@ -34,12 +34,14 @@ final class PonyScenes {
         long start = -1;
         /** K5g: where an interrupted plug / unplug animation was, so the next one carries on from there. */
         volatile float fromK = -1, shownK = -1;
+        /** The older water for charging: mode says whether it stays, comes or goes. */
         Fluid(int mode, long holdMs, boolean leftToRight, boolean outline, boolean fadeEdge, Typeface tf) {
             this.mode = mode; this.holdMs = holdMs; this.ltr = leftToRight; this.outline = outline;
             this.fadeEdge = fadeEdge; this.tf = tf;
         }
         @Override String name() { return mode == 2 ? "Unplugged" : "Charging"; }
         @Override void onDoubleTap() { if (mode != 0) finished = true; }
+        /** Draws the water as high as the battery is full. */
         @Override void draw(Canvas c, Paint p, long ms) {
             if (start < 0) start = ms;
             long t = ms - start;
@@ -104,10 +106,12 @@ final class PonyScenes {
     /** "Call ended" + time (or "Missed call" / "Declined" + who): blinks twice, then closes like an iris. */
     static final class CallEnded extends Scenes.Scene {
         final String top, bottom; final Typeface tf; final long holdMs; long start = -1;
+        /** A card for a moment after a call. */
         CallEnded(String top, String bottom, Typeface tf, long holdMs) {
             this.top = top; this.bottom = bottom; this.tf = tf; this.holdMs = holdMs;
         }
         @Override String name() { return top; }
+        /** Draws the card, then fades it. */
         @Override void draw(Canvas c, Paint p, long ms) {
             if (start < 0) start = ms;
             long t = ms - start;
@@ -134,8 +138,10 @@ final class PonyScenes {
     static final class Timed extends Scenes.Scene {
         final Scenes.Scene in; final long ms; long start = -1;
         String tag = "";   // K5g: "plug" for plug-in / unplug content
+        /** Shows another scene, but only for a while. */
         Timed(Scenes.Scene in, long ms) { this.in = in; this.ms = ms; style = in.style; }
         @Override String name() { return in.name(); }
+        /** Draws that scene until the time is up. */
         @Override void draw(Canvas c, Paint p, long now) {
             if (start < 0) start = now;
             if (now - start > ms) { finished = true; return; }
@@ -162,9 +168,11 @@ final class PonyScenes {
         final Bitmap buf = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888);
         final int[] out = new int[W * H];
         float turn; long last = -1;
+        /** The turning androin. */
         Androin(long periodMs, boolean rays) { this.periodMs = periodMs; this.rays = rays; }
         @Override String name() { return "androin"; }
         @Override boolean orientationFree() { return false; }
+        /** Turns it and draws it. */
         @Override void draw(Canvas c, Paint p, long ms) {
             if (last >= 0) turn += (ms - last) * speedMul / (float) periodMs;   // side-key speed-up works here too
             last = ms;

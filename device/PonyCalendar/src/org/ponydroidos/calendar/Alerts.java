@@ -31,6 +31,7 @@ public class Alerts extends BroadcastReceiver {
     static final String CHANNEL = "reminders";
     static final String SNOOZE = "org.ponydroidos.calendar.SNOOZE", DISMISS = "org.ponydroidos.calendar.DISMISS", WAKE = "org.ponydroidos.calendar.SNOOZED";
 
+    /** A reminder is due, or was snoozed or swept away. Works on a thread of its own. */
     @Override public void onReceive(Context c, Intent i) {
         final String a = i.getAction();
         if (a == null) return;
@@ -71,6 +72,7 @@ public class Alerts extends BroadcastReceiver {
         sp.edit().putString("posted", String.join(",", posted)).apply();
     }
 
+    /** The kind of notification for reminders. */
     static NotificationManager channel(Context c) {
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         if (nm.getNotificationChannel(CHANNEL) == null) {
@@ -81,6 +83,7 @@ public class Alerts extends BroadcastReceiver {
         return nm;
     }
 
+    /** Shows one reminder. */
     private static void post(Context c, NotificationManager nm, long alert, long ev, long begin, long end, String title, String where, boolean allDay) {
         int nid = (int) (alert & 0x7fffffff);
         String when = Cal.when(c, begin, end, allDay, !sameDay(begin, allDay));
@@ -100,16 +103,19 @@ public class Alerts extends BroadcastReceiver {
                 .build();
         nm.notify(nid, n);
     }
+    /** Whether that is today. */
     private static boolean sameDay(long t, boolean allDay) {
         if (allDay) return false;
         return java.time.Instant.ofEpochMilli(t).atZone(Cal.zone()).toLocalDate().equals(java.time.LocalDate.now());
     }
 
+    /** Tells Android's calendar that a reminder was shown or is done with. */
     private static void setState(Context c, long alert, int state) {
         ContentValues v = new ContentValues(); v.put(CalendarAlerts.STATE, state);
         c.getContentResolver().update(ContentUris.withAppendedId(CalendarAlerts.CONTENT_URI, alert), v, null, null);
     }
 
+    /** Done with this reminder. */
     static void dismiss(Context c, long alert) {
         if (alert < 0) return;
         setState(c, alert, CalendarAlerts.STATE_DISMISSED);

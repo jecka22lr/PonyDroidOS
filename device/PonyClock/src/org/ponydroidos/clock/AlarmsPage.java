@@ -37,8 +37,10 @@ final class AlarmsPage extends Page {
     private TextView head;
     private final Adapter adapter = new Adapter();
 
+    /** The page with the alarms. */
     AlarmsPage(Clock a) { super(a); }
 
+    /** Builds the page. */
     @Override View build() {
         LinearLayout l = new LinearLayout(a);
         l.setOrientation(LinearLayout.VERTICAL);
@@ -57,8 +59,10 @@ final class AlarmsPage extends Page {
         l.addView(lv, new LinearLayout.LayoutParams(-1, 0, 1));
         return l;
     }
+    /** Puts the d-pad in the list. */
     @Override void focus() { lv.requestFocus(); }
 
+    /** Reads the alarms again and stays on the same one. */
     @Override void reload() {
         Alarm keep = selected();
         list.clear(); next.clear();
@@ -72,20 +76,25 @@ final class AlarmsPage extends Page {
         else head.setText(tr(R.string.next_alarm, AlarmUtils.getFormattedTime(a, n.getAlarmTime()),
                 AlarmUtils.formatElapsedTimeUntilAlarm(a, n.getAlarmTime().getTimeInMillis() - System.currentTimeMillis())));
     }
+    /** Counts down to the next alarm; a look at each new minute is enough. */
     @Override long tick() {
         if (System.currentTimeMillis() / 1000 % 60 == 0) reload();
         return 1000;
     }
 
+    /** Goes to an alarm. */
     void select(long id) {
         for (int i = 0; i < list.size(); i++) if (list.get(i).id == id) { lv.setSelection(i); return; }
     }
+    /** The highlighted alarm, or null. */
     private Alarm selected() {
         int p = lv == null ? -1 : lv.getSelectedItemPosition();
         return p >= 0 && p < list.size() ? list.get(p) : null;
     }
 
+    /** Opens an alarm, or a new one from the last row. */
     private void open(int pos) { edit(pos < list.size() ? list.get(pos) : null, null); }
+    /** Opens the editor. */
     void edit(Alarm al, String typed) {
         Intent i = new Intent(a, AlarmEditor.class);
         if (al != null) i.putExtra(AlarmEditor.EXTRA_ID, al.id);
@@ -93,6 +102,7 @@ final class AlarmsPage extends Page {
         a.startActivity(i);
     }
 
+    /** What the keys do here. */
     @Override boolean key(int code) {
         if (code == KeyEvent.KEYCODE_DPAD_CENTER || code == KeyEvent.KEYCODE_ENTER) {
             int p = lv.getSelectedItemPosition();
@@ -104,6 +114,7 @@ final class AlarmsPage extends Page {
         return false;
     }
 
+    /** Switches an alarm on or off. */
     private void toggle(Alarm al) {
         al.enabled = !al.enabled;
         AlarmInstance i = Alarms.update(a, al, false);
@@ -112,12 +123,14 @@ final class AlarmsPage extends Page {
         reload();
     }
 
+    /** Says at the bottom what the keys do. */
     @Override void keys() {
         boolean on = selected() != null;
         ui.keys(a.keyBar, ui.key("✱", tr(R.string.menu)), ui.key("OK", tr(on ? R.string.edit : R.string.add)),
                 on ? ui.key("#", tr(selected().enabled ? R.string.turn_off : R.string.turn_on)) : null);
     }
 
+    /** The star menu. */
     @Override void menu(List<String> names, List<Runnable> acts) {
         names.add(tr(R.string.new_alarm)); acts.add(() -> edit(null, null));
         Alarm al = selected();
@@ -132,14 +145,17 @@ final class AlarmsPage extends Page {
                 .setNegativeButton(android.R.string.cancel, null).show());
     }
 
+    /** The text with all keys. */
     @Override String help() { return tr(R.string.help_alarms); }
 
+    /** A time, with 12 or 24 hours as set in Android. */
     String time(Alarm al) {
         Calendar c = Calendar.getInstance();
         c.set(Calendar.HOUR_OF_DAY, al.hour); c.set(Calendar.MINUTE, al.minutes);
         return DateFormat.getTimeFormat(a).format(c.getTime());
     }
 
+    /** Turns the alarms into rows, with one for adding below them. */
     private final class Adapter extends BaseAdapter {
         @Override public int getCount() { return list.size() + 1; }
         @Override public Object getItem(int p) { return p < list.size() ? list.get(p) : null; }
@@ -147,6 +163,7 @@ final class AlarmsPage extends Page {
         @Override public int getViewTypeCount() { return 2; }
         @Override public int getItemViewType(int p) { return p < list.size() ? 0 : 1; }
 
+        /** Fills a row. */
         @Override public View getView(int p, View v, ViewGroup parent) {
             if (p == list.size()) {
                 TextView t = v instanceof TextView ? (TextView) v : ui.text(16, ui.text);
@@ -178,15 +195,18 @@ final class AlarmsPage extends Page {
         }
     }
 
+    /** The first day of the week here. */
     static Weekdays.Order order() {
         int f = Calendar.getInstance().getFirstDayOfWeek();
         return f == Calendar.SUNDAY ? Weekdays.Order.SUN_TO_SAT : f == Calendar.SATURDAY ? Weekdays.Order.SAT_TO_FRI : Weekdays.Order.MON_TO_SUN;
     }
 
+    /** The parts of one row. */
     private final class Row {
         final LinearLayout root = new LinearLayout(a);
         final TextView time = ui.text(34, ui.text), ampm = ui.text(14, ui.text), info = ui.text(14, ui.dim);
         final Switch on = new Switch(a);
+        /** Builds a row. */
         Row() {
             root.setTag(this);
             root.setGravity(Gravity.CENTER_VERTICAL);

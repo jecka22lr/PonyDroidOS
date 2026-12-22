@@ -37,9 +37,11 @@ public class AgendaActivity extends Activity {
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private final ContentObserver watch = new ContentObserver(main) {
+        /** Something in the calendar changed: read again, at once or when we are back on the screen. */
         @Override public void onChange(boolean self) { if (resumed) reloadKeep(); else stale = true; }
     };
 
+    /** Shows what is coming, from a given day on. */
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         setTitle(tr(R.string.agenda));
@@ -53,16 +55,22 @@ public class AgendaActivity extends Activity {
         Cal.keys(root, "✱", tr(R.string.k_menu), "OK", tr(R.string.k_open), "0", tr(R.string.k_new));
         setContentView(root);
         list.setOnScrollListener(new AbsListView.OnScrollListener() {
+            /** Not needed. */
             @Override public void onScrollStateChanged(AbsListView v, int s) {}
+            /** Reads the next weeks when the end comes near. */
             @Override public void onScroll(AbsListView v, int first, int count, int total) { if (total > 0 && first + count >= total - 2) more(); }
         });
         load(true, -1);
         getContentResolver().registerContentObserver(CalendarContract.CONTENT_URI, true, watch);
     }
+    /** Back on the screen: read again if something changed. */
     @Override protected void onResume() { super.onResume(); resumed = true; if (stale) { stale = false; reloadKeep(); } }
+    /** Off the screen. */
     @Override protected void onPause() { super.onPause(); resumed = false; }
+    /** Stops watching. */
     @Override protected void onDestroy() { super.onDestroy(); getContentResolver().unregisterContentObserver(watch); worker.shutdownNow(); }
 
+    /** Reads everything again and keeps the highlight where it was. */
     private void reloadKeep() { load(true, list.getSelectedItemPosition()); }
 
     /** fresh: start over from the first day (keeping the row at keep), else add the next weeks. */
@@ -95,8 +103,10 @@ public class AgendaActivity extends Activity {
             });
         });
     }
+    /** Reads the next weeks, up to a limit. */
     private void more() { if (!loading && to - Cal.julian(from) < MAX) load(false, -1); }
 
+    /** The first appointment from this row on, or -1. */
     private int firstEvent(int start) {
         for (int i = Math.max(0, start); i < rows.items.size(); i++) if (rows.items.get(i) instanceof Cal.Inst) return i;
         return -1;
@@ -115,6 +125,7 @@ public class AgendaActivity extends Activity {
         if (e >= 0) list.setSelection(e);
     }
 
+    /** Left and right go a day back and on, star opens the menu, hash makes an appointment. */
     @Override public boolean dispatchKeyEvent(KeyEvent e) {
         int k = e.getKeyCode();
         boolean ours = k == KeyEvent.KEYCODE_DPAD_LEFT || k == KeyEvent.KEYCODE_DPAD_RIGHT || k == KeyEvent.KEYCODE_STAR || k == KeyEvent.KEYCODE_POUND || k == KeyEvent.KEYCODE_0;
@@ -129,11 +140,13 @@ public class AgendaActivity extends Activity {
         }
         return true;
     }
+    /** A new appointment on the day of the highlighted row. */
     private void newEvent() {
         Object o = list.getSelectedItem();
         long day = o instanceof Cal.Inst ? Cal.date(((Cal.Inst) o).startDay).toEpochDay() : from.toEpochDay();
         startActivity(new Intent(this, EditActivity.class).putExtra("day", Math.max(day, LocalDate.now().toEpochDay())));
     }
+    /** The star menu. */
     private void menu() {
         Cal.menu(this, tr(R.string.agenda), new String[]{tr(R.string.new_event), tr(R.string.month), tr(R.string.import_ics), tr(R.string.settings), tr(R.string.keys)}, i -> {
             switch (i) {
@@ -148,6 +161,7 @@ public class AgendaActivity extends Activity {
             }
         });
     }
+    /** The calendar file that was picked. */
     @Override protected void onActivityResult(int req, int res, Intent data) {
         if (req == Main.PICK_ICS && res == RESULT_OK && data != null && data.getData() != null)
             startActivity(new Intent(this, ImportActivity.class).setData(data.getData()).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));

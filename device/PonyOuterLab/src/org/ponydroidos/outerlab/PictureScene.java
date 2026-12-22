@@ -11,6 +11,7 @@ import android.graphics.Paint;
  *  (files/picture.gray); dithered like the viewfinder. */
 final class PictureScene extends Scenes.Scene {
     private final Viewfinder vf = new Viewfinder();
+    /** Reads the picture the user picked. */
     PictureScene(android.content.Context c) {
         try {
             byte[] g = java.nio.file.Files.readAllBytes(new java.io.File(c.getFilesDir(), "picture.gray").toPath());

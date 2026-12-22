@@ -52,8 +52,11 @@ final class Faces2 {
 
     // ------------------------------------------------------------------ helpers
 
+    /** Gets the paint ready for text in this font. */
     private static Paint font(Paint p, Typeface tf, float size) { return Scenes.text(p, tf, size); }
+    /** Gets the paint ready for text in this font. */
     private static Paint font(Paint p, String name, float size) { return Scenes.text(p, Lib.font(name), size); }
+    /** Gets the paint ready for shapes. */
     private static void white(Paint p) { p.reset(); p.setColor(0xffffffff); p.setAntiAlias(false); }
 
     static final int L = 0, C = 1, R = 2;       // horizontal: ink left / centre / right at x
@@ -69,16 +72,20 @@ final class Faces2 {
         c.drawText(s, ox, oy, p);
         return ox + r.right;
     }
+    /** How wide the letters themselves are, without the room around them. */
     private float inkW(Paint p, String s) { p.getTextBounds(s, 0, s.length(), r); return r.width(); }
 
+    /** Draws a small picture made of letters, where x is a dot. */
     private static void spr(Canvas c, Paint p, String[] rows, float x, float y, int s) {
         for (int i = 0; i < rows.length; i++)
             for (int j = 0; j < rows[i].length(); j++)
                 if (rows[i].charAt(j) != ' ') c.drawRect(x + j * s, y + i * s, x + j * s + s, y + i * s + s, p);
     }
+    /** A frame. */
     private static void box(Canvas c, Paint p, float l, float t, float rr, float b) {
         p.setStyle(Paint.Style.STROKE); c.drawRect(l + .5f, t + .5f, rr - .5f, b - .5f, p); p.setStyle(Paint.Style.FILL);
     }
+    /** A number with two digits. */
     private static String two(int v) { return v < 10 ? "0" + v : String.valueOf(v); }
 
     static final String[] CAT = {"x    x ", "xx  xx ", "xxxxxx ", "x xx xx", "xxxxxxx", "xxxxxx ", "x x  x "};
@@ -123,6 +130,7 @@ final class Faces2 {
         } catch (RuntimeException e) { sSignal = -1; }
     }
 
+    /** Bars for the signal. */
     private static void bars(Canvas c, Paint p, float x, float bottom, int level) {
         for (int i = 0; i < 4; i++) {
             float h = 2 + i * 2;
@@ -130,6 +138,7 @@ final class Faces2 {
             else c.drawRect(x + i * 4, bottom - 1, x + i * 4 + 3, bottom, p);
         }
     }
+    /** A battery as full as ours. */
     private static void battery(Canvas c, Paint p, float x, float y, float w, float h) {
         int lvl = PonyScenes.level < 0 ? 50 : PonyScenes.level;
         box(c, p, x, y, x + w, y + h);
@@ -174,6 +183,7 @@ final class Faces2 {
 
     // ------------------------------------------------------------------ the new faces
 
+    /** Draws one of the faces. */
     void draw(int f, Canvas c, Paint p, Calendar cal, long ms, Typeface tf, SharedPreferences prefs) {
         long now = System.currentTimeMillis();
         if (shownAt < 0) shownAt = now;
@@ -606,6 +616,7 @@ final class Faces2 {
     }
     private long cubeAsk, cubeLast = -1; private float cubeYaw, cubePitch;   // K8r: tilt cube
 
+    /** A number in Roman numerals. */
     private static String roman(int v) {
         if (v == 0) return "N";
         int[] n = {50, 40, 10, 9, 5, 4, 1}; String[] s = {"L", "XL", "X", "IX", "V", "IV", "I"};
@@ -620,7 +631,9 @@ final class Faces2 {
     static final String[] KAO_LABELS = {"Normal", "Sleepy (night)", "Sad (low battery)", "Eating (charging)",
             "Excited (new messages)", "Music playing"};
     static final String[] KAO_DEF = {"(=^･ω･^=)", "(-ω-)zzZ", "(´；ω；`)", "(*´ω｀*)ﾉ", "ヽ(=^･ω･^=)ﾉ", "♪(=^･ω･^=)♪"};
+    /** The place of a mood in the list. */
     static int kaoIdx(String m) { for (int i = 0; i < KAO_MOODS.length; i++) if (KAO_MOODS[i].equals(m)) return i; return 0; }
+    /** The mood that fits the battery and the time of day. */
     static String kaoMood(int hh) {
         int lvl = PonyScenes.level;
         if (PonyScenes.charging) return "eating";

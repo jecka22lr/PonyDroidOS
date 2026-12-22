@@ -15,17 +15,23 @@ final class Digits {
     final char[] order;            // 'd', 'M', 'y' in the phone's order
     final StringBuilder buf = new StringBuilder();
 
+    /** Typing a date or time with only the number keys, in the order of the phone's language. */
     Digits(Context c, boolean time) {
         this.time = time;
         char[] o = android.text.format.DateFormat.getDateFormatOrder(c);
         order = o.length == 3 ? o : new char[]{'d', 'M', 'y'};
     }
+    /** How many digits a part of the date has. */
     private static int len(char f) { return f == 'y' ? 4 : 2; }
+    /** How many digits make it complete. */
     int full() { return time ? 4 : 8; }
+    /** Whether nothing was typed yet. */
     boolean empty() { return buf.length() == 0; }
+    /** Starts over. */
     void clear() { buf.setLength(0); }
     /** True when the entry is complete. */
     boolean add(int digit) { if (buf.length() < full()) buf.append(digit); return buf.length() >= full(); }
+    /** Takes off the last digit. */
     void back() { if (buf.length() > 0) buf.setLength(buf.length() - 1); }
 
     /** What has been typed so far, blanks shown as _. */
@@ -55,6 +61,7 @@ final class Digits {
         try { return LocalDate.of(y, m, d); } catch (DateTimeException e) { return null; }
     }
 
+    /** The typed time; "9" is 9:00 and "930" is 9:30. Null when there is no such time. */
     LocalTime time() {
         String s = buf.toString(); int h, m = 0;
         if (s.isEmpty()) return null;

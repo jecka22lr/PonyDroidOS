@@ -6,8 +6,10 @@ import android.service.quicksettings.TileService;
 
 /** Quick Settings tile: stealth mode (outer screen and side LED off until pressed again). */
 public class StealthTile extends TileService {
+    /** Quick settings opened: show how it is now. */
     @Override public void onStartListening() { update(); }
 
+    /** Switches stealth. */
     @Override public void onClick() {
         SharedPreferences p = Lib.prefs(this);
         p.edit().putBoolean("stealth", !p.getBoolean("stealth", false)).commit();
@@ -16,6 +18,7 @@ public class StealthTile extends TileService {
         update();
     }
 
+    /** Draws the tile. */
     private void update() {
         Tile t = getQsTile();
         if (t == null) return;

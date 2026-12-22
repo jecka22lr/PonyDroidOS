@@ -30,6 +30,7 @@ final class Lib {
         return o;
     }
 
+    /** Our settings. */
     static SharedPreferences prefs(Context c) {
         return c.getSharedPreferences("outer", Context.MODE_PRIVATE);
     }
@@ -65,6 +66,7 @@ final class Lib {
     static final List<String> fontNames = new ArrayList<>();
     static final List<Typeface> fonts = new ArrayList<>();
 
+    /** Loads the fonts once. */
     static synchronized void loadFonts() {
         if (!fonts.isEmpty()) return;
         add("Default", Typeface.DEFAULT);
@@ -90,10 +92,12 @@ final class Lib {
         }
     }
 
+    /** Adds a font under a name. */
     private static void add(String n, Typeface t) { fontNames.add(n); fonts.add(t); }
 
     static final String[] extraFonts = {"/system/fonts/PonyPixel.ttf"};   // PonyDroidOS K8b: our own fonts in /system/fonts
 
+    /** A font by its name, the default one when it is gone. */
     static Typeface font(String name) {
         loadFonts();
         int i = fontNames.indexOf(name);
@@ -102,6 +106,7 @@ final class Lib {
 
     // ---------------------------------------------------------------- GIFs
 
+    /** Whether a file is a GIF. */
     static boolean isGif(String n) { return n.toLowerCase(Locale.ROOT).endsWith(".gif"); }
 
     /** Parallel lists: label, path ("*" = everything). */
@@ -111,6 +116,7 @@ final class Lib {
         for (String root : GIF_ROOTS) addGifDirs(new File(root), root, 0, names, paths);
     }
 
+    /** Looks for folders with GIFs, not too deep. */
     private static void addGifDirs(File d, String root, int depth, List<String> names, List<String> paths) {
         File[] kids = d.listFiles();
         if (kids == null || depth > 4) return;
@@ -125,6 +131,7 @@ final class Lib {
         for (File k : kids) if (k.isDirectory()) addGifDirs(k, root, depth + 1, names, paths);
     }
 
+    /** All GIFs in a folder. */
     static List<String> gifsIn(String dir) {
         List<String> out = new ArrayList<>();
         if ("*".equals(dir)) for (String root : GIF_ROOTS) collect(new File(root), out, 0, true);
@@ -132,6 +139,7 @@ final class Lib {
         return out;
     }
 
+    /** Collects GIFs, also in the folders below if asked. */
     private static void collect(File d, List<String> out, int depth, boolean recurse) {
         File[] kids = d.listFiles();
         if (kids == null || depth > 4) return;
@@ -144,6 +152,7 @@ final class Lib {
 
     // ---------------------------------------------------------------- csv ints
 
+    /** Reads numbers with commas between them. */
     static List<Integer> ints(String csv) {
         List<Integer> r = new ArrayList<>();
         for (String s : csv.split(",")) {
@@ -152,6 +161,7 @@ final class Lib {
         return r;
     }
 
+    /** Writes them. */
     static String csv(List<Integer> l) {
         StringBuilder b = new StringBuilder();
         for (int i : l) { if (b.length() > 0) b.append(','); b.append(i); }

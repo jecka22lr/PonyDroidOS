@@ -23,6 +23,7 @@ import org.ponydroidos.clock.engine.Prefs;
 /** Settings, on Android's own settings screens so they look like the rest of the phone and follow the theme. */
 @SuppressWarnings("deprecation")
 public class Settings extends Activity {
+    /** Shows the one page there is. */
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         Prefs.init(this);
@@ -30,10 +31,12 @@ public class Settings extends Activity {
         if (b == null) getFragmentManager().beginTransaction().replace(android.R.id.content, new Page()).commit();
     }
 
+    /** The list of settings. */
     public static class Page extends PreferenceFragment {
         private static final int ALARM_SOUND = 1, TIMER_SOUND = 2;
         private Preference alarmSound, timerSound;
 
+        /** Adds the rows. The settings are kept where they can be read before the phone is unlocked, or no alarm would ring after a restart. */
         @Override public void onCreate(Bundle b) {
             super.onCreate(b);
             getPreferenceManager().setStorageDeviceProtected();
@@ -79,12 +82,14 @@ public class Settings extends Activity {
             sounds();
         }
 
+        /** Adds a heading. */
         private PreferenceCategory cat(PreferenceScreen s, int title) {
             PreferenceCategory c = new PreferenceCategory(getActivity());
             c.setTitle(tr(title));
             s.addPreference(c);
             return c;
         }
+        /** A setting with a list of choices. */
         private ListPreference list(PreferenceCategory cat, String key, int title, String def, String[] values, String[] names) {
             ListPreference l = new ListPreference(getActivity());
             l.setKey(key); l.setTitle(tr(title)); l.setDialogTitle(tr(title));
@@ -94,17 +99,20 @@ public class Settings extends Activity {
             if (l.getValue() == null) l.setValue(def);
             return l;
         }
+        /** Numbers as minutes. */
         private static String[] minutes(String[] v, boolean never) {
             String[] r = new String[v.length];
             for (int i = 0; i < v.length; i++) r[i] = never && v[i].equals("-1") ? tr(R.string.never) : tr(R.string.n_minutes, v[i]);
             return r;
         }
+        /** Numbers as seconds. */
         private static String[] seconds(String[] v) {
             String[] r = new String[v.length];
             for (int i = 0; i < v.length; i++) r[i] = v[i].equals("0") ? tr(R.string.off) : tr(R.string.n_seconds, v[i]);
             return r;
         }
 
+        /** Asks Android for a sound. */
         private void pick(int type, Uri current, int req) {
             Intent i = new Intent(RingtoneManager.ACTION_RINGTONE_PICKER)
                     .putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, type)
@@ -114,6 +122,7 @@ public class Settings extends Activity {
                     .putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, Alarm.NO_RINGTONE_URI.equals(current) ? null : current);
             try { startActivityForResult(i, req); } catch (android.content.ActivityNotFoundException e) { }
         }
+        /** The sound that was picked. */
         @Override public void onActivityResult(int req, int res, Intent data) {
             if (res != Activity.RESULT_OK || data == null) return;
             Uri u = data.getParcelableExtra(RingtoneManager.EXTRA_RINGTONE_PICKED_URI);
@@ -121,6 +130,7 @@ public class Settings extends Activity {
             else if (req == TIMER_SOUND) Prefs.setTimerRingtoneUri(u);
             sounds();
         }
+        /** Shows which sounds are set. */
         private void sounds() {
             alarmSound.setSummary(AlarmEditor.soundName(Prefs.getDefaultAlarmRingtoneUri()));
             Uri t = Prefs.getTimerRingtoneUri();

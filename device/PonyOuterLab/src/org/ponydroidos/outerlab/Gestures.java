@@ -26,12 +26,14 @@ final class Gestures implements SensorEventListener {
     private boolean quietened; private int ringVolWas = -1;
     private long lastPeak = -1; private int peaks;
 
+    /** Looks for gestures, but only while one can happen. */
     Gestures(OuterService svc, SharedPreferences p, Handler h) {
         this.svc = svc; this.c = svc; this.p = p; this.h = h;
         sm = c.getSystemService(SensorManager.class);
         acc = sm == null ? null : sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
     }
 
+    /** A call began or stopped ringing. */
     void ringing(boolean on) {
         if (on == ringing) return;
         ringing = on;
@@ -40,6 +42,7 @@ final class Gestures implements SensorEventListener {
         update();
     }
 
+    /** Waits a few seconds for the chop. */
     void armChop() {
         chopArmed = true; peaks = 0; lastPeak = -1;
         svc.log("gesture: chop armed");
@@ -48,6 +51,7 @@ final class Gestures implements SensorEventListener {
     }
     private final Runnable disarm = () -> { chopArmed = false; update(); };
 
+    /** Switches the sensor on or off, depending on whether anybody needs it. */
     private void update() {
         boolean want = acc != null && ((ringing && (p.getBoolean("gest_flip", false) || p.getBoolean("gest_pickup", false))) || chopArmed);
         if (want == listening) return;
@@ -56,6 +60,7 @@ final class Gestures implements SensorEventListener {
         else sm.unregisterListener(this);
     }
 
+    /** Looks at the movement. */
     @Override public void onSensorChanged(SensorEvent e) {
         float x = e.values[0], y = e.values[1], z = e.values[2];
         long now = SystemClock.uptimeMillis();
@@ -77,6 +82,7 @@ final class Gestures implements SensorEventListener {
         }
     }
 
+    /** Face down: stop ringing. */
     private void silence() {
         try { c.getSystemService(android.telecom.TelecomManager.class).silenceRinger(); svc.log("gesture: face down, silenced"); }
         catch (Throwable t) { svc.log("gesture: silence failed " + t); }
@@ -84,6 +90,7 @@ final class Gestures implements SensorEventListener {
         ringing = false; update();
     }
 
+    /** Picked up: ring softly. */
     private void quieten() {
         quietened = true;
         AudioManager am = c.getSystemService(AudioManager.class);
@@ -94,12 +101,14 @@ final class Gestures implements SensorEventListener {
         svc.log("gesture: picked up, ring " + v + " -> " + Math.max(1, v / 3));
     }
 
+    /** Puts the ring volume back. */
     private void restoreRing() {
         if (ringVolWas < 0) return;
         try { c.getSystemService(AudioManager.class).setStreamVolume(AudioManager.STREAM_RING, ringVolWas, 0); } catch (Throwable ignored) { }
         ringVolWas = -1;
     }
 
+    /** Stops everything and puts the volume back. */
     void shutdown() { ringing = false; chopArmed = false; restoreRing(); if (listening) sm.unregisterListener(this); listening = false; }
 
     @Override public void onAccuracyChanged(Sensor s, int a) { }

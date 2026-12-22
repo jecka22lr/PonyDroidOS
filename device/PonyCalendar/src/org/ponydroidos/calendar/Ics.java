@@ -16,6 +16,7 @@ import java.util.Locale;
 /** A small iCalendar (RFC 5545) reader: VEVENTs with summary, times (UTC, local with TZID, floating, all-day), duration,
  *  RRULE, EXDATE, location, description, UID and VALARM triggers before the start. Enough for files from other calendars. */
 final class Ics {
+    /** One appointment from a calendar file. */
     static final class Item {
         String uid, title = "", where = "", notes = "", rrule, tz, exdate;
         boolean allDay;
@@ -23,6 +24,7 @@ final class Ics {
         ArrayList<Integer> alarms = new ArrayList<>();
     }
 
+    /** Reads all appointments from the file. */
     static ArrayList<Item> read(Reader in) throws IOException {
         ArrayList<String> lines = unfold(new BufferedReader(in));
         ArrayList<Item> out = new ArrayList<>();
@@ -104,6 +106,7 @@ final class Ics {
         for (int i = 0; i < l.length(); i++) { char ch = l.charAt(i); if (ch == '"') q = !q; else if (ch == ':' && !q) return i; }
         return -1;
     }
+    /** An extra on a line, for example the time zone. */
     private static String param(String[] parts, String key) {
         for (int i = 1; i < parts.length; i++) {
             int e = parts[i].indexOf('=');
@@ -111,6 +114,7 @@ final class Ics {
         }
         return null;
     }
+    /** Takes out the backslashes these files put before commas and line ends. */
     private static String text(String v) {
         StringBuilder s = new StringBuilder();
         for (int i = 0; i < v.length(); i++) {
@@ -120,6 +124,7 @@ final class Ics {
         }
         return s.toString().trim();
     }
+    /** The time zone, or ours when the file names one nobody knows. */
     private static ZoneId zone(String tzid) {
         if (tzid != null) {
             String t = tzid.startsWith("/") ? tzid.substring(1) : tzid;

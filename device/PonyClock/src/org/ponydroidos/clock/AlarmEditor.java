@@ -48,6 +48,7 @@ public class AlarmEditor extends Activity {
     private org.ponydroidos.look.KeyBar keyBar;
     private Switch vibrateSwitch;
 
+    /** Opens an alarm, or a new one, maybe with a digit that was typed in the list already. */
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         Prefs.init(this);
@@ -109,11 +110,13 @@ public class AlarmEditor extends Activity {
         timeRow.requestFocus();
     }
 
+    /** Keeps what was changed in case Android closes us. */
     @Override protected void onSaveInstanceState(Bundle b) {
         super.onSaveInstanceState(b);
         b.putParcelable("alarm", alarm); b.putBoolean("fresh", fresh); b.putString("typed", typed);
     }
 
+    /** Shows how the alarm is set now. */
     private void fill() {
         time();
         Ui.summary(repeat, alarm.daysOfWeek.isRepeating() ? alarm.daysOfWeek.toString(this, AlarmsPage.order()) : tr(R.string.once));
@@ -123,8 +126,10 @@ public class AlarmEditor extends Activity {
         keys();
     }
 
+    /** Whether the clock runs to 24. */
     private boolean h24() { return DateFormat.is24HourFormat(this); }
 
+    /** Shows the time, also while it is being typed. */
     private void time() {
         boolean h24 = h24();
         if (typed.isEmpty()) {
@@ -142,7 +147,9 @@ public class AlarmEditor extends Activity {
 
     /** A first digit that can't start a two digit hour is the hour on its own. */
     private boolean single(String h) { return h.charAt(0) - '0' > (h24() ? 2 : 1); }
+    /** Whether there is such an hour. */
     private boolean hourOk(String h) { int v = Integer.parseInt(h); return h24() ? v <= 23 : v >= 1 && v <= 12; }
+    /** Whether these can be the minutes, or the start of them. */
     private static boolean minuteOk(String m) { return m.length() <= 2 && (m.isEmpty() || m.charAt(0) <= '5'); }
     /** How many of the typed digits are the hour (1 or 2), or -1 when they can't be a time. */
     private int split(String t) {
@@ -151,6 +158,7 @@ public class AlarmEditor extends Activity {
         if (hourOk(t.substring(0, 1)) && minuteOk(t.substring(1))) return 1;
         return -1;
     }
+    /** The typed digits that are the hour. */
     private String hourPart() { int n = split(typed); return typed.substring(0, Math.max(1, n)); }
 
     /** Takes one typed digit if it can still make a time. */
@@ -168,12 +176,14 @@ public class AlarmEditor extends Activity {
         if (show) time();
     }
 
+    /** Makes the alarm so many minutes later or earlier. */
     private void step(int minutes) {
         int t = ((alarm.hour * 60 + alarm.minutes + minutes) % 1440 + 1440) % 1440;
         alarm.hour = t / 60; alarm.minutes = t % 60; typed = ""; majorChange = true;
         time();
     }
 
+    /** Says at the bottom what the keys do on this row. */
     private void keys() {
         View f = getCurrentFocus();
         String[] mid = f == timeRow ? ui.key("0-9", tr(R.string.type_time_short)) : ui.key("OK", tr(R.string.change));
@@ -181,6 +191,7 @@ public class AlarmEditor extends Activity {
         ui.keys(keyBar, ui.key("CLR", tr(R.string.save)), mid, right);
     }
 
+    /** Digits type the time; the other keys count when they are let go. */
     @Override public boolean dispatchKeyEvent(KeyEvent e) {
         int k = e.getKeyCode();
         boolean down = e.getAction() == KeyEvent.ACTION_DOWN;
@@ -210,6 +221,7 @@ public class AlarmEditor extends Activity {
         return super.dispatchKeyEvent(e);
     }
 
+    /** The star menu. */
     private void menu() {
         String[] items = fresh ? new String[]{tr(R.string.discard)} : new String[]{tr(R.string.discard), tr(R.string.delete_alarm)};
         new AlertDialog.Builder(this).setItems(items, (d, w) -> { if (w == 0) { discarded = true; finish(); } else delete(); }).show();
@@ -221,6 +233,7 @@ public class AlarmEditor extends Activity {
         if (!discarded) save();
     }
 
+    /** Stores the alarm and says how long it is until then. */
     private void save() {
         if (fresh) {
             fresh = false; majorChange = minorChange = false;
@@ -234,6 +247,7 @@ public class AlarmEditor extends Activity {
         } else if (minorChange) { minorChange = false; Alarms.update(this, alarm, true); }
     }
 
+    /** Asks, then deletes. */
     private void delete() {
         new AlertDialog.Builder(this).setMessage(tr(R.string.delete_alarm_q, time.getText() + " " + ampm.getText()))
                 .setPositiveButton(tr(R.string.delete), (d, w) -> { discarded = true; if (!fresh) Alarms.delete(this, alarm); finish(); })
@@ -242,6 +256,7 @@ public class AlarmEditor extends Activity {
 
     // ---- the rows
 
+    /** Asks for the days, in the order of the week here. */
     private void days() {
         List<Integer> order = AlarmsPage.order().getCalendarDays();
         String[] names = new DateFormatSymbols().getWeekdays();
@@ -259,6 +274,7 @@ public class AlarmEditor extends Activity {
                 .setNegativeButton(android.R.string.cancel, null).show();
     }
 
+    /** Asks for a name. */
     private void label() {
         EditText t = new EditText(this);
         t.setSingleLine(); t.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
@@ -273,6 +289,7 @@ public class AlarmEditor extends Activity {
         d.show();
     }
 
+    /** Asks Android for a sound. */
     private void sound() {
         Intent i = new Intent(RingtoneManager.ACTION_RINGTONE_PICKER)
                 .putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_ALARM)
@@ -283,6 +300,7 @@ public class AlarmEditor extends Activity {
                 .putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, Alarm.NO_RINGTONE_URI.equals(alarm.alert) ? null : alarm.alert);
         try { startActivityForResult(i, SOUND); } catch (android.content.ActivityNotFoundException e) { Toast.makeText(this, tr(R.string.no_sound_picker), Toast.LENGTH_SHORT).show(); }
     }
+    /** The sound that was picked. */
     @Override protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
         if (req != SOUND || res != RESULT_OK || data == null) return;
@@ -292,6 +310,7 @@ public class AlarmEditor extends Activity {
         fill();
     }
 
+    /** The name of a sound. */
     static String soundName(Uri u) {
         if (u == null || Alarm.NO_RINGTONE_URI.equals(u)) return tr(R.string.silent);
         if (android.provider.Settings.System.DEFAULT_ALARM_ALERT_URI.equals(u)) return tr(R.string.default_sound);

@@ -34,6 +34,7 @@ final class Ev {
     ArrayList<Integer> reminders = new ArrayList<>();
     int color;
 
+    /** Reads an appointment with its reminders. */
     static Ev load(Context c, long id) {
         String[] p = {Events.TITLE, Events.DTSTART, Events.DTEND, Events.DURATION, Events.ALL_DAY, Events.RRULE, Events.EVENT_LOCATION, Events.DESCRIPTION,
                 Events.CALENDAR_ID, Events.EVENT_TIMEZONE, Events.ORIGINAL_ID, Events.CALENDAR_DISPLAY_NAME, Events.ACCOUNT_NAME, Events.ACCOUNT_TYPE,
@@ -53,14 +54,19 @@ final class Ev {
             return e;
         }
     }
+    /** "" instead of nothing. */
     private static String s(String x) { return x == null ? "" : x; }
 
+    /** Whole days are kept in world time, or they would shift when travelling. */
     ZoneId zone() { return allDay ? ZoneOffset.UTC : Cal.zone(); }
+    /** Sets begin and end from the times Android stores. */
     void setTimes(long s, long e) {
         start = LocalDateTime.ofInstant(Instant.ofEpochMilli(s), zone());
         end = LocalDateTime.ofInstant(Instant.ofEpochMilli(e), zone());
     }
+    /** The begin, the way Android stores it. */
     long startMillis() { return start.atZone(zone()).toInstant().toEpochMilli(); }
+    /** The end, the way Android stores it. */
     long endMillis() { return end.atZone(zone()).toInstant().toEpochMilli(); }
     /** The last day it touches. */
     LocalDate lastDay() { return allDay || (end.toLocalTime().equals(java.time.LocalTime.MIDNIGHT) && end.isAfter(start)) ? end.toLocalDate().minusDays(1) : end.toLocalDate(); }
@@ -88,7 +94,9 @@ final class Ev {
 
     static final int R_NONE = 0, R_DAILY = 1, R_WEEKDAYS = 2, R_WEEKLY = 3, R_2WEEKS = 4, R_MONTHLY = 5, R_YEARLY = 6, R_CUSTOM = 7;
 
+    /** A weekday in two letters, as the rules want it. */
     static String day2(DayOfWeek d) { return d.name().substring(0, 2); }
+    /** Writes one of our kinds of repeating as a rule. */
     static String rule(int kind, LocalDate start) {
         switch (kind) {
             case R_DAILY: return "FREQ=DAILY";
@@ -100,6 +108,7 @@ final class Ev {
         }
         return null;
     }
+    /** Which of our kinds a rule is, if any. */
     static int kind(String rrule, LocalDate start) {
         if (rrule == null || rrule.isEmpty()) return R_NONE;
         String r = norm(rrule);
@@ -115,6 +124,7 @@ final class Ev {
         for (String p : r.toUpperCase(Locale.ROOT).split(";")) if (!p.isEmpty() && !p.startsWith("WKST=") && !p.equals("INTERVAL=1")) l.add(p);
         java.util.Collections.sort(l); return String.join(";", l);
     }
+    /** The kinds of repeating in words, for this day. */
     static String[] kinds(LocalDate start) {
         String day = start.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.getDefault());
         return new String[]{tr(R.string.r_none), tr(R.string.r_daily), tr(R.string.r_weekdays), tr(R.string.r_weekly, day), tr(R.string.r_2weeks, day),
@@ -165,6 +175,7 @@ final class Ev {
 
     static final int[] TIMED = {-1, 0, 1, 5, 10, 15, 30, 60, 120, 1440, 2880, 10080};
     static final int[] ALLDAY = {-1, 0, 360, 900, 2340, 9540};
+    /** A reminder in words. */
     static String reminder(int m, boolean allDay) {
         if (m < 0) return tr(R.string.rem_none);
         if (allDay) {
@@ -182,8 +193,10 @@ final class Ev {
 
     // ---- saving
 
+    /** Whether it is only on this phone. */
     boolean local() { return CalendarContract.ACCOUNT_TYPE_LOCAL.equals(accountType); }
 
+    /** What goes into Android's calendar. */
     private ContentValues values() {
         ContentValues v = new ContentValues();
         v.put(Events.TITLE, title); v.put(Events.EVENT_LOCATION, where); v.put(Events.DESCRIPTION, notes);
@@ -230,6 +243,7 @@ final class Ev {
         return nid;
     }
 
+    /** Stores the reminders anew. */
     private void writeReminders(Context c, long ev) {
         ContentResolver r = c.getContentResolver();
         r.delete(Reminders.CONTENT_URI, Reminders.EVENT_ID + "=?", new String[]{String.valueOf(ev)});

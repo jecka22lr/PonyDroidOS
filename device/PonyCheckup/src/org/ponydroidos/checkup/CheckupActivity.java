@@ -69,18 +69,21 @@ public class CheckupActivity extends Activity {
     volatile String sleep = tr(R.string.reading);
     final List<Check> checks = new ArrayList<>();
 
+    /** One thing that was looked at: how it is, and how to fix it when it isn't good. */
     static final class Check {
         String title, summary, fixed; boolean bad; Runnable fix;
     }
 
     Runnable onData;   // the page on screen redraws itself
 
+    /** Shows the first page. */
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         if (b == null) getFragmentManager().beginTransaction().replace(android.R.id.content, new MainFragment()).commit();
     }
 
+    /** Measures only while the app is on the screen. */
     @Override
     protected void onResume() {
         super.onResume();
@@ -93,6 +96,7 @@ public class CheckupActivity extends Activity {
         refresh();
     }
 
+    /** Off the screen: stop measuring. */
     @Override
     protected void onPause() {
         super.onPause();
@@ -100,10 +104,12 @@ public class CheckupActivity extends Activity {
         worker.quitSafely();
     }
 
+    /** Opens another page. */
     void push(Fragment f) {
         getFragmentManager().beginTransaction().replace(android.R.id.content, f).addToBackStack(null).commit();
     }
 
+    /** The arrow in the title bar. */
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         if (item.getItemId() == android.R.id.home) { onBackPressed(); return true; }
@@ -133,11 +139,16 @@ public class CheckupActivity extends Activity {
         }
     };
 
+    /** Whether the phone runs on its battery; on the charger the numbers say nothing. */
     boolean onBattery() { return "Discharging".equalsIgnoreCase(status) || "Not charging".equalsIgnoreCase(status); }
+    /** How long it has been measuring. */
     long measuredSecs() { return (SystemClock.elapsedRealtime() - startedAt) / 1000; }
+    /** Whether that is long enough to believe: a minute. */
     boolean measured() { return onBattery() && avgMa > 0 && measuredSecs() >= 60; }
+    /** How long the battery would last like this. */
     String screenLeft() { return hm(BATTERY_MAH * pct / 100.0 / Math.max(1, avgMa)); }
 
+    /** Reads everything again, away from the screen. */
     void refresh() {
         bg.post(() -> {
             cpu = cpuTop();
@@ -196,6 +207,7 @@ public class CheckupActivity extends Activity {
         return tr(R.string.no_data_yet);
     }
 
+    /** Looks at the settings that cost the most battery. */
     void buildChecks() {
         checks.clear();
         ContentResolver r = getContentResolver();
@@ -225,22 +237,27 @@ public class CheckupActivity extends Activity {
                 () -> Settings.Global.putInt(r, "ble_scan_always_enabled", 0));
     }
 
+    /** Adds one of those. */
     void add(boolean bad, String title, String ok, String badText, String fixed, Runnable fix) {
         Check c = new Check();
         c.title = title; c.bad = bad; c.summary = bad ? badText : ok; c.fixed = fixed; c.fix = fix;
         checks.add(c);
     }
 
+    /** How many things could be better. */
     int toFix() { int n = 0; for (Check c : checks) if (c.bad) n++; return n; }
+    /** How many apps keep the phone awake for long. */
     int longWake() { int n = 0; for (String[] w : wake) if (w[3].equals("1")) n++; return n; }
 
     // ================================================================ pages
     /** Shared base: a preference page that redraws when new numbers come in. */
     public abstract static class Page extends PreferenceFragment {
+        /** The screen the page is in. */
         CheckupActivity a() { return (CheckupActivity) getActivity(); }
         abstract String title();
         abstract void fill(PreferenceScreen s);
 
+        /** On the screen: set the title and draw. */
         @Override
         public void onResume() {
             super.onResume();
@@ -250,6 +267,7 @@ public class CheckupActivity extends Activity {
             draw();
         }
 
+        /** Fills the page. Rows that are there already only get new numbers, so the highlight stays where it is. */
         void draw() {
             if (getActivity() == null) return;
             PreferenceScreen s = getPreferenceScreen();
@@ -273,6 +291,7 @@ public class CheckupActivity extends Activity {
         }
         String lastSig = "";
 
+        /** Opens Android's page about an app. */
         void openApp(String pkg) {
             if (pkg == null) return;
             try {
@@ -281,8 +300,11 @@ public class CheckupActivity extends Activity {
         }
     }
 
+    /** The first page. */
     public static class MainFragment extends Page {
+        /** Its title. */
         String title() { return tr(R.string.checkup); }
+        /** What is on it. */
         void fill(PreferenceScreen s) {
             CheckupActivity a = a();
             // the header: what you came for, not selectable, so the d-pad starts on the first entry
@@ -313,8 +335,11 @@ public class CheckupActivity extends Activity {
         }
     }
 
+    /** The page about the battery. */
     public static class DrainFragment extends Page {
+        /** Its title. */
         String title() { return tr(R.string.battery_drain); }
+        /** What is on it. */
         void fill(PreferenceScreen s) {
             CheckupActivity a = a();
             row(s, "state", tr(R.string.battery), a.status + ", " + a.pct + "%", null);
@@ -326,8 +351,11 @@ public class CheckupActivity extends Activity {
         }
     }
 
+    /** The page about the processor. */
     public static class CpuFragment extends Page {
+        /** Its title. */
         String title() { return tr(R.string.apps_using_the_cpu); }
+        /** What is on it. */
         void fill(PreferenceScreen s) {
             CheckupActivity a = a();
             StringBuilder sig = new StringBuilder();
@@ -344,8 +372,11 @@ public class CheckupActivity extends Activity {
         }
     }
 
+    /** The page about what keeps the phone awake. */
     public static class WakeFragment extends Page {
+        /** Its title. */
         String title() { return tr(R.string.keeping_the_phone_awake); }
+        /** What is on it. */
         void fill(PreferenceScreen s) {
             CheckupActivity a = a();
             StringBuilder sig = new StringBuilder();
@@ -362,8 +393,11 @@ public class CheckupActivity extends Activity {
         }
     }
 
+    /** The page with things to fix. */
     public static class ChecksFragment extends Page {
+        /** Its title. */
         String title() { return tr(R.string.quick_checks); }
+        /** What is on it. */
         void fill(PreferenceScreen s) {
             CheckupActivity a = a();
             for (Check c : a.checks) {
@@ -415,6 +449,7 @@ public class CheckupActivity extends Activity {
         } catch (Throwable e) { return null; }
     }
 
+    /** Changes one of Lineage's own settings, which are kept apart from Android's. */
     void lineagePut(Uri table, String key, String value) {
         try {
             ContentValues v = new ContentValues();
@@ -424,11 +459,13 @@ public class CheckupActivity extends Activity {
         } catch (Throwable e) { Toast.makeText(this, tr(R.string.couldnt_change, key), Toast.LENGTH_SHORT).show(); }
     }
 
+    /** Whether a process belongs to an app. */
     boolean isApp(String proc) {
         try { getPackageManager().getApplicationInfo(proc.split(":")[0], 0); return true; }
         catch (Throwable e) { return false; }
     }
 
+    /** The name of an app. */
     String appName(String proc) {
         String pkg = proc.split(":")[0];
         try {
@@ -443,11 +480,13 @@ public class CheckupActivity extends Activity {
         }
     }
 
+    /** The icon of an app, or null. */
     Drawable appIcon(String proc) {
         try { return getPackageManager().getApplicationIcon(proc.split(":")[0]); }
         catch (Throwable e) { return null; }
     }
 
+    /** The name behind a user number. */
     String uidName(int uid, String pkg) {
         if (pkg != null) return appName(pkg);
         if (uid == 1000) return tr(R.string.android_system);
@@ -468,11 +507,13 @@ public class CheckupActivity extends Activity {
         return out;
     }
 
+    /** The first line of a system file, "" when that fails. */
     static String read(String path) {
         try (BufferedReader r = new BufferedReader(new FileReader(path))) { String l = r.readLine(); return l == null ? "" : l; }
         catch (Throwable e) { return ""; }
     }
 
+    /** A number, 0 when it isn't one. */
     static long parseLong(String s) {
         try { return Long.parseLong(s); } catch (Throwable e) { return 0; }
     }
@@ -494,6 +535,7 @@ public class CheckupActivity extends Activity {
         return ms;
     }
 
+    /** Hours in words. */
     static String hm(double hours) {
         long min = Math.round(hours * 60);
         if (min < 1) return tr(R.string.under_a_minute);

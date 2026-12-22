@@ -27,12 +27,14 @@ import java.util.Map;
 public class LidGames extends ListActivity {
     Games.Game[] games;
 
+    /** The games, for picking on the big screen and playing with the lid closed. */
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         setTitle(tr(R.string.lid_games));
     }
 
+    /** Shows the games with the best results. */
     @Override
     protected void onResume() {
         super.onResume();
@@ -50,6 +52,7 @@ public class LidGames extends ListActivity {
                 new String[]{"t", "s"}, new int[]{android.R.id.text1, android.R.id.text2}));
     }
 
+    /** Remembers the picked game until the lid is closed. */
     @Override
     protected void onListItemClick(ListView l, View v, int pos, long id) {
         OuterService s = OuterService.instance;

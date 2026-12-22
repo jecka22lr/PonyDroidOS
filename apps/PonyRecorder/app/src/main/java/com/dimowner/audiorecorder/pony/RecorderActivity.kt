@@ -68,6 +68,7 @@ class RecorderActivity : Activity() {
     private var keysShown = false
 
     private val connection = object : ServiceConnection {
+        /** Connected to the part that records. */
         override fun onServiceConnected(name: ComponentName?, binder: IBinder?) {
             val svc = (binder as? AudioRecordingService.ServiceBinder)?.getService() ?: return
             service = svc
@@ -77,12 +78,14 @@ class RecorderActivity : Activity() {
             eventJob = scope.launch { svc.event.collect { it?.let { e -> onEvent(e) } } }
         }
 
+        /** That part is gone. */
         override fun onServiceDisconnected(name: ComponentName?) {
             service = null
             stateJob?.cancel(); eventJob?.cancel()
         }
     }
 
+    /** Builds the screen. */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.pony_recorder)
@@ -104,17 +107,20 @@ class RecorderActivity : Activity() {
         show(state)
     }
 
+    /** On the screen: connect. */
     override fun onStart() {
         super.onStart()
         bound = bindService(Intent(this, AudioRecordingService::class.java), connection, Context.BIND_AUTO_CREATE)
         askPermissions()
     }
 
+    /** Back on the screen: read again. */
     override fun onResume() {
         super.onResume()
         refreshInfo()
     }
 
+    /** Off the screen: disconnect. A recording goes on. */
     override fun onStop() {
         super.onStop()
         stateJob?.cancel(); eventJob?.cancel()
@@ -122,11 +128,13 @@ class RecorderActivity : Activity() {
         service = null
     }
 
+    /** Lets go of everything. */
     override fun onDestroy() {
         super.onDestroy()
         scope.cancel()
     }
 
+    /** Asks for what recording needs. */
     private fun askPermissions() {
         if (asked) return
         val need = arrayOf(Manifest.permission.RECORD_AUDIO, Manifest.permission.READ_EXTERNAL_STORAGE)
@@ -137,6 +145,7 @@ class RecorderActivity : Activity() {
         }
     }
 
+    /** Allowed or not. */
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (startPending && checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
@@ -146,6 +155,7 @@ class RecorderActivity : Activity() {
         refreshInfo()
     }
 
+    /** Where recordings go, and the last one. */
     private class Info(val dir: File?, val fallback: Boolean, val last: Record?, val count: Int)
 
     /** Format line, destination, last recording and the count, read off the main thread. */
@@ -179,6 +189,7 @@ class RecorderActivity : Activity() {
         }
     }
 
+    /** Shows the time, the level and what the keys do. */
     private fun show(s: RecordingServiceState) {
         val was = state
         state = s
@@ -207,6 +218,7 @@ class RecorderActivity : Activity() {
         }
     }
 
+    /** Something went wrong or was finished. */
     private fun onEvent(e: AudioRecordingServiceEvent) {
         when (e) {
             is AudioRecordingServiceEvent.RecordingStopped -> {
@@ -219,10 +231,12 @@ class RecorderActivity : Activity() {
         }
     }
 
+    /** Starts or stops. */
     private fun toggleRecording() {
         if (state.isRecording()) service?.stopRecording() else startRecording()
     }
 
+    /** Starts recording. */
     private fun startRecording() {
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             startPending = true
@@ -234,16 +248,20 @@ class RecorderActivity : Activity() {
         AudioRecordingService.startServiceForeground(this)
     }
 
+    /** Pauses or goes on. */
     private fun togglePause() {
         val svc = service ?: return
         if (!state.isRecording()) return
         if (state.isPaused()) svc.resumeRecording() else svc.pauseRecording()
     }
 
+    /** Opens the recordings. */
     private fun openList() = startActivity(Intent(this, RecordingsActivity::class.java))
 
+    /** Opens the settings. */
     private fun openSettings() = startActivity(Intent(this, PonySettingsActivity::class.java))
 
+    /** The star menu. */
     private fun menu() {
         PonyUi.menu(this, getString(R.string.app_name), listOf(
             getString(R.string.pony_recordings), getString(R.string.pony_settings), getString(R.string.pony_about)
@@ -256,6 +274,7 @@ class RecorderActivity : Activity() {
         }
     }
 
+    /** The keys we handle ourselves. */
     private fun mine(keyCode: Int) = when (keyCode) {
         KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER,
         KeyEvent.KEYCODE_POUND, KeyEvent.KEYCODE_STAR, KeyEvent.KEYCODE_MENU, KeyEvent.KEYCODE_DPAD_DOWN,
@@ -263,11 +282,13 @@ class RecorderActivity : Activity() {
         else -> false
     }
 
+    /** Our keys count when they are let go. */
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
         if (mine(keyCode)) { event.startTracking(); return true }
         return super.onKeyDown(keyCode, event)
     }
 
+    /** What the keys do. */
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
         if (!mine(keyCode) || event.isCanceled) return super.onKeyUp(keyCode, event)
         when (keyCode) {

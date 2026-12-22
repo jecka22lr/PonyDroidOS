@@ -67,6 +67,7 @@ public class Main extends Activity {
 
     // ---- the screen
 
+    /** The calculator. The number keys type, the d-pad and the other keys do the rest. */
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         TypedArray a = obtainStyledAttributes(new int[]{android.R.attr.colorAccent, android.R.attr.textColorSecondary, android.R.attr.textColorPrimary});
@@ -93,12 +94,15 @@ public class Main extends Activity {
         worker = worker();
         page(KEYS); changed();
     }
+    /** A line of text on the display. */
     private TextView text(LinearLayout l, int sp, int weight) {
         TextView t = new TextView(this); t.setTextSize(sp); t.setGravity(Gravity.END); t.setTextDirection(View.TEXT_DIRECTION_LTR);
         l.addView(t, new LinearLayout.LayoutParams(-1, weight > 0 ? 0 : -2, weight)); return t;
     }
+    /** Screen pixels for a size that is the same on every screen. */
     private int dp(int x) { return Math.round(x * getResources().getDisplayMetrics().density); }
 
+    /** Keeps memory, last result and history. */
     @Override protected void onStop() {
         super.onStop();
         SharedPreferences.Editor e = sp.edit().putBoolean("degrees", degrees).putString("history", String.join("\n", history)).putString("line", done ? "" : String.join(" ", line));
@@ -122,7 +126,9 @@ public class Main extends Activity {
         if (p == MORE) row(b("×10ˣ", "✱", () -> pick("E")), pick(k, 9), b(String.valueOf(point), "#", () -> pick(".")));
         else row(b(tr(p == FUN ? R.string.next_page : R.string.first_page), "✱", () -> page(p == FUN ? FUN2 : FUN)), pick(k, 9), b(tr(degrees ? R.string.rad : R.string.deg), "#", this::angle));
     }
+    /** A button for something on this page. */
     private View pick(String[][] k, int i) { return b(k[i][0], String.valueOf((i + 1) % 10), () -> choose(k, i)); }
+    /** What a key on this page does: type a function, change the sign, clear the memory or add to it. */
     private void choose(String[][] k, int i) {
         if (k[i][1] != null) { pick(k[i][1]); return; }
         page(KEYS);
@@ -130,7 +136,9 @@ public class Main extends Activity {
         else if (i == 8) { mem = UnifiedReal.ZERO; changed(); }
         else if (value != null) { mem = mem.add(value); state(); }
     }
+    /** Types it and goes back to the numbers. */
     private void pick(String tokens) { page(KEYS); put(tokens.split(" ")); }
+    /** A row of buttons. */
     private void row(View... v) {
         LinearLayout r = new LinearLayout(this);
         for (View x : v) r.addView(x, new LinearLayout.LayoutParams(0, -1, 1));
@@ -149,6 +157,7 @@ public class Main extends Activity {
     // ---- the keys
 
     private boolean held;   // this key already did its hold action
+    /** The keys. */
     @Override public boolean dispatchKeyEvent(KeyEvent e) {
         int k = e.getKeyCode(), n = e.getRepeatCount(); boolean down = e.getAction() == KeyEvent.ACTION_DOWN;
         boolean lr = k == KeyEvent.KEYCODE_DPAD_LEFT || k == KeyEvent.KEYCODE_DPAD_RIGHT, ok = k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_ENTER;
@@ -188,9 +197,12 @@ public class Main extends Activity {
 
     // ---- the line
 
+    /** Whether something goes between two numbers. */
     private static boolean operator(String s) { return s.equals("+") || s.equals("−") || s.equals("×") || s.equals("÷") || s.equals("^"); }
+    /** Whether something goes behind a number. */
     private static boolean behind(String s) { return operator(s) || s.equals("!") || s.equals("²") || s.equals("³") || s.equals("⁻¹") || s.equals("%"); }
 
+    /** Types something at the cursor. */
     private void put(String... tokens) {
         if (done) {   // after a result: an operator goes on with it, anything else starts over
             done = false; line.clear(); cur = 0;
@@ -206,6 +218,7 @@ public class Main extends Activity {
         }
         changed();
     }
+    /** Takes away what is before the cursor. */
     private void back() {
         if (done) { done = false; cur = line.size(); }
         else if (cur > 0) line.remove(--cur);
@@ -223,13 +236,16 @@ public class Main extends Activity {
         else { line.add(i, "−"); cur++; }
         changed();
     }
+    /** Degrees or radians. */
     private void angle() { degrees = !degrees; page(KEYS); done = false; changed(); }
 
+    /** A line as it is shown. */
     private String nice(List<String> t) {
         StringBuilder b = new StringBuilder();
         for (int i = 0; i < t.size(); i++) b.append(nice(t, i));
         return b.toString();
     }
+    /** One piece as it is shown. */
     private String nice(List<String> t, int i) {
         String s = t.get(i);
         if (s.equals(".")) return String.valueOf(point);
@@ -237,6 +253,7 @@ public class Main extends Activity {
         if (s.equals("abs(")) return "|x|(";
         return operator(s) && !s.equals("^") && i > 0 && !operator(t.get(i - 1)) && !t.get(i - 1).endsWith("(") && !t.get(i - 1).equals("E") ? " " + s + " " : s;
     }
+    /** Shows the line with the cursor. */
     private void expression() {
         SpannableStringBuilder b = new SpannableStringBuilder();
         for (int i = 0; i <= line.size(); i++) {
@@ -245,9 +262,11 @@ public class Main extends Activity {
         }
         expr.setText(b);
     }
+    /** Shows degrees or radians, and the memory. */
     private void state() {
         state.setText(tr(degrees ? R.string.deg : R.string.rad) + (mem.definitelyZero() ? "" : "   M " + Engine.show(mem, point, group)));
     }
+    /** The line changed: show it and work it out. */
     private void changed() {
         state(); expression(); value = null; same.setText("");
         StringBuilder h = new StringBuilder();
@@ -256,11 +275,14 @@ public class Main extends Activity {
         if (line.isEmpty()) { stop(); result.setTextColor(strong); result.setText("0"); return; }
         run(false);
     }
+    /** A line of the history as it is shown. */
     private String shown(String h) { int k = h.indexOf(" = "); return nice(Arrays.asList(h.substring(0, k).split(" "))) + h.substring(k); }
     private void equals() { if (done || line.isEmpty()) return; result.setText(tr(R.string.calculating)); run(true); }
+    /** A thread with a lot of room, as deep brackets need it, that never slows the screen down. */
     private static ExecutorService worker() {
         return Executors.newSingleThreadExecutor(r -> { Thread t = new Thread(null, r, "calc", 1 << 20); t.setPriority(Thread.NORM_PRIORITY - 1); return t; });
     }
+    /** Drops what is still being worked out. */
     private void stop() { turn++; if (job != null) job.cancel(true); job = null; }
 
     /** Calculates away from the screen's thread. While typing the number shows dimmed, = makes it the result. */
@@ -283,6 +305,7 @@ public class Main extends Activity {
             value = null; result.setTextColor(dim); result.setText(equals ? tr(R.string.too_big) : "");
         }, 5000);
     }
+    /** Shows the result, or why there is none. */
     private void finished(boolean equals, UnifiedReal v, String s, String exact, int bad) {
         value = v;
         if (bad != 0) { value = null; result.setTextColor(dim); result.setText(equals ? tr(bad) : ""); return; }
@@ -300,6 +323,7 @@ public class Main extends Activity {
 
     // ---- hold OK
 
+    /** The menu. */
     private void menu() {
         List<String> n = new ArrayList<>(); List<Runnable> r = new ArrayList<>();
         ClipboardManager c = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
@@ -311,14 +335,18 @@ public class Main extends Activity {
         n.add(tr(R.string.help)); r.add(() -> new AlertDialog.Builder(this).setTitle(tr(R.string.help)).setMessage(tr(R.string.help_text)).setPositiveButton(android.R.string.ok, null).show());
         new AlertDialog.Builder(this).setTitle(tr(R.string.app_name)).setItems(n.toArray(new String[0]), (d, i) -> r.get(i).run()).show();
     }
+    /** The result without group marks, for copying. */
     private String plain(UnifiedReal v) { return Engine.show(v, point, '\0').replace("\0", "").replace('−', '-'); }
+    /** A short message. */
     private void toast(int id) { Toast.makeText(this, tr(id), Toast.LENGTH_SHORT).show(); }
+    /** Types what was copied, if it is something to calculate. */
     private void paste(ClipboardManager c) {
         ClipData d = c.getPrimaryClip(); CharSequence s = d == null || d.getItemCount() == 0 ? null : d.getItemAt(0).coerceToText(this);
         String x = s == null ? "" : s.toString().trim().replace(String.valueOf(group), "").replace(point, '.').replace('-', '−');
         if (x.length() > 60 || !x.matches("−?[0-9]*\\.?[0-9]+")) { toast(R.string.nothing_to_paste); return; }
         put(x.split(""));
     }
+    /** The history, to use something from it again. */
     private void history() {
         String[] n = new String[history.size() + 1];
         for (int i = 0; i < history.size(); i++) n[i] = shown(history.get(history.size() - 1 - i));

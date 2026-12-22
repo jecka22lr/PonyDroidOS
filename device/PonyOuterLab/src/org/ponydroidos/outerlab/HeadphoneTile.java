@@ -5,14 +5,17 @@ import android.service.quicksettings.TileService;
 
 /** PonyDroidOS K6d: Quick Settings tile, media to headphones or the speaker without unplugging. */
 public class HeadphoneTile extends TileService {
+    /** Quick settings opened: show how it is now. */
     @Override public void onStartListening() { update(); }
 
+    /** Switches between headphones and speaker. */
     @Override public void onClick() {
         if (!OuterService.hpConnected(this)) { update(); return; }
         OuterService.setMediaSpeaker(!OuterService.mediaSpeaker);
         update();
     }
 
+    /** Draws the tile; without headphones there is nothing to switch. */
     private void update() {
         Tile t = getQsTile();
         if (t == null) return;

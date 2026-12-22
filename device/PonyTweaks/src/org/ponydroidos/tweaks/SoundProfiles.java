@@ -26,6 +26,7 @@ public class SoundProfiles extends Activity {
     static final String[] DESC = {tr(R.string.ringtone_and_notifications_at_full_volume), tr(R.string.your_usual_volumes), tr(R.string.vibrate_only),
             tr(R.string.no_ringtone_or_notification_sounds), tr(R.string.nothing_at_all_media_and_alarms_too)};
 
+    /** Shows the list. */
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -39,6 +40,7 @@ public class SoundProfiles extends Activity {
                 .show();
     }
 
+    /** Which profile fits how the phone is set now. */
     int current() {
         ContentResolver r = getContentResolver();
         NotificationManager nm = getSystemService(NotificationManager.class);
@@ -51,6 +53,7 @@ public class SoundProfiles extends Activity {
         }
     }
 
+    /** Uses a profile. */
     void apply(int to) {
         ContentResolver r = getContentResolver();
         AudioManager am = getSystemService(AudioManager.class);

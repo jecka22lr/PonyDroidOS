@@ -22,6 +22,7 @@ public class BootReceiver extends BroadcastReceiver {
         } catch (Throwable ignored) { }
     }
 
+    /** After every start: puts back what Android doesn't keep by itself, and opens Kisekae the first time. */
     @Override
     public void onReceive(Context c, Intent i) {
         if (!Intent.ACTION_BOOT_COMPLETED.equals(i.getAction())) return;

@@ -32,11 +32,13 @@ import android.widget.CheckBox;
 
 /** PonyDroidOS Tweaks: one list, plain system look. */
 public class Main extends Activity {
+    /** Shows the one page there is. */
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         if (b == null) getFragmentManager().beginTransaction().replace(android.R.id.content, new Page()).commit();
     }
 
+    /** All of Tweaks: one page with headings. */
     public static class Page extends PreferenceFragment {
         private EditTextPreference mBg;
         private ListPreference mZram, mBoostLevel, mThermLimit;
@@ -75,11 +77,13 @@ public class Main extends Activity {
             return v.isEmpty() ? def : v;
         }
 
+        /** Changes a setting for the highlight and tells running apps. */
         private static void setFocusProp(String name, String v) {
             SystemProperties.set("persist.sys.ponydroidos.focus_" + name, v);
             SystemProperties.reportSyspropChanged();   // running apps pick it up without a restart
         }
 
+        /** A row for one of those. */
         private ListPreference focusChoice(String title, String name, String def, String[] labels, String[] values) {
             Context c = getActivity();
             ListPreference l = new ListPreference(c);
@@ -125,6 +129,7 @@ public class Main extends Activity {
             return l;
         }
 
+        /** Adds a heading. */
         private PreferenceCategory cat(PreferenceScreen root, String title) {
             PreferenceCategory c = new PreferenceCategory(getActivity());
             c.setTitle(title);
@@ -132,6 +137,7 @@ public class Main extends Activity {
             return c;
         }
 
+        /** Adds all rows. */
         @Override public void onCreate(Bundle b) {
             super.onCreate(b);
             Context c = getActivity();
@@ -481,6 +487,7 @@ public class Main extends Activity {
             refresh();
         }
 
+        /** A row for what a key does. */
         private ListPreference keyPref(String title, String name, String builtin) {
             Context c = getActivity();
             ListPreference l = new ListPreference(c);
@@ -512,6 +519,7 @@ public class Main extends Activity {
             return l;
         }
 
+        /** The name of an app. */
         private String appLabel(String pkg) {
             try {
                 android.content.pm.PackageManager pm = getActivity().getPackageManager();
@@ -519,6 +527,7 @@ public class Main extends Activity {
             } catch (Exception e) { return pkg; }
         }
 
+        /** Asks which app a key opens. */
         private void pickApp(String key, Runnable after) {
             Context c = getActivity();
             android.content.pm.PackageManager pm = c.getPackageManager();
@@ -564,6 +573,7 @@ public class Main extends Activity {
             return l;
         }
 
+        /** The sound that was picked. */
         @Override public void onActivityResult(int req, int res, Intent data) {
             if (req != 7 || res != Activity.RESULT_OK || data == null || mPendingSound == null) return;
             String[] kf = mPendingSound.split("\\|");
@@ -653,6 +663,7 @@ public class Main extends Activity {
             return l;
         }
 
+        /** The slider for the volume of effects. */
         private void fxVolumeDialog() {
             Context c = getActivity();
             android.widget.SeekBar sb = new android.widget.SeekBar(c);
@@ -668,12 +679,15 @@ public class Main extends Activity {
             ll.addView(tv);
             ll.addView(sb);
             sb.setOnSeekBarChangeListener(new android.widget.SeekBar.OnSeekBarChangeListener() {
+                /** Plays one at the new volume. */
                 @Override public void onProgressChanged(android.widget.SeekBar s, int pr, boolean user) {
                     Settings.System.putInt(c.getContentResolver(), "pony_fx_volume", pr * 10);
                     tv.setText(pr * 10 + "%");
                     Fx.play(c, Sys.stock("kc_lid_open.mp3"), true);   // K10i
                 }
+                /** Not needed. */
                 @Override public void onStartTrackingTouch(android.widget.SeekBar s) { }
+                /** Not needed. */
                 @Override public void onStopTrackingTouch(android.widget.SeekBar s) { }
             });
             new AlertDialog.Builder(c).setTitle(tr(R.string.sound_effect_volume)).setView(ll)
@@ -690,6 +704,7 @@ public class Main extends Activity {
             }
         }
 
+        /** A row for one of the key tones. */
         private android.preference.CheckBoxPreference ktBox(String title, String key, String summary, int def) {
             Context c = getActivity();
             android.preference.CheckBoxPreference b = new android.preference.CheckBoxPreference(c);
@@ -780,6 +795,7 @@ public class Main extends Activity {
             return l;
         }
 
+        /** Sets a sound for the whole phone, and remembers the old one so it can be put back. */
         private void setGlobalSound(Context c, String key, String path) {
             SharedPreferences sp = Sys.prefs(c);
             String now = Settings.Global.getString(c.getContentResolver(), key);
@@ -787,6 +803,7 @@ public class Main extends Activity {
             Settings.Global.putString(c.getContentResolver(), key, path != null ? path : sp.getString("orig_" + key, now));
         }
 
+        /** How much brighter the sunlight mode gets. */
         private void setLevel(int lvl) {
             Context c = getActivity();
             Sys.prefs(c).edit().putInt("boost_level", lvl).apply();
@@ -810,8 +827,10 @@ public class Main extends Activity {
                     .setNegativeButton(tr(R.string.cancel), null).show();
         }
 
+        /** Back on the screen: show how things are now. */
         @Override public void onResume() { super.onResume(); refresh(); }
 
+        /** Fills in the present values. */
         private void refresh() {
             Context c = getActivity();
             if (c == null) return;
@@ -842,6 +861,7 @@ public class Main extends Activity {
             for (Runnable r : mRefreshers) r.run();
         }
 
+        /** A temperature in words. */
         private static String fmt(int t) { return t == Integer.MIN_VALUE ? "?" : t + " °C"; }
     }
 }

@@ -40,8 +40,10 @@ public class Gallery extends Activity {
     static final int CLOCK = 0, FONT = 1, CHARGE = 2, PLUG_IN = 3, PLUG_OUT = 4, TRANSITION = 5;
     static final String[] TITLES = {"Clock faces", "Fonts", "Charging screen", "Plug in", "Unplug", "Screen changes"};
 
+    /** One thing to pick, with its preview. */
     static final class Item {
         final String label; final Supplier<Scenes.Scene> make; final Runnable pick; final boolean current;
+        /** A thing with its name, preview, what picking does, and whether it is in use. */
         Item(String label, Supplier<Scenes.Scene> make, Runnable pick, boolean current) {
             this.label = label; this.make = make; this.pick = pick; this.current = current;
         }
@@ -55,15 +57,18 @@ public class Gallery extends Activity {
     private boolean mPicked;
     private int mPreviewPos = -1;
 
+    /** Screen pixels for a size that is the same on every screen. */
     private int dp(int v) {
         return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, getResources().getDisplayMetrics());
     }
 
+    /** Does something with the service, if it runs. */
     private static void with(java.util.function.Consumer<OuterService> f) {
         OuterService s = OuterService.instance;
         if (s != null) f.accept(s);
     }
 
+    /** Shows everything of one kind, moving as it will on the outer screen. */
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         mP = Lib.prefs(this);
@@ -107,7 +112,9 @@ public class Gallery extends Activity {
         }
     }
 
+    /** Starts moving the previews. */
     @Override protected void onResume() { super.onResume(); mH.post(mTick); }
+    /** Stops them, and puts the outer screen back when nothing was picked. */
     @Override protected void onPause() {
         mH.removeCallbacks(mTick);
         if (!mPicked) with(OuterService::endPreview);
@@ -123,6 +130,7 @@ public class Gallery extends Activity {
         }
     };
 
+    /** Shows the highlighted one on the outer screen too. */
     private void preview(int pos) {
         if (pos < 0 || pos >= mItems.size() || pos == mPreviewPos) return;
         mPreviewPos = pos;
@@ -130,6 +138,7 @@ public class Gallery extends Activity {
         if (s != null) with(o -> o.preview(s));
     }
 
+    /** Uses this one. */
     private void pick(int pos) {
         if (pos < 0 || pos >= mItems.size()) return;
         mPicked = true;
@@ -145,8 +154,10 @@ public class Gallery extends Activity {
 
     // ------------------------------------------------------------------ the categories
 
+    /** The font the user picked. */
     private Typeface userFont() { return Lib.font(mP.getString("font", "Default")); }
 
+    /** Collects everything of this kind. */
     private void build() {
         mItems.clear();
         switch (mCat) {
@@ -247,20 +258,24 @@ public class Gallery extends Activity {
         }
     }
 
+    /** A preview of the user's own text or picture. */
     private Scenes.Scene plugCustom(String v) {
         return PonyScenes.custom(v, userFont(), mP.getInt("size", 14), 2500);
     }
 
+    /** Uses a screen for charging. */
     private void pickCharge(int m) {
         mP.edit().putInt("chg_live", m).putBoolean("chg_screen", true).apply();
         done(() -> with(OuterService::applyCharging));
     }
 
+    /** Uses a scene for plugging in or out. */
     private void pickPlug(String key, int m) {
         mP.edit().putInt(key, m).apply();
         done(null);
     }
 
+    /** Asks for a text. */
     private void askText(String key, String def, Runnable then) {
         EditText e = new EditText(this);
         e.setInputType(InputType.TYPE_CLASS_TEXT);
@@ -274,6 +289,7 @@ public class Gallery extends Activity {
                 .show();
     }
 
+    /** Asks which numbers to show while charging. */
     private void askMinimal(Runnable then) {
         int mask = mP.getInt("chg_min_items", PonyFaces.I_PCT | PonyFaces.I_CLOCK);
         boolean[] on = new boolean[PonyFaces.CHG_ITEMS.length];
@@ -291,6 +307,7 @@ public class Gallery extends Activity {
                 .show();
     }
 
+    /** Back leaves without picking. */
     @Override public boolean onKeyDown(int keyCode, KeyEvent e) {
         if (keyCode == KeyEvent.KEYCODE_BACK) { mPicked = false; finish(); return true; }
         return super.onKeyDown(keyCode, e);
@@ -306,6 +323,7 @@ public class Gallery extends Activity {
         final Bitmap bb = Bitmap.createBitmap(Scenes.W, Scenes.H, Bitmap.Config.ARGB_8888);
         final Canvas ca = new Canvas(ba), cb = new Canvas(bb);
         final int[] ta = new int[Scenes.W * Scenes.H], tb = new int[Scenes.W * Scenes.H];
+        /** Shows how one screen makes place for another. */
         TransitionDemo(int mode, Typeface tf) { this.mode = mode; a = new Scenes.Clock(tf); b = new Scenes.Text("Hello!", tf, 18); }
         @Override void draw(Canvas c, Paint p, long ms) {
             long cyc = ms % 3000;
@@ -327,20 +345,24 @@ public class Gallery extends Activity {
         final Canvas fc = new Canvas(frame);
         final Paint sp = new Paint(), up = new Paint(), lp = new Paint();
         final Rect src = new Rect(0, 0, Scenes.W, Scenes.H), dst = new Rect();
+        /** One preview. */
         Tile() {
             super(Gallery.this);
             up.setFilterBitmap(false);
             lp.setAntiAlias(true);
             lp.setTextSize(dp(13));
         }
+        /** Which thing it shows. */
         void bind(int p) {
             if (p != pos) { pos = p; scene = mItems.get(p).make.get(); }
         }
+        /** As wide as the list, in the shape of the outer screen. */
         @Override protected void onMeasure(int w, int h) {
             int width = MeasureSpec.getSize(w);
             int pw = width - dp(16);
             setMeasuredDimension(width, pw * Scenes.H / Scenes.W + dp(34));
         }
+        /** Draws the preview and its name. */
         @Override protected void onDraw(Canvas c) {
             boolean sel = mList.getSelectedItemPosition() == pos && mList.hasFocus();
             c.drawColor(sel ? 0xff3a0d14 : 0xff000000);
@@ -367,6 +389,7 @@ public class Gallery extends Activity {
         }
     }
 
+    /** Turns the things into rows. */
     final class Tiles extends BaseAdapter {
         @Override public int getCount() { return mItems.size(); }
         @Override public Object getItem(int p) { return mItems.get(p); }

@@ -8,6 +8,7 @@ import android.content.Intent;
 
 /** Timer ends and the buttons of the timer and stopwatch notifications. Not exported: only our own PendingIntents reach it. */
 public final class ClockReceiver extends BroadcastReceiver {
+    /** A timer ended, a button in a notification was pressed, or the phone started. */
     @Override public void onReceive(Context c, Intent i) {
         Prefs.init(c);
         String a = i.getAction();

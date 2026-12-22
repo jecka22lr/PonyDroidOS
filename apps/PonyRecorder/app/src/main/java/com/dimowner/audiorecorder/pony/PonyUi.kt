@@ -19,6 +19,7 @@ import java.util.Locale
 /** Small helpers shared by the keypad screens. */
 object PonyUi {
 
+    /** A colour of the theme. */
     fun attrColor(context: Context, attr: Int): Int {
         val a = context.obtainStyledAttributes(intArrayOf(attr))
         try {
@@ -28,6 +29,7 @@ object PonyUi {
         }
     }
 
+    /** The accent colour. */
     fun accent(context: Context): Int = attrColor(context, android.R.attr.colorAccent)
 
     /** 0:07, 12:34, 1:02:03 */
@@ -46,6 +48,7 @@ object PonyUi {
         else String.format(Locale.ROOT, "%02d:%02d", m, sec)
     }
 
+    /** A size in words. */
     fun size(bytes: Long): String = when {
         bytes >= 1024L * 1024 -> String.format(Locale.ROOT, "%.1f MB", bytes / 1048576.0)
         bytes >= 1024 -> String.format(Locale.ROOT, "%d KB", bytes / 1024)
@@ -73,6 +76,7 @@ object PonyUi {
         return d
     }
 
+    /** Shows whose work this is and under which licence. */
     fun about(activity: Activity) {
         val version = try {
             activity.packageManager.getPackageInfo(activity.packageName, 0).versionName

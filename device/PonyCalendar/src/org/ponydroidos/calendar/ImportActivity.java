@@ -42,6 +42,7 @@ public class ImportActivity extends Activity {
     private ArrayAdapter<String> preview;
     private boolean busy;
 
+    /** Shows what is in the file before anything is added. */
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         setTitle(tr(R.string.import_title));
@@ -64,11 +65,13 @@ public class ImportActivity extends Activity {
             requestPermissions(new String[]{Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR}, 1);
         } else read();
     }
+    /** Allowed: go on. */
     @Override public void onRequestPermissionsResult(int code, String[] p, int[] r) {
         if (checkSelfPermission(Manifest.permission.WRITE_CALENDAR) == PackageManager.PERMISSION_GRANTED) read();
         else { Cal.toast(this, tr(R.string.need_permission)); finish(); }
     }
 
+    /** A row that can be highlighted. */
     private View row(LinearLayout root, String label) {
         LinearLayout r = new LinearLayout(this); r.setOrientation(LinearLayout.VERTICAL); r.setFocusable(true); r.setClickable(true);
         r.setBackground(Cal.focusBg(this)); r.setPadding(Cal.dp(this, 16), Cal.dp(this, 8), Cal.dp(this, 16), Cal.dp(this, 8));
@@ -77,6 +80,7 @@ public class ImportActivity extends Activity {
         r.addView(l); r.addView(v); root.addView(r, new LinearLayout.LayoutParams(-1, -2)); return r;
     }
 
+    /** Reads the file away from the screen. */
     private void read() {
         Uri u = getIntent().getData();
         if (u == null) { finish(); return; }
@@ -94,6 +98,7 @@ public class ImportActivity extends Activity {
         }, "PonyCalendarImport").start();
     }
 
+    /** Shows what was found. */
     private void shown(ArrayList<Ics.Item> got, ArrayList<Cal.CalInfo> cl, String name) {
         if (isDestroyed()) return;
         items = got; cals = cl;
@@ -111,11 +116,13 @@ public class ImportActivity extends Activity {
                     + (it.rrule != null ? "  ↻" : ""));
         }
     }
+    /** The name of the calendar they go to. */
     private String calName() {
         for (Cal.CalInfo c : cals) if (c.id == cal) return c.name;
         return tr(R.string.phone_calendar_new);
     }
 
+    /** Asks which calendar they go to. */
     private void pickCalendar() {
         if (cals.isEmpty()) return;
         String[] n = new String[cals.size()]; int checked = -1;

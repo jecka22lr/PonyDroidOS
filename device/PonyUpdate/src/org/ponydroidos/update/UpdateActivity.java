@@ -23,15 +23,18 @@ import java.util.Date;
 /** System updates: this build, the latest release, Check now, Download, how to flash, the daily check switch.
  *  A plain Android 11 Settings screen (DeviceDefault, so it follows the phone's theme). */
 public class UpdateActivity extends Activity {
+    /** Shows the one page there is. */
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         CheckJob.schedule(this);
         if (b == null) getFragmentManager().beginTransaction().replace(android.R.id.content, new Screen()).commit();
     }
 
+    /** The page about updates. */
     public static class Screen extends PreferenceFragment {
         Preference latest, download, check;
 
+        /** Adds the rows. */
         @Override public void onCreate(Bundle b) {
             super.onCreate(b);
             getPreferenceManager().setSharedPreferencesName("update");
@@ -76,8 +79,10 @@ public class UpdateActivity extends Activity {
             refresh(null);
         }
 
+        /** Adds a heading. */
         PreferenceCategory cat(PreferenceScreen s, String t) { PreferenceCategory c = new PreferenceCategory(getActivity()); c.setTitle(t); s.addPreference(c); return c; }
 
+        /** Shows what is known: the last build, and when we looked. */
         void refresh(String error) {
             SharedPreferences p = Check.prefs(getActivity());
             String name = p.getString("name", "");
@@ -89,6 +94,7 @@ public class UpdateActivity extends Activity {
             download.setSummary(download.isEnabled() ? tr(R.string.opens_the_download_in_the_browser) : tr(R.string.nothing_newer_to_download));
         }
 
+        /** Looks right now. */
         void checkNow() {
             check.setSummary(tr(R.string.checking));
             new Thread(() -> {
@@ -97,6 +103,7 @@ public class UpdateActivity extends Activity {
             }).start();
         }
 
+        /** Shows what is new in the last build. */
         void notes() {
             SharedPreferences p = Check.prefs(getActivity());
             if (p.getString("name", "").isEmpty()) return;

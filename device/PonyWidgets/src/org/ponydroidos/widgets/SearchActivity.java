@@ -38,7 +38,9 @@ import java.util.Locale;
 /** PonyDroidOS (K9y): what the Search widgets open. Apps and contacts as you type, and the web. Nothing leaves the phone before
  *  "Search the web" is picked. */
 public class SearchActivity extends Activity {
+    /** One result. */
     private static final class Row { String title, sub; Drawable icon; Intent go; }
+    /** An app, with its name in small letters for searching. */
     private static final class App { String name, low; ResolveInfo info; Drawable icon; }
 
     private final List<Row> mRows = new ArrayList<>();
@@ -47,8 +49,10 @@ public class SearchActivity extends Activity {
     private ListView mList;
     private int mTurn;
 
+    /** Screen pixels for a size that is the same on every screen. */
     private int dp(float v) { return Math.round(v * getResources().getDisplayMetrics().density); }
 
+    /** Builds the screen: a field with results below it. */
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         LinearLayout l = new LinearLayout(this);
@@ -69,6 +73,7 @@ public class SearchActivity extends Activity {
         mText.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int a, int c, int d) { }
             @Override public void onTextChanged(CharSequence s, int a, int c, int d) { }
+            /** Searches again with every letter. */
             @Override public void afterTextChanged(Editable e) { look(); }
         });
         mText.setOnEditorActionListener((v, act, e) -> {   // the search key, or Enter: the first result
@@ -93,8 +98,10 @@ public class SearchActivity extends Activity {
         }
     }
 
+    /** Allowed or not: search with what we may see. */
     @Override public void onRequestPermissionsResult(int c, String[] p, int[] r) { look(); }
 
+    /** Opens a result. */
     private void open(int i) {
         if (i < 0 || i >= mRows.size()) return;
         Intent go = mRows.get(i).go;
@@ -149,12 +156,14 @@ public class SearchActivity extends Activity {
         });
     }
 
+    /** Shows the results. */
     private void show(List<Row> r) { mRows.clear(); mRows.addAll(r); mAdapter.notifyDataSetChanged(); }
 
     private final BaseAdapter mAdapter = new BaseAdapter() {
         @Override public int getCount() { return mRows.size(); }
         @Override public Object getItem(int i) { return mRows.get(i); }
         @Override public long getItemId(int i) { return i; }
+        /** Fills a row. */
         @Override public View getView(int i, View old, ViewGroup parent) {
             LinearLayout l = (LinearLayout) old;
             if (l == null) {
