@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// PonyDroidOS: Messages. Text and picture messages for a keypad, straight on Android's own message storage. The picture
+// message format comes from the framework (com.google.android.mms), so the app stays small. Replaces AOSP's Messaging.
+android_app {
+    name: "PonyMessages",
+    srcs: [":pony-tr", ":pony-look", "src/**/*.java"],
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.xml",
+    platform_apis: true,
+    certificate: "platform",
+    overrides: ["messaging"],
+    static_libs: ["pony-look-res"],
+    optimize: {
+        proguard_flags: ["-keep class org.ponydroidos.look.LookApp"],
+    },
+}
