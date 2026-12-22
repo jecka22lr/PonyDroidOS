@@ -1,0 +1,25 @@
+// PonyDroidOS: Clock. DeskClock's alarm engine (AOSP, Apache 2.0, see NOTICE) with light keypad screens of our own.
+// No androidx, no AppCompat. Replaces the AOSP DeskClock.
+android_app {
+    name: "PonyClock",
+    srcs: [":pony-tr", ":pony-look", "src/**/*.java"],
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.xml",
+    sdk_version: "current",
+    certificate: "platform",
+    overrides: ["DeskClock"],
+    static_libs: ["pony-look-res"],
+    required: ["org.ponydroidos.clock_whitelist"],
+    optimize: {
+        proguard_flags: ["-keep class org.ponydroidos.look.LookApp"],
+    },
+}
+
+// Alarms must ring while the phone sleeps: without this Android refuses to start the alarm service.
+prebuilt_etc {
+    name: "org.ponydroidos.clock_whitelist",
+    product_specific: true,
+    sub_dir: "sysconfig",
+    src: "org.ponydroidos.clock_whitelist.xml",
+    filename_from_src: true,
+}

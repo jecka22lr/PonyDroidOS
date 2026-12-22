@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) 2026 PonyDroidOS
+     PonyClock: DeskClock's alarm engine (AOSP, Apache 2.0, see NOTICE) with keypad screens of our own. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.ponydroidos.clock" android:versionCode="2" android:versionName="1.0">
+    <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="30" />
+
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <!-- Platform signed: the ringing screen opens even while another app is in front. -->
+    <uses-permission android:name="android.permission.START_ACTIVITIES_FROM_BACKGROUND" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="org.codeaurora.permission.POWER_OFF_ALARM" />
+
+    <application android:name="org.ponydroidos.look.LookApp" android:label="@string/app_name" android:icon="@drawable/ic_clock"
+        android:theme="@android:style/Theme.DeviceDefault.DayNight" android:allowBackup="false" android:appCategory="productivity"
+        android:supportsRtl="true">
+
+        <activity android:name=".Clock" android:exported="true" android:launchMode="singleTask" android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".AlarmEditor" android:exported="false" android:screenOrientation="portrait"
+            android:excludeFromRecents="true" android:windowSoftInputMode="stateHidden|adjustResize" />
+        <activity android:name=".Cities" android:exported="false" android:screenOrientation="portrait" android:excludeFromRecents="true" />
+        <activity android:name=".Settings" android:exported="false" android:screenOrientation="portrait" android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.DeviceDefault.Settings" />
+
+        <!-- The ringing screen: over the lock screen, alone in its task. -->
+        <activity android:name=".Ring" android:exported="false" android:directBootAware="true" android:excludeFromRecents="true"
+            android:launchMode="singleTop" android:taskAffinity="" android:showWhenLocked="true" android:turnScreenOn="true"
+            android:screenOrientation="portrait" android:resizeableActivity="false"
+            android:windowSoftInputMode="stateAlwaysHidden" />
+
+        <!-- Android's alarm clock requests, like DeskClock's HandleApiCalls. -->
+        <activity android:name=".Api" android:exported="true" android:permission="com.android.alarm.permission.SET_ALARM"
+            android:directBootAware="true" android:excludeFromRecents="true" android:launchMode="singleInstance" android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.intent.action.DISMISS_ALARM" />
+                <action android:name="android.intent.action.DISMISS_TIMER" />
+                <action android:name="android.intent.action.SHOW_ALARMS" />
+                <action android:name="android.intent.action.SHOW_TIMERS" />
+                <action android:name="android.intent.action.SNOOZE_ALARM" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.VOICE" />
+            </intent-filter>
+        </activity>
+        <activity-alias android:name=".ApiSet" android:exported="true" android:permission="com.android.alarm.permission.SET_ALARM"
+            android:targetActivity=".Api">
+            <intent-filter>
+                <action android:name="android.intent.action.SET_ALARM" />
+                <action android:name="android.intent.action.SET_TIMER" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.VOICE" />
+            </intent-filter>
+        </activity-alias>
+
+        <provider android:name=".engine.ClockProvider" android:authorities="org.ponydroidos.clock" android:directBootAware="true"
+            android:exported="false" />
+
+        <receiver android:name=".engine.AlarmInitReceiver" android:exported="true" android:directBootAware="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="org.codeaurora.poweroffalarm.action.UPDATE_ALARM" />
+            </intent-filter>
+        </receiver>
+        <receiver android:name=".engine.AlarmStateManager" android:exported="false" android:directBootAware="true" />
+        <receiver android:name=".engine.ClockReceiver" android:exported="false" android:directBootAware="true" />
+        <service android:name=".engine.AlarmService" android:exported="false" android:directBootAware="true" />
+        <service android:name=".engine.TimerService" android:exported="false" android:directBootAware="true" />
+    </application>
+</manifest>
