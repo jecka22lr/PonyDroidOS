@@ -1,3 +1,1106 @@
+diff --git a/AndroidManifest.xml b/AndroidManifest.xml
+index 377b392fc10a7c7db15f96e0816143e717e864b8..7c872bcf121f16064c54a045d15a87d4e8d82c80 100644
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -213,7 +213,7 @@
+ 
+         <!-- Anonymous Statistics -->
+         <receiver android:name=".lineagestats.ReportingServiceManager"
+-            android:enabled="true"
++            android:enabled="false"
+             android:exported="false"
+             android:label="ReportingServiceManager">
+             <intent-filter>
+diff --git a/res/values-ar/strings.xml b/res/values-ar/strings.xml
+index 2c43a06863413676059251cdb937cce031bdb06f..ee410fcd1b07a10ab1c436c897c3db62c6ebcf21 100644
+--- a/res/values-ar/strings.xml
++++ b/res/values-ar/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">إعدادات crDroid</string>
++    <string name="lineageparts_title">إعدادات PonyDroidOS</string>
+     <string name="loading">تحميل\u2026</string>
+     <string name="dlg_ok">موافق</string>
+     <string name="cancel">إلغاء</string>
+@@ -525,7 +525,7 @@
+     <string name="trust_feature_security_patches_value_new">آخِر إصدار</string>
+     <string name="trust_feature_security_patches_value_medium">بضعة أشهر قبل آخر تحديث</string>
+     <string name="trust_feature_security_patches_value_old">غير محدّث</string>
+-    <string name="trust_feature_security_patches_explain">تصدر تصحيحات الأمان شهريًا من Google بالتعاون مع موردي SoC لمعالجة العيوب التي يمكن استغلالها من قبل تطبيقات خبيثة لتجاوز القيود الأمنية ويتسبب في ذلك في ضرر دائم لجهازك. التحديثات التي أتاحتها Google تطبق كل شهر على جميع الأجهزة المدعومة، ولكن يمكن تطبيق تصحيحات رمز الملكية فقط من الشركة المصنعة لجهازك. للحفاظ على جعل جهازك آمن برجاء التأكد بأن اصدار crDroid الخاص بك محدث باستمرار، وضمان تحديث (إذا كان ممكنًا) صورة موردك إلى آخر اصدار موصى به من crDroid.</string>
++    <string name="trust_feature_security_patches_explain">تصدر تصحيحات الأمان شهريًا من Google بالتعاون مع موردي SoC لمعالجة العيوب التي يمكن استغلالها من قبل تطبيقات خبيثة لتجاوز القيود الأمنية ويتسبب في ذلك في ضرر دائم لجهازك. التحديثات التي أتاحتها Google تطبق كل شهر على جميع الأجهزة المدعومة، ولكن يمكن تطبيق تصحيحات رمز الملكية فقط من الشركة المصنعة لجهازك. للحفاظ على جعل جهازك آمن برجاء التأكد بأن اصدار PonyDroidOS الخاص بك محدث باستمرار، وضمان تحديث (إذا كان ممكنًا) صورة موردك إلى آخر اصدار موصى به من PonyDroidOS.</string>
+     <string name="trust_feature_encryption">التشفير</string>
+     <string name="trust_feature_encryption_value_enabled">مفعل</string>
+     <string name="trust_feature_encryption_value_nolock">يحتاج شاشة قفل آمنة</string>
+diff --git a/res/values-ast-rES/strings.xml b/res/values-ast-rES/strings.xml
+index e1dd3c59add589b535eee095fb9eaffaf7806ca6..ab6f9094e258f98c2a86a4b4ee4f69fb8cadbdd3 100644
+--- a/res/values-ast-rES/strings.xml
++++ b/res/values-ast-rES/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">Configuración de crDroid</string>
++    <string name="lineageparts_title">Configuración de PonyDroidOS</string>
+     <string name="loading">Cargando\u2026</string>
+     <string name="dlg_ok">D\'acuerdu</string>
+     <string name="cancel">Encaboxar</string>
+@@ -248,7 +248,7 @@
+     <string name="trust_feature_security_patches_value_new">Anovaos</string>
+     <string name="trust_feature_security_patches_value_medium">Ensin anovar hai unos meses</string>
+     <string name="trust_feature_security_patches_value_old">Ensin anovar</string>
+-    <string name="trust_feature_security_patches_explain">Google, n\'andecha colos fabricantes de SoC, espubliza mensualmente parches de seguranza pa iguar fallos que podríen esplotar aplicaciones malicioses pa saltar les llendes de seguranza y causar un dañu permanente nel preséu. Los parches forníos por Google aplíquense cada mes en tolos preseos compatibles, mas los parches pa códigu privativu namás pue aplicalos el fabricante del preséu. Pa caltener el preséu seguru, asegúrate de que la versión de crDroid ta anovada siempres, y (si ye posible) asegúrate tamién de que la imaxe del fabricante ta anovada a la última versión qu\'aconseya crDroid.</string>
++    <string name="trust_feature_security_patches_explain">Google, n\'andecha colos fabricantes de SoC, espubliza mensualmente parches de seguranza pa iguar fallos que podríen esplotar aplicaciones malicioses pa saltar les llendes de seguranza y causar un dañu permanente nel preséu. Los parches forníos por Google aplíquense cada mes en tolos preseos compatibles, mas los parches pa códigu privativu namás pue aplicalos el fabricante del preséu. Pa caltener el preséu seguru, asegúrate de que la versión de PonyDroidOS ta anovada siempres, y (si ye posible) asegúrate tamién de que la imaxe del fabricante ta anovada a la última versión qu\'aconseya PonyDroidOS.</string>
+     <string name="trust_feature_encryption">Cifráu</string>
+     <string name="trust_feature_encryption_value_enabled">Activóse</string>
+     <string name="trust_feature_encryption_value_nolock">Precisa una pantalla de bloquéu segura</string>
+diff --git a/res/values-az/strings.xml b/res/values-az/strings.xml
+index 3302561907f516942710b658df9956601ddb62e0..fa76f0c790d0af0975ef96515932366b0eb876b0 100644
+--- a/res/values-az/strings.xml
++++ b/res/values-az/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">crDroid Ayarları</string>
++    <string name="lineageparts_title">PonyDroidOS Ayarları</string>
+     <string name="loading">Yüklənir\u2026</string>
+     <string name="dlg_ok">Oldu</string>
+     <string name="cancel">İmtina</string>
+@@ -530,7 +530,7 @@
+     <string name="trust_feature_security_patches_value_new">Güncəldir</string>
+     <string name="trust_feature_security_patches_value_medium">Bir neçə ay köhnəlib</string>
+     <string name="trust_feature_security_patches_value_old">Köhnəlib</string>
+-    <string name="trust_feature_security_patches_explain">Güvənlik yamaqları Google tərəfindən, SoC satıcıları ilə əməkdaşlıq edilərək, güvənlik məhdudiyyətlərini ötürmək və cihazınıza zərər vurmaq üçün zərərli tətbiqlər tərəfindən istismar edilə biləcək çatışmazlıqları aradan qaldırmaq üçün aylıq olaraq yayımlanır. Google tərəfindən hazırlanan yamaqlar hər ay bütün dəstəklənən cihazlara tətbiq olunur, ancaq xüsusi kodlu yamaqlar yalnız cihazınızın istehsalçısı tərəfindən tətbiq oluna bilər. Cihazınızı güvənli şəkildə saxlamaq üçün crDroid quruluşunuzun həmişə güncəl olduğuna və (mümkündürsə) satıcı faylınızın crDroid tərəfindən məsləhət görülən ən son versiyaya güncəlləndiyinə əmin olun.</string>
++    <string name="trust_feature_security_patches_explain">Güvənlik yamaqları Google tərəfindən, SoC satıcıları ilə əməkdaşlıq edilərək, güvənlik məhdudiyyətlərini ötürmək və cihazınıza zərər vurmaq üçün zərərli tətbiqlər tərəfindən istismar edilə biləcək çatışmazlıqları aradan qaldırmaq üçün aylıq olaraq yayımlanır. Google tərəfindən hazırlanan yamaqlar hər ay bütün dəstəklənən cihazlara tətbiq olunur, ancaq xüsusi kodlu yamaqlar yalnız cihazınızın istehsalçısı tərəfindən tətbiq oluna bilər. Cihazınızı güvənli şəkildə saxlamaq üçün PonyDroidOS quruluşunuzun həmişə güncəl olduğuna və (mümkündürsə) satıcı faylınızın PonyDroidOS tərəfindən məsləhət görülən ən son versiyaya güncəlləndiyinə əmin olun.</string>
+     <string name="trust_feature_encryption">Şifrələmə</string>
+     <string name="trust_feature_encryption_value_enabled">Fəaldır</string>
+     <string name="trust_feature_encryption_value_nolock">Təhlükəsiz bir kilid ekranı lazımdır</string>
+diff --git a/res/values-be/strings.xml b/res/values-be/strings.xml
+index 18401a68e5671197bc5c78b0a7b550bef90487ac..03dfb1a15cb58aae47f900d92f2e3f52d4b2194e 100644
+--- a/res/values-be/strings.xml
++++ b/res/values-be/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">Налады crDroid</string>
++    <string name="lineageparts_title">Налады PonyDroidOS</string>
+     <string name="loading">Загрузка\u2026</string>
+     <string name="cancel">Скасаваць</string>
+     <string name="add">Дадаць</string>
+diff --git a/res/values-bg/strings.xml b/res/values-bg/strings.xml
+index 5b8fb8f15c61578527666b8c4feab93c005c57e1..3f0235e0097dddb98792edb9803e3e1f9473fed6 100644
+--- a/res/values-bg/strings.xml
++++ b/res/values-bg/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">Настройки crDroid</string>
++    <string name="lineageparts_title">Настройки PonyDroidOS</string>
+     <string name="loading">Зареждане\u2026</string>
+     <string name="dlg_ok">ОK</string>
+     <string name="cancel">Отмени</string>
+@@ -527,7 +527,7 @@
+     <string name="trust_feature_security_patches_value_new">Актуално</string>
+     <string name="trust_feature_security_patches_value_medium">необновявано от няколко месеца</string>
+     <string name="trust_feature_security_patches_value_old">Неактуална версия</string>
+-    <string name="trust_feature_security_patches_explain">Защитните пакети се разпространяват ежемесечно от Google заедно с доставчиците на SoC, за да се поправят уязвимостите в системата, които могат да бъдат използвани от злонамерени приложения, който да заобиколят ограниченията за сигурност и да причинят необратими щети на вашето устройство. Корекциите, предоставени от Google, се прилагат всеки месец на всички поддържани устройства, но поправките за патентования код могат да се прилагат само от производителя на устройството ви. За да поддържате устройството си в безопасно състояние, уверете се, че използвате последната версия на crDroid.</string>
++    <string name="trust_feature_security_patches_explain">Защитните пакети се разпространяват ежемесечно от Google заедно с доставчиците на SoC, за да се поправят уязвимостите в системата, които могат да бъдат използвани от злонамерени приложения, който да заобиколят ограниченията за сигурност и да причинят необратими щети на вашето устройство. Корекциите, предоставени от Google, се прилагат всеки месец на всички поддържани устройства, но поправките за патентования код могат да се прилагат само от производителя на устройството ви. За да поддържате устройството си в безопасно състояние, уверете се, че използвате последната версия на PonyDroidOS.</string>
+     <string name="trust_feature_encryption">Криптиране</string>
+     <string name="trust_feature_encryption_value_enabled">Активирано</string>
+     <string name="trust_feature_encryption_value_nolock">Нуждае е се от заключване на екрана</string>
+diff --git a/res/values-ca/strings.xml b/res/values-ca/strings.xml
+index 304ef7e0c5de624273ce966722c5bb5708105f46..579ce14c92c7a55d82b5ec3bb0fc823fcd332773 100644
+--- a/res/values-ca/strings.xml
++++ b/res/values-ca/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">Configuració de crDroid</string>
++    <string name="lineageparts_title">Configuració de PonyDroidOS</string>
+     <string name="loading">S\'està carregant\u2026</string>
+     <string name="dlg_ok">D\'ACORD</string>
+     <string name="cancel">Cancel·la</string>
+@@ -528,7 +528,7 @@
+     <string name="trust_feature_security_patches_value_new">Actualitzat</string>
+     <string name="trust_feature_security_patches_value_medium">Obsolet uns mesos</string>
+     <string name="trust_feature_security_patches_value_old">Obsolet</string>
+-    <string name="trust_feature_security_patches_explain">Els pegats de seguretat són publicats mensualment per Google en cooperació amb proveïdors de SoC per abordar falles que podrien ser explotades per aplicacions malicioses per eludir les restriccions de seguretat i causar danys permanents al dispositiu. Els pegats posats a disposició per Google s\'apliquen tots els mesos en tots els dispositius compatibles, però els pegats per al codi propietari només poden ser aplicats pel fabricant del dispositiu. Per mantenir el dispositiu segur, assegureu-vos que la compilació de crDroid estigui sempre actualitzada i, si és possible, assegureu-vos que la imatge del proveïdor estigui actualitzada a la més recent recomanada per crDroid.</string>
++    <string name="trust_feature_security_patches_explain">Els pegats de seguretat són publicats mensualment per Google en cooperació amb proveïdors de SoC per abordar falles que podrien ser explotades per aplicacions malicioses per eludir les restriccions de seguretat i causar danys permanents al dispositiu. Els pegats posats a disposició per Google s\'apliquen tots els mesos en tots els dispositius compatibles, però els pegats per al codi propietari només poden ser aplicats pel fabricant del dispositiu. Per mantenir el dispositiu segur, assegureu-vos que la compilació de PonyDroidOS estigui sempre actualitzada i, si és possible, assegureu-vos que la imatge del proveïdor estigui actualitzada a la més recent recomanada per PonyDroidOS.</string>
+     <string name="trust_feature_encryption">Xifrat</string>
+     <string name="trust_feature_encryption_value_enabled">Activat</string>
+     <string name="trust_feature_encryption_value_nolock">Necessita una pantalla de bloqueig segura</string>
+diff --git a/res/values-cs/strings.xml b/res/values-cs/strings.xml
+index 5115e69e502b2fce1b1d5eae2151062baa6fb61b..a7a460b90bd3317dcab93736a2999fe0427f51e4 100644
+--- a/res/values-cs/strings.xml
++++ b/res/values-cs/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">Nastavení crDroid</string>
++    <string name="lineageparts_title">Nastavení PonyDroidOS</string>
+     <string name="loading">Načítání\u2026</string>
+     <string name="dlg_ok">OK</string>
+     <string name="cancel">Zrušit</string>
+@@ -528,7 +528,7 @@
+     <string name="trust_feature_security_patches_value_new">Aktuální</string>
+     <string name="trust_feature_security_patches_value_medium">Několik měsíců zastaralé</string>
+     <string name="trust_feature_security_patches_value_old">Zastaralé</string>
+-    <string name="trust_feature_security_patches_explain">Bezpečnostní záplaty jsou vydávány měsíčně společností Google ve spolupráci s dodavateli čipů, aby odstranili nedostatky, kterých by mohly zneužít škodlivé aplikace tím, že obejdou bezpečnostní omezení a způsobí trvalé poškození vašemu zařízení. Záplaty, které společnost Google poskytuje, jsou aplikovány každý měsíc na všech podporovaných zařízeních, ale záplaty mohou být do kódu aplikovány pouze výrobcem zařízení. Chcete-li zařízení udržet v bezpečí, ujistěte se, že je vaše sestavení crDroid vždy aktuální, a (pokud možno) ujistěte se, že je obraz systému dodavatele aktualizován na poslední verzi doporučenou crDroid.</string>
++    <string name="trust_feature_security_patches_explain">Bezpečnostní záplaty jsou vydávány měsíčně společností Google ve spolupráci s dodavateli čipů, aby odstranili nedostatky, kterých by mohly zneužít škodlivé aplikace tím, že obejdou bezpečnostní omezení a způsobí trvalé poškození vašemu zařízení. Záplaty, které společnost Google poskytuje, jsou aplikovány každý měsíc na všech podporovaných zařízeních, ale záplaty mohou být do kódu aplikovány pouze výrobcem zařízení. Chcete-li zařízení udržet v bezpečí, ujistěte se, že je vaše sestavení PonyDroidOS vždy aktuální, a (pokud možno) ujistěte se, že je obraz systému dodavatele aktualizován na poslední verzi doporučenou PonyDroidOS.</string>
+     <string name="trust_feature_encryption">Šifrování</string>
+     <string name="trust_feature_encryption_value_enabled">Povoleno</string>
+     <string name="trust_feature_encryption_value_nolock">Je potřeba zabezpečená zamykací obrazovka</string>
+diff --git a/res/values-cy/strings.xml b/res/values-cy/strings.xml
+index 1ea4abce03443d0953a13367758e00a5f8c829d7..054975e242113a08808a18256aa0aa8505d608fa 100644
+--- a/res/values-cy/strings.xml
++++ b/res/values-cy/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">Gosodiadau crDroid</string>
++    <string name="lineageparts_title">Gosodiadau PonyDroidOS</string>
+     <string name="loading">Yn llwytho\u2026</string>
+     <string name="dlg_ok">Iawn</string>
+     <string name="cancel">Canslo</string>
+@@ -528,7 +528,7 @@
+     <string name="trust_feature_security_patches_value_new">Yn gyfredol</string>
+     <string name="trust_feature_security_patches_value_medium">Rhai misoedd yn hen</string>
+     <string name="trust_feature_security_patches_value_old">Yn hen</string>
+-    <string name="trust_feature_security_patches_explain">Mae Google yn rhyddhau cyweiriadau diogelwch (security patches) yn fisol ar y cyd â darparwyr i fynd i\'r afael â namau y gellir cael eu hecsbloetio gan apiau maleisus er mwyn osgoi cyfyngiadau diogelwch ac achosi niwed parhaol i dy ddyfais. Mae cyweiriadau gan Google yn cael eu rhyddhau pob mis ond gall cyweiriadau i god dy ddyfais fel arfer ond cael eu gosod gan y gwneuthurwr. Wrth dy fod wedi gosod crDroid i gymryd lle\'r fersiwn Android gwreiddiol ar dy ddyfais, mae\'r materion hyn yn dy ddwylo dy hun. I gadw dy ddyfais yn ddiogel, sicrha dy fod yn diweddaru dy adeiledd crDroid i\'w gadw yn gyfredol ac, os yn berthnasol, sicrha bod y ddelwedd darparwr (vendor image) yn cael ei ddiweddaru i\'r un mwyaf diweddar a argymhellir gan crDroid.</string>
++    <string name="trust_feature_security_patches_explain">Mae Google yn rhyddhau cyweiriadau diogelwch (security patches) yn fisol ar y cyd â darparwyr i fynd i\'r afael â namau y gellir cael eu hecsbloetio gan apiau maleisus er mwyn osgoi cyfyngiadau diogelwch ac achosi niwed parhaol i dy ddyfais. Mae cyweiriadau gan Google yn cael eu rhyddhau pob mis ond gall cyweiriadau i god dy ddyfais fel arfer ond cael eu gosod gan y gwneuthurwr. Wrth dy fod wedi gosod PonyDroidOS i gymryd lle\'r fersiwn Android gwreiddiol ar dy ddyfais, mae\'r materion hyn yn dy ddwylo dy hun. I gadw dy ddyfais yn ddiogel, sicrha dy fod yn diweddaru dy adeiledd PonyDroidOS i\'w gadw yn gyfredol ac, os yn berthnasol, sicrha bod y ddelwedd darparwr (vendor image) yn cael ei ddiweddaru i\'r un mwyaf diweddar a argymhellir gan PonyDroidOS.</string>
+     <string name="trust_feature_encryption">Amgryptiad</string>
+     <string name="trust_feature_encryption_value_enabled">Galluogwyd</string>
+     <string name="trust_feature_encryption_value_nolock">Mae angen scrin cloi diogel</string>
+diff --git a/res/values-da/strings.xml b/res/values-da/strings.xml
+index d41bf64e93eebc3c0fef782badca5dc90a4bff9e..1b016888589489adabd06d0e13b0de0578968131 100644
+--- a/res/values-da/strings.xml
++++ b/res/values-da/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">crDroid Indstillinger</string>
++    <string name="lineageparts_title">PonyDroidOS Indstillinger</string>
+     <string name="loading">Indlæser\u2026</string>
+     <string name="dlg_ok">OK</string>
+     <string name="cancel">Annuller</string>
+@@ -504,7 +504,7 @@
+     <string name="trust_feature_security_patches_value_new">Opdateret</string>
+     <string name="trust_feature_security_patches_value_medium">Et par måneder forældet</string>
+     <string name="trust_feature_security_patches_value_old">Forældet</string>
+-    <string name="trust_feature_security_patches_explain">Sikkerhedsrettelser frigives månedligt af Google i samarbejde med SoC-leverandører, for at adressere fejl, som kunne blive udnyttet af ondsindede apps, til at omgå sikkerhedsrestriktioner, og forårsage permanent skade på din enhed. Rettelser gjort tilgængelige af Google anvendes hver måned, på alle understøttede enheder, men rettelser til proprietær kode kun kan anvendes af din enheds producent. Sørg for at dit crDroid-build altid er ajour, for at holde din enhed sikker, og (hvis gældende) sikre at dit producent-billede er opdateret til den seneste, som anbefales af crDroid.</string>
++    <string name="trust_feature_security_patches_explain">Sikkerhedsrettelser frigives månedligt af Google i samarbejde med SoC-leverandører, for at adressere fejl, som kunne blive udnyttet af ondsindede apps, til at omgå sikkerhedsrestriktioner, og forårsage permanent skade på din enhed. Rettelser gjort tilgængelige af Google anvendes hver måned, på alle understøttede enheder, men rettelser til proprietær kode kun kan anvendes af din enheds producent. Sørg for at dit PonyDroidOS-build altid er ajour, for at holde din enhed sikker, og (hvis gældende) sikre at dit producent-billede er opdateret til den seneste, som anbefales af PonyDroidOS.</string>
+     <string name="trust_feature_encryption">Kryptering</string>
+     <string name="trust_feature_encryption_value_enabled">Aktiveret</string>
+     <string name="trust_feature_encryption_value_nolock">Har brug for en sikker låseskærm</string>
+diff --git a/res/values-de/strings.xml b/res/values-de/strings.xml
+index fe68722c11ba66478dc587321600cd0e1e5ab27c..53fa1eada62c1ad0a593aece003c2e16e99b19c0 100644
+--- a/res/values-de/strings.xml
++++ b/res/values-de/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">crDroid-Einstellungen</string>
++    <string name="lineageparts_title">PonyDroidOS-Einstellungen</string>
+     <string name="loading">Wird geladen\u2026</string>
+     <string name="dlg_ok">OK</string>
+     <string name="cancel">Abbrechen</string>
+@@ -528,7 +528,7 @@
+     <string name="trust_feature_security_patches_value_new">aktuell</string>
+     <string name="trust_feature_security_patches_value_medium">einige Monate veraltet</string>
+     <string name="trust_feature_security_patches_value_old">veraltet</string>
+-    <string name="trust_feature_security_patches_explain">Sicherheitspatches werden monatlich von Google in Zusammenarbeit mit SoC-Anbietern veröffentlicht. Diese beheben Fehler, mittels derer bösartige Anwendungen Sicherheitseinschränkungen umgehen und dein Gerät dauerhaft beschädigen können. Von Google bereitgestellte Patches werden jeden Monat auf alle unterstützten Geräte angewendet, aber Patches für proprietären Code können nur vom Hersteller deines Gerätes bereitgestellt werden. Um dein Gerät sicher zu halten, aktualisiere crDroid und (wenn möglich) dein Vendor-Image stets auf das von crDroid empfohlene.</string>
++    <string name="trust_feature_security_patches_explain">Sicherheitspatches werden monatlich von Google in Zusammenarbeit mit SoC-Anbietern veröffentlicht. Diese beheben Fehler, mittels derer bösartige Anwendungen Sicherheitseinschränkungen umgehen und dein Gerät dauerhaft beschädigen können. Von Google bereitgestellte Patches werden jeden Monat auf alle unterstützten Geräte angewendet, aber Patches für proprietären Code können nur vom Hersteller deines Gerätes bereitgestellt werden. Um dein Gerät sicher zu halten, aktualisiere PonyDroidOS und (wenn möglich) dein Vendor-Image stets auf das von PonyDroidOS empfohlene.</string>
+     <string name="trust_feature_encryption">Verschlüsselung</string>
+     <string name="trust_feature_encryption_value_enabled">Aktiviert</string>
+     <string name="trust_feature_encryption_value_nolock">Benötigt einen sicheren Sperrbildschirm</string>
+diff --git a/res/values-el/strings.xml b/res/values-el/strings.xml
+index 45b6c7db20513b384de506497274e940fc8813c9..a8dcb933a441e33a375c3906e7b20a3843a126f4 100644
+--- a/res/values-el/strings.xml
++++ b/res/values-el/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">Ρυθμίσεις crDroid</string>
++    <string name="lineageparts_title">Ρυθμίσεις PonyDroidOS</string>
+     <string name="loading">Φόρτωση\u2026</string>
+     <string name="dlg_ok">ΟΚ</string>
+     <string name="cancel">Ακύρωση</string>
+@@ -532,7 +532,7 @@
+     <string name="trust_feature_security_patches_value_new">Ενημερωμένη</string>
+     <string name="trust_feature_security_patches_value_medium">Μερικούς μήνες παλιά</string>
+     <string name="trust_feature_security_patches_value_old">Ξεπερασμένη</string>
+-    <string name="trust_feature_security_patches_explain">Οι ενημερωμένες εκδόσεις ασφαλείας αποστέλλονται κάθε μήνα από την Google σε συνεργασία με τους κατασκευαστές SoC για την αντιμετώπιση σφαλμάτων τα οποία θα μπορούσαν να εκμεταλλευτούν από κακόβουλες εφαρμογές για να παρακάμψουν τους περιορισμούς ασφαλείας και να προκαλέσουν μόνιμη βλάβη στη συσκευή σας.\nΟι ενημερώσεις ασφαλείας που διατίθενται από την Google εφαρμόζονται για όλες τις υποστηριζόμενες συσκευές κάθε μήνα, αλλά οι ενημερώσεις ασφαλείας για κλειστό κώδικα μπορούν να εφαρμοστούν μόνο από τον κατασκευαστή της συσκευής σας.\nΓια να διατηρήσετε τη συσκευή σας ασφαλή, βεβαιωθείτε ότι χρησιμοποιείτε πάντα μια ενημερωμένη έκδοση του crDroid και (ενδεχομένως) σιγουρευτείτε ότι η εικόνα \"vendor\" είναι ενημερωμένη στην πιο πρόσφατη έκδοση προτεινόμενη από το crDroid.</string>
++    <string name="trust_feature_security_patches_explain">Οι ενημερωμένες εκδόσεις ασφαλείας αποστέλλονται κάθε μήνα από την Google σε συνεργασία με τους κατασκευαστές SoC για την αντιμετώπιση σφαλμάτων τα οποία θα μπορούσαν να εκμεταλλευτούν από κακόβουλες εφαρμογές για να παρακάμψουν τους περιορισμούς ασφαλείας και να προκαλέσουν μόνιμη βλάβη στη συσκευή σας.\nΟι ενημερώσεις ασφαλείας που διατίθενται από την Google εφαρμόζονται για όλες τις υποστηριζόμενες συσκευές κάθε μήνα, αλλά οι ενημερώσεις ασφαλείας για κλειστό κώδικα μπορούν να εφαρμοστούν μόνο από τον κατασκευαστή της συσκευής σας.\nΓια να διατηρήσετε τη συσκευή σας ασφαλή, βεβαιωθείτε ότι χρησιμοποιείτε πάντα μια ενημερωμένη έκδοση του PonyDroidOS και (ενδεχομένως) σιγουρευτείτε ότι η εικόνα \"vendor\" είναι ενημερωμένη στην πιο πρόσφατη έκδοση προτεινόμενη από το PonyDroidOS.</string>
+     <string name="trust_feature_encryption">Κρυπτογράφηση</string>
+     <string name="trust_feature_encryption_value_enabled">Ενεργή</string>
+     <string name="trust_feature_encryption_value_nolock">Απαιτεί ασφαλή οθόνη κλειδώματος</string>
+diff --git a/res/values-en-rAU/strings.xml b/res/values-en-rAU/strings.xml
+index e669162d8daeb31b377d6d315e29ed13d4b34c37..81aff6cac5d5a89c597cee4d6457025254d5f8d0 100644
+--- a/res/values-en-rAU/strings.xml
++++ b/res/values-en-rAU/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">crDroid Settings</string>
++    <string name="lineageparts_title">PonyDroidOS Settings</string>
+     <string name="loading">Loading\u2026</string>
+     <string name="dlg_ok">OK</string>
+     <string name="cancel">Cancel</string>
+@@ -530,7 +530,7 @@
+     <string name="trust_feature_security_patches_value_new">Up to date</string>
+     <string name="trust_feature_security_patches_value_medium">A few months out of date</string>
+     <string name="trust_feature_security_patches_value_old">Out of date</string>
+-    <string name="trust_feature_security_patches_explain">Security patches are released monthly by Google in cooperation with SoC vendors to address flaws which could be exploited by malicious apps to bypass security restrictions and cause permanent damage to your device. Patches made available by Google are applied every month on all supported devices, but patches to proprietary code can only be applied by your device\'s manufacturer. To keep your device safe make sure your crDroid build is always up-to-date, and (if applicable) ensure your vendor image is updated to the latest one recommended by crDroid.</string>
++    <string name="trust_feature_security_patches_explain">Security patches are released monthly by Google in cooperation with SoC vendors to address flaws which could be exploited by malicious apps to bypass security restrictions and cause permanent damage to your device. Patches made available by Google are applied every month on all supported devices, but patches to proprietary code can only be applied by your device\'s manufacturer. To keep your device safe make sure your PonyDroidOS build is always up-to-date, and (if applicable) ensure your vendor image is updated to the latest one recommended by PonyDroidOS.</string>
+     <string name="trust_feature_encryption">Encryption</string>
+     <string name="trust_feature_encryption_value_enabled">Enabled</string>
+     <string name="trust_feature_encryption_value_nolock">Needs a secure lock screen</string>
+diff --git a/res/values-en-rCA/strings.xml b/res/values-en-rCA/strings.xml
+index 9d2be33847d2c42fb87b835c66d8000e96adaaca..c26c86f9b9494796b74c664248fb157cc2b6d862 100644
+--- a/res/values-en-rCA/strings.xml
++++ b/res/values-en-rCA/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">crDroid Settings</string>
++    <string name="lineageparts_title">PonyDroidOS Settings</string>
+     <string name="loading">Loading\u2026</string>
+     <string name="dlg_ok">OK</string>
+     <string name="cancel">Cancel</string>
+@@ -530,7 +530,7 @@
+     <string name="trust_feature_security_patches_value_new">Up to date</string>
+     <string name="trust_feature_security_patches_value_medium">A few months out of date</string>
+     <string name="trust_feature_security_patches_value_old">Out of date</string>
+-    <string name="trust_feature_security_patches_explain">Security patches are released monthly by Google in cooperation with SoC vendors to address flaws which could be exploited by malicious apps to bypass security restrictions and cause permanent damage to your device. Patches made available by Google are applied every month on all supported devices, but patches to proprietary code can only be applied by your device\'s manufacturer. To keep your device safe make sure your crDroid build is always up-to-date, and (if applicable) ensure your vendor image is updated to the latest one recommended by crDroid.</string>
++    <string name="trust_feature_security_patches_explain">Security patches are released monthly by Google in cooperation with SoC vendors to address flaws which could be exploited by malicious apps to bypass security restrictions and cause permanent damage to your device. Patches made available by Google are applied every month on all supported devices, but patches to proprietary code can only be applied by your device\'s manufacturer. To keep your device safe make sure your PonyDroidOS build is always up-to-date, and (if applicable) ensure your vendor image is updated to the latest one recommended by PonyDroidOS.</string>
+     <string name="trust_feature_encryption">Encryption</string>
+     <string name="trust_feature_encryption_value_enabled">Enabled</string>
+     <string name="trust_feature_encryption_value_nolock">Needs a secure lock screen</string>
+diff --git a/res/values-en-rGB/strings.xml b/res/values-en-rGB/strings.xml
+index fcfc3d419a9a398d4d6c6b6e2b1d95b42d3ac5c8..f754b71bb16195cf0cd40455c29a252c2537a972 100644
+--- a/res/values-en-rGB/strings.xml
++++ b/res/values-en-rGB/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">crDroid Settings</string>
++    <string name="lineageparts_title">PonyDroidOS Settings</string>
+     <string name="loading">Loading\u2026</string>
+     <string name="dlg_ok">OK</string>
+     <string name="cancel">Cancel</string>
+@@ -530,7 +530,7 @@
+     <string name="trust_feature_security_patches_value_new">Up to date</string>
+     <string name="trust_feature_security_patches_value_medium">A few months out of date</string>
+     <string name="trust_feature_security_patches_value_old">Out of date</string>
+-    <string name="trust_feature_security_patches_explain">Security patches are released monthly by Google in cooperation with SoC vendors to address flaws which could be exploited by malicious apps to bypass security restrictions and cause permanent damage to your device. Patches made available by Google are applied every month on all supported devices, but patches to proprietary code can only be applied by your device\'s manufacturer. To keep your device safe make sure your crDroid build is always up-to-date, and (if applicable) ensure your vendor image is updated to the latest one recommended by crDroid.</string>
++    <string name="trust_feature_security_patches_explain">Security patches are released monthly by Google in cooperation with SoC vendors to address flaws which could be exploited by malicious apps to bypass security restrictions and cause permanent damage to your device. Patches made available by Google are applied every month on all supported devices, but patches to proprietary code can only be applied by your device\'s manufacturer. To keep your device safe make sure your PonyDroidOS build is always up-to-date, and (if applicable) ensure your vendor image is updated to the latest one recommended by PonyDroidOS.</string>
+     <string name="trust_feature_encryption">Encryption</string>
+     <string name="trust_feature_encryption_value_enabled">Enabled</string>
+     <string name="trust_feature_encryption_value_nolock">Needs a secure lock screen</string>
+diff --git a/res/values-en-rIN/strings.xml b/res/values-en-rIN/strings.xml
+index 96d6b7eb2722bb3367c12ccf3ccc653744d22198..0ef6fa38ed6c1deacb70cdcff056e31d5b6bcdf0 100644
+--- a/res/values-en-rIN/strings.xml
++++ b/res/values-en-rIN/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">crDroid Settings</string>
++    <string name="lineageparts_title">PonyDroidOS Settings</string>
+     <string name="loading">Loading\u2026</string>
+     <string name="dlg_ok">OK</string>
+     <string name="cancel">Cancel</string>
+@@ -530,7 +530,7 @@
+     <string name="trust_feature_security_patches_value_new">Up to date</string>
+     <string name="trust_feature_security_patches_value_medium">A few months out of date</string>
+     <string name="trust_feature_security_patches_value_old">Out of date</string>
+-    <string name="trust_feature_security_patches_explain">Security patches are released monthly by Google in cooperation with SoC vendors to address flaws which could be exploited by malicious apps to bypass security restrictions and cause permanent damage to your device. Patches made available by Google are applied every month on all supported devices, but patches to proprietary code can only be applied by your device\'s manufacturer. To keep your device safe make sure your crDroid build is always up-to-date, and (if applicable) ensure your vendor image is updated to the latest one recommended by crDroid.</string>
++    <string name="trust_feature_security_patches_explain">Security patches are released monthly by Google in cooperation with SoC vendors to address flaws which could be exploited by malicious apps to bypass security restrictions and cause permanent damage to your device. Patches made available by Google are applied every month on all supported devices, but patches to proprietary code can only be applied by your device\'s manufacturer. To keep your device safe make sure your PonyDroidOS build is always up-to-date, and (if applicable) ensure your vendor image is updated to the latest one recommended by PonyDroidOS.</string>
+     <string name="trust_feature_encryption">Encryption</string>
+     <string name="trust_feature_encryption_value_enabled">Enabled</string>
+     <string name="trust_feature_encryption_value_nolock">Needs a secure lock screen</string>
+diff --git a/res/values-es-rUS/strings.xml b/res/values-es-rUS/strings.xml
+index 332ce16690b56617f970626030f813de8178868a..cdc64507d2aecde414f3681c1831808ed880fdce 100644
+--- a/res/values-es-rUS/strings.xml
++++ b/res/values-es-rUS/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">Ajustes de crDroid</string>
++    <string name="lineageparts_title">Ajustes de PonyDroidOS</string>
+     <string name="loading">Cargando\u2026</string>
+     <string name="dlg_ok">Aceptar</string>
+     <string name="cancel">Cancelar</string>
+@@ -503,7 +503,7 @@
+     <string name="trust_feature_selinux_explain">SELinux dicta qué procesos tienen acceso a qué archivos en el dispositivo.\n Esto evita que las aplicaciones y servicios tengan acceso a archivos con los que no deben tratar: de esta manera, un proceso malicioso tiene acceso limitado, por lo que su seguridad se mantiene.</string>
+     <string name="trust_feature_security_patches">Parches de seguridad de Android</string>
+     <string name="trust_feature_security_patches_value_base">Plataforma: %1$s\nProveedor: %2$s</string>
+-    <string name="trust_feature_security_patches_explain">Google publica mensualmente parches de seguridad en colaboración con los proveedores de SoC para solucionar los fallos que podrían ser explotados por aplicaciones maliciosas para eludir las restricciones de seguridad y causar daños permanentes al dispositivo. Los parches puestos a disposición por Google se aplican todos los meses en todos los dispositivos compatibles, pero los parches para el código propietario sólo pueden ser aplicados por el fabricante del dispositivo. Para mantener el dispositivo seguro, asegúrese de que su compilación crDroid esté siempre actualizada, y (si corresponde) asegúrese de que su imagen de vendedor esté actualizada a la última recomendada por crDroid.</string>
++    <string name="trust_feature_security_patches_explain">Google publica mensualmente parches de seguridad en colaboración con los proveedores de SoC para solucionar los fallos que podrían ser explotados por aplicaciones maliciosas para eludir las restricciones de seguridad y causar daños permanentes al dispositivo. Los parches puestos a disposición por Google se aplican todos los meses en todos los dispositivos compatibles, pero los parches para el código propietario sólo pueden ser aplicados por el fabricante del dispositivo. Para mantener el dispositivo seguro, asegúrese de que su compilación PonyDroidOS esté siempre actualizada, y (si corresponde) asegúrese de que su imagen de vendedor esté actualizada a la última recomendada por PonyDroidOS.</string>
+     <string name="trust_feature_encryption">Cifrado</string>
+     <string name="trust_feature_encryption_value_enabled">Activado</string>
+     <string name="trust_feature_encryption_value_nolock">Necesita una pantalla de bloqueo segura</string>
+diff --git a/res/values-es/strings.xml b/res/values-es/strings.xml
+index ab43abfa41e02740244bafb4125c6d48f7b64ac9..aff05fb4179522613412f3bc79dd87dbd57741be 100644
+--- a/res/values-es/strings.xml
++++ b/res/values-es/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">Ajustes de crDroid</string>
++    <string name="lineageparts_title">Ajustes de PonyDroidOS</string>
+     <string name="loading">Cargando\u2026</string>
+     <string name="dlg_ok">OK</string>
+     <string name="cancel">Cancelar</string>
+diff --git a/res/values-et/strings.xml b/res/values-et/strings.xml
+index 52e7cab2a6e11e2a96d2da7602382645dca52b36..022fa25ee32289f77f907d9c721bd78080453b2c 100644
+--- a/res/values-et/strings.xml
++++ b/res/values-et/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">crDroid\'i seaded</string>
++    <string name="lineageparts_title">PonyDroidOS\'i seaded</string>
+     <string name="loading">Laadimine\u2026</string>
+     <string name="dlg_ok">OK</string>
+     <string name="cancel">Tühista</string>
+@@ -523,7 +523,7 @@ andmete eelvaade.</string>
+     <string name="trust_feature_security_patches_value_new">Ajakohane</string>
+     <string name="trust_feature_security_patches_value_medium">Paar kuud vana</string>
+     <string name="trust_feature_security_patches_value_old">Vananenud</string>
+-    <string name="trust_feature_security_patches_explain">Google väljastab iga kuu turvapaikasid koostöös SoC tarnijatega, parandamaks vigu, mida võivad pahatahtlikud rakendused ära kasutada, et pääseda mööda turvapiirangutest ning põhjustada püsivat kahju sinu seadmele. Paigad, mille Google väljastab rakendatakse iga kuu kõikidele toetatud seadmetele, aga omandiõigustega koodile saab paiku määrata ainult sinu seadme tootja. Et hoida oma seade turvalisena, veendu, et sinu crDroid järk on alati kaasaegne ning (võimalusel) veendu, et sinu tarnija tõmmis on uuendatud crDroid\'i poolt viimasena soovitatud versioonile.</string>
++    <string name="trust_feature_security_patches_explain">Google väljastab iga kuu turvapaikasid koostöös SoC tarnijatega, parandamaks vigu, mida võivad pahatahtlikud rakendused ära kasutada, et pääseda mööda turvapiirangutest ning põhjustada püsivat kahju sinu seadmele. Paigad, mille Google väljastab rakendatakse iga kuu kõikidele toetatud seadmetele, aga omandiõigustega koodile saab paiku määrata ainult sinu seadme tootja. Et hoida oma seade turvalisena, veendu, et sinu PonyDroidOS järk on alati kaasaegne ning (võimalusel) veendu, et sinu tarnija tõmmis on uuendatud PonyDroidOS\'i poolt viimasena soovitatud versioonile.</string>
+     <string name="trust_feature_encryption">Krüpteerimine</string>
+     <string name="trust_feature_encryption_value_enabled">Lubatud</string>
+     <string name="trust_feature_encryption_value_nolock">Vajab turvalist lukustuskuva</string>
+diff --git a/res/values-eu/strings.xml b/res/values-eu/strings.xml
+index 7ba507b9e0140ecc831ac309ea542e57fd036c0c..3ac9c3d0982925bdec8d621f31e9d482fa142bba 100644
+--- a/res/values-eu/strings.xml
++++ b/res/values-eu/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">crDroid ezarpenak</string>
++    <string name="lineageparts_title">PonyDroidOS ezarpenak</string>
+     <string name="loading">Kargatzen\u2026</string>
+     <string name="dlg_ok">Ados</string>
+     <string name="cancel">Utzi</string>
+@@ -491,7 +491,7 @@ Informazio hau gailuaren abio bakoitzean bidaltzen da.\n\nBidalitako informazioa
+     <string name="trust_feature_selinux_explain">SELinux-ek prozesuek zeintsu fitxategi edo bide atzitzeko baimena duten agintzen du.\nHonek aplikazio eta zerbitzuek ez dagozkien fitxategiak atzitu ahal izatea ekiditen du: honela potentzialki gaiztoa den prozesu batek sarbide mugatua du eta zure segurtasuna babesten da.</string>
+     <string name="trust_feature_security_patches">Android segurtasun partxeak</string>
+     <string name="trust_feature_security_patches_value_base">Plataforma: %1$s\nEkoizlea: %2$s</string>
+-    <string name="trust_feature_security_patches_explain">Segurtasun partxeak hilabetero kaleratzen ditu Googlek ekoizleekin elkarlanean, aplikazio gaizkileek segurtasun mugak inguratzeko eta gailuan kalte iraunkorra sortzeko erabili ditzaketen ahuleziak konpontzeko. Googlek argitaratutako partxeak onartutako gailu guztietan aplikatzen dira hilabetero, baina jabeduna den kodean ekoizleak besterik ezin du aplikatu partxea. Gailua seguru mantentzeko egiaztatu crDroid beti egunean dagoela eta (baldin eta badagokio) egiaztatu zure ekoizlearen irudia crDroid-ek aholkatutako azkenera eguneratu dela.</string>
++    <string name="trust_feature_security_patches_explain">Segurtasun partxeak hilabetero kaleratzen ditu Googlek ekoizleekin elkarlanean, aplikazio gaizkileek segurtasun mugak inguratzeko eta gailuan kalte iraunkorra sortzeko erabili ditzaketen ahuleziak konpontzeko. Googlek argitaratutako partxeak onartutako gailu guztietan aplikatzen dira hilabetero, baina jabeduna den kodean ekoizleak besterik ezin du aplikatu partxea. Gailua seguru mantentzeko egiaztatu PonyDroidOS beti egunean dagoela eta (baldin eta badagokio) egiaztatu zure ekoizlearen irudia PonyDroidOS-ek aholkatutako azkenera eguneratu dela.</string>
+     <string name="trust_feature_encryption">Zifratzea</string>
+     <string name="trust_feature_encryption_value_enabled">Gaituta</string>
+     <string name="trust_feature_encryption_value_nolock">Blokeo-pantaila seguru bat behar du</string>
+diff --git a/res/values-fi/strings.xml b/res/values-fi/strings.xml
+index eca281c2bbeaed22ce20e96586e30ba993289fc2..0c3c2eb54b4999cc585e18b3d47f36e996d8530c 100644
+--- a/res/values-fi/strings.xml
++++ b/res/values-fi/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">crDroid Asetukset</string>
++    <string name="lineageparts_title">PonyDroidOS Asetukset</string>
+     <string name="loading">Ladataan\u2026</string>
+     <string name="dlg_ok">OK</string>
+     <string name="cancel">Peruuta</string>
+@@ -519,7 +519,7 @@
+     <string name="trust_feature_selinux_explain">SELinux määrittelee millä prosesseilla on pääsy laitteesi tiedostoihin/polkuihin.\nTämä ehkäisee sovelluksia ja palveluita pääsemästä tiedostoihin joihin niiden ei kuuluisi päästä: tällä tavalla potentiaaliset haitalliset prosessit estetään, ja turvallisuutesi turvataan.</string>
+     <string name="trust_feature_security_patches">Android-tietoturvakorjaukset</string>
+     <string name="trust_feature_security_patches_value_base">Alusta: %1$s\nValmistaja: %2$s</string>
+-    <string name="trust_feature_security_patches_explain">Google julkaisee tietoturvapäivityksiä kuukausittain yhteistyössä alustan valmistajien kanssa korjatakseen ongelmia joita haitalliset sovellukset voisivat käyttää ohittaakseen turvallisuusmäärityksiä ja aiheuttaakseen vahinkoa laitteellesi. Googlen julkaisemat päivitykset lisätään joka kuukausi kaikkiin tuettuihin laitteisiin, mutta suljettuun koodiin tehdyt muutokset voi julkaista vain laitteen valmistaja. Pitääksesi laitteesi turvassa, varmista että käytössä on aina tuore crDroid-koontiversio, ja (jos mahdollista) laitevalmistajan versio on viimeisin crDroid:n suosittelema.</string>
++    <string name="trust_feature_security_patches_explain">Google julkaisee tietoturvapäivityksiä kuukausittain yhteistyössä alustan valmistajien kanssa korjatakseen ongelmia joita haitalliset sovellukset voisivat käyttää ohittaakseen turvallisuusmäärityksiä ja aiheuttaakseen vahinkoa laitteellesi. Googlen julkaisemat päivitykset lisätään joka kuukausi kaikkiin tuettuihin laitteisiin, mutta suljettuun koodiin tehdyt muutokset voi julkaista vain laitteen valmistaja. Pitääksesi laitteesi turvassa, varmista että käytössä on aina tuore PonyDroidOS-koontiversio, ja (jos mahdollista) laitevalmistajan versio on viimeisin PonyDroidOS:n suosittelema.</string>
+     <string name="trust_feature_encryption">Salaus</string>
+     <string name="trust_feature_encryption_value_enabled">Käytössä</string>
+     <string name="trust_feature_encryption_value_nolock">Vaatii turvallisen lukitusnäytön</string>
+diff --git a/res/values-fr/strings.xml b/res/values-fr/strings.xml
+index 6fdfc2b98379130d79248090038df008aecde369..cd9d56750b442a986f7078b9f7b3873146bc437c 100644
+--- a/res/values-fr/strings.xml
++++ b/res/values-fr/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">Paramètres de crDroid</string>
++    <string name="lineageparts_title">Paramètres de PonyDroidOS</string>
+     <string name="loading">Chargement\u2026</string>
+     <string name="dlg_ok">OK</string>
+     <string name="cancel">Annuler</string>
+@@ -528,7 +528,7 @@
+     <string name="trust_feature_security_patches_value_new">À jour</string>
+     <string name="trust_feature_security_patches_value_medium">Obsolète de quelques mois</string>
+     <string name="trust_feature_security_patches_value_old">Obsolète</string>
+-    <string name="trust_feature_security_patches_explain">Les correctifs de sécurité sont publiés chaque mois par Google, en coopération avec les fournisseurs de SoC. Ils permettent de corriger des failles que des applications malveillantes sont susceptibles d\'exploiter pour contourner les restrictions de sécurité et endommager votre appareil de façon définitive. Les correctifs fournis par Google sont appliqués chaque mois à tous les appareils compatibles, mais ceux concernant le code propriétaire ne peuvent l\'être que par le fabricant de votre appareil. Pour garantir la sécurité de votre appareil, veillez à toujours utiliser la dernière version de crDroid et, le cas échéant, mettez à jour votre fichier vendor.img afin qu\'il corresponde à la dernière version recommandée par crDroid.</string>
++    <string name="trust_feature_security_patches_explain">Les correctifs de sécurité sont publiés chaque mois par Google, en coopération avec les fournisseurs de SoC. Ils permettent de corriger des failles que des applications malveillantes sont susceptibles d\'exploiter pour contourner les restrictions de sécurité et endommager votre appareil de façon définitive. Les correctifs fournis par Google sont appliqués chaque mois à tous les appareils compatibles, mais ceux concernant le code propriétaire ne peuvent l\'être que par le fabricant de votre appareil. Pour garantir la sécurité de votre appareil, veillez à toujours utiliser la dernière version de PonyDroidOS et, le cas échéant, mettez à jour votre fichier vendor.img afin qu\'il corresponde à la dernière version recommandée par PonyDroidOS.</string>
+     <string name="trust_feature_encryption">Chiffrement</string>
+     <string name="trust_feature_encryption_value_enabled">Activé</string>
+     <string name="trust_feature_encryption_value_nolock">Écran de verrouillage sécurisé requis</string>
+diff --git a/res/values-fur-rIT/strings.xml b/res/values-fur-rIT/strings.xml
+index 0def898202ada17908e2b3e7e6d92125ff6a0c50..6e0efc91d3c8fa0aec6dee7acc8307364ecb7d09 100644
+--- a/res/values-fur-rIT/strings.xml
++++ b/res/values-fur-rIT/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">Impostazions di crDroid</string>
++    <string name="lineageparts_title">Impostazions di PonyDroidOS</string>
+     <string name="loading">Daûr a cjariâ\u2026</string>
+     <string name="dlg_ok">Va ben</string>
+     <string name="cancel">Anule</string>
+@@ -530,7 +530,7 @@
+     <string name="trust_feature_security_patches_value_new">Inzornade</string>
+     <string name="trust_feature_security_patches_value_medium">No inzornadis di cualchi mês</string>
+     <string name="trust_feature_security_patches_value_old">No inzornadis</string>
+-    <string name="trust_feature_security_patches_explain">Lis corezions di sigurece a vegnin publicadis ogni mês di Google in cooperazion cui produtôrs di SoC par risolvi problemis che a podaressin vignî sfrutâts da lis aplicazions malevulis par scjavalgjâ lis restrizions di sigurece e provocâ dams permanents al dispositîf. Lis corezions dadis fûr di Google a son aplicadis a ducj i dispositîfs supuartâts, ma chês relativis ai components proprietaris a puedin jessi aplicadis dome dal produtôr dal dispositîf. Par mantignî il dispositîf sigûr, controle che la tô version di crDroid e sedi simpri inzornade e in câs controle che i components proprietaris, come i firmwares e la imagjin dal vendidôr, a sedin chei racomandâts di crDroid.</string>
++    <string name="trust_feature_security_patches_explain">Lis corezions di sigurece a vegnin publicadis ogni mês di Google in cooperazion cui produtôrs di SoC par risolvi problemis che a podaressin vignî sfrutâts da lis aplicazions malevulis par scjavalgjâ lis restrizions di sigurece e provocâ dams permanents al dispositîf. Lis corezions dadis fûr di Google a son aplicadis a ducj i dispositîfs supuartâts, ma chês relativis ai components proprietaris a puedin jessi aplicadis dome dal produtôr dal dispositîf. Par mantignî il dispositîf sigûr, controle che la tô version di PonyDroidOS e sedi simpri inzornade e in câs controle che i components proprietaris, come i firmwares e la imagjin dal vendidôr, a sedin chei racomandâts di PonyDroidOS.</string>
+     <string name="trust_feature_encryption">Criptazion</string>
+     <string name="trust_feature_encryption_value_enabled">Ative</string>
+     <string name="trust_feature_encryption_value_nolock">E necessite di une schermade di bloc sigure</string>
+diff --git a/res/values-fy-rNL/strings.xml b/res/values-fy-rNL/strings.xml
+index 3c6b6ff8759c6d870ebac7e41e122313a8a5e75f..41ca23d2d2d50fcdf588e60907fc23b7046a9dfd 100644
+--- a/res/values-fy-rNL/strings.xml
++++ b/res/values-fy-rNL/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">crDroid-ynstellingen</string>
++    <string name="lineageparts_title">PonyDroidOS-ynstellingen</string>
+     <string name="loading">Lade\u2026</string>
+     <string name="dlg_ok">OK</string>
+     <string name="cancel">Annulearje</string>
+@@ -497,7 +497,7 @@
+     <string name="trust_feature_selinux_explain">SELinux bepaalt hokker prosessen tagong hawwe ta hokker bestannen/mappen op jo apparaat.\nDit foarkomt dat applikaasjes en tsjinsten tagong krije ta bestannen dy\'t se net nedich hawwe: op dizze manier wurdt in potinsjeel kwea-aardich proses beheind en jo feilichheid behâlden.</string>
+     <string name="trust_feature_security_patches">Android-befeiligingspatches</string>
+     <string name="trust_feature_security_patches_value_base">Platfoarm: %1$s\nLeveransier: %2$s</string>
+-    <string name="trust_feature_security_patches_explain">Befeiligingspatches wurde elke moanne troch Google frijjûn yn gearwurking mei SoC-leveransiers om flaters oan te pakken dy\'t misbrûkt wurde kinne troch kweawollende apps om befeiligingsbeheiningen te omsilen en permaninte skea oan jo apparaat te feroarsaakjen. Patches dy\'t troch Google beskikber steld wurde, wurde elke moanne op alle stipe apparaten tapast, mar patches foar bedriuwseigen koade kinne allinnich troch de fabrikant fan jo apparaat tapast wurde. Om jo apparaat feilich te hâlden, moatte jo derfoar soargje dat jo crDroid-build altyd by-de-tiid is en (wannear fan tapassing) soargje dat jo leveransiers-image fernijd wurdt nei de lêste dy\'t troch crDroid oanrekommandearre wurdt.</string>
++    <string name="trust_feature_security_patches_explain">Befeiligingspatches wurde elke moanne troch Google frijjûn yn gearwurking mei SoC-leveransiers om flaters oan te pakken dy\'t misbrûkt wurde kinne troch kweawollende apps om befeiligingsbeheiningen te omsilen en permaninte skea oan jo apparaat te feroarsaakjen. Patches dy\'t troch Google beskikber steld wurde, wurde elke moanne op alle stipe apparaten tapast, mar patches foar bedriuwseigen koade kinne allinnich troch de fabrikant fan jo apparaat tapast wurde. Om jo apparaat feilich te hâlden, moatte jo derfoar soargje dat jo PonyDroidOS-build altyd by-de-tiid is en (wannear fan tapassing) soargje dat jo leveransiers-image fernijd wurdt nei de lêste dy\'t troch PonyDroidOS oanrekommandearre wurdt.</string>
+     <string name="trust_feature_encryption">Fersifering</string>
+     <string name="trust_feature_encryption_value_enabled">Ynskeakele</string>
+     <string name="trust_feature_encryption_value_nolock">Fereasket in feilich beskoattelingsskerm</string>
+diff --git a/res/values-gd/strings.xml b/res/values-gd/strings.xml
+index e816e4a3b047a7c872e786b3976b146fc6cf37dc..599ac63e837965ac9abed94737bfed73b8512b32 100644
+--- a/res/values-gd/strings.xml
++++ b/res/values-gd/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">Roghainnean crDroid</string>
++    <string name="lineageparts_title">Roghainnean PonyDroidOS</string>
+     <string name="loading">’Ga luchdadh\u2026</string>
+     <string name="dlg_ok">Ceart ma-thà</string>
+     <string name="cancel">Sguir dheth</string>
+@@ -529,7 +529,7 @@
+     <string name="trust_feature_security_patches_value_new">Cho ùr ’s a ghabhas</string>
+     <string name="trust_feature_security_patches_value_medium">Corra mìos ro shean</string>
+     <string name="trust_feature_security_patches_value_old">Dh’fhalbh an ùine air</string>
+-    <string name="trust_feature_security_patches_explain">Sgaoilidh Google ’s reiceadairean SoC brèidean tèarainteachd gach mìos a dhèiligeas ri easbhaidhean a b’ urrainn do dh’aplacaidean droch-rùnach a chleachdadh airson cuingeachaidhean tèarainteachd a sheachnadh is cron maireannach a dhèanamh air an uidheam agad. Thèid na brèidean a chuireas Google gu làimh a chur an sàs gach mìos air gach uidheam ris a bheil taic ach cha ghabh brèidean air còd fo shealbh a chur an sàs ach le dèanadair an uidheim agad. Airson an t-uidheam agad a chumail sàbhailte, dèan cinnteach gu bheil an togail agad dhe crDroid cho ùr ’s a ghabhas an-còmhnaidh agus (ma tha seo iomchaidh) dèan cinnteach gun deach ìomhaigh an reiceadair agad ùrachadh dhan fhear as ùire a mholas crDroid dhut.</string>
++    <string name="trust_feature_security_patches_explain">Sgaoilidh Google ’s reiceadairean SoC brèidean tèarainteachd gach mìos a dhèiligeas ri easbhaidhean a b’ urrainn do dh’aplacaidean droch-rùnach a chleachdadh airson cuingeachaidhean tèarainteachd a sheachnadh is cron maireannach a dhèanamh air an uidheam agad. Thèid na brèidean a chuireas Google gu làimh a chur an sàs gach mìos air gach uidheam ris a bheil taic ach cha ghabh brèidean air còd fo shealbh a chur an sàs ach le dèanadair an uidheim agad. Airson an t-uidheam agad a chumail sàbhailte, dèan cinnteach gu bheil an togail agad dhe PonyDroidOS cho ùr ’s a ghabhas an-còmhnaidh agus (ma tha seo iomchaidh) dèan cinnteach gun deach ìomhaigh an reiceadair agad ùrachadh dhan fhear as ùire a mholas PonyDroidOS dhut.</string>
+     <string name="trust_feature_encryption">Crioptachadh</string>
+     <string name="trust_feature_encryption_value_enabled">An comas</string>
+     <string name="trust_feature_encryption_value_nolock">Feumach air sgrìn-ghlasaidh thèarainte</string>
+diff --git a/res/values-gl/strings.xml b/res/values-gl/strings.xml
+index f25c5aaae320ab55720a4efaa43428babb592aef..a6d98d12aeaa91faa1e1d0b079e4e33783ec5ed4 100644
+--- a/res/values-gl/strings.xml
++++ b/res/values-gl/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">Configuración de crDroid</string>
++    <string name="lineageparts_title">Configuración de PonyDroidOS</string>
+     <string name="loading">Cargando\u2026</string>
+     <string name="dlg_ok">ACEPTAR</string>
+     <string name="cancel">Cancelar</string>
+@@ -528,7 +528,7 @@
+     <string name="trust_feature_security_patches_value_new">Actualizada</string>
+     <string name="trust_feature_security_patches_value_medium">Desactualizada desde hai uns meses</string>
+     <string name="trust_feature_security_patches_value_old">Desactualizada</string>
+-    <string name="trust_feature_security_patches_explain">Os parches de seguranza son liberados mensualmente por Google coa cooperación dos fabricantes de SoC para corrixir fallos que poden ser aproveitados por aplicacións maliciosas para saltar as restricións de seguranza e causar danos permanentes o teu dispositivo. Os parches dispoñíbeis dende Google aplícanse mensualmente en tódolos dispositivos compatíbeis, agás os de código propietario que serán aplicados polo fabricante do teu dispositivo. Para manter o teu dispositivo seguro verifica que a versión do crDroid está actualizada, e (se aplica) asegúrate que a imaxe do teu fabricante está actualizada á máis recente recomendada polo equipo do crDroid.</string>
++    <string name="trust_feature_security_patches_explain">Os parches de seguranza son liberados mensualmente por Google coa cooperación dos fabricantes de SoC para corrixir fallos que poden ser aproveitados por aplicacións maliciosas para saltar as restricións de seguranza e causar danos permanentes o teu dispositivo. Os parches dispoñíbeis dende Google aplícanse mensualmente en tódolos dispositivos compatíbeis, agás os de código propietario que serán aplicados polo fabricante do teu dispositivo. Para manter o teu dispositivo seguro verifica que a versión do PonyDroidOS está actualizada, e (se aplica) asegúrate que a imaxe do teu fabricante está actualizada á máis recente recomendada polo equipo do PonyDroidOS.</string>
+     <string name="trust_feature_encryption">Cifrado</string>
+     <string name="trust_feature_encryption_value_enabled">Activado</string>
+     <string name="trust_feature_encryption_value_nolock">Precisas dunha pantalla de bloqueo segura</string>
+diff --git a/res/values-hr/strings.xml b/res/values-hr/strings.xml
+index 423e8162ddb17996481bbdf44c62d886679fe58e..81ae46cd0ec091042aafa1a140ec306e3c48db13 100644
+--- a/res/values-hr/strings.xml
++++ b/res/values-hr/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">crDroid Postavke</string>
++    <string name="lineageparts_title">PonyDroidOS Postavke</string>
+     <string name="loading">Učitavanje\u2026</string>
+     <string name="dlg_ok">OK</string>
+     <string name="cancel">Odustani</string>
+diff --git a/res/values-hu/strings.xml b/res/values-hu/strings.xml
+index e7099a6d0a077f79bb674b3573a5d8d22083a977..3d27177330553fcce7b19a140f2d07eeb8d370fc 100644
+--- a/res/values-hu/strings.xml
++++ b/res/values-hu/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">crDroid - Beállítások</string>
++    <string name="lineageparts_title">PonyDroidOS - Beállítások</string>
+     <string name="loading">Betöltés\u2026</string>
+     <string name="dlg_ok">OK</string>
+     <string name="cancel">Mégse</string>
+@@ -528,7 +528,7 @@
+     <string name="trust_feature_security_patches_value_new">Naprakész</string>
+     <string name="trust_feature_security_patches_value_medium">Pár hónapja elavult</string>
+     <string name="trust_feature_security_patches_value_old">Elavult</string>
+-    <string name="trust_feature_security_patches_explain">Az Androidos biztonsági hibajavító csomagok havonta jelennek meg a Google és a SoC gyártók jóvoltából, a rendszerben fellépő olyan hibák kezelésére, amelyeket a rosszindulatú alkalmazások kihasználhatnak a biztonsági korlátozások megkerülésére, és ideiglenesen vagy tartósan károsíthatják a készüléket.\nMíg a platformjavítások havonta frissülnek globálisan, a gyártói javításokat csak időnként frissítik az OEM-eken keresztül.\nA készülékbiztonság megőrzéséhez győződjön meg róla, hogy az Ön crDroid kiadása mindig naprakész-e, és (ha elérhető) biztosítja, hogy a gyártói képet a crDroid által ajánlott legfrissebbre frissítse.</string>
++    <string name="trust_feature_security_patches_explain">Az Androidos biztonsági hibajavító csomagok havonta jelennek meg a Google és a SoC gyártók jóvoltából, a rendszerben fellépő olyan hibák kezelésére, amelyeket a rosszindulatú alkalmazások kihasználhatnak a biztonsági korlátozások megkerülésére, és ideiglenesen vagy tartósan károsíthatják a készüléket.\nMíg a platformjavítások havonta frissülnek globálisan, a gyártói javításokat csak időnként frissítik az OEM-eken keresztül.\nA készülékbiztonság megőrzéséhez győződjön meg róla, hogy az Ön PonyDroidOS kiadása mindig naprakész-e, és (ha elérhető) biztosítja, hogy a gyártói képet a PonyDroidOS által ajánlott legfrissebbre frissítse.</string>
+     <string name="trust_feature_encryption">Titkosítás</string>
+     <string name="trust_feature_encryption_value_enabled">Engedélyezve</string>
+     <string name="trust_feature_encryption_value_nolock">Biztonságos zárolási képernyő szükséges</string>
+diff --git a/res/values-in/strings.xml b/res/values-in/strings.xml
+index ff93c3354b0992c94fa99c880941bb765e4aea4b..5016c7d62d31213e7e9a1a27dafa863ae7b8f4c0 100644
+--- a/res/values-in/strings.xml
++++ b/res/values-in/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">Setelan crDroid</string>
++    <string name="lineageparts_title">Setelan PonyDroidOS</string>
+     <string name="loading">Memuat\u2026</string>
+     <string name="dlg_ok">OK</string>
+     <string name="cancel">Batal</string>
+diff --git a/res/values-is/strings.xml b/res/values-is/strings.xml
+index 2fd5c948db8680b70fb3cdd5f4457065c1bb24fb..da47275c94e3954c51cdb9d91fa01e9e7b971748 100644
+--- a/res/values-is/strings.xml
++++ b/res/values-is/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">crDroid stillingar</string>
++    <string name="lineageparts_title">PonyDroidOS stillingar</string>
+     <string name="loading">Hleð inn\u2026</string>
+     <string name="dlg_ok">Í lagi</string>
+     <string name="cancel">Hætta við</string>
+@@ -523,7 +523,7 @@
+     <string name="trust_feature_security_patches_value_new">Nýjasta útgáfa</string>
+     <string name="trust_feature_security_patches_value_medium">Nokkra mánuði úr takti</string>
+     <string name="trust_feature_security_patches_value_old">Úrelt</string>
+-    <string name="trust_feature_security_patches_explain">Google gefur út öryggisplástra mánaðarlega í sambandi við SoC öryggissérfræðinga til að bæta úr göllum, sem óvinveitt forrit gætu nýtt sér til að komast framhjá öryggistakmörkunum og þannig valdið alvarlegum skemmdum á kerfinu þínu. Öryggisplástrar Google eru settir inn í hverjum mánuði á öll studd tæki, en öryggisplástra á séreignakóða getur einungis framleiðandi tækisins sett inn. Til að halda tækinu þinu öruggu ættirðu að sjá til þess að útgáfa þín af crDroid sé ávallt af nýjustu gerð og (ef við á) tryggja að kerfisdiskmynd framleiðanda sé uppfærð í þá nýjustu sem crDroid mælir með.</string>
++    <string name="trust_feature_security_patches_explain">Google gefur út öryggisplástra mánaðarlega í sambandi við SoC öryggissérfræðinga til að bæta úr göllum, sem óvinveitt forrit gætu nýtt sér til að komast framhjá öryggistakmörkunum og þannig valdið alvarlegum skemmdum á kerfinu þínu. Öryggisplástrar Google eru settir inn í hverjum mánuði á öll studd tæki, en öryggisplástra á séreignakóða getur einungis framleiðandi tækisins sett inn. Til að halda tækinu þinu öruggu ættirðu að sjá til þess að útgáfa þín af PonyDroidOS sé ávallt af nýjustu gerð og (ef við á) tryggja að kerfisdiskmynd framleiðanda sé uppfærð í þá nýjustu sem PonyDroidOS mælir með.</string>
+     <string name="trust_feature_encryption">Dulritun</string>
+     <string name="trust_feature_encryption_value_enabled">Virkt</string>
+     <string name="trust_feature_encryption_value_nolock">Þarf öruggan læsiskjá</string>
+diff --git a/res/values-it/strings.xml b/res/values-it/strings.xml
+index 6a628d27bcd18a1e6b06302a4bcb9760c2709594..08235570e946c19a3e1395061531d55fb9d12185 100644
+--- a/res/values-it/strings.xml
++++ b/res/values-it/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">Impostazioni crDroid</string>
++    <string name="lineageparts_title">Impostazioni PonyDroidOS</string>
+     <string name="loading">Caricamento\u2026</string>
+     <string name="dlg_ok">OK</string>
+     <string name="cancel">Annulla</string>
+@@ -528,7 +528,7 @@
+     <string name="trust_feature_security_patches_value_new">Aggiornate</string>
+     <string name="trust_feature_security_patches_value_medium">Non aggiornate da qualche mese</string>
+     <string name="trust_feature_security_patches_value_old">Non aggiornate</string>
+-    <string name="trust_feature_security_patches_explain">Le patch di sicurezza vengono rilasciate mensilmente da Google in cooperazione con i produttori di SoC per risolvere problemi che potrebbero essere sfruttati dalle app dannose per aggirare le restrizioni di sicurezza e causare danni permanenti al dispositivo. Le patch rese disponibili da Google sono applicate a tutti i dispositivi supportati, ma quelle relative ai componenti proprietari possono essere applicati solo dal produttore del dispositivo. Per mantenere il dispositivo sicuro, controlla che la tua versione di crDroid sia sempre aggiornata ed eventualmente assicurati che i componenti proprietari come firmware e immagine vendor siano quelli raccomandati da crDroid.</string>
++    <string name="trust_feature_security_patches_explain">Le patch di sicurezza vengono rilasciate mensilmente da Google in cooperazione con i produttori di SoC per risolvere problemi che potrebbero essere sfruttati dalle app dannose per aggirare le restrizioni di sicurezza e causare danni permanenti al dispositivo. Le patch rese disponibili da Google sono applicate a tutti i dispositivi supportati, ma quelle relative ai componenti proprietari possono essere applicati solo dal produttore del dispositivo. Per mantenere il dispositivo sicuro, controlla che la tua versione di PonyDroidOS sia sempre aggiornata ed eventualmente assicurati che i componenti proprietari come firmware e immagine vendor siano quelli raccomandati da PonyDroidOS.</string>
+     <string name="trust_feature_encryption">Cifratura</string>
+     <string name="trust_feature_encryption_value_enabled">Attiva</string>
+     <string name="trust_feature_encryption_value_nolock">Necessita di una schermata di sblocco sicura</string>
+diff --git a/res/values-iw/strings.xml b/res/values-iw/strings.xml
+index 8ca2a16aa63caa297351e04874177fc124b2278b..fdec25c8165aa1c7e0bdc7d4ff68aa661ec2b9aa 100644
+--- a/res/values-iw/strings.xml
++++ b/res/values-iw/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">הגדרות crDroid</string>
++    <string name="lineageparts_title">הגדרות PonyDroidOS</string>
+     <string name="loading">טוען\u2026</string>
+     <string name="dlg_ok">אישור</string>
+     <string name="cancel">ביטול</string>
+diff --git a/res/values-ja/strings.xml b/res/values-ja/strings.xml
+index 6a1bb25a7d4e92563a7a00cc63231206158fbce9..8e2f12d6f96ef544175824fd1af1ae4c556abeee 100644
+--- a/res/values-ja/strings.xml
++++ b/res/values-ja/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">crDroid の設定</string>
++    <string name="lineageparts_title">PonyDroidOS の設定</string>
+     <string name="loading">読み込み中\u2026</string>
+     <string name="dlg_ok">OK</string>
+     <string name="cancel">キャンセル</string>
+diff --git a/res/values-ka/strings.xml b/res/values-ka/strings.xml
+index 08d47cc49c896a5ddcc426b5984a839041792fa1..cdbd57f69dc0c9cf831d439af5037738e6626438 100644
+--- a/res/values-ka/strings.xml
++++ b/res/values-ka/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">crDroid პარამეტრები</string>
++    <string name="lineageparts_title">PonyDroidOS პარამეტრები</string>
+     <string name="loading">იტვირთება\u2026</string>
+     <string name="dlg_ok">კარგი</string>
+     <string name="cancel">გაუქმება</string>
+@@ -530,7 +530,7 @@
+     <string name="trust_feature_security_patches_value_new">განახლებულია</string>
+     <string name="trust_feature_security_patches_value_medium">რამდენიმე თვეა გასაახლებელია</string>
+     <string name="trust_feature_security_patches_value_old">გასაახლებელია</string>
+-    <string name="trust_feature_security_patches_explain">უსაფრთხოების შესწორებებს Google ყოველთვიურად უშვებს მწარმოებლებთან თანამშრომლობით, რომ აღმოიფხვრას სისუსტეები, რომელთაც მავნე პროგრამები იყენებენ დაცვის გვერდის ასავლელად და მოწყობილობისთვის გამოუსწორებელი ზიანის მისაყენებლად. შესწორებებს, რომელთაც უზრუნველყოფს Google, ყოველთვიურად მიიღებს ყველა მხარდაჭერილი მოწყობილობა, მაგრამ იმ შესწორებების მიღება, რომლებიც დახურულ კოდს შეიცავს, მხოლოდ მოწყობილობის უშუალო მწარმოებლისგან შეიძლება. თქვენი მოწყობილობის უსაფრთხოებისთვის მუდმივად განაახლეთ crDroid-ანაწყობი და ამასთანავე დარწმუნდით (თუ ესადაგება თქვენს შემთხვევას), რომ მწარმოებლის ის გამოშვებაც უახლესი გაქვთ, რომელსაც მხარს უჭერს crDroid.</string>
++    <string name="trust_feature_security_patches_explain">უსაფრთხოების შესწორებებს Google ყოველთვიურად უშვებს მწარმოებლებთან თანამშრომლობით, რომ აღმოიფხვრას სისუსტეები, რომელთაც მავნე პროგრამები იყენებენ დაცვის გვერდის ასავლელად და მოწყობილობისთვის გამოუსწორებელი ზიანის მისაყენებლად. შესწორებებს, რომელთაც უზრუნველყოფს Google, ყოველთვიურად მიიღებს ყველა მხარდაჭერილი მოწყობილობა, მაგრამ იმ შესწორებების მიღება, რომლებიც დახურულ კოდს შეიცავს, მხოლოდ მოწყობილობის უშუალო მწარმოებლისგან შეიძლება. თქვენი მოწყობილობის უსაფრთხოებისთვის მუდმივად განაახლეთ PonyDroidOS-ანაწყობი და ამასთანავე დარწმუნდით (თუ ესადაგება თქვენს შემთხვევას), რომ მწარმოებლის ის გამოშვებაც უახლესი გაქვთ, რომელსაც მხარს უჭერს PonyDroidOS.</string>
+     <string name="trust_feature_encryption">დაშიფვრა</string>
+     <string name="trust_feature_encryption_value_enabled">ჩართული</string>
+     <string name="trust_feature_encryption_value_nolock">საჭიროებს ეკრანის დაცულ ჩამკეტს</string>
+diff --git a/res/values-kab-rDZ/strings.xml b/res/values-kab-rDZ/strings.xml
+index ea08db84e4adb46b520e98f451cbcc41b9a566db..4cae1df7041af6926c46f1e73f10cf807a49491e 100644
+--- a/res/values-kab-rDZ/strings.xml
++++ b/res/values-kab-rDZ/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">Iγewwaṛen n crDroid</string>
++    <string name="lineageparts_title">Iγewwaṛen n PonyDroidOS</string>
+     <string name="loading">Asali\u2026</string>
+     <string name="dlg_ok">Ok</string>
+     <string name="cancel">Sefex</string>
+diff --git a/res/values-kn/strings.xml b/res/values-kn/strings.xml
+index 16dd33a1b83f7f5bb65f07d8a9bd8701c24b85d3..711c9720fd3daa42db7db9484a4b6c0a00b047ae 100644
+--- a/res/values-kn/strings.xml
++++ b/res/values-kn/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">crDroid ಅಳವಡಿಕೆಗಳು</string>
++    <string name="lineageparts_title">PonyDroidOS ಅಳವಡಿಕೆಗಳು</string>
+     <string name="loading">ಭರಿಸುತ್ತಿದೆ\u2026</string>
+     <string name="dlg_ok">ಸರಿ</string>
+     <string name="cancel">ರದ್ದು</string>
+@@ -482,7 +482,7 @@
+     <string name="trust_feature_selinux_explain">SELinux ನಿಮ್ಮ ಯಂತ್ರದಲ್ಲಿನ ಯಾವ ಕಡತಗಳು/ಮಾರ್ಗಗಳಿಗೆ ಯಾವ ಆಪ್ಗಳು ಎಟುಕುಹಕ್ಕನ್ನು ಹೊಂದಿವೆಯಂದು ಆದೇಶಿಸುತ್ತದೆ.\nಇದರಿಂದ ಆಪ್ಗಳು ಮತ್ತು ಸೇವೆಗಳು ಎಟುಕುಹಕ್ಕಿಲ್ಲದ ಕಡತಗಳನ್ನು ಎಟುಕುವುದನ್ನು ತಡೆಯುತ್ತದೆ. ಈ ರೀತಿ ಸಂಭಾವ್ಯ ದುರುದ್ದೇಶಪೂರಿತ ಆಪ್ ಮೊಟಕಾಗುತ್ತದೆ ಮತ್ತು ನಿಮ್ಮ ಭದ್ರತೆ ಸುರಕ್ಷ.</string>
+     <string name="trust_feature_security_patches">Android ಭದ್ರತಾ ತೇಪೆಗಳು</string>
+     <string name="trust_feature_security_patches_value_base">ವೇದಿಕೆ: %1$s\nತಯಾರಕ: %2$s</string>
+-    <string name="trust_feature_security_patches_explain">ಭದ್ರತಾ ನಿರ್ಬಂಧಗಳನ್ನು ತಪ್ಪಿಸಿ ಮತ್ತು ನಿಮ್ಮ ಸಾಧನಕ್ಕೆ ಶಾಶ್ವತ ಹಾನಿಯನ್ನು ಉಂಟುಮಾಡಲು ದುರುದ್ದೇಶಪೂರಿತ ಆಪ್ಗಳು ಬಳಸಿಕೊಳ್ಳಬಹುದಾದ ದೋಷಗಳನ್ನು ಪರಿಹರಿಸಲು ಭದ್ರತಾ ತೇಪೆಗಳನ್ನು Google SoC ಮಾರಾಟಗಾರರ ಸಹಯೋಗದೊಂದಿಗೆ ಮಾಸಿಕವಾಗಿ ಬಿಡುಗಡೆ ಮಾಡುತ್ತದೆ. Google ನಿಂದ ಲಭ್ಯವಿರುವ ತೇಪೆಗಳನ್ನು ಎಲ್ಲಾ ಬೆಂಬಲಿತ ಯಂತ್ರಗಳಲ್ಲಿ ಅನ್ವಯಿಸಲಾಗುತ್ತದೆ, ಆದರೆ ಸ್ವಾಮ್ಯದ ತಂತ್ರಾಂಶ ತೇಪೆಗಳನ್ನು ನಿಮ್ಮ ಯಂತ್ರದ ತಯಾರಕರಿಂದ ಮಾತ್ರ ಅನ್ವಯಿಸಬಹುದು. ನಿಮ್ಮ ಯಂತ್ರವನ್ನು ಸುರಕ್ಷಿತವಾಗಿಡಲು crDroid ಸದಾ ನವೀಕೃತವಾಗಿರುತ್ತದೆ ಮತ್ತು ಸಾಧ್ಯವಾದರೆ ನಿಮ್ಮ ಮಾರಾಟಗಾರರ ತಂತ್ರಾಂಶದ ಆವೃತ್ತಿ crDroid ಸಲಹೆಯಂತೆ ನವೀಕರಿಸಲಾಗಿದೆ ಎಂದು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.</string>
++    <string name="trust_feature_security_patches_explain">ಭದ್ರತಾ ನಿರ್ಬಂಧಗಳನ್ನು ತಪ್ಪಿಸಿ ಮತ್ತು ನಿಮ್ಮ ಸಾಧನಕ್ಕೆ ಶಾಶ್ವತ ಹಾನಿಯನ್ನು ಉಂಟುಮಾಡಲು ದುರುದ್ದೇಶಪೂರಿತ ಆಪ್ಗಳು ಬಳಸಿಕೊಳ್ಳಬಹುದಾದ ದೋಷಗಳನ್ನು ಪರಿಹರಿಸಲು ಭದ್ರತಾ ತೇಪೆಗಳನ್ನು Google SoC ಮಾರಾಟಗಾರರ ಸಹಯೋಗದೊಂದಿಗೆ ಮಾಸಿಕವಾಗಿ ಬಿಡುಗಡೆ ಮಾಡುತ್ತದೆ. Google ನಿಂದ ಲಭ್ಯವಿರುವ ತೇಪೆಗಳನ್ನು ಎಲ್ಲಾ ಬೆಂಬಲಿತ ಯಂತ್ರಗಳಲ್ಲಿ ಅನ್ವಯಿಸಲಾಗುತ್ತದೆ, ಆದರೆ ಸ್ವಾಮ್ಯದ ತಂತ್ರಾಂಶ ತೇಪೆಗಳನ್ನು ನಿಮ್ಮ ಯಂತ್ರದ ತಯಾರಕರಿಂದ ಮಾತ್ರ ಅನ್ವಯಿಸಬಹುದು. ನಿಮ್ಮ ಯಂತ್ರವನ್ನು ಸುರಕ್ಷಿತವಾಗಿಡಲು PonyDroidOS ಸದಾ ನವೀಕೃತವಾಗಿರುತ್ತದೆ ಮತ್ತು ಸಾಧ್ಯವಾದರೆ ನಿಮ್ಮ ಮಾರಾಟಗಾರರ ತಂತ್ರಾಂಶದ ಆವೃತ್ತಿ PonyDroidOS ಸಲಹೆಯಂತೆ ನವೀಕರಿಸಲಾಗಿದೆ ಎಂದು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.</string>
+     <string name="trust_feature_encryption">ಗುಪ್ತಲಿಪೀಕರಣ</string>
+     <string name="trust_feature_encryption_value_enabled">ಸಶಕ್ತ</string>
+     <string name="trust_feature_encryption_value_nolock">ಬಂಧಿತ ಪರದೆಯೊಂದು ಬೇಕು</string>
+diff --git a/res/values-ko/strings.xml b/res/values-ko/strings.xml
+index 35c8b79065fddfe303eec0b5906d0d39240da75d..90fcc9c7c7b7c783be0504fa4c957f537ab3c85e 100644
+--- a/res/values-ko/strings.xml
++++ b/res/values-ko/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">crDroid 설정</string>
++    <string name="lineageparts_title">PonyDroidOS 설정</string>
+     <string name="loading">불러오는 중\u2026</string>
+     <string name="dlg_ok">확인</string>
+     <string name="cancel">취소</string>
+@@ -528,7 +528,7 @@
+     <string name="trust_feature_security_patches_value_new">최신</string>
+     <string name="trust_feature_security_patches_value_medium">수 개월 지남</string>
+     <string name="trust_feature_security_patches_value_old">오래됨</string>
+-    <string name="trust_feature_security_patches_explain">보안 패치는 Google이 SoC 공급업체와의 협력으로 매월 발표됩니다. 이 보안 패치는 유해한 앱을 통해 보안을 우회하여 기기를 영구적으로 손상시킬 수 있는 취약점을 막아냅니다. Google에서 제공하는 패치는 지원하는 모든 기기에 적용할 수 있으나, 비공개 코드에 대한 패치는 기기의 공급업체에서 패치를 제공해야만 적용할 수 있습니다. 기기를 보호하려면 crDroid를 항상 최신 버전으로 업데이트하고, 가능하면 기기의 공급업체 이미지가 crDroid에서 권장하는 최신 이미지인지 확인하세요.</string>
++    <string name="trust_feature_security_patches_explain">보안 패치는 Google이 SoC 공급업체와의 협력으로 매월 발표됩니다. 이 보안 패치는 유해한 앱을 통해 보안을 우회하여 기기를 영구적으로 손상시킬 수 있는 취약점을 막아냅니다. Google에서 제공하는 패치는 지원하는 모든 기기에 적용할 수 있으나, 비공개 코드에 대한 패치는 기기의 공급업체에서 패치를 제공해야만 적용할 수 있습니다. 기기를 보호하려면 PonyDroidOS를 항상 최신 버전으로 업데이트하고, 가능하면 기기의 공급업체 이미지가 PonyDroidOS에서 권장하는 최신 이미지인지 확인하세요.</string>
+     <string name="trust_feature_encryption">암호화</string>
+     <string name="trust_feature_encryption_value_enabled">활성화됨</string>
+     <string name="trust_feature_encryption_value_nolock">보안성 높은 잠금 화면 필요</string>
+diff --git a/res/values-nl/strings.xml b/res/values-nl/strings.xml
+index 02855cffe2cab4fc6c4fbd7b965e32b74f412992..8f284d968672ed9f365f4dbcc5eb0ca366d17112 100644
+--- a/res/values-nl/strings.xml
++++ b/res/values-nl/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">crDroid-instellingen</string>
++    <string name="lineageparts_title">PonyDroidOS-instellingen</string>
+     <string name="loading">Laden\u2026</string>
+     <string name="dlg_ok">OK</string>
+     <string name="cancel">Annuleren</string>
+@@ -528,7 +528,7 @@
+     <string name="trust_feature_security_patches_value_new">Bijgewerkt</string>
+     <string name="trust_feature_security_patches_value_medium">Een paar maanden oud</string>
+     <string name="trust_feature_security_patches_value_old">Verouderd</string>
+-    <string name="trust_feature_security_patches_explain">Beveiligingspatches worden maandelijks door Google vrijgegeven in samenwerking met SoC-leveranciers om fouten aan te pakken die kunnen worden uitgebuit door kwaadwillende apps om beveiligingsbeperkingen te omzeilen en permanente schade aan uw apparaat te veroorzaken. Patches die door Google beschikbaar worden gesteld, worden elke maand op alle ondersteunde apparaten toegepast, maar patches voor bedrijfseigen code kunnen alleen door de fabrikant van uw apparaat worden toegepast. Om uw apparaat veilig te houden, moet u ervoor zorgen dat uw crDroid-build altijd up-to-date is en (indien van toepassing) zorgen dat uw leveranciers-image wordt geüpdatet naar de laatste die door crDroid wordt aanbevolen.</string>
++    <string name="trust_feature_security_patches_explain">Beveiligingspatches worden maandelijks door Google vrijgegeven in samenwerking met SoC-leveranciers om fouten aan te pakken die kunnen worden uitgebuit door kwaadwillende apps om beveiligingsbeperkingen te omzeilen en permanente schade aan uw apparaat te veroorzaken. Patches die door Google beschikbaar worden gesteld, worden elke maand op alle ondersteunde apparaten toegepast, maar patches voor bedrijfseigen code kunnen alleen door de fabrikant van uw apparaat worden toegepast. Om uw apparaat veilig te houden, moet u ervoor zorgen dat uw PonyDroidOS-build altijd up-to-date is en (indien van toepassing) zorgen dat uw leveranciers-image wordt geüpdatet naar de laatste die door PonyDroidOS wordt aanbevolen.</string>
+     <string name="trust_feature_encryption">Encryptie</string>
+     <string name="trust_feature_encryption_value_enabled">Ingeschakeld</string>
+     <string name="trust_feature_encryption_value_nolock">Vereist een veilig vergrendelingsscherm</string>
+diff --git a/res/values-pl/strings.xml b/res/values-pl/strings.xml
+index d6c281da26e7cf6ba8332529f6998e6342467099..34ddbde2208f58d5f7eeec70e0c2a94d93f2c900 100644
+--- a/res/values-pl/strings.xml
++++ b/res/values-pl/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">Ustawienia crDroid</string>
++    <string name="lineageparts_title">Ustawienia PonyDroidOS</string>
+     <string name="loading">Ładowanie\u2026</string>
+     <string name="dlg_ok">OK</string>
+     <string name="cancel">Anuluj</string>
+@@ -530,7 +530,7 @@
+     <string name="trust_feature_security_patches_value_new">Aktualne</string>
+     <string name="trust_feature_security_patches_value_medium">Przestarzałe od kilku miesięcy</string>
+     <string name="trust_feature_security_patches_value_old">Nieaktualne</string>
+-    <string name="trust_feature_security_patches_explain">Aktualizacje zabezpieczeń są wydawane co miesiąc przez Google w kooperacji z dostawcami SoC w celu łatania luk w systemie, które mogą zostać wykorzystane przez złośliwe oprogramowanie w celu obejścia zabezpieczeń oraz wyrządzenia trwałych szkód w twoim urządzeniu. Łatki udostępniane przez Google są aplikowane w każdym miesiącu na wszystkich wspieranych urządzeniach, ale poprawki dla kodu własnościowego mogą być aplikowane tylko przez producenta twojego telefonu. By utrzymać twój telefon bezpiecznym, zawsze używaj najnowsze wersji crDroid i (jeżeli dotyczy) twój obraz vendor jest zaktualizowany do najnowszej wersji zalecanej przez crDroid.</string>
++    <string name="trust_feature_security_patches_explain">Aktualizacje zabezpieczeń są wydawane co miesiąc przez Google w kooperacji z dostawcami SoC w celu łatania luk w systemie, które mogą zostać wykorzystane przez złośliwe oprogramowanie w celu obejścia zabezpieczeń oraz wyrządzenia trwałych szkód w twoim urządzeniu. Łatki udostępniane przez Google są aplikowane w każdym miesiącu na wszystkich wspieranych urządzeniach, ale poprawki dla kodu własnościowego mogą być aplikowane tylko przez producenta twojego telefonu. By utrzymać twój telefon bezpiecznym, zawsze używaj najnowsze wersji PonyDroidOS i (jeżeli dotyczy) twój obraz vendor jest zaktualizowany do najnowszej wersji zalecanej przez PonyDroidOS.</string>
+     <string name="trust_feature_encryption">Szyfrowanie</string>
+     <string name="trust_feature_encryption_value_enabled">Włączono</string>
+     <string name="trust_feature_encryption_value_nolock">Wymaga zabezpieczonego ekranu blokady</string>
+diff --git a/res/values-pt-rBR/strings.xml b/res/values-pt-rBR/strings.xml
+index db5132be14d70dce35cdf5c81effd68888c081a3..a3a2cf3fbaa1c63ff91f8e4fb59b0a7b300b403c 100644
+--- a/res/values-pt-rBR/strings.xml
++++ b/res/values-pt-rBR/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">Configurações do crDroid</string>
++    <string name="lineageparts_title">Configurações do PonyDroidOS</string>
+     <string name="loading">Carregando\u2026</string>
+     <string name="dlg_ok">OK</string>
+     <string name="cancel">Cancelar</string>
+@@ -504,7 +504,7 @@
+     <string name="trust_feature_security_patches_value_base">Plataforma: %1$s\nFabricante: %2$s</string>
+     <string name="trust_feature_security_patches_value_new">Atualizado</string>
+     <string name="trust_feature_security_patches_value_old">desatualizado</string>
+-    <string name="trust_feature_security_patches_explain">As atualizações de segurança são lançadas mensalmente pela Google em cooperação com os fabricantes de SoC para corrigir falhas que possam ser exploradas por aplicativos maliciosos que visam burlar as restrições de segurança e causar danos permanentes em seu dispositivo. As atualizações disponibilizadas pela Google são aplicadas mensalmente em todos os dispositivos suportados, mas as atualizações para o código proprietário só podem ser aplicadas pelo fabricante do seu dispositivo. Para manter o seu dispositivo seguro, certifique-se de que a sua versão do crDroid esteja sempre atualizada e, se aplicável, assegure-se de que a imagem do seu fornecedor esteja atualizada para a versão recomendada pelo crDroid.</string>
++    <string name="trust_feature_security_patches_explain">As atualizações de segurança são lançadas mensalmente pela Google em cooperação com os fabricantes de SoC para corrigir falhas que possam ser exploradas por aplicativos maliciosos que visam burlar as restrições de segurança e causar danos permanentes em seu dispositivo. As atualizações disponibilizadas pela Google são aplicadas mensalmente em todos os dispositivos suportados, mas as atualizações para o código proprietário só podem ser aplicadas pelo fabricante do seu dispositivo. Para manter o seu dispositivo seguro, certifique-se de que a sua versão do PonyDroidOS esteja sempre atualizada e, se aplicável, assegure-se de que a imagem do seu fornecedor esteja atualizada para a versão recomendada pelo PonyDroidOS.</string>
+     <string name="trust_feature_encryption">Criptografia</string>
+     <string name="trust_feature_encryption_value_enabled">Ligada</string>
+     <string name="trust_feature_encryption_value_nolock">Requer uma tela de bloqueio segura</string>
+diff --git a/res/values-pt-rPT/strings.xml b/res/values-pt-rPT/strings.xml
+index ddaf73b1bbe69b77cc09330459a3a41cb49d66c2..8fd69576f408719287a3c94b2e20d4dc1ca7740f 100644
+--- a/res/values-pt-rPT/strings.xml
++++ b/res/values-pt-rPT/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">Definições crDroid</string>
++    <string name="lineageparts_title">Definições PonyDroidOS</string>
+     <string name="loading">A carregar\u2026</string>
+     <string name="dlg_ok">OK</string>
+     <string name="cancel">Cancelar</string>
+@@ -528,7 +528,7 @@
+     <string name="trust_feature_security_patches_value_new">Atualizado</string>
+     <string name="trust_feature_security_patches_value_medium">Alguns meses desatualizado</string>
+     <string name="trust_feature_security_patches_value_old">Desatualizado</string>
+-    <string name="trust_feature_security_patches_explain">Os patches de segurança são lançados mensalmente pela Google em cooperação com os fabricantes de SoC para corrigirem falhas que possam ser exploradas por aplicações maliciosas a fim de contornarem restrições de segurança e causarem danos permanentes no seu dispositivo. Os patches disponibilizados pela Google são aplicados todos os meses em todos os dispositivos suportados, mas os patches a código proprietário só podem ser aplicados pelo fabricante do seu dispositivo. Para manter o seu dispositivo seguro certifique-se de que a sua compilação crDroid está sempre atualizada e, se aplicável, certifique-se de que a sua imagem do fabricante é atualizada para a mais recente recomendada pela equipa crDroid.</string>
++    <string name="trust_feature_security_patches_explain">Os patches de segurança são lançados mensalmente pela Google em cooperação com os fabricantes de SoC para corrigirem falhas que possam ser exploradas por aplicações maliciosas a fim de contornarem restrições de segurança e causarem danos permanentes no seu dispositivo. Os patches disponibilizados pela Google são aplicados todos os meses em todos os dispositivos suportados, mas os patches a código proprietário só podem ser aplicados pelo fabricante do seu dispositivo. Para manter o seu dispositivo seguro certifique-se de que a sua compilação PonyDroidOS está sempre atualizada e, se aplicável, certifique-se de que a sua imagem do fabricante é atualizada para a mais recente recomendada pela equipa PonyDroidOS.</string>
+     <string name="trust_feature_encryption">Encriptação</string>
+     <string name="trust_feature_encryption_value_enabled">Ativada</string>
+     <string name="trust_feature_encryption_value_nolock">Necessita de um ecrã de bloqueio seguro</string>
+diff --git a/res/values-ro/strings.xml b/res/values-ro/strings.xml
+index 1cde085cddb1ab7ed06077b7bd9cb9c95f490687..7ab75e461ae08adbf83cb202470915c18c48f18b 100644
+--- a/res/values-ro/strings.xml
++++ b/res/values-ro/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">Setări crDroid</string>
++    <string name="lineageparts_title">Setări PonyDroidOS</string>
+     <string name="loading">Încărcare\u2026</string>
+     <string name="dlg_ok">OK</string>
+     <string name="cancel">Revocați</string>
+@@ -530,7 +530,7 @@
+     <string name="trust_feature_security_patches_value_new">La zi</string>
+     <string name="trust_feature_security_patches_value_medium">Expirate de câteva luni</string>
+     <string name="trust_feature_security_patches_value_old">Expirat</string>
+-    <string name="trust_feature_security_patches_explain">Corecțiile de securitate sunt lansate lunar de către Google în cooperare cu vânzătorii SoC pentru a remedia problemele care pot fi exploatate de aplicațiile malițioase pentru a trece peste restricțiile de securitate și să cauzeze daune permanente în dispozitivul dvs. Patch-urile făcute disponibile de Google sunt aplicate lunar pe toate dispozitivele compatibile, dar patch-urile la codul proprietar pot fi aplicate numai de către producătorul dispozitivului. Pentru a vă menține dispozitivul în siguranță, asigurați-vă că build-ul crDroid al dvs. este la zi și (dacă se aplică) asigurați-vă că imaginea vendor-ului este actualizată la cea recomandată de crDroid.</string>
++    <string name="trust_feature_security_patches_explain">Corecțiile de securitate sunt lansate lunar de către Google în cooperare cu vânzătorii SoC pentru a remedia problemele care pot fi exploatate de aplicațiile malițioase pentru a trece peste restricțiile de securitate și să cauzeze daune permanente în dispozitivul dvs. Patch-urile făcute disponibile de Google sunt aplicate lunar pe toate dispozitivele compatibile, dar patch-urile la codul proprietar pot fi aplicate numai de către producătorul dispozitivului. Pentru a vă menține dispozitivul în siguranță, asigurați-vă că build-ul PonyDroidOS al dvs. este la zi și (dacă se aplică) asigurați-vă că imaginea vendor-ului este actualizată la cea recomandată de PonyDroidOS.</string>
+     <string name="trust_feature_encryption">Criptare</string>
+     <string name="trust_feature_encryption_value_enabled">Activat</string>
+     <string name="trust_feature_encryption_value_nolock">Necesită un ecran de blocare securizat</string>
+diff --git a/res/values-ru/strings.xml b/res/values-ru/strings.xml
+index 2bb936d580df8d2da02cc1554f74b88a865553d3..504c6a5041e2e06ed98deef06696cde0ed0df1ee 100644
+--- a/res/values-ru/strings.xml
++++ b/res/values-ru/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">Настройки crDroid</string>
++    <string name="lineageparts_title">Настройки PonyDroidOS</string>
+     <string name="loading">Загрузка\u2026</string>
+     <string name="dlg_ok">OK</string>
+     <string name="cancel">Отмена</string>
+@@ -528,7 +528,7 @@
+     <string name="trust_feature_security_patches_value_new">актуален</string>
+     <string name="trust_feature_security_patches_value_medium">устарел на несколько месяцев</string>
+     <string name="trust_feature_security_patches_value_old">устарел</string>
+-    <string name="trust_feature_security_patches_explain">Исправления безопасности ежемесячно выпускаются Google совместно с поставщиками SoC для устранения уязвимостей в системе, которые могут быть использованы вредоносными приложениями для обхода ограничений безопасности и нанесения необратимого повреждения вашему устройству. Исправления, предоставляемые Google, применяются каждый месяц на всех поддерживаемых устройствах, но исправления для проприетарного кода могут применяться только производителем вашего устройства. Для поддержания вашего устройства в безопасном состоянии, убедитесь, что ваша сборка crDroid актуальна ​​и (если применимо) образ производителя обновлен до последней версии, рекомендованной crDroid.</string>
++    <string name="trust_feature_security_patches_explain">Исправления безопасности ежемесячно выпускаются Google совместно с поставщиками SoC для устранения уязвимостей в системе, которые могут быть использованы вредоносными приложениями для обхода ограничений безопасности и нанесения необратимого повреждения вашему устройству. Исправления, предоставляемые Google, применяются каждый месяц на всех поддерживаемых устройствах, но исправления для проприетарного кода могут применяться только производителем вашего устройства. Для поддержания вашего устройства в безопасном состоянии, убедитесь, что ваша сборка PonyDroidOS актуальна ​​и (если применимо) образ производителя обновлен до последней версии, рекомендованной PonyDroidOS.</string>
+     <string name="trust_feature_encryption">Шифрование</string>
+     <string name="trust_feature_encryption_value_enabled">Включено</string>
+     <string name="trust_feature_encryption_value_nolock">Необходима защита экрана блокировки</string>
+diff --git a/res/values-sk/strings.xml b/res/values-sk/strings.xml
+index 3b84b66d1c0ebb830c577eb867cac069c2db2814..4a5cbe09adb544d4cad1c3facc286021f3aeac2b 100644
+--- a/res/values-sk/strings.xml
++++ b/res/values-sk/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">Nastavenia crDroid</string>
++    <string name="lineageparts_title">Nastavenia PonyDroidOS</string>
+     <string name="loading">Nahrávanie\u2026</string>
+     <string name="dlg_ok">OK</string>
+     <string name="cancel">Zrušiť</string>
+@@ -523,7 +523,7 @@
+     <string name="trust_feature_security_patches_value_new">Aktuálne</string>
+     <string name="trust_feature_security_patches_value_medium">Staré niekoľko mesiacov</string>
+     <string name="trust_feature_security_patches_value_old">Neaktuálne</string>
+-    <string name="trust_feature_security_patches_explain">Bezpečnostné záplaty sú vydávané mesačne spoločnosťou Google a dodávateľmi SoC na riešenie nedostatkov v systéme, ktoré by mohli byť zneužiť škodlivými aplikáciami na obídenie bezpečnostných obmedzení a mohli by spôsobiť dočasné alebo trvalé poškodenie vášho zariadenia.\nZatiaľ čo záplaty platformy sú aktualizované globálne každý mesiac, záplaty OEM dodávateľov sú aktualizované z času na čas.\nAk chcete, aby vaše zariadenie bolo v bezpečí, uistite sa, že vaša zostava crDroid je vždy aktuálna.</string>
++    <string name="trust_feature_security_patches_explain">Bezpečnostné záplaty sú vydávané mesačne spoločnosťou Google a dodávateľmi SoC na riešenie nedostatkov v systéme, ktoré by mohli byť zneužiť škodlivými aplikáciami na obídenie bezpečnostných obmedzení a mohli by spôsobiť dočasné alebo trvalé poškodenie vášho zariadenia.\nZatiaľ čo záplaty platformy sú aktualizované globálne každý mesiac, záplaty OEM dodávateľov sú aktualizované z času na čas.\nAk chcete, aby vaše zariadenie bolo v bezpečí, uistite sa, že vaša zostava PonyDroidOS je vždy aktuálna.</string>
+     <string name="trust_feature_encryption">Šifrovanie</string>
+     <string name="trust_feature_encryption_value_enabled">Zapnuté</string>
+     <string name="trust_feature_encryption_value_nolock">Je potrebná zabezpečená obrazovka uzamknutia</string>
+diff --git a/res/values-sl/strings.xml b/res/values-sl/strings.xml
+index 26804cb115c704ccbe2fcdf594c2196774490fd2..813eb42d88d81ad72a3059f8987eb7acf0ca0217 100644
+--- a/res/values-sl/strings.xml
++++ b/res/values-sl/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">Nastavitve crDroid</string>
++    <string name="lineageparts_title">Nastavitve PonyDroidOS</string>
+     <string name="loading">Nalaganje \u2026</string>
+     <string name="dlg_ok">V redu</string>
+     <string name="cancel">Prekliči</string>
+@@ -530,7 +530,7 @@
+     <string name="trust_feature_security_patches_value_new">Posodobljeno</string>
+     <string name="trust_feature_security_patches_value_medium">Nekaj mesecev zastarelo</string>
+     <string name="trust_feature_security_patches_value_old">Zastarelo</string>
+-    <string name="trust_feature_security_patches_explain">Varnostni popravki so izdani mesečno s strani Googla v sodelovanju s proizvajalci SoC-ov, da naslovijo pomanjkljivosti, ki jih lahko zlonamerne aplikacije izrabijo za obvoz varnostnih omejitev in lahko povzročijo trajne poškodbe vaše naprave. Popravki s strani Googla so na vseh podprtih napravah uveljavljeni vsak mesec, vendar so lahko popravki lastniške kode uveljavljeni samo s strani proizvajalca naprave. Da ohranite vašo napravo varno, poskrbite, da je vaša izgradnja crDroid-a vedno posodobljena in (v kolikor je na voljo) odtis dobavitelja posodobobljen na zadnjo različico priporočeno s strani crDroid-a.</string>
++    <string name="trust_feature_security_patches_explain">Varnostni popravki so izdani mesečno s strani Googla v sodelovanju s proizvajalci SoC-ov, da naslovijo pomanjkljivosti, ki jih lahko zlonamerne aplikacije izrabijo za obvoz varnostnih omejitev in lahko povzročijo trajne poškodbe vaše naprave. Popravki s strani Googla so na vseh podprtih napravah uveljavljeni vsak mesec, vendar so lahko popravki lastniške kode uveljavljeni samo s strani proizvajalca naprave. Da ohranite vašo napravo varno, poskrbite, da je vaša izgradnja PonyDroidOS-a vedno posodobljena in (v kolikor je na voljo) odtis dobavitelja posodobobljen na zadnjo različico priporočeno s strani PonyDroidOS-a.</string>
+     <string name="trust_feature_encryption">Šifriranje</string>
+     <string name="trust_feature_encryption_value_enabled">Omogočeno</string>
+     <string name="trust_feature_encryption_value_nolock">Potreben je varni zaklenjen zaslon</string>
+diff --git a/res/values-sq/strings.xml b/res/values-sq/strings.xml
+index 29ae6281ee27eacff7aaecefd665bfe18c80e4e9..81b0281c857ede01604cf3ace5337eeaae8d8ea7 100644
+--- a/res/values-sq/strings.xml
++++ b/res/values-sq/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">Cilësimet e crDroid</string>
++    <string name="lineageparts_title">Cilësimet e PonyDroidOS</string>
+     <string name="loading">Duke u ngarkuar\u2026</string>
+     <string name="dlg_ok">OK</string>
+     <string name="cancel">Anullo</string>
+@@ -528,7 +528,7 @@
+     <string name="trust_feature_security_patches_value_new">E përditësuar</string>
+     <string name="trust_feature_security_patches_value_medium">Disa muaj e pa përditësuar</string>
+     <string name="trust_feature_security_patches_value_old">E vjetërsuar</string>
+-    <string name="trust_feature_security_patches_explain">korrigjimet e sigurisë nxiren çdo muaj nga Google në bashkëpunim me prodhuesit e SoC për të trajtuar të metat nga të cilat mund të shfrytëzohen nga programe keqadashës për të shmangur kufizimet e sigurisë dhe shkaktojnë probleme të përhershme në paisjen tuaj. Arnimet e nxjera nga Google zbatohen çdo muaj në të gjitha paisjet. Por arnimet tek kodet e patentuara mund të kryehen vetëm nga prodhuesi i telefonit tuaj. Për të qëndruar i sigurtë, sigurohuni që sistemi juaj crDroid është gjithmonë i përditësuar, dhe (nesë është e vlefshme) sigurohu që dhe imazhet e prodhuesit janë gjithmonë më të fundit dhe të sygjeruara nga crDroid.</string>
++    <string name="trust_feature_security_patches_explain">korrigjimet e sigurisë nxiren çdo muaj nga Google në bashkëpunim me prodhuesit e SoC për të trajtuar të metat nga të cilat mund të shfrytëzohen nga programe keqadashës për të shmangur kufizimet e sigurisë dhe shkaktojnë probleme të përhershme në paisjen tuaj. Arnimet e nxjera nga Google zbatohen çdo muaj në të gjitha paisjet. Por arnimet tek kodet e patentuara mund të kryehen vetëm nga prodhuesi i telefonit tuaj. Për të qëndruar i sigurtë, sigurohuni që sistemi juaj PonyDroidOS është gjithmonë i përditësuar, dhe (nesë është e vlefshme) sigurohu që dhe imazhet e prodhuesit janë gjithmonë më të fundit dhe të sygjeruara nga PonyDroidOS.</string>
+     <string name="trust_feature_encryption">Shifrimi</string>
+     <string name="trust_feature_encryption_value_enabled">E aktivizuar</string>
+     <string name="trust_feature_encryption_value_nolock">Nevojitet një mbyllje e sigurtë e ekranit</string>
+diff --git a/res/values-sr/strings.xml b/res/values-sr/strings.xml
+index afbbed888e89306383a7e27ea220d971beb7e662..b65ce351505a75198ba2ad44748d1cfd26faab58 100644
+--- a/res/values-sr/strings.xml
++++ b/res/values-sr/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">Подешавања crDroid-а</string>
++    <string name="lineageparts_title">Подешавања PonyDroidOS-а</string>
+     <string name="loading">Учитавам\u2026</string>
+     <string name="dlg_ok">У реду</string>
+     <string name="cancel">Откажи</string>
+@@ -488,7 +488,7 @@
+     <string name="trust_feature_selinux_explain">SELinux одређује који процеси имају приступ којим фајловима/путањама на Вашем уређају.\nОво спречава апликације и сервисе да добију приступ фајловима којима не би требало: овако се малициозни процеси ограничавају и осигурава се ваша сигурност.</string>
+     <string name="trust_feature_security_patches">Андроид безбедоносне закрпе</string>
+     <string name="trust_feature_security_patches_value_base">Платформа: %1$s\nДобављач: %2$s</string>
+-    <string name="trust_feature_security_patches_explain">Сигуроносне закрпе се раде на месечном нивоу од стране Google-а у сарадњи са SoC добављачем да реше преблеме које могу искористити злонамерне апликације да заобиђу сигурносне рестрикције и да трајно оштете уређај. Закрпе које су доступне Google прави сваког месеца на свим подржаним уређајима, али закрпе може поставити само произвођач уређаја. Да осигурате сигурност уређаја нека crDroid увек буде ажуриран, и (ако је примењиво) осигурајте да је слика добављача ажурирана по препоруци crDroid-а.</string>
++    <string name="trust_feature_security_patches_explain">Сигуроносне закрпе се раде на месечном нивоу од стране Google-а у сарадњи са SoC добављачем да реше преблеме које могу искористити злонамерне апликације да заобиђу сигурносне рестрикције и да трајно оштете уређај. Закрпе које су доступне Google прави сваког месеца на свим подржаним уређајима, али закрпе може поставити само произвођач уређаја. Да осигурате сигурност уређаја нека PonyDroidOS увек буде ажуриран, и (ако је примењиво) осигурајте да је слика добављача ажурирана по препоруци PonyDroidOS-а.</string>
+     <string name="trust_feature_encryption">Enkripcija</string>
+     <string name="trust_feature_encryption_value_enabled">Омогућено</string>
+     <string name="trust_feature_encryption_value_nolock">Захтева безбедни екран закљувања</string>
+diff --git a/res/values-th/strings.xml b/res/values-th/strings.xml
+index 8491965267f67adb7058acd77752bbc8db36c920..182bc2e8c397ad432bb184d423db9239f3d90643 100644
+--- a/res/values-th/strings.xml
++++ b/res/values-th/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">การตั้งค่า crDroid</string>
++    <string name="lineageparts_title">การตั้งค่า PonyDroidOS</string>
+     <string name="loading">กำลังโหลด\u2026</string>
+     <string name="dlg_ok">ตกลง</string>
+     <string name="cancel">ยกเลิก</string>
+@@ -509,7 +509,7 @@
+     <string name="trust_feature_security_patches_value_new">รุ่นล่าสุด</string>
+     <string name="trust_feature_security_patches_value_medium">ล้าหลังไม่กี่เดือน</string>
+     <string name="trust_feature_security_patches_value_old">ล้าสมัย</string>
+-    <string name="trust_feature_security_patches_explain">Google ออกแพตช์รักษาความปลอดภัยเป็นประจำทุกเดือนโดยร่วมมือกับผู้ขาย SoC เพื่อแก้ไขข้อบกพร่องซึ่งอาจถูกใช้โดยแอปที่เป็นอันตรายเพื่อข้ามข้อจำกัดในด้านความปลอดภัยและทำให้อุปกรณ์ของคุณเสียหายอย่างถาวร Google มีการติดตั้งแพตช์แก้ไขทุกเดือนในอุปกรณ์ที่รองรับทั้งหมด แต่ผู้ผลิตอุปกรณ์ของคุณสามารถแก้ไขข้อบกพร่องสำหรับโค้ดที่เป็นกรรมสิทธิ์ได้เท่านั้น เพื่อให้อุปกรณ์ของคุณปลอดภัยตรวจสอบให้แน่ใจว่ารุ่น crDroid ที่คุณใช้งานอยู่เป็นรุ่นล่าสุดอยู่เสมอและ (ถ้ามี) ให้แน่ใจว่าไฟล์ภาพผู้ขายของคุณได้รับการอัปเดตเป็นรุ่นล่าสุดที่ถูกแนะนำโดย crDroid</string>
++    <string name="trust_feature_security_patches_explain">Google ออกแพตช์รักษาความปลอดภัยเป็นประจำทุกเดือนโดยร่วมมือกับผู้ขาย SoC เพื่อแก้ไขข้อบกพร่องซึ่งอาจถูกใช้โดยแอปที่เป็นอันตรายเพื่อข้ามข้อจำกัดในด้านความปลอดภัยและทำให้อุปกรณ์ของคุณเสียหายอย่างถาวร Google มีการติดตั้งแพตช์แก้ไขทุกเดือนในอุปกรณ์ที่รองรับทั้งหมด แต่ผู้ผลิตอุปกรณ์ของคุณสามารถแก้ไขข้อบกพร่องสำหรับโค้ดที่เป็นกรรมสิทธิ์ได้เท่านั้น เพื่อให้อุปกรณ์ของคุณปลอดภัยตรวจสอบให้แน่ใจว่ารุ่น PonyDroidOS ที่คุณใช้งานอยู่เป็นรุ่นล่าสุดอยู่เสมอและ (ถ้ามี) ให้แน่ใจว่าไฟล์ภาพผู้ขายของคุณได้รับการอัปเดตเป็นรุ่นล่าสุดที่ถูกแนะนำโดย PonyDroidOS</string>
+     <string name="trust_feature_encryption">การเข้ารหัส</string>
+     <string name="trust_feature_encryption_value_enabled">เปิดใช้งาน</string>
+     <string name="trust_feature_encryption_value_nolock">ต้องการหน้าจอล็อกที่ปลอดภัย</string>
+diff --git a/res/values-tr/strings.xml b/res/values-tr/strings.xml
+index b602ac6e72ddc1251e4bb4e5316bef5a65f1e2fe..99c73b73d95d3c467bf85e3ee9ff3faede33e88e 100644
+--- a/res/values-tr/strings.xml
++++ b/res/values-tr/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">crDroid Ayarları</string>
++    <string name="lineageparts_title">PonyDroidOS Ayarları</string>
+     <string name="loading">Yükleniyor\u2026</string>
+     <string name="dlg_ok">TAMAM</string>
+     <string name="cancel">İptal</string>
+@@ -530,7 +530,7 @@
+     <string name="trust_feature_security_patches_value_new">Güncel</string>
+     <string name="trust_feature_security_patches_value_medium">Birkaç ay eski</string>
+     <string name="trust_feature_security_patches_value_old">Güncellenmemiş</string>
+-    <string name="trust_feature_security_patches_explain">Güvenlik kısıtlamalarını atlamak ve cihazınızda kalıcı hasara neden olmak için kötü amaçlı uygulamalar tarafından kötüye kullanılabilecek hataları gidermek için SoC satıcılarıyla işbirliği içinde Google tarafından aylık olarak güvenlik yamaları yayınlanır. Google tarafından kullanıma sunulan yamalar, desteklenen tüm cihazlarda her ay uygulanır, ancak tescilli koddaki yamalar sadece cihazınızın üreticisi tarafından uygulanabilir. Cihazınızı güvende tutmak için crDroid yapınızın her zaman güncel olduğundan ve (varsa) satıcı dosyanızın crDroid tarafından önerilen en yeni sürüme güncellendiğinden emin olun.</string>
++    <string name="trust_feature_security_patches_explain">Güvenlik kısıtlamalarını atlamak ve cihazınızda kalıcı hasara neden olmak için kötü amaçlı uygulamalar tarafından kötüye kullanılabilecek hataları gidermek için SoC satıcılarıyla işbirliği içinde Google tarafından aylık olarak güvenlik yamaları yayınlanır. Google tarafından kullanıma sunulan yamalar, desteklenen tüm cihazlarda her ay uygulanır, ancak tescilli koddaki yamalar sadece cihazınızın üreticisi tarafından uygulanabilir. Cihazınızı güvende tutmak için PonyDroidOS yapınızın her zaman güncel olduğundan ve (varsa) satıcı dosyanızın PonyDroidOS tarafından önerilen en yeni sürüme güncellendiğinden emin olun.</string>
+     <string name="trust_feature_encryption">Şifreleme</string>
+     <string name="trust_feature_encryption_value_enabled">Etkin</string>
+     <string name="trust_feature_encryption_value_nolock">Güvenli bir kilit ekranına ihtiyaç duyar</string>
+diff --git a/res/values-vi/strings.xml b/res/values-vi/strings.xml
+index 3a103cb509ad2d9930524b04738d55e351344851..7748460cac27613ae09b5eaccaf6f41a4c4ca215 100644
+--- a/res/values-vi/strings.xml
++++ b/res/values-vi/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">Cài Đặt crDroid</string>
++    <string name="lineageparts_title">Cài Đặt PonyDroidOS</string>
+     <string name="loading">Đang tải\u2026</string>
+     <string name="dlg_ok">OK</string>
+     <string name="cancel">Hủy</string>
+@@ -528,7 +528,7 @@
+     <string name="trust_feature_security_patches_value_new">Đã cập nhật</string>
+     <string name="trust_feature_security_patches_value_medium">Đã hết hạn một vài tháng</string>
+     <string name="trust_feature_security_patches_value_old">Đã cũ</string>
+-    <string name="trust_feature_security_patches_explain">Các bản vá bảo mật được Google phát hành hàng tháng với sự hợp tác của các nhà cung cấp SoC để giải quyết các lỗi có thể bị các ứng dụng độc hại khai thác để vượt qua các hạn chế bảo mật và gây thiệt hại vĩnh viễn cho thiết bị của bạn. Các bản vá được Google cung cấp được áp dụng hàng tháng trên tất cả các thiết bị được hỗ trợ, nhưng bản vá cho mã độc quyền chỉ có thể được nhà sản xuất thiết bị của bạn áp dụng. Để giữ cho thiết bị của bạn an toàn, hãy đảm bảo rằng việc xây dựng crDroid của bạn luôn được cập nhật và (nếu có) đảm bảo hình ảnh của nhà cung cấp của bạn được cập nhật thành hình ảnh mới nhất do crDroid đề xuất.</string>
++    <string name="trust_feature_security_patches_explain">Các bản vá bảo mật được Google phát hành hàng tháng với sự hợp tác của các nhà cung cấp SoC để giải quyết các lỗi có thể bị các ứng dụng độc hại khai thác để vượt qua các hạn chế bảo mật và gây thiệt hại vĩnh viễn cho thiết bị của bạn. Các bản vá được Google cung cấp được áp dụng hàng tháng trên tất cả các thiết bị được hỗ trợ, nhưng bản vá cho mã độc quyền chỉ có thể được nhà sản xuất thiết bị của bạn áp dụng. Để giữ cho thiết bị của bạn an toàn, hãy đảm bảo rằng việc xây dựng PonyDroidOS của bạn luôn được cập nhật và (nếu có) đảm bảo hình ảnh của nhà cung cấp của bạn được cập nhật thành hình ảnh mới nhất do PonyDroidOS đề xuất.</string>
+     <string name="trust_feature_encryption">Mã hóa</string>
+     <string name="trust_feature_encryption_value_enabled">Đã bật</string>
+     <string name="trust_feature_encryption_value_nolock">Cần một màn hình khóa an toàn</string>
+diff --git a/res/values-zh-rCN/strings.xml b/res/values-zh-rCN/strings.xml
+index ba49b5e3fd65d2c0aa87d9d95b49f48c98563e7d..dbd7a0ed2db4446036f1c6f8ca10809c2e315018 100644
+--- a/res/values-zh-rCN/strings.xml
++++ b/res/values-zh-rCN/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">crDroid 设置</string>
++    <string name="lineageparts_title">PonyDroidOS 设置</string>
+     <string name="loading">正在加载\u2026</string>
+     <string name="dlg_ok">确定</string>
+     <string name="cancel">取消</string>
+@@ -528,7 +528,7 @@
+     <string name="trust_feature_security_patches_value_new">已是最新</string>
+     <string name="trust_feature_security_patches_value_medium">数月未更新</string>
+     <string name="trust_feature_security_patches_value_old">已过时</string>
+-    <string name="trust_feature_security_patches_explain">安全补丁由 Google 和 SoC 厂商每月发布，用以修复可能会被恶意应用利用、绕过安全限制对你的设备造成暂时或永久损坏的缺陷。\n平台补丁每个月都会统一更新，但厂商补丁只能每次从 OEM 取得。\n要保证您的设备安全，请使用最新版本的 crDroid。</string>
++    <string name="trust_feature_security_patches_explain">安全补丁由 Google 和 SoC 厂商每月发布，用以修复可能会被恶意应用利用、绕过安全限制对你的设备造成暂时或永久损坏的缺陷。\n平台补丁每个月都会统一更新，但厂商补丁只能每次从 OEM 取得。\n要保证您的设备安全，请使用最新版本的 PonyDroidOS。</string>
+     <string name="trust_feature_encryption">加密</string>
+     <string name="trust_feature_encryption_value_enabled">已启用</string>
+     <string name="trust_feature_encryption_value_nolock">需要设置安全的屏幕锁定</string>
+diff --git a/res/values-zh-rTW/strings.xml b/res/values-zh-rTW/strings.xml
+index a3dda2b3fab2b1e85e18997b20669edbb19664fd..f2c6ee4db602842cf6c5ad5e641f9794d543613c 100644
+--- a/res/values-zh-rTW/strings.xml
++++ b/res/values-zh-rTW/strings.xml
+@@ -16,7 +16,7 @@
+ 	limitations under the License.
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+-    <string name="lineageparts_title">crDroid 設定</string>
++    <string name="lineageparts_title">PonyDroidOS 設定</string>
+     <string name="loading">載入中\u2026</string>
+     <string name="dlg_ok">確定</string>
+     <string name="cancel">取消</string>
+@@ -526,7 +526,7 @@
+     <string name="trust_feature_security_patches_value_new">已是最新</string>
+     <string name="trust_feature_security_patches_value_medium">幾個月未更新</string>
+     <string name="trust_feature_security_patches_value_old">已過期</string>
+-    <string name="trust_feature_security_patches_explain">安全性修補由 Google 和 SoC 廠商每月發佈，用以修復可能會被惡意應用程式利用、繞過安全限制對您的裝置造成暫時或永久損壞的缺陷。\n平台修補每個月都會統一更新，但廠商修補只能每次從 OEM 取得。\n要保證您的裝置安全，請使用最新的 crDroid 版本。</string>
++    <string name="trust_feature_security_patches_explain">安全性修補由 Google 和 SoC 廠商每月發佈，用以修復可能會被惡意應用程式利用、繞過安全限制對您的裝置造成暫時或永久損壞的缺陷。\n平台修補每個月都會統一更新，但廠商修補只能每次從 OEM 取得。\n要保證您的裝置安全，請使用最新的 PonyDroidOS 版本。</string>
+     <string name="trust_feature_encryption">加密</string>
+     <string name="trust_feature_encryption_value_enabled">已啟用</string>
+     <string name="trust_feature_encryption_value_nolock">需要設定鎖定畫面密碼</string>
+diff --git a/res/values/strings.xml b/res/values/strings.xml
+index 0c49a881a156a5bad85696951884f84457c81ef6..e043da196364d1d0899bdf8a1e52e377571807c6 100644
+--- a/res/values/strings.xml
++++ b/res/values/strings.xml
+@@ -17,7 +17,7 @@
+ -->
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+ 
+-    <string name="lineageparts_title">crDroid Settings</string>
++    <string name="lineageparts_title">PonyDroidOS Settings</string>
+ 
+     <!-- Generic stuff used everywhere -->
+     <string name="loading">Loading\u2026</string>
+@@ -46,7 +46,7 @@
+ 
+     <!-- Privacy Settings Header item -->
+     <string name="privacy_settings_title">Privacy</string>
+-    <string name="privacy_settings_category" translatable="false">crDroid</string>
++    <string name="privacy_settings_category" translatable="false">PonyDroidOS</string>
+ 
+     <!-- Notification channels -->
+     <string name="channel_light_settings_id" translatable="false">light_settings</string>
+@@ -679,7 +679,7 @@
+     <string name="trust_feature_security_patches_value_medium">A few months out of date</string>
+     <!-- Lowercase on purpose, appears in trust_feature_security_patches_value_base -->
+     <string name="trust_feature_security_patches_value_old">Out of date</string>
+-    <string name="trust_feature_security_patches_explain">Security patches are released monthly by Google in cooperation with SoC vendors to address flaws which could be exploited by malicious apps to bypass security restrictions and cause permanent damage to your device. Patches made available by Google are applied every month on all supported devices, but patches to proprietary code can only be applied by your device\'s manufacturer. To keep your device safe make sure your crDroid build is always up-to-date, and (if applicable) ensure your vendor image is updated to the latest one recommended by crDroid.</string>
++    <string name="trust_feature_security_patches_explain">Security patches are released monthly by Google in cooperation with SoC vendors to address flaws which could be exploited by malicious apps to bypass security restrictions and cause permanent damage to your device. Patches made available by Google are applied every month on all supported devices, but patches to proprietary code can only be applied by your device\'s manufacturer. To keep your device safe make sure your PonyDroidOS build is always up-to-date, and (if applicable) ensure your vendor image is updated to the latest one recommended by PonyDroidOS.</string>
+     <string name="trust_feature_encryption">Encryption</string>
+     <string name="trust_feature_encryption_value_enabled">Enabled</string>
+     <string name="trust_feature_encryption_value_nolock">Needs a secure lock screen</string>
 diff --git a/res/xml/button_settings.xml b/res/xml/button_settings.xml
 index 5234a96a4998e7bdeba0ace2d3abf165dcf07141..600d0474fee1f2082bc2ddb519e7f7f782f89cb3 100644
 --- a/res/xml/button_settings.xml
@@ -123,3 +1226,33 @@ index d388af2ba02c5c77f75fe402fa13b953d3764f75..060e7b5e0cad3ebc8d29d855f3c50276
              android:title="@string/wired_charging_sounds_title"
              android:dependency="charging_sounds_enabled"
              android:persistent="false" />
+diff --git a/res/xml/parts_catalog.xml b/res/xml/parts_catalog.xml
+index d1cb1ba99791fa645037cb2c7fe0f3bf4da1d43b..73ada494ad18ad95242fb4636afcc01ded55497f 100644
+--- a/res/xml/parts_catalog.xml
++++ b/res/xml/parts_catalog.xml
+@@ -70,11 +70,6 @@
+           android:fragment="org.lineageos.lineageparts.statusbar.StatusBarSettings"
+           lineage:xmlRes="@xml/status_bar_settings" />-->
+ 
+-    <part android:key="lineagestats"
+-          android:title="@string/anonymous_statistics_title"
+-          android:fragment="org.lineageos.lineageparts.lineagestats.AnonymousStats"
+-          lineage:xmlRes="@xml/anonymous_stats" />
+-
+     <!--<part android:key="power_menu"
+           android:title="@string/power_menu_title"
+           android:fragment="org.lineageos.lineageparts.input.PowerMenuActions"
+diff --git a/src/org/lineageos/lineageparts/lineagestats/Utilities.java b/src/org/lineageos/lineageparts/lineagestats/Utilities.java
+index 61b7efdbbc876b00a6d41157fc1b745b5887aec9..9f2b0391da227d2cb2efd9471a9a99cee2a289f8 100644
+--- a/src/org/lineageos/lineageparts/lineagestats/Utilities.java
++++ b/src/org/lineageos/lineageparts/lineagestats/Utilities.java
+@@ -110,8 +110,7 @@ public class Utilities {
+      * @return Whether or not stats collection is enabled.
+      */
+     public static boolean isStatsCollectionEnabled(Context context) {
+-        return LineageSettings.Secure.getInt(context.getContentResolver(),
+-                LineageSettings.Secure.STATS_COLLECTION, 1) != 0;
++        return false;   // K10x: PonyDroidOS sends nothing
+     }
+ 
+     /**
