@@ -7026,7 +7026,7 @@ index 0000000000000000000000000000000000000000..0799a00cdb0d9532455477fddcdc60c9
 +}
 diff --git a/src/com/android/settings/pony/PonyHomeHost.java b/src/com/android/settings/pony/PonyHomeHost.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..f40012da05d10b7d95d584d0e76738dcd9a1c01b
+index 0000000000000000000000000000000000000000..719a521eff260d5dcdf6beac652a62abf4714f5a
 --- /dev/null
 +++ b/src/com/android/settings/pony/PonyHomeHost.java
 @@ -0,0 +1,182 @@
@@ -7170,7 +7170,7 @@ index 0000000000000000000000000000000000000000..f40012da05d10b7d95d584d0e76738dc
 +            if (i.key.equals("call")) { a.startActivity(new Intent("android.telecom.action.SHOW_CALL_SETTINGS")); return; }
 +        } catch (RuntimeException e) { Log.w("PonyHome", "opening " + i.key, e); return; }
 +        String f = page(i.key); if (f == null) return;
-+        new SubSettingLauncher(a).setDestination(f).setTitleText(i.title).setSourceMetricsCategory(SettingsEnums.SETTINGS_HOMEPAGE).launch();
++        new SubSettingLauncher(a).setDestination(f).setArguments(new android.os.Bundle())   /* K11h-args: About phone reads them without looking */.setTitleText(i.title).setSourceMetricsCategory(SettingsEnums.SETTINGS_HOMEPAGE).launch();
 +    }
 +    /** The page of Settings that belongs to a row. */
 +    private static String page(String k) {
@@ -7214,10 +7214,10 @@ index 0000000000000000000000000000000000000000..f40012da05d10b7d95d584d0e76738dc
 +}
 diff --git a/src/com/android/settings/pony/PonyRows.java b/src/com/android/settings/pony/PonyRows.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..f0fcbccb1cf9b61cd14597f0f11950cf04491f9f
+index 0000000000000000000000000000000000000000..84a3e5875625a9e33ea26d3c815023d59ac0af18
 --- /dev/null
 +++ b/src/com/android/settings/pony/PonyRows.java
-@@ -0,0 +1,249 @@
+@@ -0,0 +1,286 @@
 +/*
 + * Copyright (C) 2026 PonyDroidOS
 + * SPDX-License-Identifier: GPL-3.0-or-later
@@ -7269,6 +7269,7 @@ index 0000000000000000000000000000000000000000..f0fcbccb1cf9b61cd14597f0f11950cf
 +        int e = PonyHome.style(a); Toolbar t = a.findViewById(R.id.action_bar); View root = a.findViewById(R.id.content_parent);
 +        if (e == PonyHome.NONE || t == null || root == null) return;
 +        PonyHome.Look k = new PonyHome.Look(a, e); float d = a.getResources().getDisplayMetrics().density;
++        if (PonyHome.flip(e) && a instanceof androidx.fragment.app.FragmentActivity) forms((androidx.fragment.app.FragmentActivity) a, k.accent, d);   // K11h-form
 +        root.setBackground(k.background()); a.getWindow().setStatusBarColor(0xFF000000);
 +        root.setSystemUiVisibility(root.getSystemUiVisibility() & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 +        int h = Math.round(k.barDp * d); ViewGroup.LayoutParams p = t.getLayoutParams(); p.height = h; t.setLayoutParams(p); t.setMinimumHeight(h);
@@ -7284,6 +7285,42 @@ index 0000000000000000000000000000000000000000..f0fcbccb1cf9b61cd14597f0f11950cf
 +            for (int i = 0; i < t.getChildCount(); i++) if (t.getChildAt(i) instanceof TextView) ((TextView) t.getChildAt(i)).setTypeface(Typeface.DEFAULT_BOLD);
 +        } else if (t.getNavigationIcon() != null) t.getNavigationIcon().mutate().setTint(k.barText);
 +    }
++    /** K11h: pages that aren't lists of rows lie on white paper, not directly on the accent colour. */
++    private static void forms(androidx.fragment.app.FragmentActivity a, int accent, float d) {
++        a.getSupportFragmentManager().registerFragmentLifecycleCallbacks(new androidx.fragment.app.FragmentManager.FragmentLifecycleCallbacks() {
++            @Override public void onFragmentViewCreated(androidx.fragment.app.FragmentManager m, androidx.fragment.app.Fragment f, View v, android.os.Bundle b) {
++                if (f instanceof androidx.preference.PreferenceFragmentCompat || f instanceof com.android.settings.wifi.calling.WifiCallingSettings) return;   // the second one only holds a list
++                if (v.getBackground() == null) v.setBackgroundColor(0xFFF5F5F5);
++                com.android.internal.widget.PonyDialog.form(v, accent, d, true);
++            }
++        }, false);
++    }
++
++    /** K11h: right goes from a row to the button inside it, left goes back. */
++    public static void second(PonyHome.Look k, PreferenceViewHolder h, Preference p) {
++        if (p instanceof com.android.settings.widget.MasterSwitchPreference || p instanceof com.android.settings.widget.SeekBarPreference) return;   // have their own keys
++        final View row = h.itemView, frame = h.findViewById(android.R.id.widget_frame), b = target(frame);
++        if (b == null) return;
++        if (k != null && k.flip != null) { b.setForeground(com.android.internal.widget.PonyDialog.ring(k.accent, row.getResources().getDisplayMetrics().density)); b.setDefaultFocusHighlightEnabled(false); }
++        row.setOnKeyListener((v, c, e) -> {
++            View to = row.isFocused() && c == side(row, true) ? target(frame) : null; if (to == null) return false;
++            return e.getAction() != android.view.KeyEvent.ACTION_DOWN || to.requestFocus();
++        });
++        b.setOnKeyListener((v, c, e) -> {
++            if (c != side(row, false)) return false;
++            return e.getAction() != android.view.KeyEvent.ACTION_DOWN || row.requestFocus();
++        });
++    }
++    /** The key towards the end of a row, or back to its start. */
++    private static int side(View row, boolean end) { return end == (row.getLayoutDirection() == View.LAYOUT_DIRECTION_LTR) ? android.view.KeyEvent.KEYCODE_DPAD_RIGHT : android.view.KeyEvent.KEYCODE_DPAD_LEFT; }
++    /** The first thing in there that does something of its own, or null. */
++    private static View target(View v) {
++        if (v == null || v.getVisibility() != View.VISIBLE) return null;
++        if (v.isClickable() && v.isEnabled() && v.isFocusable()) return v;
++        if (v instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) { View t = target(((ViewGroup) v).getChildAt(i)); if (t != null) return t; }
++        return null;
++    }
++
 +    /** Whether this look has the back arrow. */
 +    public static boolean arrow(Context c) { return !PonyHome.bare(PonyHome.style(c)); }
 +
@@ -7468,7 +7505,7 @@ index 0000000000000000000000000000000000000000..f0fcbccb1cf9b61cd14597f0f11950cf
 +    }
 +}
 diff --git a/src/com/android/settings/widget/HighlightablePreferenceGroupAdapter.java b/src/com/android/settings/widget/HighlightablePreferenceGroupAdapter.java
-index 81dc98b646c88e956a94b8637fd86156ba05e1f0..c15d0780b6c632bccb70260daa0acbcf94135a2c 100644
+index 81dc98b646c88e956a94b8637fd86156ba05e1f0..6d39ac366f4cc1fe8e83cef23c2d5ed885f576f4 100644
 --- a/src/com/android/settings/widget/HighlightablePreferenceGroupAdapter.java
 +++ b/src/com/android/settings/widget/HighlightablePreferenceGroupAdapter.java
 @@ -57,6 +57,7 @@ public class HighlightablePreferenceGroupAdapter extends PreferenceGroupAdapter
@@ -7489,7 +7526,7 @@ index 81dc98b646c88e956a94b8637fd86156ba05e1f0..c15d0780b6c632bccb70260daa0acbcf
          final TypedValue outValue = new TypedValue();
          context.getTheme().resolveAttribute(android.R.attr.selectableItemBackground,
                  outValue, true /* resolveRefs */);
-@@ -105,9 +109,75 @@ public class HighlightablePreferenceGroupAdapter extends PreferenceGroupAdapter
+@@ -105,9 +109,76 @@ public class HighlightablePreferenceGroupAdapter extends PreferenceGroupAdapter
          mHighlightColor = context.getColor(R.color.preference_highligh_color);
      }
  
@@ -7562,6 +7599,7 @@ index 81dc98b646c88e956a94b8637fd86156ba05e1f0..c15d0780b6c632bccb70260daa0acbcf
 +                    position + 1 == getItemCount()
 +                            || getItem(position + 1) instanceof androidx.preference.PreferenceCategory);
 +        }
++        com.android.settings.pony.PonyRows.second(mPony, holder, getItem(position));   // K11h-second
          updateBackground(holder, position);
      }
  
