@@ -1,32 +1,51 @@
+<p align="center"><img src="images/hero.webp" alt="PonyDroidOS R on the KYF42, open with the lock screen and closed with the clock on the outer screen" width="900"></p>
+
 <p align="center">
-<picture>
-<source media="(prefers-color-scheme: dark)" srcset="images/banner-dark.png">
-<img src="images/banner-light.png" alt="PonyDroidOS R" width="750">
-</picture>
+<b><a href="https://jecka22lr.github.io/PonyDroidOS/">Website</a></b> &nbsp;|&nbsp;
+<b><a href="https://github.com/jecka22lr/PonyDroidOS/releases">Download</a></b> &nbsp;|&nbsp;
+<b><a href="INSTALL.md">Install</a></b> &nbsp;|&nbsp;
+<b><a href="https://discord.gg/qkkRQFtv8z">Discord</a></b> &nbsp;|&nbsp;
+<b><a href="https://ko-fi.com/jecka22lr">Ko-fi</a></b>
 </p>
 
 PonyDroidOS R is a custom ROM for the Kyocera GRATINA KYF42, an au flip phone from Japan. It is based on crDroid (Android 11) and the system applications work entirely without the pointer.
 
 This is a work in development. Here be ponies, bugs, and possibly a couple annoyances. The first prerelease is for testers: see [Releases](https://github.com/jecka22lr/PonyDroidOS/releases).
 
-[Discord server](https://discord.gg/qkkRQFtv8z) for questions and testing
+## Themes
 
-[Support the project on Ko-fi](https://ko-fi.com/jecka22lr)
-
-## Features
-
-- Kisekae: a theming app with themes based on Android 1.6 to 13, on Japanese phones from 2005 and 2010, and Flipped, which looks like the project's website. A theme changes the icons, status bar, lock screen, home screen and font.
-- Outer Lab: clocks, music, lyrics, timer, voice recorder and 14 games for the outer screen, controlled with the side key.
-- Pony Camera: camera and gallery made for the keypad, based on Open Camera. The outer screen can show the viewfinder.
-- Pony Pointer: a mouse pointer for apps that need touch, based on C9.
-- Tweaks: change what each key does, sound profiles, torch gesture.
-- Files, Reader, Contacts, Messages, Phone, Music, Clock, Calendar, Calculator and Recorder: small apps made for the keypad that follow the theme. Files unpacks archives, Reader opens documents such as PDF, Word and Markdown.
-- Pony Conky: a home screen widget with clock, battery, memory, weather and more, inspired by conky.
-- EquestrianT9: TT9, slimmed down and now with a proper writing engine for Japanese users, as Japanese input is largely inspired by Google's open implementation and OpenWnn.
+Kisekae is a theming app with themes based on Android 1.6 to 13, on Japanese phones from 2005 and 2010, and Flipped, which looks like the project's website. A theme changes the icons, status bar, lock screen, home screen and font.
 
 <p align="center"><img src="images/icons.png" alt="App icons of the 1.6, 2.3, 4.4, 5.1, 2005 and 2010 themes" width="640"></p>
+
+## The outer screen
+
+<img src="images/spin.gif" alt="The phone turns, closes and shows the clock on its outer screen" width="280" align="right">
+
+Outer Lab puts the small screen on the lid to use. With the lid closed, everything is controlled with the side key:
+
+- clocks, music and lyrics
+- a timer and a voice recorder
+- 14 games
+- the camera's viewfinder
+
+<img src="images/subdisplay.png" alt="Outer screen clocks and charging screen" width="500">
+
+<br clear="right">
+
+## Apps
+
+| App | What it does |
+|---|---|
+| **Pony Camera** | Camera and gallery made for the keypad, based on Open Camera. |
+| **Pony Pointer** | A mouse pointer for apps that need touch, based on C9. |
+| **Tweaks** | Change what each key does, sound profiles, torch gesture. |
+| **Pony Conky** | A home screen widget with clock, battery, memory, weather and more, inspired by conky. |
+| **EquestrianT9** | TT9, slimmed down and now with a proper writing engine for Japanese users, as Japanese input is largely inspired by Google's open implementation and OpenWnn. |
+| **Files** and **Reader** | Files unpacks archives, Reader opens documents such as PDF, Word and Markdown. |
+| **Everyday apps** | Contacts, Messages, Phone, Music, Clock, Calendar, Calculator and Recorder: small, made for the keypad, and they follow the theme. |
+
 <p align="center"><img src="images/apps.png" alt="Kisekae, the theme list and Outer Lab" width="750"></p>
-<p align="center"><img src="images/subdisplay.png" alt="Outer screen clocks and charging screen" width="750"></p>
 
 ## Known issues
 
