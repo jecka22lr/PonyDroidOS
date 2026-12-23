@@ -7504,6 +7504,19 @@ index 0000000000000000000000000000000000000000..84a3e5875625a9e33ea26d3c815023d5
 +        if (w != null) { w.setTrackTintList(ColorStateList.valueOf(ink & 0xFFFFFF | 0x8C000000)); w.setThumbTintList(ColorStateList.valueOf(ink | 0xFF000000)); }
 +    }
 +}
+diff --git a/src/com/android/settings/widget/EntityHeaderController.java b/src/com/android/settings/widget/EntityHeaderController.java
+index 11363bc33b72b7bb35681cfbbf31ddac5fc4d789..b6b7090540b4350da357759bec6f7c7a93368a11 100644
+--- a/src/com/android/settings/widget/EntityHeaderController.java
++++ b/src/com/android/settings/widget/EntityHeaderController.java
+@@ -332,6 +332,8 @@ public class EntityHeaderController {
+             Log.w(TAG, "No actionbar, cannot style actionbar.");
+             return this;
+         }
++        // K11h-bar: the bar already has the look of the theme
++        if (com.android.settings.pony.PonyHome.style(activity) != com.android.settings.pony.PonyHome.NONE) return this;
+         actionBar.setBackgroundDrawable(
+                 new ColorDrawable(
+                         Utils.getColorAttrDefaultColor(activity, android.R.attr.colorPrimaryDark)));
 diff --git a/src/com/android/settings/widget/HighlightablePreferenceGroupAdapter.java b/src/com/android/settings/widget/HighlightablePreferenceGroupAdapter.java
 index 81dc98b646c88e956a94b8637fd86156ba05e1f0..6d39ac366f4cc1fe8e83cef23c2d5ed885f576f4 100644
 --- a/src/com/android/settings/widget/HighlightablePreferenceGroupAdapter.java
