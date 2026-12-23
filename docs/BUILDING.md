@@ -4,7 +4,7 @@ You need Linux, about 250 GB of disk, 16 GB of RAM or more, and a **full dump of
 
 1. Sync crDroid 11 into `~/crdroid` (branch `11.0` of [crdroidandroid/android](https://github.com/crdroidandroid/android)).
 2. Follow `device/SETUP.md` for the extra repositories and the general Qualcomm files.
-3. Get the kernel, [ichigoleite-keitai-works/android_kernel_kyocera_kyf42](https://github.com/ichigoleite-keitai-works/android_kernel_kyocera_kyf42), into `~/crdroid/kernel/kyocera/kyf42`.
+3. Get the kernel, [jecka22lr/android_kernel_kyocera_kyf42](https://github.com/jecka22lr/android_kernel_kyocera_kyf42) (branch `ponydroidos`), into `~/crdroid/kernel/kyocera/kyf42`.
 4. Put the stock files a build needs in place. They stay on your computer, they're Kyocera's and Qualcomm's:
 
    ```

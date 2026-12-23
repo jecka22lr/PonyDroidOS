@@ -1,0 +1,1 @@
+The kernel has its own repository with all our changes: https://github.com/jecka22lr/android_kernel_kyocera_kyf42, branch `ponydroidos`. It is a fork of ichigoleite-keitai-works/android_kernel_kyocera_kyf42.
