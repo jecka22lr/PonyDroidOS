@@ -25,6 +25,7 @@ final class Dress {
 
     /** One view, by what it is. */
     private static void up(View v, PonyLook l) {
+        if (v instanceof SeekBar && l.flip != null) return;   // the framework draws it, the knob shows where the d-pad is
         if (v instanceof CompoundButton || v instanceof SeekBar) back(v, l.selector());
         else if (v instanceof Button) {
             back(v, l.plates(PonyLook.BUTTON));
