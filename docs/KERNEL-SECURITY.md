@@ -1,7 +1,7 @@
 # Kernel privacy and security notes
 
-The KYF42 runs a 4.9.227 kernel (Qualcomm msm8937/QM215 tree) with the PonyDroidOS
-patch in `patches/kernel_kyocera_kyf42.patch`. Linux 4.9 is end-of-life, so it
+The KYF42 runs a 4.9.227 kernel (Qualcomm msm8937/QM215 tree) with our changes on
+the `ponydroidos` branch of its repository, see `patches/KERNEL.md`. Linux 4.9 is end-of-life, so it
 does not receive upstream security fixes and cannot be made "secure" from the
 device tree alone. Treat the phone as a device for trusted apps and trusted
 storage, and keep the remaining work below on the list.
