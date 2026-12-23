@@ -533,14 +533,14 @@ $(call inherit-product, device/kyocera/kyf42/kyf42-bootanims.mk)   # K10h: honou
 # PonyDroidOS outer screen / side LED / side key
 PRODUCT_PACKAGES += PonyOuterLab
 PRODUCT_COPY_FILES += \
-    device/kyocera/kyf42/outer/kyf42-outer-perms.sh:$(TARGET_COPY_OUT_VENDOR)/bin/kyf42-outer-perms.sh \
-    device/kyocera/kyf42/outer/kyf42-outer-perms.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/kyf42-outer-perms.rc
+    device/kyocera/kyf42/outer/kyf42-outer-perms.sh:$(TARGET_COPY_OUT_SYSTEM)/bin/kyf42-outer-perms.sh \
+    device/kyocera/kyf42/outer/kyf42-outer-perms.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/kyf42-outer-perms.rc
 
 # PonyDroidOS round 4a: removals + first-boot defaults
 PRODUCT_PACKAGES += PonyDroidOSRemove
 PRODUCT_COPY_FILES += \
-    device/kyocera/kyf42/ponydroidos/ponydroidos-firstboot.sh:$(TARGET_COPY_OUT_VENDOR)/bin/ponydroidos-firstboot.sh \
-    device/kyocera/kyf42/ponydroidos/ponydroidos-firstboot.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/ponydroidos-firstboot.rc
+    device/kyocera/kyf42/ponydroidos/ponydroidos-firstboot.sh:$(TARGET_COPY_OUT_SYSTEM)/bin/ponydroidos-firstboot.sh \
+    device/kyocera/kyf42/ponydroidos/ponydroidos-firstboot.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/ponydroidos-firstboot.rc
 
 # PonyDroidOS round 4e: preloaded C9 (fork) and TT9
 PRODUCT_PACKAGES += PonyC9 EquestrianT9   # K10r: our keyboard
@@ -642,7 +642,6 @@ PRODUCT_COPY_FILES += \
 
 # PonyDroidOS K6b: app first-launch defaults
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/ponydroidos/appdefaults/ponyappdefaults.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/ponyappdefaults.sh \
     $(LOCAL_PATH)/ponydroidos/appdefaults/InfinityLoop1309.NewPipeEnhanced.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/ponydroidos/appdefaults/InfinityLoop1309.NewPipeEnhanced.xml \
     $(LOCAL_PATH)/ponydroidos/appdefaults/org.polymorphicshade.tubular.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/ponydroidos/appdefaults/org.polymorphicshade.tubular.xml \
     $(LOCAL_PATH)/ponydroidos/appdefaults/org.schabi.newpipe.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/ponydroidos/appdefaults/org.schabi.newpipe.xml
@@ -679,7 +678,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/ponydroidos/fonts/DSEG14-Classic.ttf:$(TARGET_COPY_OUT_PRODUCT)/fonts/DSEG14-Classic.ttf \
     $(LOCAL_PATH)/ponydroidos/fonts/DSEG7-Classic.ttf:$(TARGET_COPY_OUT_PRODUCT)/fonts/DSEG7-Classic.ttf \
-    $(LOCAL_PATH)/ponydroidos/fonts/DotGothic16.ttf:$(TARGET_COPY_OUT_PRODUCT)/fonts/DotGothic16.ttf \
+    $(LOCAL_PATH)/ponydroidos/fonts/PonyGothic16.ttf:$(TARGET_COPY_OUT_PRODUCT)/fonts/PonyGothic16.ttf \
     $(LOCAL_PATH)/ponydroidos/fonts/Doto.ttf:$(TARGET_COPY_OUT_PRODUCT)/fonts/Doto.ttf \
     $(LOCAL_PATH)/ponydroidos/fonts/Silkscreen.ttf:$(TARGET_COPY_OUT_PRODUCT)/fonts/Silkscreen.ttf \
     $(LOCAL_PATH)/ponydroidos/fonts/VT323.ttf:$(TARGET_COPY_OUT_PRODUCT)/fonts/VT323.ttf

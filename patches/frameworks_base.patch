@@ -379,7 +379,7 @@ index 0000000000000000000000000000000000000000..771fc5c970cd2020fd0657832bb53c09
 +    log_time mSeen = log_time(0, 0);
 +};
 diff --git a/cmds/bootanimation/audioplay.cpp b/cmds/bootanimation/audioplay.cpp
-index c5e16c6b7deb68ccf51d8e73c4600dfee911c69b..6ccb0e0ca20897b3124496bf714a4e269535cc05 100644
+index c5e16c6b7deb68ccf51d8e73c4600dfee911c69b..a9abb9348294b540841a438bf111e9206208c932 100644
 --- a/cmds/bootanimation/audioplay.cpp
 +++ b/cmds/bootanimation/audioplay.cpp
 @@ -32,6 +32,14 @@
@@ -407,20 +407,19 @@ index c5e16c6b7deb68ccf51d8e73c4600dfee911c69b..6ccb0e0ca20897b3124496bf714a4e26
      result = (*playerConfig)->SetConfiguration(playerConfig,
          SL_ANDROID_KEY_STREAM_TYPE, &streamType, sizeof(SLint32));
      if (result != SL_RESULT_SUCCESS) {
-@@ -310,6 +319,12 @@ bool parseClipBuf(const uint8_t* clipBuf, int clipBufSize, const ChunkFormat** o
+@@ -310,6 +319,11 @@ bool parseClipBuf(const uint8_t* clipBuf, int clipBufSize, const ChunkFormat** o
      return true;
  }
  
 +// K9o: the sound profile decides the boot sound (Tweaks mirrors it to persist.sys.ponydroid.soundprofile)
 +static void ponyVibrate(int ms) {
-+    android::base::WriteStringToFile(std::to_string(ms), "/sys/class/leds/vibrator/duration");
-+    android::base::WriteStringToFile("1", "/sys/class/leds/vibrator/activate");
++    android::base::SetProperty("sys.pony.bootvibe", std::to_string(ms));   // K10z: init does it (ponydroidos-bootboost.rc)
 +}
 +
  class InitAudioThread : public Thread {
  public:
      InitAudioThread(uint8_t* exampleAudioData, int exampleAudioLength)
-@@ -360,11 +375,43 @@ public:
+@@ -360,11 +374,43 @@ public:
          if (playNumber == 0 && part.audioData && playSoundsAllowed()) {
              ALOGD("playing clip for part%d, size=%d",
                    partNumber, part.audioLength);
@@ -613,6 +612,18 @@ index 0000000000000000000000000000000000000000..77895dfa0a063ae091104d9885a146b2
 +    close(fd);
 +    return 0;
 +}
+diff --git a/core/java/android/app/ActivityThread.java b/core/java/android/app/ActivityThread.java
+index ca0cebd9e6e5b1a2c9eba60e273513e44d1fa45b..fb811760f8949db88f05e85afc5c8dca327b23ae 100644
+--- a/core/java/android/app/ActivityThread.java
++++ b/core/java/android/app/ActivityThread.java
+@@ -6687,6 +6687,7 @@ public final class ActivityThread extends ClientTransactionHandler {
+         final StrictMode.ThreadPolicy savedPolicy = StrictMode.allowThreadDiskWrites();
+         final StrictMode.ThreadPolicy writesAllowedPolicy = StrictMode.getThreadPolicy();
+         try {
++            PonyAppDefaults.apply(data.info);   // PonyDroidOS K10z: first-start settings for a few apps
+             // If the app is being launched for full backup or restore, bring it up in
+             // a restricted environment with the base application class.
+             app = data.info.makeApplication(data.restrictedBackupMode, null);
 diff --git a/core/java/android/app/ApplicationPackageManager.java b/core/java/android/app/ApplicationPackageManager.java
 index 1b5c70d8f9910f07059aad503c49c5ba6619230f..269547544cc5633bd34c13aec8f4787fa5f28e01 100644
 --- a/core/java/android/app/ApplicationPackageManager.java
@@ -640,6 +651,54 @@ index f2bf96b8cddb50f0a6811ae7cd39dacfd9908329..cc143f5d6454a54a7f08837e67d783b0
 +    /** PonyDroidOS K10x: readings for the Pony Conky widget, null for apps that may not see others. */
 +    Bundle ponyFacts(int lists);
  }
+diff --git a/core/java/android/app/PonyAppDefaults.java b/core/java/android/app/PonyAppDefaults.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..ed3f54a77c0d6f8c856e527dfbc74ff2f4bb935e
+--- /dev/null
++++ b/core/java/android/app/PonyAppDefaults.java
+@@ -0,0 +1,42 @@
++/*
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ * PonyDroidOS K10z: settings a few apps should start with, for example 480p in the YouTube apps.
++ * The app's own process writes them before the app itself runs, so no service has to reach into its private files.
++ */
++package android.app;
++
++import java.io.File;
++import java.io.IOException;
++import java.nio.file.Files;
++import java.nio.file.StandardCopyOption;
++
++/** @hide */
++final class PonyAppDefaults {
++    private static final String DIR = "/system/etc/ponydroidos/appdefaults/";
++
++    private PonyAppDefaults() { }
++
++    /** Puts the defaults in place, once per app, and never over settings that are there already. */
++    static void apply(LoadedApk apk) {
++        final File from = new File(DIR + apk.getPackageName() + ".xml");
++        if (!from.exists()) return;   // nearly every app ends here
++        final File data = apk.getDataDirFile();
++        if (data == null) return;
++        final File done = new File(data, ".pony_defaults");
++        if (done.exists()) return;
++        try {
++            final File prefs = new File(data, "shared_prefs");
++            final File to = new File(prefs, apk.getPackageName() + "_preferences.xml");
++            if (!to.exists()) {
++                prefs.mkdir();
++                // written next to it and renamed, so the app never sees half a file
++                final File half = new File(prefs, "pony_defaults." + android.os.Process.myPid());
++                Files.copy(from.toPath(), half.toPath(), StandardCopyOption.REPLACE_EXISTING);
++                if (!half.renameTo(to)) half.delete();
++            }
++            done.createNewFile();
++        } catch (IOException | RuntimeException e) {
++            // storage still locked or full: the app starts with its own settings, next start tries again
++        }
++    }
++}
 diff --git a/core/java/android/content/pm/LauncherActivityInfo.java b/core/java/android/content/pm/LauncherActivityInfo.java
 index 67deb82f1fbbf2325dd6f4acd7db41677e2afa61..020f9b02277460615ef878c52aca4de8ecabe14f 100644
 --- a/core/java/android/content/pm/LauncherActivityInfo.java

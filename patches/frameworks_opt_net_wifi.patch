@@ -1,0 +1,25 @@
+diff --git a/service/java/com/android/server/wifi/WifiConnectivityManager.java b/service/java/com/android/server/wifi/WifiConnectivityManager.java
+index 6413f97119cb7505067f26ceac8aa436e3341ca3..103a77302badf40c2e8e01c795d45b328f62dffb 100644
+--- a/service/java/com/android/server/wifi/WifiConnectivityManager.java
++++ b/service/java/com/android/server/wifi/WifiConnectivityManager.java
+@@ -703,8 +703,10 @@ public class WifiConnectivityManager {
+ 
+             if (!wasConnectAttempted) {
+                 // The scan results were rejected by WifiNetworkSelector due to low RSSI values
+-                if (mLowRssiNetworkRetryDelay > LOW_RSSI_NETWORK_RETRY_MAX_DELAY_MS) {
+-                    mLowRssiNetworkRetryDelay = LOW_RSSI_NETWORK_RETRY_MAX_DELAY_MS;
++                // K10z: PonyDroidOS: with the screen off the wait may grow to 20 minutes instead of 80 seconds
++                final int ponyMaxDelay = mScreenOn ? LOW_RSSI_NETWORK_RETRY_MAX_DELAY_MS : 20 * 60 * 1000;
++                if (mLowRssiNetworkRetryDelay > ponyMaxDelay) {
++                    mLowRssiNetworkRetryDelay = ponyMaxDelay;
+                 }
+                 scheduleDelayedConnectivityScan(mLowRssiNetworkRetryDelay);
+ 
+@@ -1597,6 +1599,7 @@ public class WifiConnectivityManager {
+         localLog("handleScreenStateChanged: screenOn=" + screenOn);
+ 
+         mScreenOn = screenOn;
++        if (screenOn) mPnoScanListener.resetLowRssiNetworkRetryDelay();   // K10z: PonyDroidOS: in use again, back to quick retries
+ 
+         if (mWifiState == WIFI_STATE_DISCONNECTED
+                 && mContext.getResources().getBoolean(R.bool.config_wifiEnablePartialInitialScan)) {
