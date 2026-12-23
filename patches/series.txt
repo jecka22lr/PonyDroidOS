@@ -1,4 +1,5 @@
 # patch<TAB>project<TAB>commit it applies to
+build_make.patch	build/make	f3c5c84b7eba6139b2787f760d3c7f021b432251
 frameworks_base.patch	frameworks/base	4c1d59d288ed70194c35126d7d78e72e4490dabb
 system_sepolicy.patch	system/sepolicy	998269d5a681bcda11bde9b91ba176e59cf1dce0
 frameworks_opt_net_wifi.patch	frameworks/opt/net/wifi	032b7c3f53e187788d366b446c474dafad596836

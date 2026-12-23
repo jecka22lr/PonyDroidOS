@@ -1,0 +1,24 @@
+diff --git a/core/Makefile b/core/Makefile
+index 3b6443b64a5c1d4c940408141f101e214915264d..d99eb61a0ada6f5099d2a4bba3b22963c62438b0 100644
+--- a/core/Makefile
++++ b/core/Makefile
+@@ -2275,9 +2275,8 @@ $(recovery_ramdisk): $(recovery_uncompressed_ramdisk) $(COMPRESSION_COMMAND_DEPS
+ 
+ # $(1): output file
+ # $(2): kernel file
++# K11h-log: no changelog, here and for the system image
+ define build-recoveryimage-target
+-  $(hide) ./vendor/lineage/build/tools/changelog.sh $(TARGET_DEVICE)
+-  $(hide) mv $(PRODUCT_OUT)/Changelog.txt $(PRODUCT_OUT)/changelog_$(TARGET_DEVICE).txt
+   $(if $(filter true,$(PRODUCT_SUPPORTS_VBOOT)), \
+     $(MKBOOTIMG) --kernel $(2) $(INTERNAL_RECOVERYIMAGE_ARGS) \
+                  $(INTERNAL_MKBOOTIMG_VERSION_ARGS) $(BOARD_RECOVERY_MKBOOTIMG_ARGS) \
+@@ -2771,8 +2770,6 @@ endif
+ 
+ # $(1): output file
+ define build-systemimage-target
+-  $(hide) ./vendor/lineage/build/tools/changelog.sh $(TARGET_DEVICE)
+-  $(hide) mv $(PRODUCT_OUT)/Changelog.txt $(PRODUCT_OUT)/changelog_$(TARGET_DEVICE).txt
+   @echo "Target system fs image: $(1)"
+   $(call create-system-vendor-symlink)
+   $(call create-system-product-symlink)
