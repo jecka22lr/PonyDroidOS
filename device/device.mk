@@ -666,6 +666,8 @@ PRODUCT_COPY_FILES += \
 # PonyDroidOS K6h: battery care switch
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/ponydroidos/battcare/ponydroidos-battcare.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/ponydroidos-battcare.rc
+# K11h-care: off until it is switched on in Tweaks. Without a value the driver takes -1 for on and stops at 85 %
+PRODUCT_PROPERTY_OVERRIDES += persist.vendor.batt_care.mode=0
 
 # PonyDroidOS K6h: sensors daemon
 PRODUCT_COPY_FILES += \
