@@ -2,6 +2,17 @@
 <!-- The classic Android wallpapers (AOSP, Apache 2.0), offered as partner wallpapers -->
 <resources>
     <string-array name="partner_wallpapers" translatable="false">
+        <item>pony_photo_sakura</item>
+        <item>pony_photo_cherry_white</item>
+        <item>pony_photo_maple_red</item>
+        <item>pony_photo_maple_green</item>
+        <item>pony_photo_forest</item>
+        <item>pony_photo_aero</item>
+        <item>pony_photo_night</item>
+        <item>pony_photo_fog</item>
+        <item>pony_photo_bare_trees</item>
+        <item>pony_photo_swedish_forest</item>
+        <item>pony_photo_sunrise</item>
         <item>pony_android_12</item>
         <item>pony_android_1x</item>
         <item>pony_android_3x</item>
