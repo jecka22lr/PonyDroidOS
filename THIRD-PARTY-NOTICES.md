@@ -10,7 +10,7 @@ Outer screen: builds on StarX-2401's kyf42-subdisplay, used with permission.
 
 App and status bar icon packs: icons from the Android Open Source Project (Apache License 2.0). Garakei packs: drawn for PonyDroidOS.
 
-Fonts: DSEG by keshikan, VT323 by Peter Hull, Silkscreen by Jason Kottke, DotGothic16 by Fontworks, Doto by Óliver Lalan (all SIL Open Font License); IPA fonts (IPA Font License); Go Mono by Bigelow & Holmes (BSD licence); Droid Sans and Roboto (Apache License 2.0); the crDroid font collection.
+Fonts: DSEG by keshikan, VT323 by Peter Hull, Silkscreen by Jason Kottke, PonyGothic16 (DotGothic16 with its dots moved onto the grid, modified by PonyDroidOS), DotGothic16 by Fontworks, Doto by Óliver Lalan (all SIL Open Font License); IPA fonts (IPA Font License); Go Mono by Bigelow & Holmes (BSD licence); Droid Sans and Roboto (Apache License 2.0); the crDroid font collection.
 
 Camera and Gallery: a modified version of Open Camera by Mark Harman (GPL 3.0), changed for PonyDroidOS since December 2026. Not the official app: report problems to PonyDroidOS, not to Open Camera.
 
@@ -34,3 +34,5 @@ Sonarium Music Player (GNU Affero General Public License 3.0): separate music pl
 Kernel: Linux (GPL 2.0), from ichigoleite-keitai-works' KYF42 kernel source, changed for PonyDroidOS. The exFAT driver is by Samsung and Park Ju Hyung (GPL 2.0).
 
 Pointer skins: Adwaita (GNOME), Breeze and Oxygen (KDE). Their licences are next to them in `device/ponydroidos/pointers`.
+
+Wallpaper `pony_photo_swedish_forest`: "Deep in the Swedish forest" by Mattias Åström, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), cropped, from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Deep_in_the_Swedish_forest._(49489843262).jpg). The other photo wallpapers are in the public domain (CC0).

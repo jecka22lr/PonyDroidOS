@@ -7,7 +7,7 @@
 
 PonyDroidOS R is a custom ROM for the Kyocera GRATINA KYF42, an au flip phone from Japan. It is based on crDroid 11 (Android 11) and works entirely with the keypad.
 
-It is still in development and there is no download yet.
+It is still in development. The first prerelease is for testers: see [Releases](https://github.com/jecka22lr/PonyDroidOS/releases).
 
 [Support the project on Ko-fi](https://ko-fi.com/jecka22lr)
 
@@ -31,14 +31,16 @@ It is still in development and there is no download yet.
 - VoLTE depends on the carrier. It worked with one of the two carriers tested so far. Without it, calls need a 3G or 2G network.
 - Wi-Fi calling doesn't work.
 - The phone only supports 4G bands 1, 3, 17 and 18. In Europe that means no band 20 or 28, so 4G can be weak indoors. This is a limit of the phone, not of the ROM.
-- SELinux is permissive.
+- SELinux is permissive and verified boot is off, so apps are less strictly separated than on a normal phone.
+- The internal storage isn't encrypted.
+- The phone shows a warning about the unlocked bootloader at every start.
 - Automatic brightness doesn't work.
 
 ## Installation
 
-Instructions will be added with the first release. Downloads will be on the Releases page of this repository.
+Follow [INSTALL.md](INSTALL.md). It erases the phone, and it needs a full dump first. Downloads are on the [Releases](https://github.com/jecka22lr/PonyDroidOS/releases) page.
 
-If you have a KYF42, make a full dump of it now. The dump contains your IMEI and radio calibration, which can't be recovered from anywhere else.
+If you have a KYF42, make a full dump of it now, even if you don't install anything. The dump contains your IMEI and radio calibration, which can't be recovered from anywhere else.
 
 Kyocera's ringtones, wallpapers and stickers are not included. You can extract them from your own dump with the [ripper](ripper/).
 
