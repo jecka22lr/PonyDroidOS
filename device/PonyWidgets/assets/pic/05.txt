@@ -1,0 +1,5 @@
+name @@pic_strip
+// Nothing but a photo or GIF
+size 480 160
+every 60
+picture 0 0 480 160 14

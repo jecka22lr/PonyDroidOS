@@ -128,4 +128,26 @@
     <string name="z_small">Small</string>
     <string name="t_half">Half page</string>
     <string name="t_trio">Three rings</string>
+    <string name="ponyfetch">Ponyfetch</string>
+    <string name="pony_picture">Photo or GIF</string>
+    <string name="who">Name in the first line</string>
+    <string name="who_text">Up to 22 letters. Leave it empty for the usual one.</string>
+    <string name="t_fetch">Ponyfetch</string>
+    <string name="t_fetch_tall">Tall</string>
+    <string name="t_fetch_small">Small</string>
+    <string name="t_pic_square">Square</string>
+    <string name="t_pic_round">Round</string>
+    <string name="t_pic_wide">Wide</string>
+    <string name="t_pic_tall">Tall</string>
+    <string name="t_pic_strip">Strip</string>
+    <string name="w_f_os">OS</string>
+    <string name="w_f_host">Phone</string>
+    <string name="w_f_kernel">Kernel</string>
+    <string name="w_f_uptime">Uptime</string>
+    <string name="w_f_apps">Apps</string>
+    <string name="w_f_screen">Screen</string>
+    <string name="w_f_theme">Theme</string>
+    <string name="p_pony">Pony</string>
+    <string name="p_droid">Golden android</string>
+    <string name="p_own">Your own</string>
 </resources>

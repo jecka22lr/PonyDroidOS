@@ -1,0 +1,39 @@
+name @@fetch
+// Like fastfetch in a terminal, with your own picture. Everything sits on 480 x 376.
+size 480 376
+back black/70 14
+every 5
+font mono
+picture 8 100 156 156 10
+text 176 38 22 accent "{who}"
+line 176 50 466 52 2 dim
+text 176 74 17 accent "@f_os"
+text 266 74 17 text "PonyDroidOS R"
+text 176 98 17 accent "@f_host"
+text 266 98 17 text "{model}"
+text 176 122 17 accent "@f_kernel"
+text 266 122 17 text "{kernel}"
+text 176 146 17 accent "@f_uptime"
+text 266 146 17 text "{uptime}"
+text 176 170 17 accent "@f_apps"
+text 266 170 17 text "{packages}"
+text 176 194 17 accent "@f_screen"
+text 266 194 17 text "{screen}"
+text 176 218 17 accent "@f_theme"
+text 266 218 17 text "{theme}"
+text 176 242 17 accent "CPU"
+text 266 242 17 text "{chip}"
+text 176 266 17 accent "RAM"
+text 266 266 17 text "{ram_used} / {ram_all} MB"
+text 176 290 17 accent "@disk"
+text 266 290 17 text "{disk_free} GB @free"
+text 176 314 17 accent "@battery"
+text 266 314 17 text "{battery} %"
+box 176 336 36 20 #202020
+box 212 336 36 20 #d04040
+box 248 336 36 20 #50a050
+box 284 336 36 20 #d0a030
+box 320 336 36 20 #4070c0
+box 356 336 36 20 #a050a0
+box 392 336 36 20 #40a0a0
+box 428 336 36 20 #d8d8d8

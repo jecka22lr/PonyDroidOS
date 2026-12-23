@@ -1,0 +1,5 @@
+name @@pic_wide
+// Nothing but a photo or GIF
+size 480 300
+every 60
+picture 0 0 480 300 18

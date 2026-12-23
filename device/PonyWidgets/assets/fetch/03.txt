@@ -1,0 +1,16 @@
+name @@fetch_small
+// A small picture and the five that matter
+size 480 160
+back black/70 14
+every 5
+font mono
+picture 14 14 132 132 10
+text 164 36 22 accent "{who}"
+text 164 66 19 accent "@f_kernel"
+text 268 66 19 text "{kernel}"
+text 164 92 19 accent "@f_uptime"
+text 268 92 19 text "{uptime}"
+text 164 118 19 accent "RAM"
+text 268 118 19 text "{ram_used} MB"
+text 164 144 19 accent "@battery"
+text 268 144 19 text "{battery} %"

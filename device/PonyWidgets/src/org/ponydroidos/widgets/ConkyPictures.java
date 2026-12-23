@@ -17,7 +17,7 @@ public final class ConkyPictures extends ContentProvider {
     @Override public boolean onCreate() { return true; }
     /** Hands a widget's picture to the home screen, only for reading. */
     @Override public ParcelFileDescriptor openFile(Uri u, String mode) throws FileNotFoundException {
-        List<String> p = u.getPathSegments(); int id; try { id = Integer.parseInt(p.get(0)); } catch (RuntimeException e) { throw new FileNotFoundException(); }
+        List<String> p = u.getPathSegments(); if ("r".equals(mode) && p.size() == 2 && p.get(0).equals("art")) return ParcelFileDescriptor.open(Fetch.file(getContext(), p.get(1)), ParcelFileDescriptor.MODE_READ_ONLY); int id; try { id = Integer.parseInt(p.get(0)); } catch (RuntimeException e) { throw new FileNotFoundException(); }
         if (!"r".equals(mode) || p.size() != 2 || !p.get(1).equals(ConkyThemes.prefs(getContext()).getString("picture" + id, null))) throw new FileNotFoundException();
         return ParcelFileDescriptor.open(ConkyThemes.picture(getContext(), id), ParcelFileDescriptor.MODE_READ_ONLY);
     }

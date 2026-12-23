@@ -1,0 +1,5 @@
+name @@pic_round
+// Nothing but a photo or GIF
+size 480 480
+every 60
+picture 0 0 480 480 240

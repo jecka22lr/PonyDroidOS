@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.ponydroidos.widgets" android:versionCode="105">   <!-- K9y: higher than a test copy, or that one stays on top -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.ponydroidos.widgets" android:versionCode="106">   <!-- K9y: higher than a test copy, or that one stays on top -->
     <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="30" />
     <!-- K9v: the list of monitor widgets goes to SystemUI through a secure setting -->
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
@@ -126,6 +126,18 @@
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/conky" />
+        </receiver>
+        <receiver android:name=".Fetch" android:label="@string/ponyfetch" android:icon="@drawable/preview_fetch">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/fetch" />
+        </receiver>
+        <receiver android:name=".Pic" android:label="@string/pony_picture" android:icon="@drawable/preview_pic">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/pic" />
         </receiver>
         <activity android:name=".ConkyPick" android:exported="true" android:label="@string/pony_conky" android:screenOrientation="portrait" android:excludeFromRecents="true" android:taskAffinity="org.ponydroidos.widgets.conky">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" /></intent-filter>

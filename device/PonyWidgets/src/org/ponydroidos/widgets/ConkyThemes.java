@@ -25,28 +25,28 @@ final class ConkyThemes {
     static File folder() { return new File(Environment.getExternalStorageDirectory(), "PonyDroidOS/conky"); }
 
     /** Our themes, then their own. */
-    static List<One> all(Context c) {
-        List<One> l = new ArrayList<>(); String[] own = null; try { own = c.getAssets().list("conky"); } catch (IOException e) { android.util.Log.w("PonyConky", "themes", e); }
-        if (own != null) { Arrays.sort(own); for (String s : own) l.add(new One(s, name(load(c, s), s))); }
-        File[] f = folder().listFiles((d, n) -> n.endsWith(".txt")); if (f != null) { Arrays.sort(f); for (File x : f) l.add(new One("/" + x.getName(), name(load(c, "/" + x.getName()), x.getName().replace(".txt", "")))); }
+    static List<One> all(Context c, String kind) {
+        List<One> l = new ArrayList<>(); String[] own = null; try { own = c.getAssets().list(kind); } catch (IOException e) { android.util.Log.w("PonyConky", "themes", e); }
+        if (own != null) { Arrays.sort(own); for (String s : own) { String id = kind.equals("conky") ? s : kind + "/" + s; l.add(new One(id, name(load(c, id), s))); } }
+        File[] f = kind.equals("pic") ? null : folder().listFiles((d, n) -> n.endsWith(".txt")); if (f != null) { Arrays.sort(f); for (File x : f) l.add(new One("/" + x.getName(), name(load(c, "/" + x.getName()), x.getName().replace(".txt", "")))); }
         return l;
     }
     /** The name written in the theme, else the name of the file. */
     private static String name(String theme, String or) { for (String l : theme.split("\n")) if (l.startsWith("name ")) return l.substring(5).trim(); return or; }
     /** Reads a theme, "" when that fails. */
     static String load(Context c, String id) {
-        try (InputStream i = id.startsWith("/") ? new FileInputStream(new File(folder(), id.substring(1))) : c.getAssets().open("conky/" + id)) { ByteArrayOutputStream o = new ByteArrayOutputStream(); byte[] b = new byte[4096]; int n; while ((n = i.read(b)) > 0 && o.size() < 65536) o.write(b, 0, n); String t = o.toString("UTF-8"); return id.startsWith("/") ? t : words(c, t); }
+        try (InputStream i = id.startsWith("/") ? new FileInputStream(new File(folder(), id.substring(1))) : c.getAssets().open(id.indexOf('/') > 0 ? id : "conky/" + id)) { ByteArrayOutputStream o = new ByteArrayOutputStream(); byte[] b = new byte[4096]; int n; while ((n = i.read(b)) > 0 && o.size() < 65536) o.write(b, 0, n); String t = o.toString("UTF-8"); return id.startsWith("/") ? t : words(c, t); }
         catch (IOException e) { android.util.Log.w("PonyConky", id + ": " + e); return ""; }
     }
     /** The theme of one widget, with everything that was changed about it. */
-    static String of(Context c, int widget) { String s = load(c, prefs(c).getString("theme" + widget, "01.txt")); if (s.isEmpty()) s = load(c, "01.txt"); return given(c, prefs(c).getString("mine" + widget, "") + dressed(s, prefs(c).getString("style" + widget, ""))); }
+    static String of(Context c, int widget) { String kind = Conky.kind(c, widget), first = kind.equals("conky") ? "01.txt" : kind + "/01.txt", s = load(c, prefs(c).getString("theme" + widget, first)); if (s.isEmpty()) s = load(c, first); return given(c, prefs(c).getString("mine" + widget, "") + dressed(s, prefs(c).getString("style" + widget, ""))); }
     /** The part of the page this theme wants: chosen in Customise, or what suits its shape ("a": less will do). */
     static String share(String theme) {
         int w = 480, h = 640; for (String l : theme.split("\n")) { String[] q = l.trim().split("\\s+"); try { if (q.length == 3 && q[0].equals("my") && q[1].equals("size") && q[2].matches("\\d{1,3}x\\d{1,3}")) return q[2]; if (q.length == 3 && q[0].equals("size")) { w = Integer.parseInt(q[1]); h = Integer.parseInt(q[2]); } } catch (NumberFormatException e) { return "100x100a"; } }
         return (w > 300 ? 100 : 50) + "x" + (h > 540 ? 100 : h > 400 ? 75 : h > 160 ? 50 : 25) + "a";
     }
     /** The day and the weather, which the home screen can't look up itself. */
-    static String given(Context c, String t) { String day = prefs(c).getString("until", null); if (t.contains("{until") && day != null) t += "\nset until " + day; return t.contains("{weather") || t.contains("{place") ? t + ConkyWeather.lines(c) : t; }
+    static String given(Context c, String t) { String day = prefs(c).getString("until", null); if (t.contains("{until") && day != null) t += "\nset until " + day; t += Fetch.facts(c, t); return t.contains("{weather") || t.contains("{place") ? t + ConkyWeather.lines(c) : t; }
     /** The styles in the order of the picker, "" = as the theme has it. */
     static final String[] STYLES = {"", "theme", "plain", "round", "glossy", "fade", "blocks", "lcd", "thin", "holo"};
     /** A theme with another style over it. */
