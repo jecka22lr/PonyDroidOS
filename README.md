@@ -28,7 +28,7 @@ This is a work in development. Here be ponies, bugs, and possibly a couple annoy
 
 ## Known issues
 
-- VoLTE depends on the carrier. It worked with one of the two carriers tested so far. Without it, calls need a 3G or 2G network.
+- VoLTE works on the one carrier it has been tested with. Others are untested. Without it, calls need a 3G or 2G network.
 - VoWiFi (Wi-Fi calling) is an inconclusive WIP as of right now.
 - The phone only supports 4G bands 1, 3, 17 and 18. In Europe that means no band 20 or 28, so 4G can be weak indoors. This is a limit of the phone, not of the ROM.
 - SELinux is permissive and verified boot is off, so apps are less strictly separated than on a normal phone.
