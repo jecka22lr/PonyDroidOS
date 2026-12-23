@@ -36,11 +36,11 @@ final class PonyFaces {
             "Pocket pet", "Boot screen", "Invaders", "Heartbeat", "Radar", "Countdown", "Equalizer", "Warp",
             "Tilt cube"};   // K8r: Tilt cube
     static final String[] FACE_FONTS = {null, "DSEG7-Classic.ttf", "DSEG14-Classic.ttf", "Doto.ttf", "VT323.ttf",
-            "Silkscreen.ttf", "DotGothic16.ttf", null, null, null, null, null, null, null,
+            "Silkscreen.ttf", "PonyGothic16.ttf", null, null, null, null, null, null, null,
             "Silkscreen.ttf", "Silkscreen.ttf", "DSEG7-Classic.ttf", "Silkscreen.ttf", "Silkscreen.ttf", "VT323.ttf", null, "VT323.ttf", "Silkscreen.ttf", "VT323.ttf", "Silkscreen.ttf", "VT323.ttf", "Silkscreen.ttf", "VT323.ttf", "DSEG7-Classic.ttf", "VT323.ttf", "DSEG7-Classic.ttf", "VT323.ttf", "DSEG7-Classic.ttf", "DSEG7-Classic.ttf", "DSEG7-Classic.ttf", null, "VT323.ttf", "Silkscreen.ttf", null, "Silkscreen.ttf", "VT323.ttf", "VT323.ttf", "VT323.ttf", null, "VT323.ttf", "DSEG7-Classic.ttf"};   // K7d, K8r
     /** The fonts we ship, shown first in the font gallery. */
     static final String[] BUNDLED = {"DSEG7-Classic.ttf", "DSEG14-Classic.ttf", "Doto.ttf", "VT323.ttf",
-            "Silkscreen.ttf", "DotGothic16.ttf", "PonyPixel.ttf"};   // K8a
+            "Silkscreen.ttf", "PonyGothic16.ttf", "PonyPixel.ttf"};   // K8a
 
     /** Face 0 is the classic clock in the user's font; the rest bring their own font unless ownFont is off. */
     static Scenes.Scene face(int f, Typeface userTf, boolean ownFont) {
@@ -101,7 +101,7 @@ final class PonyFaces {
             p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(1);
             c.drawRect(wx0, wy0, wx1, wy1, p);
             p.setStyle(Paint.Style.FILL);
-            Scenes.text(p, Typeface.create(tf, Typeface.BOLD), 10);
+            Scenes.text(p, Lib.bold(tf), 10);
             String d = String.valueOf(cal.get(Calendar.DAY_OF_MONTH));
             c.drawText(d, (wx0 + wx1) / 2f - p.measureText(d) / 2f, Scenes.baseline(p, wy0, wy1 + 1), p);
             p.reset(); p.setColor(0xffffffff); p.setAntiAlias(false);
@@ -192,7 +192,7 @@ final class PonyFaces {
                     return;
                 }
                 case 7: {   // seconds bar: classic time, a bar filling over the minute
-                    Scenes.text(p, Typeface.create(tf, Typeface.BOLD), 22);
+                    Scenes.text(p, Lib.bold(tf), 22);
                     c.drawText(t, (W - p.measureText(t)) / 2f, 24, p);
                     float k = cal.get(Calendar.SECOND) / 59f;
                     p.setStyle(Paint.Style.STROKE);
@@ -220,7 +220,7 @@ final class PonyFaces {
                     return;
                 }
                 case 9: {   // full screen: just the time, as big as the panel allows
-                    Scenes.text(p, Typeface.create(tf, Typeface.BOLD), 40);
+                    Scenes.text(p, Lib.bold(tf), 40);
                     android.graphics.Rect b = new android.graphics.Rect();
                     p.getTextBounds(t, 0, t.length(), b);
                     float k = Math.min((W - 2) / (float) Math.max(1, b.width()), (H - 2) / (float) Math.max(1, b.height()));
@@ -231,7 +231,7 @@ final class PonyFaces {
                 }
                 case 10: {   // analog dial left, time and date right
                     dial(c, p, cal, 18, 18, 16.5f, secondsHand);
-                    Scenes.text(p, Typeface.create(tf, Typeface.BOLD), 18);
+                    Scenes.text(p, Lib.bold(tf), 18);
                     c.drawText(t, 40 + (W - 40 - p.measureText(t)) / 2f, 18, p);
                     Scenes.text(p, tf, 10);
                     String d = date.format(now);
@@ -306,7 +306,7 @@ final class PonyFaces {
                     : (f / 3_600_000 > 0 ? f / 3_600_000 + "h" : "") + String.format(Locale.US, "%02dm", (f / 60_000) % 60) + " to full";
             String clock = hm.format(new Date());
             if (max) {
-                Scenes.text(p, Typeface.create(tf, Typeface.BOLD), 22);
+                Scenes.text(p, Lib.bold(tf), 22);
                 c.drawText(pct, 2, 24, p);
                 float left = p.measureText("100%") + 8;
                 Scenes.text(p, tf, 9);
@@ -328,7 +328,7 @@ final class PonyFaces {
             String sm = small.toString().trim();
             boolean big = (mask & I_PCT) != 0;
             if (big) {
-                Scenes.text(p, Typeface.create(tf, Typeface.BOLD), sm.isEmpty() ? 26 : 20);
+                Scenes.text(p, Lib.bold(tf), sm.isEmpty() ? 26 : 20);
                 c.drawText(pct, (W - p.measureText(pct)) / 2f, sm.isEmpty() ? 28 : 21, p);
             }
             if (!sm.isEmpty()) {

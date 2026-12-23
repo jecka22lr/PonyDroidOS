@@ -67,7 +67,7 @@ final class PonyScenes {
             float sw = wave * (1f + sl * 5f);
 
             // text mask
-            Scenes.text(p, Typeface.create(tf, Typeface.BOLD), 16);
+            Scenes.text(p, Lib.bold(tf), 16);
             mask.eraseColor(Color.BLACK);
             String s = mode == 2 ? "Unplugged" : lvl + "%";
             if (mode == 2) p.setTextSize(13);
@@ -117,7 +117,7 @@ final class PonyScenes {
             long t = ms - start;
             if (t > holdMs + 500) { finished = true; return; }
             if (t < 800 && ((t / 200) & 1) == 1) return;   // two blinks
-            Scenes.text(p, Typeface.create(tf, Typeface.BOLD), 13);
+            Scenes.text(p, Lib.bold(tf), 13);
             float w = p.measureText(top);
             c.drawText(top, (W - w) / 2f, 14, p);
             Scenes.text(p, tf, 11);

@@ -216,7 +216,7 @@ final class PonyWater {
 
             // percentage, inverted where the water covers it
             int lvl = Math.max(0, Math.min(100, PonyScenes.level < 0 ? 50 : PonyScenes.level));
-            Scenes.text(p, Typeface.create(tf, Typeface.BOLD), 16);
+            Scenes.text(p, Lib.bold(tf), 16);
             mask.eraseColor(Color.BLACK);
             String s = mode == 2 ? "Unplugged" : lvl + "%";
             if (mode == 2) p.setTextSize(13);

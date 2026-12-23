@@ -87,9 +87,9 @@ final class Applets {
             SharedPreferences p = svc.prefs();
             style = Math.max(0, Math.min(Launcher.STYLES.length - 1, p.getInt("ln_style", 0)));
             String f = p.getString("ln_font", "");
-            // Silkscreen and DotGothic16 draw clean at these sizes; that other terminal font turns M into N below 16 px
-            font = f.isEmpty() ? Lib.font(style == 1 ? "DotGothic16.ttf" : "Silkscreen.ttf") : Lib.font(f);
-            bigFont = f.isEmpty() ? Lib.font("DotGothic16.ttf") : Lib.font(f);
+            // Silkscreen and PonyGothic16 draw clean at these sizes; that other terminal font turns M into N below 16 px
+            font = f.isEmpty() ? Lib.font(style == 1 ? "PonyGothic16.ttf" : "Silkscreen.ttf") : Lib.font(f);
+            bigFont = f.isEmpty() ? Lib.font("PonyGothic16.ttf") : Lib.font(f);
             menus.clear();
             menus.add(new Launcher.Menu(root(p), style, font, bigFont));
             SideKey.noDouble = true;
@@ -151,12 +151,16 @@ final class Applets {
             h.removeCallbacks(timeout); boolean jp = style == 1; String back = jp ? "戻る" : "BACK", shut = jp ? "閉じる" : "CLOSE", one;
             if (appletScene != null) { String n = appletScene instanceof HoldAware ? ((HoldAware) appletScene).holdName() : null; one = n == null ? back : n; }
             else one = menus.get(menus.size() - 1).cur() instanceof Launcher.Back ? back : jp ? "開く" : "OPEN";
+            boolean calm = appletScene != null; SideKey.needMs = SideKey.holdMs + (calm ? Hold.CALM : 0); more = calm ? Hold.CALM_MORE : Hold.MORE;   // K10y
             String two = one.equals(back) || appletScene == null && menus.size() == 1 ? shut : back;
-            svc.engine.hold = new Hold(android.os.SystemClock.uptimeMillis(), SideKey.holdMs, svc.prefs().getInt("ln_hold", Hold.ELASTIC), one, two, Lib.font(jp ? "DotGothic16.ttf" : "Silkscreen.ttf"), jp ? 12 : 10); svc.engine.wake();
+            svc.engine.hold = new Hold(android.os.SystemClock.uptimeMillis(), SideKey.needMs, more, svc.prefs().getInt("ln_hold", Hold.ELASTIC), one, two, Lib.font(jp ? "PonyGothic16.ttf" : "Silkscreen.ttf"), jp ? 12 : 10); svc.engine.wake();
         }
         /** The key was let go. */
         void release() { if (svc.engine.hold != null) { svc.engine.hold = null; svc.engine.wake(); if (active()) show(); } }
 
+        private int more = Hold.MORE;
+        /** K10y: was this hold long enough for the second field? */
+        boolean isFar(long ms) { return ms >= SideKey.needMs + more; }
         /** far: held on to the second field. */
         void hold(boolean far) {
             if (far) { far(); return; }

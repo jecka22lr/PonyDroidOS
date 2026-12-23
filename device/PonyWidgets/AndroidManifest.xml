@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.ponydroidos.widgets" android:versionCode="106">   <!-- K9y: higher than a test copy, or that one stays on top -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.ponydroidos.widgets" android:versionCode="107">   <!-- K9y: higher than a test copy, or that one stays on top -->
     <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="30" />
     <!-- K9v: the list of monitor widgets goes to SystemUI through a secure setting -->
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />

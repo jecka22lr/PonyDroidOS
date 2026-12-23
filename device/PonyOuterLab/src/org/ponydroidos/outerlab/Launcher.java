@@ -83,7 +83,7 @@ final class Launcher {
         /** font: labels and small text; bigFont: the big names. Both are the user's font if one is picked. */
         Menu(Folder f, int style, Typeface font, Typeface bigFont) {
             folder = f; this.style = style; this.font = font; this.bigFont = bigFont;
-            jpFont = Lib.font("DotGothic16.ttf");
+            jpFont = Lib.font("PonyGothic16.ttf");
             prettyFont = Typeface.create("sans-serif-light", Typeface.NORMAL);
         }
 

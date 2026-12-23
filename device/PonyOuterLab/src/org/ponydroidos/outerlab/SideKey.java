@@ -30,6 +30,8 @@ final class SideKey {
     static final int CODE = 254;
     /** Double-tap window (release to next press) and hold time, ms; set from prefs. */
     static volatile int doubleMs = 350, holdMs = 600;
+    /** K10y: how long this press has to last to be a hold: holdMs, or longer inside an applet (Nav.press sets it). */
+    static volatile int needMs = 600;
     /** K8l: the launcher has no double tap, so a tap fires right on release instead of waiting for a second one. */
     static volatile boolean noDouble;
     private final Handler mMain = new Handler(Looper.getMainLooper());
@@ -112,6 +114,7 @@ final class SideKey {
 
     /** Turns presses into tap, double tap and hold. */
     private void handle(boolean down, long now) {
+        if (down) needMs = holdMs;
         mL.onRaw(down);
         if (down) {
             mDownAt = now;
@@ -129,7 +132,7 @@ final class SideKey {
             if (!mStaged) mMain.postDelayed(mHoldTimeout, holdMs);
         } else {
             mMain.removeCallbacks(mHoldTimeout);
-            if (mStaged && now - mDownAt >= holdMs) { mL.onHeld(now - mDownAt); return; }   // K10v
+            if (mStaged && now - mDownAt >= needMs) { mL.onHeld(now - mDownAt); return; }   // K10v
             if (!mHoldFired && now - mDownAt >= holdMs) {   // held long enough by the kernel's clock
                 mHoldFired = true;
                 mL.onHold();

@@ -72,8 +72,13 @@ final class Scenes {
         p.reset();
         p.setAntiAlias(false);
         p.setColor(Color.WHITE);
-        p.setTypeface(tf);
-        p.setTextSize(size);
+        float clean = Lib.cleanSize(tf, size);   // K10z: dot fonts lose dots at sizes they weren't drawn for
+        p.setTypeface(clean == 0 ? Typeface.DEFAULT : tf);
+        p.setTextSize(clean == 0 ? size : clean);
+        if (clean != 0 && tf == Lib.font("VT323.ttf")) {
+            p.setHinting(Paint.HINTING_OFF);
+            if (clean == 16) p.setTextScaleX(1.25f);   // its dots are narrower than they are tall
+        }
         return p;
     }
 
@@ -325,7 +330,7 @@ final class Scenes {
                 case ONE_LINE: {
                     if (icon == null) icon = iconBitmap(iconDr, 32);
                     c.drawBitmap(icon, 0, 2, null);
-                    text(p, Typeface.create(tf, Typeface.BOLD), 26);
+                    text(p, Lib.bold(tf), 26);
                     String line = head() + (body.isEmpty() ? "" : ":  " + body);
                     done = s1.draw(c, p, line, 35, W, baseline(p, 0, H), dx);
                     break;
@@ -335,7 +340,7 @@ final class Scenes {
                     c.drawBitmap(icon, 2, 4, null);
                     text(p, tf, 9);
                     c.drawText(app, 34, 8, p);
-                    text(p, Typeface.create(tf, Typeface.BOLD), 11);
+                    text(p, Lib.bold(tf), 11);
                     boolean a = s1.draw(c, p, title, 34, W, 20, dx);
                     text(p, tf, 10);
                     done = s2.draw(c, p, body, 34, W, 33, dx) && a;
@@ -345,7 +350,7 @@ final class Scenes {
                 default: {
                     if (icon == null) icon = iconBitmap(iconDr, 16);
                     c.drawBitmap(icon, 0, 1, null);
-                    text(p, Typeface.create(tf, Typeface.BOLD), 16);
+                    text(p, Lib.bold(tf), 16);
                     boolean a = s1.draw(c, p, head(), 18, W, baseline(p, 0, 18), dx);
                     text(p, tf, 16);
                     done = s2.draw(c, p, body.isEmpty() ? " " : body, 0, W, baseline(p, 18, 36), dx) && a;
@@ -497,7 +502,7 @@ final class Scenes {
                 return;
             }
             for (int i = 0; i < n; i++) {
-                text(p, i == n - 1 ? Typeface.create(tf, Typeface.BOLD) : tf, size);
+                text(p, i == n - 1 ? Lib.bold(tf) : tf, size);
                 String line = org.ponydroidos.outerlab.NowPlaying.expand(tpl[i]);
                 sc[i].draw(c, p, line.isEmpty() ? " " : line, 0, W, baseline(p, rowH * i, rowH * (i + 1)), dx);
             }
@@ -518,7 +523,7 @@ final class Scenes {
         @Override boolean still() { return true; }
         @Override void draw(Canvas c, Paint p, long ms) {
             Date now = new Date();
-            text(p, Typeface.create(tf, Typeface.BOLD), 24);
+            text(p, Lib.bold(tf), 24);
             String t = time.format(now);
             c.drawText(t, (W - p.measureText(t)) / 2f, 22, p);
             text(p, tf, 10);
@@ -799,14 +804,14 @@ final class Scenes {
                 // rows share the panel in proportion to their text sizes, with a dotted divider between
                 int split = Math.round(H * size1 / (size1 + size2));
                 split = Math.max(8, Math.min(H - 8, split));
-                text(p, Typeface.create(tf, Typeface.BOLD), size1);
+                text(p, Lib.bold(tf), size1);
                 cur.draw(c, p, a, 0, W, baseline(p, 0, split), dx);
                 text(p, tf, size2);
                 nxt.draw(c, p, b.isEmpty() ? " " : b, 0, W, baseline(p, split + 1, H), dx);
                 p.reset(); p.setColor(Color.WHITE);
                 for (int x = 0; x < W; x += 2) c.drawPoint(x, split, p);
             } else {
-                text(p, Typeface.create(tf, Typeface.BOLD), sizeOne);
+                text(p, Lib.bold(tf), sizeOne);
                 cur.draw(c, p, a, 0, W, baseline(p, 0, H), dx);
             }
         }
@@ -967,7 +972,7 @@ final class Scenes {
             }
             // ringing: the header blinks so it reads as a call from across the room
             if (!ringing || ((ms / 500) & 1) == 0) c.drawText(top, 0, 9, p);
-            text(p, Typeface.create(tf, Typeface.BOLD), 16);
+            text(p, Lib.bold(tf), 16);
             String w = who.isEmpty() ? (number.isEmpty() ? "Unknown" : number) : who;
             name.draw(c, p, w, 0, W, baseline(p, 11, 29), dx);
             if (!who.isEmpty() && !number.isEmpty()) {

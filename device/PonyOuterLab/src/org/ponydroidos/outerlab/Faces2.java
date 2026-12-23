@@ -44,7 +44,7 @@ final class Faces2 {
         }
     }
 
-    static final String SILK = "Silkscreen.ttf", VT = "VT323.ttf", GOTH = "DotGothic16.ttf",
+    static final String SILK = "Silkscreen.ttf", VT = "VT323.ttf", GOTH = "PonyGothic16.ttf",
             SEG7 = "DSEG7-Classic.ttf";
 
     private final Rect r = new Rect(), rc = new Rect();
