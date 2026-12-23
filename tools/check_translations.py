@@ -43,7 +43,7 @@ def main():
     total = 0
 
     for directory, _, files in os.walk(root):
-        if not directory.endswith("/res/values"):
+        if not directory.endswith("/res/values") or "PonyGpsTest" in directory:  # GPS Test isn't shipped
             continue
         for filename in files:
             if filename not in ("texts.xml", "pony_texts.xml", "strings.xml", "conky.xml") or "iconpacks" in directory or "/PonyLaunchers/" in directory and filename == "strings.xml":

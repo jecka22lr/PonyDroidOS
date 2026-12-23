@@ -6,7 +6,7 @@ All our apps read their texts from Android resource files, so a new language nee
 
 | Part | English file |
 | --- | --- |
-| Our apps: Kisekae (`PonySetup`), Tweaks, Outer Lab, Pony Checkup, System updates, Pony Widgets, GPS Test, Clock, Calendar, Calculator | `device/<app folder>/res/values/texts.xml` |
+| Our apps: Kisekae (`PonySetup`), Tweaks, Outer Lab, Pony Checkup, System updates, Pony Widgets, Clock, Calendar, Calculator | `device/<app folder>/res/values/texts.xml` |
 | Themes of the Pony Conky widget | `device/PonyWidgets/res/values/conky.xml` |
 | Files, Reader, Phone, Contacts, Messages, Music, Vibration, Stores and extras | `device/<app folder>/res/values/strings.xml` |
 | The old home screens, six of them | `device/PonyLaunchers/<home>/res/values/pony_texts.xml` |
