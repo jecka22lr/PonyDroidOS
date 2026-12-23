@@ -812,7 +812,7 @@ public class LauncherModel {
                                 continue;
                             }
 
-                            if (itemType == LauncherSettings.Favorites.ITEM_TYPE_APPLICATION) {
+                            if (itemType == LauncherSettings.Favorites.ITEM_TYPE_APPLICATION || ponyIsApp(manager, intent)) {
                                 info = getApplicationInfo(manager, intent, launcher);
                             } else {
                                 info = getApplicationInfoShortcut(c, launcher, iconTypeIndex,
@@ -1499,7 +1499,7 @@ public class LauncherModel {
                             return null;
                         }
 
-                        if (itemType == LauncherSettings.Favorites.ITEM_TYPE_APPLICATION) {
+                        if (itemType == LauncherSettings.Favorites.ITEM_TYPE_APPLICATION || ponyIsApp(manager, intent)) {
                             info = getApplicationInfo(manager, intent, context);
                         } else {
                             info = getApplicationInfoShortcut(c, context, iconTypeIndex,
@@ -1526,5 +1526,11 @@ public class LauncherModel {
         }
 
         return info;
+    }
+
+    /** K11a: whether a stored shortcut simply opens an app; then its icon and name come from the app, so they follow the theme. */
+    static boolean ponyIsApp(PackageManager manager, Intent intent) {
+        return Intent.ACTION_MAIN.equals(intent.getAction()) && intent.hasCategory(Intent.CATEGORY_LAUNCHER)
+                && intent.getComponent() != null && manager.resolveActivity(intent, 0) != null;
     }
 }
