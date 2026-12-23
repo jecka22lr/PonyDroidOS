@@ -1551,7 +1551,7 @@ index 2b7f582733e79945bae63dc3beb0fa0d5bd79726..bcc1f253882a04d9977ed2a5e6196bec
          setMaxLines(mMaxLines);
          if (info.contentDescription != null) {
 diff --git a/src/com/android/launcher3/Hotseat.java b/src/com/android/launcher3/Hotseat.java
-index 51f38194608837175fda0825d1b7a05906ff965f..720cca1ec7449b24bb1e59aa4302476e0df7c216 100644
+index 51f38194608837175fda0825d1b7a05906ff965f..b5606effe3fe25da36fe5b500781e474d64a682f 100644
 --- a/src/com/android/launcher3/Hotseat.java
 +++ b/src/com/android/launcher3/Hotseat.java
 @@ -19,6 +19,9 @@ package com.android.launcher3;
@@ -1572,7 +1572,7 @@ index 51f38194608837175fda0825d1b7a05906ff965f..720cca1ec7449b24bb1e59aa4302476e
  
      public Hotseat(Context context) {
          this(context, null);
-@@ -76,6 +80,89 @@ public class Hotseat extends CellLayout implements LogContainerProvider, Insetta
+@@ -76,6 +80,96 @@ public class Hotseat extends CellLayout implements LogContainerProvider, Insetta
          } else {
              setGridSize(idp.numHotseatIcons, 1);
          }
@@ -1624,6 +1624,13 @@ index 51f38194608837175fda0825d1b7a05906ff965f..720cca1ec7449b24bb1e59aa4302476e
 +        final BubbleTextView button = (BubbleTextView) launcher.getLayoutInflater()
 +                .inflate(R.layout.app_icon, this, false);
 +        android.graphics.drawable.Drawable icon = getContext().getDrawable(R.drawable.ic_ponydroid_all_apps);
++        try {   // K11b: the icon pack's own key
++            final Object own = Class.forName("android.content.pm.PonyIcons").getMethod("get", String.class, android.content.res.Resources.class)
++                    .invoke(null, "ponydroid.allapps", getResources());
++            if (own != null) icon = (android.graphics.drawable.Drawable) own;
++        } catch (Throwable t) {
++            // the normal one
++        }
 +        try {
 +            final com.android.launcher3.icons.LauncherIcons li =
 +                    com.android.launcher3.icons.LauncherIcons.obtain(getContext());

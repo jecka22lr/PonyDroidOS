@@ -20797,7 +20797,7 @@ index 0000000000000000000000000000000000000000..8be80b1e9c500eb361b36cad9bf614f4
 +    }
 +}
 diff --git a/packages/SystemUI/src/com/android/systemui/BatteryMeterView.java b/packages/SystemUI/src/com/android/systemui/BatteryMeterView.java
-index da7558c1826d61108eb89d46c123a8525e071474..3418a73b2bcfc077d7062f0c047467274e98f6ea 100644
+index da7558c1826d61108eb89d46c123a8525e071474..a8f50072e4369e41d8c14333af9a644c5d8b7aa9 100644
 --- a/packages/SystemUI/src/com/android/systemui/BatteryMeterView.java
 +++ b/packages/SystemUI/src/com/android/systemui/BatteryMeterView.java
 @@ -119,6 +119,7 @@ public class BatteryMeterView extends LinearLayout implements
@@ -20881,7 +20881,20 @@ index da7558c1826d61108eb89d46c123a8525e071474..3418a73b2bcfc077d7062f0c04746727
              default:
              case BATTERY_STYLE_PORTRAIT:
                  mBatteryIconView.setImageDrawable(mThemedDrawable);
-@@ -633,6 +679,7 @@ public class BatteryMeterView extends LinearLayout implements
+@@ -619,6 +665,12 @@ public class BatteryMeterView extends LinearLayout implements
+         mNonAdaptedSingleToneColor = mDualToneHandler.getSingleColor(intensity);
+         mNonAdaptedForegroundColor = mDualToneHandler.getFillColor(intensity);
+         mNonAdaptedBackgroundColor = mDualToneHandler.getBackgroundColor(intensity);
++        final int glow = com.android.systemui.statusbar.PonyBar.flipGlow(mContext);   // K11b: the accent, darker where the bar is light
++        if (glow != 0) {
++            mNonAdaptedSingleToneColor = com.android.internal.graphics.ColorUtils.blendARGB(glow, mDualToneHandler.getSingleColor(1), intensity);
++            mNonAdaptedForegroundColor = mNonAdaptedSingleToneColor;
++            mNonAdaptedBackgroundColor = mNonAdaptedSingleToneColor & 0x00FFFFFF | mNonAdaptedBackgroundColor & 0xFF000000;
++        }
+ 
+         if (!mUseWallpaperTextColors) {
+             updateColors(mNonAdaptedForegroundColor, mNonAdaptedBackgroundColor,
+@@ -633,6 +685,7 @@ public class BatteryMeterView extends LinearLayout implements
          mCircleDrawable.setColors(foregroundColor, backgroundColor, singleToneColor);
          mFullCircleDrawable.setColors(foregroundColor, backgroundColor, singleToneColor);
          mTextColor = singleToneColor;
@@ -21779,10 +21792,10 @@ index a043f0f1e50c5a88c3e49022682f8c722655c219..61dccc8a6365e1a2e7dacb22623de611
  }
 diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/PonyBar.java b/packages/SystemUI/src/com/android/systemui/statusbar/PonyBar.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..c625c8841a7d7fd409f933f51cac0905cc90095f
+index 0000000000000000000000000000000000000000..44b978988ff7ca88f8ed6a2e4285440e9b5c3091
 --- /dev/null
 +++ b/packages/SystemUI/src/com/android/systemui/statusbar/PonyBar.java
-@@ -0,0 +1,64 @@
+@@ -0,0 +1,72 @@
 +package com.android.systemui.statusbar;
 +
 +import android.content.Context;
@@ -21796,6 +21809,14 @@ index 0000000000000000000000000000000000000000..c625c8841a7d7fd409f933f51cac0905
 +public final class PonyBar {
 +    /** Only functions, nothing to make. */
 +    private PonyBar() { }
++
++    /** K11b: the colour of the icons in the Flipped theme, on its black bar; 0 in all other themes. */
++    public static int flipGlow(Context c) {
++        try {
++            if (!"flipped".equals(android.provider.Settings.System.getString(c.getContentResolver(), "pony_theme"))) return 0;
++            return new org.ponydroidos.look.Flip(c.getColor(c.getResources().getIdentifier("accent_device_default_dark", "color", "android"))).glow;
++        } catch (Throwable t) { return 0; }
++    }
 +
 +    /** Whether the status bar pack has colours of its own that must stay. */
 +    public static boolean keepColors(Context c) {
@@ -24823,7 +24844,7 @@ index b6a284c5e3c4306ae9a6624e81399f09b59f6f21..dcea949e7b67c22a41863c673075b5ac
       * This method must be called at the end of the bouncer animation when
       * the translation is performed manually by the user, otherwise FalsingManager
 diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/phone/KeyguardStatusBarView.java b/packages/SystemUI/src/com/android/systemui/statusbar/phone/KeyguardStatusBarView.java
-index d64266ad262695d52f5abc2aac70350ebdb9952a..51b8bc2b0d225902514b3320dd818c18487e0fef 100644
+index d64266ad262695d52f5abc2aac70350ebdb9952a..182338025ac8b3fd707fa1a381e7d70b469ad4cc 100644
 --- a/packages/SystemUI/src/com/android/systemui/statusbar/phone/KeyguardStatusBarView.java
 +++ b/packages/SystemUI/src/com/android/systemui/statusbar/phone/KeyguardStatusBarView.java
 @@ -112,6 +112,27 @@ public class KeyguardStatusBarView extends RelativeLayout
@@ -24862,7 +24883,7 @@ index d64266ad262695d52f5abc2aac70350ebdb9952a..51b8bc2b0d225902514b3320dd818c18
          final TunerService tunerService = Dependency.get(TunerService.class);
          tunerService.addTunable(this, DISPLAY_CUTOUT_MODE);
      }
-@@ -485,6 +507,12 @@ public class KeyguardStatusBarView extends RelativeLayout
+@@ -485,6 +507,14 @@ public class KeyguardStatusBarView extends RelativeLayout
                  Color.luminance(textColor) < 0.5 ? R.color.dark_mode_icon_color_single_tone :
                  R.color.light_mode_icon_color_single_tone);
          float intensity = textColor == Color.WHITE ? 0 : 1;
@@ -24872,6 +24893,8 @@ index d64266ad262695d52f5abc2aac70350ebdb9952a..51b8bc2b0d225902514b3320dd818c18
 +            iconColor = Utils.getColorStateListDefaultColor(mContext, ponyTone == 1
 +                    ? R.color.dark_mode_icon_color_single_tone : R.color.light_mode_icon_color_single_tone);
 +        }
++        int glow = com.android.systemui.statusbar.PonyBar.flipGlow(mContext);   // K11b: its bar is black, whatever the wallpaper
++        if (glow != 0) { iconColor = glow; intensity = 0; }
          mCarrierLabel.setTextColor(iconColor);
          if (mIconManager != null) {
              mIconManager.setTint(iconColor);
