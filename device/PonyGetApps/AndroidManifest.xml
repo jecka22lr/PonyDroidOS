@@ -3,6 +3,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.ponydroidos.apps" android:versionCode="1" android:versionName="1.0">
     <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="30" />
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- K11h: opens the restore page of Seedvault, the backup app -->
+    <uses-permission android:name="com.stevesoltys.seedvault.RESTORE_BACKUP" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />

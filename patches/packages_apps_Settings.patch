@@ -5812,6 +5812,52 @@ index 0000000000000000000000000000000000000000..63ad8af52afc73a4fa4555d59ebe7e08
 +    <string name="ponydroid_version">PonyDroidOS version</string>
 +    <string name="ponydroid_version_summary">%1$s (based on crDroid %2$s)</string>
 +</resources>
+diff --git a/res/values/strings.xml b/res/values/strings.xml
+index 254c649e8f7711f3abf4ef7ca7f20206d59b37a3..50bcd901374110a4e4a348b758adaa108c34a71f 100644
+--- a/res/values/strings.xml
++++ b/res/values/strings.xml
+@@ -928,11 +928,11 @@
+     <!-- Content of the dialog shown when the user tries to skip fingerprint setup, asking them to confirm the action [CHAR LIMIT=NONE] -->
+     <string name="setup_fingerprint_enroll_enrolling_skip_message">You\u2019ve chosen to use your fingerprint as one way to unlock your phone. If you skip now, you\u2019ll need to set this up later. Setup takes only a minute or so.</string>
+     <!-- Dialog text shown when the user tries to skip setting up a screen lock, warning that they can't continue to set fingerprint. (tablet) [CHAR LIMIT=NONE] -->
+-    <string name="fingerprint_lock_screen_setup_skip_dialog_text" product="tablet">Protect your tablet with a screen lock option so no one will be able to use it if it is lost or stolen. You also need a screen lock option to set up fingerprint. Tap Cancel, then set a PIN, pattern, or password.</string>
++    <string name="fingerprint_lock_screen_setup_skip_dialog_text" product="tablet">Protect your tablet with a screen lock option so no one will be able to use it if it is lost or stolen. You also need a screen lock option to set up fingerprint. Tap Cancel, then set a PIN or password.</string>
+     <!-- Dialog text shown when the user tries to skip setting up a screen lock, warning that they can't continue to set fingerprint. (device) [CHAR LIMIT=NONE] -->
+-    <string name="fingerprint_lock_screen_setup_skip_dialog_text" product="device">Protect your device with a screen lock option so no one will be able to use it if it is lost or stolen. You also need a screen lock option to set up fingerprint. Tap Cancel, then set a PIN, pattern, or password.</string>
++    <string name="fingerprint_lock_screen_setup_skip_dialog_text" product="device">Protect your device with a screen lock option so no one will be able to use it if it is lost or stolen. You also need a screen lock option to set up fingerprint. Tap Cancel, then set a PIN or password.</string>
+     <!-- Dialog text shown when the user tries to skip setting up a screen lock, warning that they can't continue to set fingerprint. (default) [CHAR LIMIT=NONE] -->
+-    <string name="fingerprint_lock_screen_setup_skip_dialog_text" product="default">Protect your phone with a screen lock option so no one will be able to use it if it is lost or stolen. You also need a screen lock option to set up fingerprint. Tap Cancel, then set a PIN, pattern, or password.</string>
++    <string name="fingerprint_lock_screen_setup_skip_dialog_text" product="default">Protect your phone with a screen lock option so no one will be able to use it if it is lost or stolen. You also need a screen lock option to set up fingerprint. Tap Cancel, then set a PIN or password.</string>
+     <!-- Dialog text shown when the user tries to skip setting up a screen lock, warning that they can't continue to set face unlock. (tablet) [CHAR LIMIT=NONE] -->
+     <string name="face_lock_screen_setup_skip_dialog_text" product="tablet">By protecting your tablet with a screen lock option, no one will be able to use it if it is lost or stolen. You also need a screen lock option to set up face unlock. To go back, tap Cancel. </string>
+     <!-- Dialog text shown when the user tries to skip setting up a screen lock, warning that they can't continue to set face unlock. (device) [CHAR LIMIT=NONE] -->
+@@ -1209,7 +1209,7 @@
+     <string name="unlock_set_unlock_launch_picker_change_title">Change lock screen</string>
+ 
+     <!--  Summary for PreferenceScreen to change security method: None/Pattern/PIN/Password [CHAR LIMIT=45]  -->
+-    <string name="unlock_set_unlock_launch_picker_change_summary">Change or disable pattern, PIN, or password security</string>
++    <string name="unlock_set_unlock_launch_picker_change_summary">Change or disable PIN or password security</string>
+ 
+     <!--  Summary for PreferenceScreen to change security method: None/Pattern/PIN/Password [CHAR LIMIT=45]  -->
+     <string name="unlock_set_unlock_launch_picker_enable_summary">Choose a method to lock the screen</string>
+@@ -1352,7 +1352,7 @@
+     <!-- Footer preference text in the screen lock type picker to indicate which app is requesting a new screen lock and that it requests for a medium strength PIN or password [CHAR LIMIT=NONE] -->
+     <string name="unlock_footer_medium_complexity_requested"><xliff:g id="app_name" example="Gmail">%1$s</xliff:g> recommends a new PIN or password and may not work as expected without one</string>
+     <!-- Footer preference text in the screen lock type picker to indicate which app is requesting a new screen lock and it requests for any screen lock [CHAR LIMIT=NONE] -->
+-    <string name="unlock_footer_low_complexity_requested"><xliff:g id="app_name" example="Gmail">%1$s</xliff:g> recommends a new pattern, PIN, or password and may not work as expected without one</string>
++    <string name="unlock_footer_low_complexity_requested"><xliff:g id="app_name" example="Gmail">%1$s</xliff:g> recommends a new PIN or password and may not work as expected without one</string>
+     <!-- Footer preference text in the screen lock type picker to indicate which app is requesting a new screen lock [CHAR LIMIT=NONE] -->
+     <string name="unlock_footer_none_complexity_requested"><xliff:g id="app_name" example="Gmail">%1$s</xliff:g> recommends a new screen lock</string>
+ 
+@@ -4311,7 +4311,7 @@
+     <!-- Title of the dialog that asks the user to contact the IT admin to reset password [CHAR LIMIT=40] -->
+     <string name="forgot_password_title">Contact your IT admin</string>
+     <!-- Content of the dialog that asks the user to contact the IT admin to reset password [CHAR LIMIT=100] -->
+-    <string name="forgot_password_text">They can help you reset your PIN, pattern, or password</string>
++    <string name="forgot_password_text">They can help you reset your PIN or password</string>
+ 
+     <!-- Warning that appears below the unknown sources switch in settings -->
+     <string name="install_all_warning" product="tablet">
 diff --git a/res/xml/accessibility_settings.xml b/res/xml/accessibility_settings.xml
 index 004cfeda042ad580c1d747d051d2e8dfb112a529..0bf0ddfdc357a33fff17934bd764b63485a5880c 100644
 --- a/res/xml/accessibility_settings.xml
@@ -6111,7 +6157,7 @@ index 1c2952a3b46ca02df916aaf9e7282ca1f8491cae..a5ddd4b5f552294141c277f578eb1533
              actionBar.setDisplayShowTitleEnabled(true);
          }
 diff --git a/src/com/android/settings/accessibility/BalanceSeekBar.java b/src/com/android/settings/accessibility/BalanceSeekBar.java
-index ecc226bd67d0ee027e43a0eb7ead09295d7d4960..d6e40c70062e541a73ecc12b8af4ac82993f261c 100644
+index ecc226bd67d0ee027e43a0eb7ead09295d7d4960..42cc3479e70ea3c375fa0f255f8f81f98c939fa0 100644
 --- a/src/com/android/settings/accessibility/BalanceSeekBar.java
 +++ b/src/com/android/settings/accessibility/BalanceSeekBar.java
 @@ -123,6 +123,12 @@ public class BalanceSeekBar extends SeekBar {
@@ -6127,6 +6173,26 @@ index ecc226bd67d0ee027e43a0eb7ead09295d7d4960..d6e40c70062e541a73ecc12b8af4ac82
      @Override
      public void setOnSeekBarChangeListener(OnSeekBarChangeListener listener) {
          synchronized (mListenerLock) {
+@@ -139,9 +145,8 @@ public class BalanceSeekBar extends SeekBar {
+         mSnapThreshold = max * SNAP_TO_PERCENTAGE;
+     }
+ 
+-    // Note: the superclass AbsSeekBar.onDraw is synchronized.
+     @Override
+-    protected synchronized void onDraw(Canvas canvas) {
++    protected void drawTickMarks(Canvas canvas) {   // K11h-mark: was in onDraw, where the groove of a theme covered it
+         // Draw a vertical line at 50% that represents centred balance
+         int seekBarCenter = (canvas.getHeight() - getPaddingBottom()) / 2;
+         canvas.save();
+@@ -149,7 +154,7 @@ public class BalanceSeekBar extends SeekBar {
+                 seekBarCenter - (mCenterMarkerRect.bottom / 2));
+         canvas.drawRect(mCenterMarkerRect, mCenterMarkerPaint);
+         canvas.restore();
+-        super.onDraw(canvas);
++        super.drawTickMarks(canvas);
+     }
+ 
+     @VisibleForTesting
 diff --git a/src/com/android/settings/applications/appinfo/AppButtonsPreferenceController.java b/src/com/android/settings/applications/appinfo/AppButtonsPreferenceController.java
 index 36ad2ce9746c7aa8ff94183c22def30724e054e2..8b9180f2931d030d7a44e77206527e246df5cbde 100644
 --- a/src/com/android/settings/applications/appinfo/AppButtonsPreferenceController.java
@@ -7148,7 +7214,7 @@ index 0000000000000000000000000000000000000000..f40012da05d10b7d95d584d0e76738dc
 +}
 diff --git a/src/com/android/settings/pony/PonyRows.java b/src/com/android/settings/pony/PonyRows.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..c2ee4d3d0665eb4a560024d4d4fd0d99bbac94cc
+index 0000000000000000000000000000000000000000..f0fcbccb1cf9b61cd14597f0f11950cf04491f9f
 --- /dev/null
 +++ b/src/com/android/settings/pony/PonyRows.java
 @@ -0,0 +1,249 @@
@@ -7334,7 +7400,7 @@ index 0000000000000000000000000000000000000000..c2ee4d3d0665eb4a560024d4d4fd0d99
 +            v.setSelected(f); if (t != null) t.setTextColor(c); for (TextView s : small) if (s != null) s.setTextColor(ink(dim));
 +            if (i != null) i.setColorFilter(on, android.graphics.PorterDuff.Mode.SRC_IN);
 +            b.setThumbTintList(c); b.setProgressBackgroundTintList(ink(dim));
-+            if (b instanceof com.android.settings.accessibility.BalanceSeekBar) ((com.android.settings.accessibility.BalanceSeekBar) b).ponyMark(on); else b.setProgressTintList(c);
++            if (b instanceof com.android.settings.accessibility.BalanceSeekBar) ((com.android.settings.accessibility.BalanceSeekBar) b).ponyMark(com.android.internal.widget.PonySlider.MARK); else   /* K11h-mark: on the black groove */ b.setProgressTintList(c);
 +        };
 +        b.setOnFocusChangeListener(paint); paint.onFocusChange(b, b.isFocused());
 +    }

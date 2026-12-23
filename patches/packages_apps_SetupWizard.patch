@@ -2291,7 +2291,7 @@ index 4794fc6583aa1af99dd1e067b593d4cdcaa863e9..ed75896e4a46090d27d6c605e84c6f2f
      <string name="update_recovery_title">更新 Lineage Recovery</string>
      <string name="update_recovery_description">每次更新後，在第一次啟動時更新 Lineage Recovery。</string>
 diff --git a/res/values/strings.xml b/res/values/strings.xml
-index fc20afc579a9308522827a2aa738fdddfb9f8347..e7f8714bee0dd7ec22b9db291b243c5cdae74a13 100644
+index fc20afc579a9308522827a2aa738fdddfb9f8347..a5c8d0a0632b6c71b380a887c623cc8dcb1fb110 100644
 --- a/res/values/strings.xml
 +++ b/res/values/strings.xml
 @@ -17,7 +17,7 @@
@@ -2312,7 +2312,13 @@ index fc20afc579a9308522827a2aa738fdddfb9f8347..e7f8714bee0dd7ec22b9db291b243c5c
      <string name="services_pp_explanation">These services work for you to extend the capabilities of your device. Data will be used in accordance with <xliff:g id="name" example="crDroid">%1$s</xliff:g>\'s privacy policy.</string>
      <string name="services_find_privacy_policy">You can read the privacy policy on another device by visiting <xliff:g id="uri" example="https://lineageos.org/legal">%1$s</xliff:g></string>
      <string name="services_help_improve_cm">Help improve <xliff:g id="name" example="crDroid">%s</xliff:g></string>
-@@ -103,8 +103,8 @@
+@@ -98,13 +98,13 @@
+     <string name="settings_lockscreen_setup_details">How would you like to lock your screen?</string>
+     <string name="lockscreen_setup_title" product="tablet">Protect your tablet</string>
+     <string name="lockscreen_setup_title" product="default">Protect your phone</string>
+-    <string name="lockscreen_setup_summary"><b>Protect this device</b> and require a PIN, pattern, or password to unlock the screen</string>
++    <string name="lockscreen_setup_summary"><b>Protect this device</b> and require a PIN or password to unlock the screen</string>
+     <string name="lockscreen_setup_screen_lock_setup">Set up</string>
  
      <!-- Backup Restore -->
      <string name="intro_restore_title">Restore apps and data</string>
@@ -2337,8 +2343,22 @@ index 3927eae9ee25fc985a35990d17784fe7f2211d58..b3847f185483efbeb8468b1edef71694
 +        <item name="android:windowAnimationStyle">@null</item>
 +    </style>
  </resources>
+diff --git a/src/org/lineageos/setupwizard/DeviceSpecificActivity.java b/src/org/lineageos/setupwizard/DeviceSpecificActivity.java
+index 9c12e958c2d208a477f243f6ae68191cfb8c58cd..0b1651f3f87ab5af13336d4d69345b7bb38b05ab 100644
+--- a/src/org/lineageos/setupwizard/DeviceSpecificActivity.java
++++ b/src/org/lineageos/setupwizard/DeviceSpecificActivity.java
+@@ -33,7 +33,8 @@ public class DeviceSpecificActivity extends BaseSetupWizardActivity {
+     @Override
+     protected void onCreate(Bundle savedInstanceState) {
+         super.onCreate(savedInstanceState);
+-        onStartSubactivity();
++        // K11h-end: made again after a new language or low memory: our pages are still open above it
++        if (savedInstanceState == null) onStartSubactivity();
+     }
+ 
+     @Override
 diff --git a/src/org/lineageos/setupwizard/FinishActivity.java b/src/org/lineageos/setupwizard/FinishActivity.java
-index f081e2b9fa38a93958823170d762c0224b3a1e6a..7b64a1986d84aa9a6a240f900854d55fe47ce2ed 100644
+index f081e2b9fa38a93958823170d762c0224b3a1e6a..0ca4e1dd17c876bc31d7c890882c6866b8b7bfb6 100644
 --- a/src/org/lineageos/setupwizard/FinishActivity.java
 +++ b/src/org/lineageos/setupwizard/FinishActivity.java
 @@ -78,6 +78,7 @@ public class FinishActivity extends BaseSetupWizardActivity {
@@ -2349,7 +2369,7 @@ index f081e2b9fa38a93958823170d762c0224b3a1e6a..7b64a1986d84aa9a6a240f900854d55f
      }
  
      @Override
-@@ -99,6 +100,15 @@ public class FinishActivity extends BaseSetupWizardActivity {
+@@ -99,6 +100,26 @@ public class FinishActivity extends BaseSetupWizardActivity {
          startFinishSequence();
      }
  
@@ -2359,7 +2379,18 @@ index f081e2b9fa38a93958823170d762c0224b3a1e6a..7b64a1986d84aa9a6a240f900854d55f
 +        mIsFinishing = true;
 +        sendBroadcastAsUser(new Intent(ACTION_SETUP_COMPLETE).setPackage(getPackageName()),
 +                getCallingUserHandle(), FINISH_SETUP);
-+        completeSetup();
++        if (mEnableAccessibilityController != null) mEnableAccessibilityController.onDestroy();
++        handleEnableMetrics(mSetupWizardApp);
++        handleNavKeys(mSetupWizardApp);
++        handleRecoveryUpdate(mSetupWizardApp);
++        SetupWizardUtils.enableCaptivePortalDetection(this);
++        org.lineageos.setupwizard.util.PhoneMonitor.onSetupFinished();
++        // K11h-end: finished comes first. As long as it isn't saved, this app is the home screen and starts the setup again
++        SetupWizardUtils.finishSetupWizard(mSetupWizardApp);
++        SetupWizardUtils.enableStatusBar(this);
++        startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
++                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
++        finishAllAppTasks();
 +    }
 +
      private void finishSetup() {

@@ -1,5 +1,4 @@
 # package|name|what for|MB|version step|signer. Made by newapps/getapps/pins.py, do not edit
 org.fdroid.basic|F-Droid Basic|Free and open source apps|9|0|ef7f822b7653e2011cb8c5a7fc99e8d2ade1717e539ca56d6456295e3bc07312
 com.aurora.store|Aurora Store|Apps from Google Play, no Google account needed|9|0|5c83c7672b929955dc0a1db89a5e6ae4389e2eae7ec939956041694e5815f532
-com.looker.droidify|Droid-ify|F-Droid apps, with a different look|6|0|b4f1c8a81e4b9f6e02638e93bead56656502c21fb95c8d3ec93d0cdd1f6e0d3f
 ru.playsoftware.j2meloader|J2ME Loader|Runs Java Micro Edition (J2ME) applets and games|11|0|e50809b534faee8d6d8a4eff20a298a5e51347a39d1d46413dc8b66e764661b4
