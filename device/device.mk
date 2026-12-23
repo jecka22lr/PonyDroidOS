@@ -386,8 +386,8 @@ $(call inherit-product, vendor/kyocera/kyf42/kyf42-vendor.mk)
 
 # Prima (built into the kernel) loads its config from wlan/prima/
 PRODUCT_COPY_FILES += \
-    vendor/kyocera/kyf42/proprietary/vendor/etc/wifi/WCNSS_qcom_cfg.ini:$(TARGET_COPY_OUT_VENDOR)/firmware/wlan/prima/WCNSS_qcom_cfg.ini \
-    vendor/kyocera/kyf42/proprietary/vendor/etc/wifi/WCNSS_qcom_wlan_nv.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/wlan/prima/WCNSS_qcom_wlan_nv.bin
+    vendor/kyocera/kyf42/proprietary/vendor/etc/wifi/WCNSS_qcom_cfg.ini:$(TARGET_COPY_OUT_VENDOR)/firmware/wlan/prima/WCNSS_qcom_cfg.ini
+# K11a: WCNSS_qcom_wlan_nv.bin is only a link there, made in Android.mk
 PRODUCT_SHIPPING_API_LEVEL := 29
 
 # Fit the 1000 MB system partition
