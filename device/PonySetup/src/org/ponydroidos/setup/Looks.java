@@ -67,11 +67,11 @@ final class Looks {
     /** Whole-phone themes: label, description, font, status bar pack, accent, clock (0 right, 1 centre, 2 left),
      *  mode (1 light, 2 dark, -1 keep), wallpaper file, screen-off animation, switch style, QS tile style. */
     static final Object[][] THEMES = {
-            {"default", tr(R.string.t_default), tr(R.string.roboto_android_icons_crdroid_styles), "roboto", "system", null, 2, -1, null, 0, 0, 0},
+            {"flipped", tr(R.string.flipped), tr(R.string.flipped_sum), "droid", "system", "flipyellow", 0, 2, FlipLook.ID, 0, 0, 0},   // K11a: icons and wallpaper are drawn by FlipLook  K11h-first: what new phones start with
+            {"default", tr(R.string.android_11), tr(R.string.roboto_android_icons_crdroid_styles), "roboto", "system", null, 2, -1, null, 0, 0, 0},
             {"kyf42", tr(R.string.kyf42_classic), tr(R.string.kyoceras_own_icons_pony_red_clock_on), "roboto", "org.ponydroidos.icons.kyf42", "ponyred", 2, -1, null, 0, 0, 0},
             {"g2005", tr(R.string.garakei_2005), tr(R.string.ponymincho_pixel_icons_centred_clock_crt_screen), "mincho", "org.ponydroidos.icons.garakei2005", "ponyred", 1, -1, null, 1, 5, 15},
             {"g2010", tr(R.string.garakei_2010), tr(R.string.ponymincho_rounded_icons_centred_clock_crimson), "mincho", "org.ponydroidos.icons.garakei2010", "crimson", 1, -1, null, 1, 4, 16},
-            {"flipped", tr(R.string.flipped), tr(R.string.flipped_sum), "droid", "system", "flipyellow", 0, 2, FlipLook.ID, 0, 0, 0},   // K11a: icons and wallpaper are drawn by FlipLook
             {"a16", tr(R.string.android_1_6_donut), tr(R.string.droid_sans_g1_icons_mono_lake_wallpaper), "droid", "org.ponydroidos.icons.android16", "gborange", 0, 2, "android-1x.jpg", 0, 0, 0},
             {"a22", tr(R.string.android_2_2_froyo), tr(R.string.droid_sans_froyo_icons_mono_lake_wallpaper), "droid", "org.ponydroidos.icons.android22", "gborange", 0, 2, "android-1x.jpg", 0, 0, 0},
             {"a23", tr(R.string.android_2_3_gingerbread), tr(R.string.droid_sans_green_bars_orange_highlights), "droid", "org.ponydroidos.icons.android23", "gborange", 0, 2, "android-1x.jpg", 1, 0, 0},

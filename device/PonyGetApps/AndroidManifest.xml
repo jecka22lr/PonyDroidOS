@@ -16,7 +16,7 @@
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.CHANGE_COMPONENT_ENABLED_STATE" />
     <uses-permission android:name="android.permission.MANAGE_ROLE_HOLDERS" />
-    <application android:name="org.ponydroidos.look.LookApp" android:label="@string/app_name" android:icon="@drawable/ic_app" android:theme="@android:style/Theme.DeviceDefault.DayNight" android:usesCleartextTraffic="false" android:allowBackup="false" android:supportsRtl="true">
+    <application android:name="org.ponydroidos.look.LookApp" android:label="@string/app_name" android:icon="@drawable/ic_app" android:theme="@style/Plain" android:usesCleartextTraffic="false" android:allowBackup="false" android:supportsRtl="true">
         <!-- K11c: the whole first setup, started by the setup wizard -->
         <activity android:name=".Start" android:exported="true" android:screenOrientation="portrait" android:launchMode="singleTop">
             <intent-filter>

@@ -351,7 +351,7 @@ public class SetupActivity extends Activity {
             list.setAdapter(ad);
             list.setOnItemClickListener((av, v, pos, id) -> pick(pos));
             root.addView(list, new LinearLayout.LayoutParams(-1, 0, 1));
-            if (cur >= 0) list.setSelection(cur);
+            if (cur >= 0) list.setSelectionFromTop(cur, cur == 0 ? 0 : Math.round(40 * a.getResources().getDisplayMetrics().density));   // K11h: a bit of the row above stays in sight
 
             if (step >= 0) {   // first run: Back / Next bar
                 LinearLayout bar = new LinearLayout(a);
