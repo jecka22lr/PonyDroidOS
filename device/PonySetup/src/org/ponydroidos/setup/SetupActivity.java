@@ -443,7 +443,7 @@ public class SetupActivity extends Activity {
                     LinearLayout strip = new LinearLayout(cx);
                     strip.setGravity(Gravity.CENTER_VERTICAL);
                     strip.setPadding(0, px(cx, 6), 0, px(cx, 4));
-                    ColorStateList tint = cx.getColorStateList(attr(cx, android.R.attr.textColorPrimary));
+                    ColorStateList tint = ink(cx, android.R.attr.textColorPrimary);
                     for (Drawable d : o.icons) {
                         ImageView iv = new ImageView(cx);
                         Drawable dd = d.getConstantState() != null ? d.getConstantState().newDrawable().mutate() : d;
@@ -451,7 +451,7 @@ public class SetupActivity extends Activity {
                         iv.setImageDrawable(dd);
                         iv.setAdjustViewBounds(true);
                         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, px(cx, o.tintIcons ? 22 : 36));
-                        lp.setMarginEnd(px(cx, 14));
+                        lp.setMarginEnd(px(cx, o.tintIcons ? 14 : 6));   // six app icons fit next to the round button
                         strip.addView(iv, lp);
                     }
                     col.addView(strip);
@@ -461,7 +461,7 @@ public class SetupActivity extends Activity {
                     TextView d = new TextView(cx);
                     d.setText(o.desc);
                     d.setTextAppearance(attr(cx, android.R.attr.textAppearanceListItemSecondary));
-                    d.setTextColor(cx.getColorStateList(attr(cx, android.R.attr.textColorSecondary)));
+                    d.setTextColor(ink(cx, android.R.attr.textColorSecondary));
                     col.addView(d);
                 }
                 row.addView(col, new LinearLayout.LayoutParams(0, -2, 1));
@@ -524,6 +524,14 @@ public class SetupActivity extends Activity {
         b.setText(label);
         b.setOnClickListener(v -> r.run());
         return b;
+    }
+
+    /** K11a: a text colour of the theme. A look may give it as a plain number (PonyLook does), which has no resource to ask for. */
+    static ColorStateList ink(Context c, int a) {
+        android.content.res.TypedArray t = c.obtainStyledAttributes(new int[]{a});
+        ColorStateList l = t.getColorStateList(0);
+        t.recycle();
+        return l != null ? l : ColorStateList.valueOf(0xFF808080);
     }
 
     /** A look of the theme. */
