@@ -74,6 +74,33 @@ index f364370b19ebc1d2256418245d37251644aead4e..eb1e183ac4dc5528ca8d4b7ab2db65d5
 +        <path android:fillColor="#fff" android:pathData="M3942 17371 c-17 -10 -18 -10 178 -46 304 -56 456 -114 635 -241 56 -39 105 -84 93 -84 -3 0 -35 13 -70 30 -158 71 -337 97 -569 81 -403 -26 -746 -172 -1184 -504 l-100 -76 -135 133 c-153 150 -191 180 -219 171 -45 -14 -168 -440 -237 -825 l-29 -155 -260 -264 c-143 -144 -287 -282 -320 -306 -123 -87 -258 -121 -443 -112 -109 5 -113 5 -98 -12 9 -10 34 -26 56 -36 22 -10 40 -22 40 -28 0 -18 -218 -1 -290 22 -115 37 -230 144 -276 255 -11 25 -22 46 -26 46 -5 0 -8 -30 -8 -67 1 -225 118 -432 295 -524 106 -55 190 -74 327 -74 65 0 118 -2 118 -4 0 -2 -15 -53 -34 -115 -71 -234 -187 -681 -216 -833 -12 -65 -25 -124 -29 -132 -15 -31 -231 -94 -486 -142 -136 -25 -198 -32 -311 -33 -78 0 -140 -4 -138 -8 7 -10 209 -75 309 -98 123 -29 314 -41 460 -30 66 5 120 8 121 7 1 -1 -4 -60 -11 -132 -69 -663 -67 -1461 6 -1884 68 -399 206 -758 380 -988 21 -29 39 -58 39 -65 0 -29 -162 -304 -220 -373 -83 -101 -167 -237 -260 -421 -184 -365 -259 -751 -219 -1135 13 -131 44 -277 75 -353 13 -32 35 -106 49 -165 107 -445 295 -787 564 -1026 111 -99 321 -246 321 -226 0 5 -20 38 -45 73 -282 398 -371 596 -419 938 -17 125 -31 318 -22 309 4 -4 20 -56 36 -115 62 -237 159 -466 274 -652 238 -383 619 -740 966 -904 122 -58 308 -130 322 -126 6 2 -23 29 -63 59 -103 78 -266 235 -361 348 -159 190 -258 363 -341 591 -76 211 -107 345 -122 535 -7 88 1 72 55 -115 103 -359 256 -656 452 -880 154 -176 353 -347 494 -426 70 -39 211 -98 259 -108 l30 -6 -30 26 c-155 134 -242 254 -359 493 -74 152 -131 300 -124 322 2 6 24 -15 48 -47 131 -177 264 -294 426 -375 l101 -52 7 -126 c3 -69 15 -211 26 -316 36 -338 40 -377 50 -615 10 -235 6 -462 -21 -1013 -6 -126 -8 -244 -5 -262 4 -20 19 -44 38 -60 l31 -26 -7 -122 c-25 -442 -90 -821 -225 -1312 -132 -481 -289 -877 -464 -1173 -37 -62 -67 -116 -67 -121 0 -7 60 -55 108 -87 2 -1 -4 -30 -13 -65 -11 -40 -15 -88 -13 -128 4 -62 6 -66 48 -102 124 -107 318 -163 660 -189 482 -37 753 -36 1042 5 118 17 101 21 175 -40 l25 -20 -16 -81 c-21 -112 -12 -142 69 -221 72 -71 206 -141 329 -173 222 -57 813 -54 1183 6 251 40 416 88 562 164 105 55 157 101 186 166 21 47 30 56 84 84 l61 30 0 71 0 72 38 -7 c261 -43 736 -30 1112 30 245 39 521 114 644 176 74 37 215 129 239 156 22 24 30 71 67 407 44 404 50 486 56 770 3 143 7 266 10 273 3 9 15 4 41 -17 59 -47 137 -77 291 -110 307 -67 498 -24 740 167 191 150 296 326 356 593 44 195 45 373 4 542 -13 52 -28 45 -28 -14 0 -60 -50 -239 -89 -324 -73 -154 -163 -247 -270 -279 -160 -47 -353 7 -489 138 -58 55 -132 145 -132 159 0 3 37 3 83 0 154 -11 286 39 407 154 81 76 122 136 161 237 29 75 54 252 28 196 -7 -14 -30 -62 -51 -108 -49 -105 -129 -187 -226 -234 -58 -27 -80 -32 -169 -36 -83 -4 -113 -1 -170 16 -79 24 -168 76 -194 112 -38 52 -54 195 -54 485 1 310 8 377 91 895 70 439 71 444 150 678 274 823 372 1764 254 2446 -83 484 -281 948 -563 1320 -192 254 -347 415 -500 517 -214 143 -401 211 -620 226 -96 6 -104 8 -147 41 -94 73 -299 156 -450 183 -95 17 -272 14 -354 -5 -38 -9 -71 -14 -73 -12 -2 2 11 26 30 53 93 128 183 349 248 602 82 321 117 601 144 1144 l15 308 33 42 c267 332 477 959 596 1782 53 369 65 510 66 785 0 315 -7 350 -94 442 -74 79 -95 81 -261 33 -131 -38 -350 -122 -476 -182 -43 -21 -78 -32 -83 -27 -4 5 -25 56 -46 114 -87 241 -185 401 -340 556 -244 243 -672 453 -1057 518 -289 49 -625 34 -875 -40 -141 -42 -125 -46 -173 43 -162 301 -496 539 -825 589 -99 15 -382 19 -403 5z" />
 +    </group>
  </vector>
+diff --git a/res/drawable/pony_ic_home_foreground.xml b/res/drawable/pony_ic_home_foreground.xml
+new file mode 100644
+index 0000000000000000000000000000000000000000..99bd5829076c5822cc8a5670e0bc6159fb3377fb
+--- /dev/null
++++ b/res/drawable/pony_ic_home_foreground.xml
+@@ -0,0 +1,7 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) 2026 PonyDroidOS -->
++<!-- K11h: a house on the accent colour, for PonyDroidOS Home in lists of apps -->
++<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
++    <path android:fillColor="#17181A" android:pathData="M54,29 L82,54 L77,59 L74,56.4 L74,78 L34,78 L34,56.4 L31,59 L26,54 Z" />
++    <path android:fillColor="#FFFFFF" android:pathData="M48,60 L60,60 L60,78 L48,78 Z" />
++</vector>
+diff --git a/res/mipmap-anydpi/ic_launcher.xml b/res/mipmap-anydpi/ic_launcher.xml
+index 71034040bf433f9edaf93b4a469f50a81e7b12fd..0044cf5080e0ea57f83d638c5a3e80ad35b0b5de 100644
+--- a/res/mipmap-anydpi/ic_launcher.xml
++++ b/res/mipmap-anydpi/ic_launcher.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
++<!-- SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) 2026 PonyDroidOS -->
+ <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+-    <background android:drawable="@mipmap/ic_launcher_background"/>
+-    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
++    <background android:drawable="@*android:color/accent_device_default_light" />
++    <foreground android:drawable="@drawable/pony_ic_home_foreground" />
+ </adaptive-icon>
+-
 diff --git a/res/values-ar-rSA/cr_strings.xml b/res/values-ar-rSA/cr_strings.xml
 index fd0e570a56e29e48c5912e65119cc22b29948e1c..eaea354920027f717d7621784efa8fc07ab790d0 100644
 --- a/res/values-ar-rSA/cr_strings.xml
@@ -1502,6 +1529,19 @@ index 200508ed85cb613aca4fd6591b81c46202c62b9c..f43a9c6eca8b8a6ad76f9836a4b93515
 +        launcher:packageName="com.android.settings"
 +        launcher:className="com.android.settings.Settings" />
  </favorites>
+diff --git a/res/xml/launcher_home_screen_preferences.xml b/res/xml/launcher_home_screen_preferences.xml
+index 8604ff065fb297bf2bced007405a4fda658cc8ef..f9425dcc2ecdea5bebfa727e1ea5ccafb66e135a 100644
+--- a/res/xml/launcher_home_screen_preferences.xml
++++ b/res/xml/launcher_home_screen_preferences.xml
+@@ -34,7 +34,7 @@
+         android:dependency="pref_show_quickspace"
+         android:summary="@string/quickspace_psa_summary"
+         android:title="@string/quickspace_psa_title"
+-        android:defaultValue="true"
++        android:defaultValue="false"
+         android:persistent="true" />
+ 
+     <SwitchPreference
 diff --git a/src/com/android/launcher3/BubbleTextView.java b/src/com/android/launcher3/BubbleTextView.java
 index 2b7f582733e79945bae63dc3beb0fa0d5bd79726..bcc1f253882a04d9977ed2a5e6196bec0add3595 100644
 --- a/src/com/android/launcher3/BubbleTextView.java
@@ -1783,6 +1823,19 @@ index 0000000000000000000000000000000000000000..6c740fa059b6b0297e6d137b06cbd1ce
 +        for (int y = 0; y + sy <= c.getCountY(); y++) for (int x = 0; x + sx <= c.getCountX(); x++) if (c.isRegionVacant(x, y, sx, sy)) return new int[]{x, y, sx, sy}; return null;
 +    }
 +}
+diff --git a/src/com/android/launcher3/Utilities.java b/src/com/android/launcher3/Utilities.java
+index f7f0ad3ce80f7e5bff0c17d76ea780e2947a9352..ec013278035f91a078a94fcb66f900f6ecf0da44 100644
+--- a/src/com/android/launcher3/Utilities.java
++++ b/src/com/android/launcher3/Utilities.java
+@@ -796,7 +796,7 @@ public final class Utilities {
+     }
+ 
+     public static boolean isQuickspacePersonalityEnabled(Context context) {
+-        return getPrefs(context).getBoolean(KEY_SHOW_QUICKSPACE_PSONALITY, true);
++        return getPrefs(context).getBoolean(KEY_SHOW_QUICKSPACE_PSONALITY, false)   /* K11h-greet */;
+     }
+ 
+     public static int getAllAppsScrimAlpha(Context context) {
 diff --git a/src/com/android/launcher3/folder/FolderIcon.java b/src/com/android/launcher3/folder/FolderIcon.java
 index b0fb2d8bff24e1fbb1ccc32278c4282f359fac79..5f91b1a001751ea88a216aaaecba690ed9e868e2 100644
 --- a/src/com/android/launcher3/folder/FolderIcon.java
@@ -1955,6 +2008,19 @@ index aa3cc823433d54471773f67fa8ac088333a9a068..cce07ea6f1b8a2c97606764e42b8c35d
              if (hotseatOccupancy != null) {
                  if (hotseatOccupancy.cells[(int) item.screenId][0]) {
                      Log.e(TAG, "Error loading shortcut into hotseat " + item
+diff --git a/src/com/android/launcher3/quickspace/QuickEventsController.java b/src/com/android/launcher3/quickspace/QuickEventsController.java
+index d685097153937c2e118c4fbe6d2a3d47ed1cd10e..7ddedc036c54ea1f8b8cea9b050f6caa56070756 100644
+--- a/src/com/android/launcher3/quickspace/QuickEventsController.java
++++ b/src/com/android/launcher3/quickspace/QuickEventsController.java
+@@ -77,7 +77,7 @@ public class QuickEventsController {
+ 
+     public void initQuickEvents() {
+         mPreferences = mContext.getSharedPreferences(LauncherFiles.SHARED_PREFERENCES_KEY, Context.MODE_PRIVATE);
+-        mIsFirstTimeDone = mPreferences.getBoolean(SETTING_DEVICE_INTRO_COMPLETED, false);
++        mIsFirstTimeDone = true;
+         registerPSAListener();
+         updateQuickEvents();
+     }
 diff --git a/src/com/android/launcher3/quickspace/views/DoubleShadowTextView.java b/src/com/android/launcher3/quickspace/views/DoubleShadowTextView.java
 index a35bbc07c092f033f6af38a5c7feaf4d792a0cec..fbcf763d430cc029cce155944d03506c58710869 100644
 --- a/src/com/android/launcher3/quickspace/views/DoubleShadowTextView.java
