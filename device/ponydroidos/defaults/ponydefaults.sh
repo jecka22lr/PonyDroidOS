@@ -15,8 +15,9 @@ fi
 # K11h: phones set up with the first public test build saved "End = sleep". Without a value End closes the app again
 if [ "$(settings get global ponydroidos_defaults_k11h)" != "1" ]; then
     [ "$(settings get system end_button_behavior)" = "2" ] && settings delete system end_button_behavior
+    settings put global development_settings_enabled 1   # K11h-dev: visible from the start; USB debugging stays off
     settings put global ponydroidos_defaults_k11h 1
-    log -t ponydroidos "defaults K11h applied (End closes the app)"
+    log -t ponydroidos "defaults K11h applied (End closes the app, developer options visible, setup finished: $(settings get global device_provisioned))"
 fi
 
 # K8m: F3 hold = Sound profiles. If it was set to the C9 cursor (F1 hold already does that), it moves over;
