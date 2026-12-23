@@ -23,7 +23,7 @@
         android:drawable="@drawable/textfield_searchwidget_pressed" />
     
     <item android:state_enabled="true" android:state_focused="true"
-        android:drawable="@drawable/textfield_searchwidget_selected" />
+       ><layer-list android:paddingMode="stack"><item android:drawable="@drawable/textfield_searchwidget_default" /><item><shape><stroke android:width="3dp" android:color="@*android:color/accent_device_default_dark" /><corners android:radius="4dp" /></shape></item></layer-list></item>
     
     <item android:state_enabled="true"
         android:drawable="@drawable/textfield_searchwidget_default" />

@@ -1571,6 +1571,7 @@ public class Launcher extends Activity
 
         hostView.setFocusable(true);
         hostView.setOnFocusChangeListener(mFocusHandler);
+        hostView.setDefaultFocusHighlightEnabled(false);   // K10z: Android's own highlight would colour the icon
 
         mWorkspace.addInScreen(hostView, item.container, item.screenId,
                 item.cellX, item.cellY, item.spanX, item.spanY, insert);

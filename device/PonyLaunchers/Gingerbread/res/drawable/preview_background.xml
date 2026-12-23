@@ -16,7 +16,7 @@
 
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_pressed="true" android:drawable="@drawable/preview_bg_press" />
-    <item android:state_focused="true" android:state_window_focused="true" android:drawable="@drawable/preview_bg_focus" />
+    <item android:state_focused="true" android:state_window_focused="true"><layer-list android:paddingMode="stack"><item android:drawable="@drawable/preview_bg" /><item><shape><stroke android:width="3dp" android:color="@*android:color/accent_device_default_dark" /><corners android:radius="4dp" /></shape></item></layer-list></item>
     <item android:state_focused="true" android:state_window_focused="false" android:drawable="@drawable/preview_bg" />
     <item android:drawable="@drawable/preview_bg" />
 </selector>

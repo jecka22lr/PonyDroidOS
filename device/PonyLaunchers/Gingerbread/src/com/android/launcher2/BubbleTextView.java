@@ -63,6 +63,7 @@ public class BubbleTextView extends TextView {
 
     private void init() {
         setFocusable(true);
+        setDefaultFocusHighlightEnabled(false);   // K10z: Android's own highlight would colour the icon
         mBackground = getBackground();
         setBackgroundDrawable(null);
 

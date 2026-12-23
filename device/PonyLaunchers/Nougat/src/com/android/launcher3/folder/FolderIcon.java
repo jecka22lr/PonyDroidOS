@@ -184,6 +184,7 @@ public class FolderIcon extends FrameLayout implements FolderListener {
         folderInfo.addListener(icon);
 
         icon.setOnFocusChangeListener(launcher.mFocusHandler);
+        icon.setDefaultFocusHighlightEnabled(false);   // K10z: Android's own highlight would colour the icon
         return icon;
     }
 

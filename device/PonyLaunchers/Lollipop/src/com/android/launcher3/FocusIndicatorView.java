@@ -45,6 +45,7 @@ public class FocusIndicatorView extends View implements View.OnFocusChangeListen
     private boolean mInitiated;
 
     private Pair<View, Boolean> mPendingCall;
+    private final android.graphics.Paint mPaint = new android.graphics.Paint();
 
     public FocusIndicatorView(Context context) {
         this(context, null);
@@ -53,7 +54,9 @@ public class FocusIndicatorView extends View implements View.OnFocusChangeListen
     public FocusIndicatorView(Context context, AttributeSet attrs) {
         super(context, attrs);
         setAlpha(0);
-        setBackgroundColor(getResources().getColor(R.color.focused_background));
+        // K10z: a frame in the accent colour, nothing is painted over the icon
+        mPaint.setColor(PonyKeys.accent(this));
+        setWillNotDraw(false);
     }
 
     @Override
@@ -147,6 +150,24 @@ public class FocusIndicatorView extends View implements View.OnFocusChangeListen
         if (mPendingCall != null) {
             onFocusChange(mPendingCall.first, mPendingCall.second);
         }
+        final float line = 3 * getResources().getDisplayMetrics().density, w = getWidth(), h = getHeight();
+        final float x = line / Math.max(.01f, getScaleX()), y = line / Math.max(.01f, getScaleY());
+        canvas.drawRect(0, 0, w, y, mPaint);
+        canvas.drawRect(0, h - y, w, h, mPaint);
+        canvas.drawRect(0, y, x, h - y, mPaint);
+        canvas.drawRect(w - x, y, w, h - y, mPaint);
+    }
+
+    @Override
+    public void setScaleX(float scale) {
+        super.setScaleX(scale);
+        invalidate();
+    }
+
+    @Override
+    public void setScaleY(float scale) {
+        super.setScaleY(scale);
+        invalidate();
     }
 
     /**

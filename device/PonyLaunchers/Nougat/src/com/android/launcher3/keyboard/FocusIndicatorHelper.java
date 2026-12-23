@@ -80,6 +80,7 @@ public abstract class FocusIndicatorHelper implements
     private final View mContainer;
     private final Paint mPaint;
     private final int mMaxAlpha;
+    private final float mDensity;
 
     private final Rect mDirtyRect = new Rect();
     private boolean mIsDirty = false;
@@ -101,9 +102,15 @@ public abstract class FocusIndicatorHelper implements
         mContainer = container;
 
         mPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        int color = container.getResources().getColor(R.color.focused_background);
-        mMaxAlpha = Color.alpha(color);
+        // K10z: a frame in the accent colour, nothing is painted over the icon
+        android.content.res.TypedArray t = new android.view.ContextThemeWrapper(container.getContext(), android.R.style.Theme_DeviceDefault)
+                .obtainStyledAttributes(new int[]{android.R.attr.colorAccent});
+        int color = t.getColor(0, Color.WHITE); t.recycle();
+        mMaxAlpha = 255;
         mPaint.setColor(0xFF000000 | color);
+        mDensity = container.getResources().getDisplayMetrics().density;
+        mPaint.setStyle(Paint.Style.STROKE);
+        mPaint.setStrokeWidth(3 * mDensity);
 
         setAlpha(0);
         mShift = 0;
@@ -136,7 +143,8 @@ public abstract class FocusIndicatorHelper implements
             Rect newRect = getDrawRect();
             if (newRect != null) {
                 mDirtyRect.set(newRect);
-                c.drawRect(mDirtyRect, mPaint);
+                final float half = 1.5f * mDensity;   // the line stays inside the item
+                c.drawRoundRect(mDirtyRect.left + half, mDirtyRect.top + half, mDirtyRect.right - half, mDirtyRect.bottom - half, 4 * mDensity, 4 * mDensity, mPaint);
                 mIsDirty = true;
             }
         }

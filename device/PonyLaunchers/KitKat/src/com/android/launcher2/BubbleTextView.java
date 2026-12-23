@@ -82,9 +82,10 @@ public class BubbleTextView extends TextView {
 
         final Resources res = getContext().getResources();
         mFocusedOutlineColor = mFocusedGlowColor = mPressedOutlineColor = mPressedGlowColor =
-            res.getColor(android.R.color.white);
+            PonyKeys.accent(this);   // K10z
 
         setShadowLayer(SHADOW_LARGE_RADIUS, 0.0f, SHADOW_Y_OFFSET, SHADOW_LARGE_COLOUR);
+        setDefaultFocusHighlightEnabled(false);   // K10z: Android's own highlight would colour the icon
     }
 
     public void applyFromShortcutInfo(ShortcutInfo info, IconCache iconCache) {

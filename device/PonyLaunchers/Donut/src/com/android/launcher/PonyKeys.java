@@ -184,7 +184,7 @@ final class PonyKeys {
         if (host instanceof android.widget.FrameLayout) {
             android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
             float d = host.getResources().getDisplayMetrics().density;
-            g.setStroke(Math.round(3 * d), FOCUS); g.setCornerRadius(4 * d); g.setColor(0x22000000 | (FOCUS & 0xffffff));
+            g.setStroke(Math.round(3 * d), accent(host)); g.setCornerRadius(4 * d); g.setColor(0);
             android.graphics.drawable.StateListDrawable sl = new android.graphics.drawable.StateListDrawable();
             sl.addState(new int[]{android.R.attr.state_focused}, g);
             sl.addState(new int[]{android.R.attr.state_activated}, g);   // stepped inside: the frame stays
@@ -450,11 +450,18 @@ final class PonyKeys {
         }
     }
 
+    /** The phone's accent colour, or the era's own focus colour if there is none. */
+    static int accent(View v) {
+        android.content.res.TypedArray t = new android.view.ContextThemeWrapper(v.getContext(), android.R.style.Theme_DeviceDefault)
+                .obtainStyledAttributes(new int[]{android.R.attr.colorAccent});
+        int c = t.getColor(0, FOCUS); t.recycle(); return c;
+    }
+
     /** The era focus frame drawn over a view while it has the d-pad. */
     public static void frame(View v) {
         android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
         float d = v.getResources().getDisplayMetrics().density;
-        g.setStroke(Math.round(3 * d), FOCUS); g.setCornerRadius(4 * d); g.setColor(0x22000000 | (FOCUS & 0xffffff));
+        g.setStroke(Math.round(3 * d), accent(v)); g.setCornerRadius(4 * d); g.setColor(0);
         android.graphics.drawable.StateListDrawable sl = new android.graphics.drawable.StateListDrawable();
         sl.addState(new int[]{android.R.attr.state_focused}, g);
         v.setForeground(sl);

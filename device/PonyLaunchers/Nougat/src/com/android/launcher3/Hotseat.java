@@ -151,6 +151,7 @@ public class Hotseat extends FrameLayout
                 allAppsButton.setOnClickListener(mLauncher);
                 allAppsButton.setOnLongClickListener(mLauncher);
                 allAppsButton.setOnFocusChangeListener(mLauncher.mFocusHandler);
+                allAppsButton.setDefaultFocusHighlightEnabled(false);   // K10z: Android's own highlight would colour the icon
             }
 
             // Note: We do this to ensure that the hotseat is always laid out in the orientation of
