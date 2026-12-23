@@ -34,7 +34,7 @@ This is a work in development. Here be ponies, bugs, and possibly a couple annoy
 - SELinux is permissive and verified boot is off, so apps are less strictly separated than on a normal phone.
 - The internal storage isn't encrypted.
 - The phone shows a warning about the unlocked bootloader at every start.
-- Automatic brightness doesn't work.
+- There is no automatic brightness, because the phone has no light sensor.
 
 ## Installation
 
