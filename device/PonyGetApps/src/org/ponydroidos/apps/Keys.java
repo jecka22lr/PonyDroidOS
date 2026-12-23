@@ -30,15 +30,17 @@ import java.util.List;
 
 /**
  * Teaches the keys by pressing them: a drawing of the keypad shows which one, and nothing opens while learning. Afterwards all keys as a list.
- * A page of the first setup, later in Tweaks > Help. The system lets the four keys around the d-pad through to this screen only
- * (PhoneWindowManager.ponyLesson, by the name of this class).
+ * A page of the first setup, later in Tweaks > Help. The system hands the keys around the d-pad and the bottom row to this screen only,
+ * while its window has its own name (PhoneWindowManager.ponyLesson); on the list they work as always.
  */
 public class Keys extends Page {
     /** One thing to learn: the keys that count, whether to hold, and the words. */
     private static final class Step { final int[] codes; final boolean hold; final int name, text; Step(int name, int text, boolean hold, int... codes) { this.name = name; this.text = text; this.hold = hold; this.codes = codes; } }
 
+    /** The bottom row, Android's navigation keys. F1 and CLR are both Back to Android, so they get names of their own here. */
+    private static final int F1 = 1001, F2 = 1002, F3 = 1003;
     private final List<Step> steps = new ArrayList<>(); private int at; private boolean right, setup; private String said = ""; private Art art; private final Rows rows = new Rows();
-    private static final int[] NAMES = {R.string.k_ok, R.string.k_clr, R.string.k_star, R.string.k_around, R.string.k_bottom, R.string.k_end, R.string.k_digits, R.string.k_side, R.string.k_change}, TEXTS = {R.string.k_ok_sub, R.string.k_clr_sub, R.string.k_star_sub, R.string.k_around_sub, R.string.k_bottom_sub, R.string.k_end_sub, R.string.k_digits_sub, R.string.k_side_sub, R.string.k_change_sub};
+    private static final int[] NAMES = {R.string.k_ok, R.string.k_clr, R.string.k_star, R.string.k_around, R.string.k_bottom, R.string.k_f1, R.string.k_f2, R.string.k_f3, R.string.k_end, R.string.k_digits, R.string.k_side, R.string.k_change}, TEXTS = {R.string.k_ok_sub, R.string.k_clr_sub, R.string.k_star_sub, R.string.k_around_sub, R.string.k_bottom_sub, R.string.k_f1_sub, R.string.k_f2_sub, R.string.k_f3_sub, R.string.k_end_sub, R.string.k_digits_sub, R.string.k_side_sub, R.string.k_change_sub};
     private final Runnable next = () -> { right = false; said = ""; at++; show(); };
 
     /** Starts with the first key. */
@@ -49,20 +51,27 @@ public class Keys extends Page {
         steps.add(new Step(R.string.l_back, R.string.l_back_text, false, KeyEvent.KEYCODE_BACK)); steps.add(new Step(R.string.l_star, R.string.l_star_text, false, KeyEvent.KEYCODE_STAR));
         int[] n = {R.string.l_notes, R.string.l_quick, R.string.l_light, R.string.l_volume}, t = {R.string.l_notes_text, R.string.l_quick_text, R.string.l_light_text, R.string.l_volume_text};
         for (int i = 0; i < 4; i++) { String own = Settings.System.getString(getContentResolver(), "pony_key_f" + (i + 1)); if (own == null || own.isEmpty()) steps.add(new Step(n[i], t[i], false, KeyEvent.KEYCODE_F1 + i)); }   // a key changed in Tweaks does something else, so it is left out
+        bottom("back", R.string.l_f1, R.string.l_f1_text, F1); bottom("home", R.string.l_f2, R.string.l_f2_text, F2); bottom("recents", R.string.l_f3, R.string.l_f3_text, F3);
         at = b != null ? b.getInt("at") : getIntent().getIntExtra("at", 0); title.setText(tr(R.string.s_keys)); sub.setVisibility(View.VISIBLE); show();
+    }
+    /** A key of the bottom row: the words tell what a press does, and holding it is what counts. Left out if Tweaks gave its hold something else. */
+    private void bottom(String key, int name, int text, int code) { String own = Settings.System.getString(getContentResolver(), "pony_key_" + key + "_long"); if (own == null || own.isEmpty()) steps.add(new Step(name, text, true, code)); }
+    /** Which key it is: the bottom row by its own names, F1 told from CLR by the number the keypad sends. */
+    private static int code(KeyEvent e) {
+        switch (e.getKeyCode()) { case KeyEvent.KEYCODE_ENTER: return KeyEvent.KEYCODE_DPAD_CENTER; case KeyEvent.KEYCODE_HOME: return F2; case KeyEvent.KEYCODE_APP_SWITCH: return F3; case KeyEvent.KEYCODE_BACK: return e.getScanCode() == 63 ? F1 : KeyEvent.KEYCODE_BACK; default: return e.getKeyCode(); }
     }
     /** Keeps the place. */
     @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); b.putInt("at", at); }
     private boolean list() { return at >= steps.size(); }
     /** The current key, or the list when all are done. */
-    private void show() { art.setVisibility(list() ? View.GONE : View.VISIBLE); lv.setVisibility(list() ? View.VISIBLE : View.GONE); sub.setText(list() ? tr(R.string.s_keys_sub) : tr(R.string.l_count, at + 1, steps.size())); (list() ? lv : art).requestFocus(); rows.notifyDataSetChanged(); art.invalidate(); keys(); }
+    private void show() { android.view.WindowManager.LayoutParams a = getWindow().getAttributes(); a.setTitle(list() ? "keys, the list" : getComponentName().flattenToString()); getWindow().setAttributes(a); art.setVisibility(list() ? View.GONE : View.VISIBLE); lv.setVisibility(list() ? View.VISIBLE : View.GONE); sub.setText(list() ? tr(R.string.s_keys_sub) : tr(R.string.l_count, at + 1, steps.size())); (list() ? lv : art).requestFocus(); rows.notifyDataSetChanged(); art.invalidate(); keys(); }
     /** Says at the bottom what the keys do. While learning CLR is left out where it is the answer. */
     @Override void keys() { if (art == null) return; if (list()) bar.set("CLR", tr(R.string.back), "#", tr(setup ? R.string.next : R.string.l_done)); else bar.set("#", tr(R.string.l_skip)); }
 
     /** Every key comes by here: the wanted one goes on, others say what they are for, and none of them opens anything. */
     @Override public boolean dispatchKeyEvent(KeyEvent e) {
-        int c = e.getKeyCode() == KeyEvent.KEYCODE_ENTER ? KeyEvent.KEYCODE_DPAD_CENTER : e.getKeyCode(); boolean down = e.getAction() == KeyEvent.ACTION_DOWN, up = !down && !e.isCanceled();
-        if (list()) { if (c != KeyEvent.KEYCODE_BACK) return super.dispatchKeyEvent(e); if (up) { at = steps.size() - 1; show(); } return true; }
+        int c = code(e); boolean down = e.getAction() == KeyEvent.ACTION_DOWN, up = !down && !e.isCanceled();
+        if (list()) { if (e.getKeyCode() != KeyEvent.KEYCODE_BACK) return super.dispatchKeyEvent(e); if (up) { at = steps.size() - 1; show(); } return true; }
         if (c == KeyEvent.KEYCODE_POUND) { if (up) end(); return true; }
         if (right) return true; Step s = steps.get(at); boolean wanted = false; for (int x : s.codes) wanted |= x == c; boolean held = e.getEventTime() - e.getDownTime() >= 450 || e.isLongPress();
         if (wanted && (s.hold ? held : up)) { right = true; said = tr(R.string.l_right); art.invalidate(); main.postDelayed(next, 700); return true; }
@@ -72,7 +81,7 @@ public class Keys extends Page {
     }
     /** What a key that was not asked for does. */
     private String other(int c) {
-        for (Step s : steps) if (!s.hold) for (int x : s.codes) if (x == c) return tr(R.string.l_other, tr(s.name));
+        for (Step s : steps) if (!s.hold || c >= F1) for (int x : s.codes) if (x == c) return tr(R.string.l_other, tr(s.name));
         return tr(c >= KeyEvent.KEYCODE_0 && c <= KeyEvent.KEYCODE_9 ? R.string.l_digit : R.string.l_not);
     }
     /** Learned or skipped. */
@@ -108,7 +117,7 @@ public class Keys extends Page {
             cap(KeyEvent.KEYCODE_F1, "", 34, 0, 100, 74); cap(KeyEvent.KEYCODE_F3, "", 34, 84, 100, 74); cap(KeyEvent.KEYCODE_F2, "", 346, 0, 100, 74); cap(KeyEvent.KEYCODE_F4, "", 346, 84, 100, 74);
             cap(KeyEvent.KEYCODE_DPAD_UP, "", 152, 0, 176, 158); boolean ok = lit(KeyEvent.KEYCODE_DPAD_CENTER); arrows(ok); cap(KeyEvent.KEYCODE_DPAD_CENTER, "OK", 200, 46, 80, 64);
             for (int i = 0; i < 4; i++) sign(i, i % 2 == 0 ? 84 : 396, i < 2 ? 36 : 120);
-            String[] n = {"", "CLR", "", "1", "2", "3", "4", "5", "6", "7", "8", "9", "*", "0", "#", "F1", "F2", "F3"}; int[] codes = {KeyEvent.KEYCODE_CALL, KeyEvent.KEYCODE_BACK, KeyEvent.KEYCODE_ENDCALL, 8, 9, 10, 11, 12, 13, 14, 15, 16, KeyEvent.KEYCODE_STAR, 7, KeyEvent.KEYCODE_POUND, 0, 0, 0};
+            String[] n = {"", "CLR", "", "1", "2", "3", "4", "5", "6", "7", "8", "9", "*", "0", "#", "F1", "F2", "F3"}; int[] codes = {KeyEvent.KEYCODE_CALL, KeyEvent.KEYCODE_BACK, KeyEvent.KEYCODE_ENDCALL, 8, 9, 10, 11, 12, 13, 14, 15, 16, KeyEvent.KEYCODE_STAR, 7, KeyEvent.KEYCODE_POUND, F1, F2, F3};
             for (int i = 0; i < n.length; i++) { float x = 34 + i % 3 * 142, r = 172 + i / 3 * 47; cap(codes[i], n[i], x, r, 128, 38); if (i == 0 || i == 2) { p.setColor(i == 0 ? 0xFF35C46A : 0xFFE5484D); c.drawRoundRect((x + 46) * u, (r + 15) * u, (x + 82) * u, (r + 22) * u, 4 * u, 4 * u, p); } }
             c.restore();
         }

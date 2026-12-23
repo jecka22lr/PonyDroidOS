@@ -74,9 +74,16 @@
     <string name="k_around">The four keys around the d-pad</string>
     <string name="k_around_sub">Notifications, quick settings, brightness and volume</string>
     <string name="k_bottom">F1, F2 and F3 at the bottom</string>
-    <string name="k_bottom_sub">Back, home and recent apps</string>
+    <string name="k_bottom_sub">Android\'s navigation bar: back, home and recent apps</string>
+    <!-- K11h-row: what the bottom row does when pressed and when held -->
+    <string name="k_f1">F1, bottom left</string>
+    <string name="k_f1_sub">Press: back. Hold: a pointer for the d-pad</string>
+    <string name="k_f2">F2, bottom middle</string>
+    <string name="k_f2_sub">Press: home. Hold: the pointer grid</string>
+    <string name="k_f3">F3, bottom right</string>
+    <string name="k_f3_sub">Press: recent apps. Hold: sound profiles</string>
     <string name="k_end">End call</string>
-    <string name="k_end_sub">Closes an app and goes to the home screen</string>
+    <string name="k_end_sub">Closes an app and goes to the home screen. Hold: the power menu</string>
     <string name="k_digits">Number keys</string>
     <string name="k_digits_sub">On the home screen they dial right away</string>
     <string name="k_side">Side key, phone closed</string>
@@ -130,5 +137,11 @@
     <string name="l_light">Brightness</string>
     <string name="l_light_text">Press the key at the bottom left.</string>
     <string name="l_volume">Volume</string>
+    <string name="l_f1">F1: back, or a pointer</string>
+    <string name="l_f1_text">The bottom row is Android\'s navigation bar. Press F1 to go back. Now hold it: that brings up a pointer you move with the d-pad.</string>
+    <string name="l_f2">F2: home, or the grid</string>
+    <string name="l_f2_text">Press F2 for the home screen. Now hold it: that splits the screen into squares, and the number keys pick a spot to tap.</string>
+    <string name="l_f3">F3: recent apps, or sounds</string>
+    <string name="l_f3_text">Press F3 for the apps you used last. Now hold it: that switches between loud, vibrate and silent.</string>
     <string name="l_volume_text">Press the key at the bottom right. It is the only volume key.</string>
 </resources>

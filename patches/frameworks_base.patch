@@ -2117,10 +2117,10 @@ index bc80dc9213bea16b58ac479a974c35ea8f5c9a90..f8364438f6fd9e63b398157d082d63a5
      }
 diff --git a/core/java/com/android/internal/widget/PonyDialog.java b/core/java/com/android/internal/widget/PonyDialog.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..af76ba8aa2218a184cc9d17ea167b4eb5765b2bc
+index 0000000000000000000000000000000000000000..c7b3a39a3ebc055dd35e08bc7de554c08602fe33
 --- /dev/null
 +++ b/core/java/com/android/internal/widget/PonyDialog.java
-@@ -0,0 +1,112 @@
+@@ -0,0 +1,113 @@
 +// SPDX-License-Identifier: GPL-3.0-or-later
 +// Copyright (C) 2026 PonyDroidOS
 +package com.android.internal.widget;
@@ -28050,7 +28050,7 @@ index badd2f9d56658f1d0fa42b659e16f41aa53b424c..36442562228ebdc34f62af53bf5ee6db
                  boolean isUpdatedSystemAppFromExistingSetting = pkgSetting != null
                          && pkgSetting.getPkgState().isUpdatedSystemApp();
 diff --git a/services/core/java/com/android/server/policy/PhoneWindowManager.java b/services/core/java/com/android/server/policy/PhoneWindowManager.java
-index c969771f091e5b2cdbfb58bf63472077ae2cfae7..77ede7bf8c3d4abdf338313cf52f94780308dc11 100644
+index c969771f091e5b2cdbfb58bf63472077ae2cfae7..c28ec6e5e73c7162ed55f2d2f5c6d7b02ae1d3e3 100644
 --- a/services/core/java/com/android/server/policy/PhoneWindowManager.java
 +++ b/services/core/java/com/android/server/policy/PhoneWindowManager.java
 @@ -592,6 +592,10 @@ public class PhoneWindowManager implements WindowManagerPolicy {
@@ -28094,7 +28094,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..77ede7bf8c3d4abdf338313cf52f9478
  
 +    /** K11h-clr: whether holding this key does something. F1 has the action from Tweaks, CLR only leaves a pinned app. */
 +    private boolean ponyBackHold(KeyEvent event) {
-+        return event.getScanCode() == 355 ? unpinActivity(true) : hasLongPressOnBackBehavior();
++        return event.getScanCode() == 355 ? unpinActivity(true) : !(mPonyLesson && ponyLessonTop()) && hasLongPressOnBackBehavior();
 +    }
 +
      private boolean hasLongPressOnBackBehavior() {
@@ -28151,7 +28151,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..77ede7bf8c3d4abdf338313cf52f9478
                      UserHandle.USER_CURRENT);
              mIncallPowerBehavior = Settings.Secure.getIntForUser(resolver,
                      Settings.Secure.INCALL_POWER_BUTTON_BEHAVIOR,
-@@ -3143,6 +3167,335 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -3143,6 +3167,343 @@ public class PhoneWindowManager implements WindowManagerPolicy {
  
      // TODO(b/117479243): handle it in InputPolicy
      /** {@inheritDoc} */
@@ -28338,7 +28338,15 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..77ede7bf8c3d4abdf338313cf52f9478
 +    /** K11d: whether the screen that teaches the keys is in front (PonyGetApps, Keys.java). */
 +    private boolean ponyLesson(IBinder focusedToken) {
 +        final KeyInterceptionInfo info = mWindowManagerInternal.getKeyInterceptionInfoFromToken(focusedToken);
-+        return info != null && "org.ponydroidos.apps/org.ponydroidos.apps.Keys".equals(info.windowTitle);
++        return info != null && "org.ponydroidos.apps/org.ponydroidos.apps.Keys".equals(info.windowTitle) && ponyLessonTop();
++    }
++
++    /** K11h-row: the lesson had the focus at the last key. Back's hold is decided before the focused window is known. */
++    private volatile boolean mPonyLesson;
++
++    /** K11h-row: whether the lesson really is the app in front. */
++    private boolean ponyLessonTop() {
++        return "org.ponydroidos.apps".equals(ponyTopPackage());
 +    }
 +
 +    private String ponyKey(String name) {
@@ -28487,7 +28495,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..77ede7bf8c3d4abdf338313cf52f9478
      @Override
      public long interceptKeyBeforeDispatching(IBinder focusedToken, KeyEvent event,
              int policyFlags) {
-@@ -3157,6 +3510,64 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -3157,6 +3518,66 @@ public class PhoneWindowManager implements WindowManagerPolicy {
          final boolean longPress = (flags & KeyEvent.FLAG_LONG_PRESS) != 0;
          final boolean virtualKey = event.getDeviceId() == KeyCharacterMap.VIRTUAL_KEYBOARD;
  
@@ -28498,7 +28506,9 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..77ede7bf8c3d4abdf338313cf52f9478
 +        // K3b: a key-up that went elsewhere must not block this key's hold forever
 +        if (down && repeatCount == 0 && mPonyLongKey == keyCode) mPonyLongKey = -1;
 +
-+        if (keyCode >= KeyEvent.KEYCODE_F1 && keyCode <= KeyEvent.KEYCODE_F4 && ponyLesson(focusedToken)) return 0;
++        mPonyLesson = ponyLesson(focusedToken);   // K11h-row: with the bottom row
++        if (mPonyLesson && ((keyCode >= KeyEvent.KEYCODE_F1 && keyCode <= KeyEvent.KEYCODE_F4)
++                || keyCode == KeyEvent.KEYCODE_HOME || keyCode == KeyEvent.KEYCODE_APP_SWITCH)) return 0;
 +
 +        if (keyCode >= KeyEvent.KEYCODE_F1 && keyCode <= KeyEvent.KEYCODE_F4) {
 +            // K3b: the lower pair (F3 + F4) held together = screenshot
@@ -28552,7 +28562,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..77ede7bf8c3d4abdf338313cf52f9478
          if (DEBUG_INPUT) {
              Log.d(TAG, "interceptKeyTi keyCode=" + keyCode + " down=" + down + " repeatCount="
                      + repeatCount + " keyguardOn=" + keyguardOn + " canceled=" + canceled);
-@@ -3318,6 +3729,10 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -3318,6 +3739,10 @@ public class PhoneWindowManager implements WindowManagerPolicy {
                      }
                      if (repeatCount == 0) {
                          mAppSwitchLongPressed = false;
@@ -28563,7 +28573,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..77ede7bf8c3d4abdf338313cf52f9478
                      } else if (longPress) {
                          if (!keyguardOn && mAppSwitchLongPressAction != Action.NOTHING) {
                              if (mAppSwitchLongPressAction != Action.APP_SWITCH) {
-@@ -4212,6 +4627,19 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -4212,6 +4637,19 @@ public class PhoneWindowManager implements WindowManagerPolicy {
      }
  
      /** {@inheritDoc} */
@@ -28583,7 +28593,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..77ede7bf8c3d4abdf338313cf52f9478
      @Override
      public void notifyLidSwitchChanged(long whenNanos, boolean lidOpen) {
          // lid changed state
-@@ -4223,6 +4651,10 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -4223,6 +4661,10 @@ public class PhoneWindowManager implements WindowManagerPolicy {
          mDefaultDisplayPolicy.setLidState(newLidState);
          applyLidSwitchState();
          updateRotation(true);
@@ -28594,7 +28604,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..77ede7bf8c3d4abdf338313cf52f9478
  
          if (lidOpen) {
              wakeUp(SystemClock.uptimeMillis(), mAllowTheaterModeWakeFromLidSwitch,
-@@ -4456,7 +4888,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -4456,7 +4898,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
  
                      // Don't pass repeated events to app if user has custom long press action
                      // set up in settings
@@ -28603,7 +28613,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..77ede7bf8c3d4abdf338313cf52f9478
                          result &= ~ACTION_PASS_TO_USER;
                      }
                  } else {
-@@ -4658,6 +5090,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -4658,6 +5100,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
  
              case KeyEvent.KEYCODE_ENDCALL: {
                  result &= ~ACTION_PASS_TO_USER;
@@ -28611,7 +28621,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..77ede7bf8c3d4abdf338313cf52f9478
                  if (down) {
                      TelecomManager telecomManager = getTelecommService();
                      boolean hungUp = false;
-@@ -4675,6 +5108,9 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -4675,6 +5118,9 @@ public class PhoneWindowManager implements WindowManagerPolicy {
                      if (!mEndCallKeyHandled) {
                          mHandler.removeCallbacks(mEndCallLongPress);
                          if (!canceled) {
@@ -28621,7 +28631,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..77ede7bf8c3d4abdf338313cf52f9478
                              if ((mEndcallBehavior
                                      & Settings.System.END_BUTTON_BEHAVIOR_HOME) != 0) {
                                  if (goHome()) {
-@@ -5861,6 +6297,41 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -5861,6 +6307,41 @@ public class PhoneWindowManager implements WindowManagerPolicy {
      /** {@inheritDoc} */
      @Override
      public void systemBooted() {
@@ -28663,7 +28673,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..77ede7bf8c3d4abdf338313cf52f9478
          bindKeyguard();
          synchronized (mLock) {
              mSystemBooted = true;
-@@ -5876,7 +6347,40 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -5876,7 +6357,40 @@ public class PhoneWindowManager implements WindowManagerPolicy {
  
      @Override
      public boolean canDismissBootAnimation() {
@@ -28705,7 +28715,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..77ede7bf8c3d4abdf338313cf52f9478
      }
  
      ProgressDialog mBootMsgDialog = null;
-@@ -6075,6 +6579,8 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -6075,6 +6589,8 @@ public class PhoneWindowManager implements WindowManagerPolicy {
          final int lidState = mDefaultDisplayPolicy.getLidState();
          if (mLidControlsDisplayFold && mDisplayFoldController != null) {
              mDisplayFoldController.requestDeviceFolded(lidState == LID_CLOSED);
@@ -28714,7 +28724,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..77ede7bf8c3d4abdf338313cf52f9478
          } else if (lidState == LID_CLOSED) {
              int lidBehavior = getLidBehavior();
              switch (lidBehavior) {
-@@ -6540,7 +7046,23 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -6540,7 +7056,23 @@ public class PhoneWindowManager implements WindowManagerPolicy {
          }
      }
  
