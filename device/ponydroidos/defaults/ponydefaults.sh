@@ -12,6 +12,13 @@ if [ "$(settings get global ponydroidos_defaults_k8l)" != "1" ]; then
     log -t ponydroidos "defaults K8l applied (keypad light on key press, 5 s)"
 fi
 
+# K11h: phones set up with the first public test build saved "End = sleep". Without a value End closes the app again
+if [ "$(settings get global ponydroidos_defaults_k11h)" != "1" ]; then
+    [ "$(settings get system end_button_behavior)" = "2" ] && settings delete system end_button_behavior
+    settings put global ponydroidos_defaults_k11h 1
+    log -t ponydroidos "defaults K11h applied (End closes the app)"
+fi
+
 # K8m: F3 hold = Sound profiles. If it was set to the C9 cursor (F1 hold already does that), it moves over;
 # anything else you set yourself stays.
 if [ "$(settings get global ponydroidos_defaults_k8m)" != "1" ]; then

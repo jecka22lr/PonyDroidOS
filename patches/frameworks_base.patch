@@ -2117,10 +2117,10 @@ index bc80dc9213bea16b58ac479a974c35ea8f5c9a90..f8364438f6fd9e63b398157d082d63a5
      }
 diff --git a/core/java/com/android/internal/widget/PonyDialog.java b/core/java/com/android/internal/widget/PonyDialog.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..688c9accaf97cd49e0031fd8861e2f2f590972fa
+index 0000000000000000000000000000000000000000..af76ba8aa2218a184cc9d17ea167b4eb5765b2bc
 --- /dev/null
 +++ b/core/java/com/android/internal/widget/PonyDialog.java
-@@ -0,0 +1,80 @@
+@@ -0,0 +1,112 @@
 +// SPDX-License-Identifier: GPL-3.0-or-later
 +// Copyright (C) 2026 PonyDroidOS
 +package com.android.internal.widget;
@@ -2132,6 +2132,7 @@ index 0000000000000000000000000000000000000000..688c9accaf97cd49e0031fd8861e2f2f
 +import android.graphics.drawable.Drawable;
 +import android.graphics.drawable.GradientDrawable;
 +import android.graphics.drawable.InsetDrawable;
++import android.graphics.drawable.LayerDrawable;
 +import android.graphics.drawable.StateListDrawable;
 +import android.util.Log;
 +import android.view.View;
@@ -2139,6 +2140,10 @@ index 0000000000000000000000000000000000000000..688c9accaf97cd49e0031fd8861e2f2f
 +import android.view.Window;
 +import android.widget.AbsListView;
 +import android.widget.Button;
++import android.widget.CompoundButton;
++import android.widget.EditText;
++import android.widget.ImageButton;
++import android.widget.Spinner;
 +import android.widget.TextView;
 +
 +/**
@@ -2163,7 +2168,7 @@ index 0000000000000000000000000000000000000000..688c9accaf97cd49e0031fd8861e2f2f
 +            TextView title = title(all, c);
 +            if (title != null) { title.setTextColor(dark ? PonySlider.glow(accent) : INK); title.setTypeface(title.getTypeface(), android.graphics.Typeface.BOLD); }
 +            for (int id : new int[]{android.R.id.button1, android.R.id.button2, android.R.id.button3}) if (all.findViewById(id) instanceof Button) key((Button) all.findViewById(id), accent, dp);
-+            lists(all, accent, dp);
++            if (dark) lists(all, accent, dp); else form(all, accent, dp, false);
 +        } catch (RuntimeException e) { Log.w("PonyDialog", "left as it is", e); }   // a box must always appear
 +    }
 +
@@ -2182,6 +2187,33 @@ index 0000000000000000000000000000000000000000..688c9accaf97cd49e0031fd8861e2f2f
 +        b.setBackground(s); b.setPadding(l, t, r, o); b.setStateListAnimator(null); b.setDefaultFocusHighlightEnabled(false);
 +        int hot = (Color.red(accent) * 299 + Color.green(accent) * 587 + Color.blue(accent) * 114) / 1000 > 120 ? INK : 0xFFFFFFFF;
 +        b.setTextColor(new ColorStateList(new int[][]{{-android.R.attr.state_enabled}, {android.R.attr.state_pressed}, {android.R.attr.state_focused}, {}}, new int[]{0xFF8A8A8C, hot, hot, INK}));
++    }
++
++    /** A form on white: every field, choice and button shows where it is and whether the d-pad is on it. buttons: also the plain ones. */
++    public static void form(View v, int accent, float dp, boolean buttons) {
++        if (v instanceof EditText) field((EditText) v, accent, dp);
++        else if (v instanceof CompoundButton || v instanceof Spinner || v instanceof ImageButton) { v.setForeground(ring(accent, dp)); v.setDefaultFocusHighlightEnabled(false); }
++        else if (v instanceof Button) { if (buttons) key((Button) v, accent, dp); }
++        else if (v instanceof AbsListView) lists(v, accent, dp);
++        else if (v instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) form(((ViewGroup) v).getChildAt(i), accent, dp, buttons);
++    }
++
++    /** A text field as a box. Android's own thin line in the accent colour can't be seen on white. */
++    private static void field(EditText e, int accent, float dp) {
++        GradientDrawable box = new GradientDrawable(); box.setColor(0xFFFFFFFF); box.setCornerRadius(4 * dp); box.setStroke(Math.round(dp), INK);
++        GradientDrawable caret = new GradientDrawable(); caret.setColor(INK); caret.setSize(Math.round(2 * dp), 0);
++        e.setBackground(box); e.setForeground(ring(accent, dp)); e.setTextCursorDrawable(caret); e.setDefaultFocusHighlightEnabled(false);
++        int x = Math.round(10 * dp), y = Math.round(8 * dp); e.setPadding(x, y, x, y);
++        e.setTextColor(new ColorStateList(new int[][]{{-android.R.attr.state_enabled}, {}}, new int[]{0xFF8A8A8C, INK}));
++    }
++
++    /** A frame around what the d-pad is on: the accent between two black lines, so it shows on any background. */
++    public static Drawable ring(int accent, float dp) {
++        GradientDrawable out = new GradientDrawable(), in = new GradientDrawable(); out.setCornerRadius(4 * dp); in.setCornerRadius(3 * dp);
++        out.setStroke(Math.round(4 * dp), INK); in.setStroke(Math.round(2 * dp), accent);
++        StateListDrawable s = new StateListDrawable();
++        s.addState(new int[]{android.R.attr.state_focused}, new LayerDrawable(new Drawable[]{out, new InsetDrawable(in, Math.round(dp))})); s.addState(new int[0], new android.graphics.drawable.ColorDrawable(0));
++        return s;
 +    }
 +
 +    /** The surface of such a key. */
@@ -2347,7 +2379,7 @@ index 0000000000000000000000000000000000000000..ea3b22e268a2603571453dbc1e18ea04
 +    }
 +}
 diff --git a/core/res/res/values/config.xml b/core/res/res/values/config.xml
-index d7c02ae244ba712799931da34aab6ef2c5d059ea..20d3747b2d1e4b33f86e22ef5c4a3d94d8122f4b 100644
+index d7c02ae244ba712799931da34aab6ef2c5d059ea..f6c75c28d54fbe6e444974cc5e1fefbf4d667ff2 100644
 --- a/core/res/res/values/config.xml
 +++ b/core/res/res/values/config.xml
 @@ -1789,7 +1789,7 @@
@@ -2387,6 +2419,16 @@ index d7c02ae244ba712799931da34aab6ef2c5d059ea..20d3747b2d1e4b33f86e22ef5c4a3d94
      </string-array>
  
      <!-- An array of packages that can make sound on the ringer stream in priority-only DND
+@@ -4409,7 +4410,8 @@
+     <string name="config_customSessionPolicyProvider"></string>
+ 
+     <!-- The max scale for the wallpaper when it's zoomed in -->
+-    <item name="config_wallpaperMaxScale" format="float" type="dimen">1.10</item>
++    <!-- K11h-wall: PonyDroidOS: 1 = not enlarged (was 1.10), a wallpaper may have a strip for the status bar -->
++    <item name="config_wallpaperMaxScale" format="float" type="dimen">1.0</item>
+ 
+     <!-- Package name that will receive an explicit manifest broadcast for
+          android.os.action.POWER_SAVE_MODE_CHANGED. -->
 diff --git a/core/res/res/values/required_apps_managed_device.xml b/core/res/res/values/required_apps_managed_device.xml
 index 4c5cd6861601e1f14ebca47a02c90f29c8673681..c5716b82ea3cf250f4341c26a0c92b14933e8c98 100644
 --- a/core/res/res/values/required_apps_managed_device.xml
@@ -3141,6 +3183,33 @@ index 3b41fa99d6c492581f9d3b54a00b9eecb324974c..6921e3d70f8d5ddd019f860daf44a4c5
          int colorForeground = mForegroundPaint.getColor();
          mForegroundPaint.setColor(tint.getDefaultColor());
          if (colorForeground != mForegroundPaint.getColor()) invalidateSelf();
+diff --git a/packages/SettingsProvider/res/values/defaults.xml b/packages/SettingsProvider/res/values/defaults.xml
+index 51f69a95e1635241184a109c0b6bad7007586892..fe18f9f9f624b89c184e6931cc586fc8942611b9 100644
+--- a/packages/SettingsProvider/res/values/defaults.xml
++++ b/packages/SettingsProvider/res/values/defaults.xml
+@@ -187,7 +187,8 @@
+     <bool name="def_add_users_from_lockscreen">false</bool>
+ 
+     <!--  default setting for Settings.System.END_BUTTON_BEHAVIOR : END_BUTTON_BEHAVIOR_SLEEP -->
+-    <integer name="def_end_button_behavior">0x2</integer>
++    <!-- K11h-end-key: PonyDroidOS: close the app (4, ours) and go home (1) -->
++    <integer name="def_end_button_behavior">0x5</integer>
+ 
+     <!-- default setting for Settings.Global.DEFAULT_RESTRICT_BACKGROUND_DATA -->
+     <bool name="def_restrict_background_data">false</bool>
+diff --git a/packages/SettingsProvider/src/android/provider/settings/validators/SystemSettingsValidators.java b/packages/SettingsProvider/src/android/provider/settings/validators/SystemSettingsValidators.java
+index 3ccd7624f61e202793cedd4ef67991fe5d014d6a..873eeabfc4bcac5bb2f3989af1769d0becaedcdb 100644
+--- a/packages/SettingsProvider/src/android/provider/settings/validators/SystemSettingsValidators.java
++++ b/packages/SettingsProvider/src/android/provider/settings/validators/SystemSettingsValidators.java
+@@ -74,7 +74,7 @@ public class SystemSettingsValidators {
+                         return false;
+                     }
+                 });
+-        VALIDATORS.put(System.END_BUTTON_BEHAVIOR, new InclusiveIntegerRangeValidator(0, 3));
++        VALIDATORS.put(System.END_BUTTON_BEHAVIOR, new InclusiveIntegerRangeValidator(0, 7));   // K11h-end-key: 4 = close the app
+         VALIDATORS.put(System.WIFI_USE_STATIC_IP, BOOLEAN_VALIDATOR);
+         VALIDATORS.put(System.BLUETOOTH_DISCOVERABILITY, new InclusiveIntegerRangeValidator(0, 2));
+         VALIDATORS.put(System.BLUETOOTH_DISCOVERABILITY_TIMEOUT, NON_NEGATIVE_INTEGER_VALIDATOR);
 diff --git a/packages/SettingsProvider/src/com/android/providers/settings/DatabaseHelper.java b/packages/SettingsProvider/src/com/android/providers/settings/DatabaseHelper.java
 index 87157f0bbe595da3065fe3629e2143ef2f21a246..95b7194fcb03aa5b93c81c48f1d4e7a228dfd579 100644
 --- a/packages/SettingsProvider/src/com/android/providers/settings/DatabaseHelper.java
@@ -25575,10 +25644,10 @@ index 14aab9d62dfdbb4f46432897c0a004161ecf58e2..8ef21669bc65756d13591c39db99efdb
                  performOnPendingIntentCancellation(action, () -> {
                      if (action.isEnabled()) {
 diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/phone/DarkIconDispatcherImpl.java b/packages/SystemUI/src/com/android/systemui/statusbar/phone/DarkIconDispatcherImpl.java
-index ef0f7cddba24b9a06ae016b6522a003f812be644..aa6653f2271d58878205758590a3a5ece70bc6f4 100644
+index ef0f7cddba24b9a06ae016b6522a003f812be644..491dd02e673759fc60ff1eab9ac1b687c42e90d8 100644
 --- a/packages/SystemUI/src/com/android/systemui/statusbar/phone/DarkIconDispatcherImpl.java
 +++ b/packages/SystemUI/src/com/android/systemui/statusbar/phone/DarkIconDispatcherImpl.java
-@@ -48,6 +48,30 @@ public class DarkIconDispatcherImpl implements SysuiDarkIconDispatcher,
+@@ -48,6 +48,32 @@ public class DarkIconDispatcherImpl implements SysuiDarkIconDispatcher,
      private float mDarkIntensity;
      private int mDarkModeIconColorSingleTone;
      private int mLightModeIconColorSingleTone;
@@ -25591,9 +25660,11 @@ index ef0f7cddba24b9a06ae016b6522a003f812be644..aa6653f2271d58878205758590a3a5ec
 +    }
 +
 +    /** K11a: in the Flipped theme the light icons have the accent colour. */
++    private boolean mPonyBlack;   // K11h-black: the bar is black in every app, so dark icons are never right
 +    private void ponyLight() {
 +        try {
 +            boolean flip = "flipped".equals(android.provider.Settings.System.getString(mPonyCtx.getContentResolver(), "pony_theme"));
++            mPonyBlack = flip;
 +            mLightModeIconColorSingleTone = flip ? new org.ponydroidos.look.Flip(mPonyCtx.getColor(mPonyCtx.getResources().getIdentifier("accent_device_default_dark", "color", "android"))).glow
 +                    : mPonyCtx.getColor(R.color.light_mode_icon_color_single_tone);
 +        } catch (Throwable t) { }
@@ -25609,7 +25680,7 @@ index ef0f7cddba24b9a06ae016b6522a003f812be644..aa6653f2271d58878205758590a3a5ec
  
      /**
       */
-@@ -55,6 +79,26 @@ public class DarkIconDispatcherImpl implements SysuiDarkIconDispatcher,
+@@ -55,6 +81,26 @@ public class DarkIconDispatcherImpl implements SysuiDarkIconDispatcher,
      public DarkIconDispatcherImpl(Context context, CommandQueue commandQueue) {
          mDarkModeIconColorSingleTone = context.getColor(R.color.dark_mode_icon_color_single_tone);
          mLightModeIconColorSingleTone = context.getColor(R.color.light_mode_icon_color_single_tone);
@@ -25636,12 +25707,13 @@ index ef0f7cddba24b9a06ae016b6522a003f812be644..aa6653f2271d58878205758590a3a5ec
  
          mTransitionsController = new LightBarTransitionsController(context, this, commandQueue);
      }
-@@ -107,6 +151,8 @@ public class DarkIconDispatcherImpl implements SysuiDarkIconDispatcher,
+@@ -107,6 +153,9 @@ public class DarkIconDispatcherImpl implements SysuiDarkIconDispatcher,
  
      @Override
      public void applyDarkIntensity(float darkIntensity) {
 +        if (mPonyCtx != null) mPonyTone = ponyTone();
 +        if (mPonyTone >= 0) darkIntensity = mPonyTone;
++        if (mPonyBlack) darkIntensity = 0f;
          mDarkIntensity = darkIntensity;
          mIconTint = (int) ArgbEvaluator.getInstance().evaluate(darkIntensity,
                  mLightModeIconColorSingleTone, mDarkModeIconColorSingleTone);
@@ -25881,6 +25953,34 @@ index 470a1dae648d07181dc11b91c2e8e339eb0dc8c2..7dae62e1dd4640f91bf78ef702ddf295
                      : R.drawable.stat_sys_headset, contentDescription);
              mIconController.setIconVisibility(mSlotHeadset, true);
          } else {
+diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/phone/PhoneStatusBarTransitions.java b/packages/SystemUI/src/com/android/systemui/statusbar/phone/PhoneStatusBarTransitions.java
+index 2052ee6cdac5f39c6abebf2525c198875d8a2fbb..239eea605588d5256612c2fa9ec2e20f7f0c83f7 100644
+--- a/packages/SystemUI/src/com/android/systemui/statusbar/phone/PhoneStatusBarTransitions.java
++++ b/packages/SystemUI/src/com/android/systemui/statusbar/phone/PhoneStatusBarTransitions.java
+@@ -46,6 +46,23 @@ public final class PhoneStatusBarTransitions extends BarTransitions {
+         mBattery = statusBarView.findViewById(R.id.battery);
+         applyModeBackground(-1, getMode(), false /*animate*/);
+         applyMode(getMode(), false /*animate*/);
++        ponyBlack(backgroundView);
++    }
++
++    /** K11h-black: black behind the icons while the theme is Flipped; follows a change of the theme. */
++    private void ponyBlack(View bar) {
++        final android.content.ContentResolver r = bar.getContext().getContentResolver();
++        final Runnable look = () -> mBarBackground.setColorOverride(
++                "flipped".equals(android.provider.Settings.System.getString(r, "pony_theme")) ? (Integer) org.ponydroidos.look.Flip.INK : null);
++        final android.database.ContentObserver o = new android.database.ContentObserver(bar.getHandler() != null ? bar.getHandler() : new android.os.Handler(android.os.Looper.getMainLooper())) {
++            @Override public void onChange(boolean self) { look.run(); }
++        };
++        look.run();
++        r.registerContentObserver(android.provider.Settings.System.getUriFor("pony_theme"), false, o);
++        bar.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
++            @Override public void onViewAttachedToWindow(View v) { }
++            @Override public void onViewDetachedFromWindow(View v) { r.unregisterContentObserver(o); }
++        });
+     }
+ 
+     public ObjectAnimator animateTransitionTo(View v, float toAlpha) {
 diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/phone/PhoneStatusBarView.java b/packages/SystemUI/src/com/android/systemui/statusbar/phone/PhoneStatusBarView.java
 index 5c9d08b092fb5271f790f8acd4c08bc8476f0de2..3f68b05ae53235b1cd4a3ef85d37a2387b57c688 100644
 --- a/packages/SystemUI/src/com/android/systemui/statusbar/phone/PhoneStatusBarView.java
@@ -27935,7 +28035,7 @@ index badd2f9d56658f1d0fa42b659e16f41aa53b424c..6a41a589f1879401c16ba5337300bdca
                  boolean isUpdatedSystemAppFromExistingSetting = pkgSetting != null
                          && pkgSetting.getPkgState().isUpdatedSystemApp();
 diff --git a/services/core/java/com/android/server/policy/PhoneWindowManager.java b/services/core/java/com/android/server/policy/PhoneWindowManager.java
-index c969771f091e5b2cdbfb58bf63472077ae2cfae7..bfa31cc3e69e20855b350fb04f9683de4e584978 100644
+index c969771f091e5b2cdbfb58bf63472077ae2cfae7..77ede7bf8c3d4abdf338313cf52f94780308dc11 100644
 --- a/services/core/java/com/android/server/policy/PhoneWindowManager.java
 +++ b/services/core/java/com/android/server/policy/PhoneWindowManager.java
 @@ -592,6 +592,10 @@ public class PhoneWindowManager implements WindowManagerPolicy {
@@ -27955,7 +28055,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..bfa31cc3e69e20855b350fb04f9683de
  
 -        if (hasLongPressOnBackBehavior() && !mHandler.hasMessages(MSG_BACK_LONG_PRESS)) {
 +        // K10k: CLR in an old app has a hold action even with nothing on Back's
-+        if ((hasLongPressOnBackBehavior() || (event.getScanCode() == 355 && ponyOldTop()))
++        if ((ponyBackHold(event) || (event.getScanCode() == 355 && ponyOldTop()))
 +                && !mHandler.hasMessages(MSG_BACK_LONG_PRESS)) {
              Message msg = mHandler.obtainMessage(MSG_BACK_LONG_PRESS, event);
              msg.setAsynchronous(true);
@@ -27969,20 +28069,26 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..bfa31cc3e69e20855b350fb04f9683de
 +                triggerVirtualKeypress(KeyEvent.KEYCODE_MENU);
 +                return;
 +            }
-+            ponyRun(ponyKeyOr("back_long", "c9:cursor"), event);   // PonyDroidOS K2b
++            if (event.getScanCode() != 355) ponyRun(ponyKeyOr("back_long", "c9:cursor"), event);   // PonyDroidOS K2b, K11h-clr
          }
      }
  
-@@ -1595,7 +1605,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -1594,8 +1604,13 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+         return mVeryLongPressOnPowerBehavior != VERY_LONG_PRESS_POWER_NOTHING;
      }
  
++    /** K11h-clr: whether holding this key does something. F1 has the action from Tweaks, CLR only leaves a pinned app. */
++    private boolean ponyBackHold(KeyEvent event) {
++        return event.getScanCode() == 355 ? unpinActivity(true) : hasLongPressOnBackBehavior();
++    }
++
      private boolean hasLongPressOnBackBehavior() {
 -        return mBackLongPressAction != Action.NOTHING || unpinActivity(true);
 +        return !"none".equals(ponyKeyOr("back_long", "c9:cursor")) || unpinActivity(true);   // PonyDroidOS K2b
      }
  
      private void interceptScreenshotChord() {
-@@ -1687,6 +1697,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -1687,6 +1702,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
          @Override
          public void run() {
              mEndCallKeyHandled = true;
@@ -27990,7 +28096,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..bfa31cc3e69e20855b350fb04f9683de
              performHapticFeedback(HapticFeedbackConstants.LONG_PRESS, false,
                      "End Call - Long Press - Show Global Actions");
              showGlobalActionsInternal();
-@@ -1708,6 +1719,9 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -1708,6 +1724,9 @@ public class PhoneWindowManager implements WindowManagerPolicy {
          @Override
          public void run() {
              if (!mPocketLockShowing) {
@@ -28000,7 +28106,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..bfa31cc3e69e20855b350fb04f9683de
                  mDefaultDisplayPolicy.takeScreenshot(mScreenshotType, mScreenshotSource,
                          uri -> { mClickPartialScreenshotAllowed = false; });
              }
-@@ -1920,7 +1934,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -1920,7 +1939,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
                  ActionUtils.killForegroundApp(mContext, mCurrentUserId);
                  break;
              case TORCH:
@@ -28009,7 +28115,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..bfa31cc3e69e20855b350fb04f9683de
                  break;
              case SCREENSHOT:
                  takeScreenshot(TAKE_SCREENSHOT_FULLSCREEN, 0, SCREENSHOT_KEY_OTHER);
-@@ -2055,6 +2069,11 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -2055,6 +2074,11 @@ public class PhoneWindowManager implements WindowManagerPolicy {
                              || mHomeDoubleTapAction == Action.APP_SWITCH)) {
                      preloadRecentApps();
                  }
@@ -28021,7 +28127,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..bfa31cc3e69e20855b350fb04f9683de
              } else if (longPress) {
                  if (!keyguardOn && !mHomeConsumed &&
                          mHomeLongPressAction != Action.NOTHING) {
-@@ -2509,7 +2528,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -2509,7 +2533,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
          synchronized (mLock) {
              mEndcallBehavior = Settings.System.getIntForUser(resolver,
                      Settings.System.END_BUTTON_BEHAVIOR,
@@ -28030,7 +28136,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..bfa31cc3e69e20855b350fb04f9683de
                      UserHandle.USER_CURRENT);
              mIncallPowerBehavior = Settings.Secure.getIntForUser(resolver,
                      Settings.Secure.INCALL_POWER_BUTTON_BEHAVIOR,
-@@ -3143,6 +3162,335 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -3143,6 +3167,335 @@ public class PhoneWindowManager implements WindowManagerPolicy {
  
      // TODO(b/117479243): handle it in InputPolicy
      /** {@inheritDoc} */
@@ -28366,7 +28472,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..bfa31cc3e69e20855b350fb04f9683de
      @Override
      public long interceptKeyBeforeDispatching(IBinder focusedToken, KeyEvent event,
              int policyFlags) {
-@@ -3157,6 +3505,64 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -3157,6 +3510,64 @@ public class PhoneWindowManager implements WindowManagerPolicy {
          final boolean longPress = (flags & KeyEvent.FLAG_LONG_PRESS) != 0;
          final boolean virtualKey = event.getDeviceId() == KeyCharacterMap.VIRTUAL_KEYBOARD;
  
@@ -28431,7 +28537,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..bfa31cc3e69e20855b350fb04f9683de
          if (DEBUG_INPUT) {
              Log.d(TAG, "interceptKeyTi keyCode=" + keyCode + " down=" + down + " repeatCount="
                      + repeatCount + " keyguardOn=" + keyguardOn + " canceled=" + canceled);
-@@ -3318,6 +3724,10 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -3318,6 +3729,10 @@ public class PhoneWindowManager implements WindowManagerPolicy {
                      }
                      if (repeatCount == 0) {
                          mAppSwitchLongPressed = false;
@@ -28442,7 +28548,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..bfa31cc3e69e20855b350fb04f9683de
                      } else if (longPress) {
                          if (!keyguardOn && mAppSwitchLongPressAction != Action.NOTHING) {
                              if (mAppSwitchLongPressAction != Action.APP_SWITCH) {
-@@ -4212,6 +4622,19 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -4212,6 +4627,19 @@ public class PhoneWindowManager implements WindowManagerPolicy {
      }
  
      /** {@inheritDoc} */
@@ -28462,7 +28568,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..bfa31cc3e69e20855b350fb04f9683de
      @Override
      public void notifyLidSwitchChanged(long whenNanos, boolean lidOpen) {
          // lid changed state
-@@ -4223,6 +4646,10 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -4223,6 +4651,10 @@ public class PhoneWindowManager implements WindowManagerPolicy {
          mDefaultDisplayPolicy.setLidState(newLidState);
          applyLidSwitchState();
          updateRotation(true);
@@ -28473,7 +28579,16 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..bfa31cc3e69e20855b350fb04f9683de
  
          if (lidOpen) {
              wakeUp(SystemClock.uptimeMillis(), mAllowTheaterModeWakeFromLidSwitch,
-@@ -4658,6 +5085,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -4456,7 +4888,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+ 
+                     // Don't pass repeated events to app if user has custom long press action
+                     // set up in settings
+-                    if (event.getRepeatCount() > 0 && hasLongPressOnBackBehavior()) {
++                    if (event.getRepeatCount() > 0 && (ponyBackHold(event) || (event.getScanCode() == 355 && ponyOldTop()))) {
+                         result &= ~ACTION_PASS_TO_USER;
+                     }
+                 } else {
+@@ -4658,6 +5090,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
  
              case KeyEvent.KEYCODE_ENDCALL: {
                  result &= ~ACTION_PASS_TO_USER;
@@ -28481,7 +28596,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..bfa31cc3e69e20855b350fb04f9683de
                  if (down) {
                      TelecomManager telecomManager = getTelecommService();
                      boolean hungUp = false;
-@@ -4675,6 +5103,9 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -4675,6 +5108,9 @@ public class PhoneWindowManager implements WindowManagerPolicy {
                      if (!mEndCallKeyHandled) {
                          mHandler.removeCallbacks(mEndCallLongPress);
                          if (!canceled) {
@@ -28491,7 +28606,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..bfa31cc3e69e20855b350fb04f9683de
                              if ((mEndcallBehavior
                                      & Settings.System.END_BUTTON_BEHAVIOR_HOME) != 0) {
                                  if (goHome()) {
-@@ -5861,6 +6292,41 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -5861,6 +6297,41 @@ public class PhoneWindowManager implements WindowManagerPolicy {
      /** {@inheritDoc} */
      @Override
      public void systemBooted() {
@@ -28533,7 +28648,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..bfa31cc3e69e20855b350fb04f9683de
          bindKeyguard();
          synchronized (mLock) {
              mSystemBooted = true;
-@@ -5876,7 +6342,40 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -5876,7 +6347,40 @@ public class PhoneWindowManager implements WindowManagerPolicy {
  
      @Override
      public boolean canDismissBootAnimation() {
@@ -28575,7 +28690,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..bfa31cc3e69e20855b350fb04f9683de
      }
  
      ProgressDialog mBootMsgDialog = null;
-@@ -6075,6 +6574,8 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -6075,6 +6579,8 @@ public class PhoneWindowManager implements WindowManagerPolicy {
          final int lidState = mDefaultDisplayPolicy.getLidState();
          if (mLidControlsDisplayFold && mDisplayFoldController != null) {
              mDisplayFoldController.requestDeviceFolded(lidState == LID_CLOSED);
@@ -28584,7 +28699,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..bfa31cc3e69e20855b350fb04f9683de
          } else if (lidState == LID_CLOSED) {
              int lidBehavior = getLidBehavior();
              switch (lidBehavior) {
-@@ -6540,7 +7041,23 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -6540,7 +7046,23 @@ public class PhoneWindowManager implements WindowManagerPolicy {
          }
      }
  
