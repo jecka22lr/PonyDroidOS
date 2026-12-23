@@ -21,6 +21,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
+        <activity android:name=".Support" android:exported="true" android:label="@string/support" android:screenOrientation="portrait" />
         <service android:name=".Fetch" android:exported="false" />
     </application>
 </manifest>

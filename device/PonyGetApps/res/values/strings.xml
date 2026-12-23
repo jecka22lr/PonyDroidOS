@@ -28,4 +28,7 @@
     <string name="ads">Block ads everywhere</string>
     <string name="ads_what">Through AdGuard DNS, no app needed</string>
     <string name="ads_text">The phone then asks AdGuard instead of your network where a website is, and AdGuard leaves out ad and tracking servers. AdGuard sees which sites are looked up. If a hotel or train network stops working, turn this off again.</string>
+    <string name="support">Support the creator</string>
+    <string name="support_text">PonyDroidOS is free. If you like it, you can support Jecka on Ko-fi. Scan this with another phone:</string>
+    <string name="support_open">Open</string>
 </resources>

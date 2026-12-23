@@ -73,6 +73,8 @@ public class Main extends Page {
         if (q == null || !q.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)) { if (setup) sure(tr(R.string.offline), tr(R.string.offline_text), R.string.next, this::next); else toast(tr(R.string.offline)); return; }
         Runnable go = () -> { on.clear(); Fetch.start(this, l); if (setup) { toast(tr(R.string.goes_on)); next(); } }; if (q.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)) go.run(); else sure(tr(R.string.metered), tr(R.string.metered_text, mb), R.string.download, go);
     }
-    /** On to the next step of the first start. */
-    private void next() { setResult(RESULT_OK); finish(); }
+    /** On to the support page, the last one here. */
+    private void next() { startActivityForResult(new android.content.Intent(this, Support.class).putExtra(Support.SETUP, true), 1); }
+    /** The support page was passed: on to the next step of the first start. Back from it stays here. */
+    @Override protected void onActivityResult(int q, int r, android.content.Intent i) { if (q == 1 && r == RESULT_OK) { setResult(RESULT_OK); finish(); } }
 }

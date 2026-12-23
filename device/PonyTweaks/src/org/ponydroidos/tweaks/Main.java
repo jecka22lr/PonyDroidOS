@@ -227,6 +227,10 @@ public class Main extends Activity {
                 return true;
             });
             help.addPreference(credits);
+            Preference support = new Preference(c);   // K10z: the page the first setup ends with
+            support.setTitle(tr(R.string.support_creator)); support.setSummary("ko-fi.com/jecka22lr"); support.setOrder(99996);
+            support.setIntent(new android.content.Intent().setClassName("org.ponydroidos.apps", "org.ponydroidos.apps.Support"));
+            help.addPreference(support);
 
             // PonyDroidOS K4f: the egg (OK seven times)
             Preference egg = new Preference(c);
