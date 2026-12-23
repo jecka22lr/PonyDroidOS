@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts PonyDroidOS adds to this part of Android. A copy for translators, the code itself is in patches/. -->
+<resources>
+    <string name="pony_search_hint">Search settings</string>
+    <string name="pony_search_open">Open</string>
+    <string name="pony_search_preparing">Getting the list of settings ready…</string>
+</resources>

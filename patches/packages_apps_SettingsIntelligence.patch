@@ -1,0 +1,754 @@
+diff --git a/Android.bp b/Android.bp
+index 26c946d5418b37d3749082b1f9cab505c3a5f52b..86dca0a20f1aa758e03b51902866c412978d7b36 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -22,21 +22,31 @@ android_app {
+     privileged: true,
+     required: ["privapp_whitelist_com.android.settings.intelligence"],
+ 
+-    libs: ["android.car-stubs"],
++    // PonyDroidOS: the new search needs none of Android's old one, nor the car's
+     static_libs: [
+-        "androidx.legacy_legacy-support-v4",
+-        "androidx.legacy_legacy-support-v13",
+-        "androidx.appcompat_appcompat",
+-        "androidx.cardview_cardview",
+-        "androidx.preference_preference",
+-        "androidx.recyclerview_recyclerview",
+-        "androidx.legacy_legacy-preference-v14",
+-        "car-ui-lib",
++        "androidx.annotation_annotation",
++        "androidx.collection_collection",
+     ],
+     resource_dirs: ["res"],
+     srcs: [
+         "src/**/*.java",
+         "proto/**/*.proto",
++        ":settings-pony-look",
++    ],
++    exclude_srcs: [
++        "src/com/android/settings/intelligence/utils/AsyncLoader.java",
++        "src/com/android/settings/intelligence/search/AppSearchResult.java",
++        "src/com/android/settings/intelligence/search/IntentSearchViewHolder.java",
++        "src/com/android/settings/intelligence/search/SearchCommon.java",
++        "src/com/android/settings/intelligence/search/SearchFeatureProviderImpl.java",
++        "src/com/android/settings/intelligence/search/SearchFragment.java",
++        "src/com/android/settings/intelligence/search/SearchResult*.java",
++        "src/com/android/settings/intelligence/search/SearchViewHolder.java",
++        "src/com/android/settings/intelligence/search/car/**/*.java",
++        "src/com/android/settings/intelligence/search/indexing/car/**/*.java",
++        "src/com/android/settings/intelligence/search/query/**/*.java",
++        "src/com/android/settings/intelligence/search/ranking/**/*.java",
++        "src/com/android/settings/intelligence/search/savedqueries/**/*.java",
+     ],
+     proto: {
+         type: "nano",
+diff --git a/AndroidManifest.xml b/AndroidManifest.xml
+index 8c876bb6b32ba137cc24245bee532c3fdc3a065c..5533b4e0a4ec817a061dad333d433a85015fbf4a 100644
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -39,6 +39,9 @@
+         <activity
+             android:name=".search.SearchActivity"
+             android:exported="true"
++            android:label="@string/pony_search_hint"
++            android:windowSoftInputMode="stateVisible|adjustResize"
++            android:hardwareAccelerated="false"
+             android:theme="@style/Theme.Settings.NoActionBar">
+             <intent-filter priority="-1">
+                 <action android:name="com.android.settings.action.SETTINGS_SEARCH" />
+diff --git a/res/layout/search_panel.xml b/res/layout/search_panel.xml
+index 82b1e1102b3f45c9f9d23f7497083edd808d18f9..7440ff7636dfa07a388cadc3a7da203c0aa57b1f 100644
+--- a/res/layout/search_panel.xml
++++ b/res/layout/search_panel.xml
+@@ -32,8 +32,7 @@
+             android:layout_width="match_parent"
+             android:layout_height="wrap_content"
+             android:layout_margin="@dimen/search_bar_margin"
+-            app:cardCornerRadius="@*android:dimen/config_dialogCornerRadius"
+-            app:cardElevation="3dp">
++            android:tag="K11h-search: not used any more">
+             <Toolbar
+                 android:id="@+id/search_toolbar"
+                 android:layout_width="match_parent"
+diff --git a/res/values/attrs.xml b/res/values/attrs.xml
+index 947fadfc1f820a1312cf3bd9467b13acfe55edb5..2aed563a8e9d9140cb22cf3747ce639772c1c217 100644
+--- a/res/values/attrs.xml
++++ b/res/values/attrs.xml
+@@ -19,5 +19,18 @@
+ <!-- For Search -->
+     <declare-styleable name="Preference">
+         <attr name="keywords" format="string" />
++        <!-- K11h-search: came from the preference library -->
++        <attr name="android:key" />
++        <attr name="android:title" />
++        <attr name="android:summary" />
++        <attr name="android:icon" />
++        <attr name="android:fragment" />
++    </declare-styleable>
++    <declare-styleable name="CheckBoxPreference">
++        <attr name="android:summaryOn" />
++        <attr name="android:summaryOff" />
++    </declare-styleable>
++    <declare-styleable name="ListPreference">
++        <attr name="android:entries" />
+     </declare-styleable>
+ </resources>
+\ No newline at end of file
+diff --git a/res/values/strings.xml b/res/values/strings.xml
+index eb768f57cc84a3a409d3f9d7f38322d4701ff00b..1579ee51f313f596e5f51eda2c81d91b87a11a9e 100644
+--- a/res/values/strings.xml
++++ b/res/values/strings.xml
+@@ -45,4 +45,11 @@
+     </string>
+ 
+     <string name="search_no_results">No results</string>
++
++    <!-- K11h: in the empty search field, and the name of the page -->
++    <string name="pony_search_hint">Search settings</string>
++    <!-- K11h: what the OK key does with a result, one short word -->
++    <string name="pony_search_open">Open</string>
++    <!-- K11h: the first time after an update or a change of language, for a few seconds -->
++    <string name="pony_search_preparing">Getting the list of settings ready…</string>
+ </resources>
+\ No newline at end of file
+diff --git a/res/values/themes.xml b/res/values/themes.xml
+index c0453b1ad018716029ec0ff34567432ae62b8fc0..87653185da4081d37ffbbd7c7834170b052c4d96 100644
+--- a/res/values/themes.xml
++++ b/res/values/themes.xml
+@@ -16,13 +16,12 @@
+   -->
+ 
+ <resources>
+-    <style name="Theme.Settings" parent="@android:style/Theme.DeviceDefault.Settings"/>
++    <style name="Theme.Settings" parent="@android:style/Theme.DeviceDefault.DayNight"/>
+ 
+     <style name="Theme.Settings.NoActionBar">
+         <item name="android:windowActionBar">false</item>
+         <item name="android:windowNoTitle">true</item>
+-        <item name="android:windowSoftInputMode">adjustPan</item>
++        <item name="android:windowContentTransitions">false</item>   <!-- K11h-search -->
+     </style>
+ 
+-    <style name="Theme.CarSettings" parent="@style/Theme.CarUi.WithToolbar"/>
+ </resources>
+\ No newline at end of file
+diff --git a/src/com/android/settings/intelligence/instrumentation/MetricsFeatureProvider.java b/src/com/android/settings/intelligence/instrumentation/MetricsFeatureProvider.java
+index 6231620f7bc0c5e03328a0e2575bacc0b49e347d..c027cfde5c2d31c0f2f2d0a9bb24033148a02fac 100644
+--- a/src/com/android/settings/intelligence/instrumentation/MetricsFeatureProvider.java
++++ b/src/com/android/settings/intelligence/instrumentation/MetricsFeatureProvider.java
+@@ -21,7 +21,6 @@ import android.text.TextUtils;
+ 
+ import com.android.settings.intelligence.nano.SettingsIntelligenceLogProto
+         .SettingsIntelligenceEvent;
+-import com.android.settings.intelligence.search.SearchResult;
+ 
+ import java.util.ArrayList;
+ import java.util.List;
+@@ -67,18 +66,7 @@ public class MetricsFeatureProvider {
+         logEvent(event);
+     }
+ 
+-    public void logSearchResultClick(SearchResult result, String query, int type, int count,
+-            int rank) {
+-        final SettingsIntelligenceEvent event = new SettingsIntelligenceEvent();
+-        event.eventType = type;
+-        event.searchResultMetadata = new SettingsIntelligenceEvent.SearchResultMetadata();
+-        event.searchResultMetadata.resultCount = count;
+-        event.searchResultMetadata.searchResultRank = rank;
+-        event.searchResultMetadata.searchResultKey = result.dataKey != null ? result.dataKey : "";
+-        event.searchResultMetadata.searchQueryLength = query != null ? query.length() : 0;
+-        logEvent(event);
+-    }
+-
++    // K11h-search: what is searched for isn't counted any more
+     public void logEvent(int eventType) {
+         logEvent(eventType, 0 /* latency */);
+     }
+diff --git a/src/com/android/settings/intelligence/overlay/FeatureFactory.java b/src/com/android/settings/intelligence/overlay/FeatureFactory.java
+index e144f39635fc95f1db235ee19b72627fff016513..8feafe17cd9d2e1c75a8d969236c0024ee122f85 100644
+--- a/src/com/android/settings/intelligence/overlay/FeatureFactory.java
++++ b/src/com/android/settings/intelligence/overlay/FeatureFactory.java
+@@ -23,7 +23,6 @@ import android.util.Log;
+ import com.android.settings.intelligence.R;
+ import com.android.settings.intelligence.experiment.ExperimentFeatureProvider;
+ import com.android.settings.intelligence.instrumentation.MetricsFeatureProvider;
+-import com.android.settings.intelligence.search.SearchFeatureProvider;
+ import com.android.settings.intelligence.suggestions.SuggestionFeatureProvider;
+ 
+ public abstract class FeatureFactory {
+@@ -68,7 +67,7 @@ public abstract class FeatureFactory {
+ 
+     public abstract ExperimentFeatureProvider experimentFeatureProvider();
+ 
+-    public abstract SearchFeatureProvider searchFeatureProvider();
++    // PonyDroidOS: the search needs no provider any more
+ 
+     public static final class FactoryNotFoundException extends RuntimeException {
+         public FactoryNotFoundException(Throwable throwable) {
+diff --git a/src/com/android/settings/intelligence/overlay/FeatureFactoryImpl.java b/src/com/android/settings/intelligence/overlay/FeatureFactoryImpl.java
+index 20c0249b04b4d5213a034c7f82d6b81ea0a6b6bb..6a71372eb4b0de08a652c9d36a6025e018c66cad 100644
+--- a/src/com/android/settings/intelligence/overlay/FeatureFactoryImpl.java
++++ b/src/com/android/settings/intelligence/overlay/FeatureFactoryImpl.java
+@@ -21,8 +21,6 @@ import androidx.annotation.Keep;
+ 
+ import com.android.settings.intelligence.experiment.ExperimentFeatureProvider;
+ import com.android.settings.intelligence.instrumentation.MetricsFeatureProvider;
+-import com.android.settings.intelligence.search.SearchFeatureProvider;
+-import com.android.settings.intelligence.search.SearchFeatureProviderImpl;
+ import com.android.settings.intelligence.suggestions.SuggestionFeatureProvider;
+ 
+ @Keep
+@@ -31,7 +29,6 @@ public class FeatureFactoryImpl extends FeatureFactory {
+     protected MetricsFeatureProvider mMetricsFeatureProvider;
+     protected SuggestionFeatureProvider mSuggestionFeatureProvider;
+     protected ExperimentFeatureProvider mExperimentFeatureProvider;
+-    protected SearchFeatureProvider mSearchFeatureProvider;
+ 
+     @Override
+     public MetricsFeatureProvider metricsFeatureProvider(Context context) {
+@@ -57,11 +54,5 @@ public class FeatureFactoryImpl extends FeatureFactory {
+         return mExperimentFeatureProvider;
+     }
+ 
+-    @Override
+-    public SearchFeatureProvider searchFeatureProvider() {
+-        if (mSearchFeatureProvider == null) {
+-            mSearchFeatureProvider = new SearchFeatureProviderImpl();
+-        }
+-        return mSearchFeatureProvider;
+-    }
++    // PonyDroidOS: the search needs no provider any more
+ }
+diff --git a/src/com/android/settings/intelligence/search/SearchActivity.java b/src/com/android/settings/intelligence/search/SearchActivity.java
+index 229c926a6a61b056f61817df1673cae477882099..e83919dacd8e0e9fa74d71fa3be458e05e26eed4 100644
+--- a/src/com/android/settings/intelligence/search/SearchActivity.java
++++ b/src/com/android/settings/intelligence/search/SearchActivity.java
+@@ -1,63 +1,328 @@
+ /*
+- * Copyright (C) 2017 The Android Open Source Project
+- *
+- * Licensed under the Apache License, Version 2.0 (the "License");
+- * you may not use this file except in compliance with the License.
+- * You may obtain a copy of the License at
+- *
+- *      http://www.apache.org/licenses/LICENSE-2.0
+- *
+- * Unless required by applicable law or agreed to in writing, software
+- * distributed under the License is distributed on an "AS IS" BASIS,
+- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+- * See the License for the specific language governing permissions and
+- * limitations under the License.
+- *
++ * Copyright (C) 2026 PonyDroidOS
++ * SPDX-License-Identifier: GPL-3.0-or-later
+  */
+-
+ package com.android.settings.intelligence.search;
+ 
+-import androidx.fragment.app.FragmentActivity;
+-import androidx.fragment.app.Fragment;
+-import androidx.fragment.app.FragmentManager;
+-
++import android.accessibilityservice.AccessibilityServiceInfo;
++import android.app.Activity;
++import android.content.ActivityNotFoundException;
++import android.content.ComponentName;
++import android.content.Intent;
++import android.content.SharedPreferences;
++import android.content.pm.ApplicationInfo;
+ import android.content.pm.PackageManager;
++import android.content.pm.ServiceInfo;
++import android.content.res.ColorStateList;
++import android.content.res.TypedArray;
++import android.database.Cursor;
++import android.graphics.Canvas;
++import android.graphics.drawable.ColorDrawable;
++import android.graphics.drawable.Drawable;
++import android.graphics.drawable.StateListDrawable;
++import android.net.Uri;
+ import android.os.Bundle;
+-import android.view.WindowManager;
++import android.os.Handler;
++import android.os.HandlerThread;
++import android.os.Looper;
++import android.os.Process;
++import android.os.SystemClock;
++import android.provider.Settings;
++import android.text.Editable;
++import android.text.InputType;
++import android.text.TextUtils;
++import android.text.TextWatcher;
++import android.util.Log;
++import android.view.Gravity;
++import android.view.KeyEvent;
++import android.view.View;
++import android.view.ViewGroup;
++import android.view.accessibility.AccessibilityManager;
++import android.view.inputmethod.EditorInfo;
++import android.view.inputmethod.InputMethodInfo;
++import android.view.inputmethod.InputMethodManager;
++import android.widget.BaseAdapter;
++import android.widget.EditText;
++import android.widget.LinearLayout;
++import android.widget.ListView;
++import android.widget.TextView;
+ 
+ import com.android.settings.intelligence.R;
+-import com.android.settings.intelligence.search.car.CarSearchFragment;
++import com.android.settings.intelligence.search.indexing.DatabaseIndexingManager;
++import com.android.settings.intelligence.search.indexing.DatabaseIndexingUtils;
++import com.android.settings.intelligence.search.indexing.IndexData;
++import com.android.settings.intelligence.search.indexing.IndexDatabaseHelper;
++import com.android.settings.intelligence.search.indexing.IndexDatabaseHelper.IndexColumns;
++import com.android.settings.intelligence.search.sitemap.SiteMapManager;
++import com.android.settings.pony.PonyHome;
++
++import org.ponydroidos.look.Flip;
++
++import java.util.ArrayList;
++import java.util.Arrays;
++import java.util.Collections;
++import java.util.HashMap;
++import java.util.HashSet;
++import java.util.List;
++import java.util.Locale;
++import java.util.Set;
++
++/**
++ * K11h: the search of Settings. Everything that can be found is read into memory once; a letter only filters that list.
++ * Android's own search asked the database and every app for its name again with each letter.
++ */
++public class SearchActivity extends Activity {
++    private static final String TAG = "SettingsSearch", RECENT = "pony_recent", LIST = "list";
++    private static final int FIELD = 1, MOST = 60, KEPT = 5;
++    private static final long REFRESH = 10 * 60_000;
++    /** Always first when they match, the same ones as in Android. */
++    private static final Set<String> TOP = new HashSet<>(Arrays.asList("main_toggle_wifi", "main_toggle_bluetooth", "main_toggle_bluetooth_obsolete", "toggle_airplane", "tether_settings", "battery_saver", "toggle_nfc", "restrict_background", "data_usage_enable", "button_roaming_key"));
++
++    /** Something that can be found. */
++    private static final class Entry {
++        String title, path = "", name = "", sum = "", words = "";   // name, sum and words are what is searched
++        long row; Intent intent; boolean top, app;
++        int rank;
++    }
++
++    // stays while the process does, so the next opening is immediate
++    private static List<Entry> sSettings, sOthers = Collections.emptyList();
++    private static String sLocale;
++    private static long sFresh = -REFRESH;
++    private static Handler sWork;
++
++    private final Handler main = new Handler(Looper.getMainLooper());
++    private final List<Entry> shown = new ArrayList<>();
++    private final Rows rows = new Rows();
++    private final Runnable refresh = () -> { index(); read(); };
++    private EditText field; private ListView list; private TextView note; private View keys;
++    private PonyHome.Look k;               // null = today's look
++    private int fg, dim, accent, onFg, onDim; private float d; private boolean preparing;
++
++    @Override protected void onCreate(Bundle b) {
++        super.onCreate(b); d = getResources().getDisplayMetrics().density; build();
++        final String now = Locale.getDefault().toString();
++        if (!now.equals(sLocale)) { sSettings = null; sOthers = Collections.emptyList(); sFresh = -REFRESH; sLocale = now; }
++        filter();
++        if (sWork == null) { HandlerThread t = new HandlerThread("search", Process.THREAD_PRIORITY_DEFAULT); t.start(); sWork = new Handler(t.getLooper()); }
++        sWork.post(() -> {
++            if (sSettings == null) {
++                if (new DatabaseIndexingManager(getApplicationContext()).needsFull()) { main.post(() -> { preparing = true; filter(); }); index(); }
++                read();
++            }
++            others();
++        });
++        if (SystemClock.elapsedRealtime() - sFresh > REFRESH) sWork.postDelayed(refresh, 1500);   // what is hidden or new since last time; the list is already usable
++    }
++
++    @Override protected void onDestroy() { super.onDestroy(); main.removeCallbacksAndMessages(null); sWork.removeCallbacks(refresh); }
++
++    // ---- the page
++
++    /** A colour of the theme. */
++    private int colour(int attr) { TypedArray a = obtainStyledAttributes(new int[]{attr}); int c = a.getColor(0, 0xFF808080); a.recycle(); return c; }
++    /** Screen pixels for a size that is the same on every screen. */
++    private int dp(float x) { return Math.round(x * d); }
++    /** One colour, another one where the d-pad is. */
++    private static ColorStateList two(int normal, int selected) { return new ColorStateList(new int[][]{{android.R.attr.state_selected}, {}}, new int[]{selected, normal}); }
++
++    /** Makes the page: the field, the results and, in the Flipped look, the keys. */
++    private void build() {
++        final int e = PonyHome.style(this); k = e == PonyHome.NONE ? null : new PonyHome.Look(this, e);
++        accent = k != null ? k.accent : colour(android.R.attr.colorAccent);
++        fg = k != null ? k.fg : colour(android.R.attr.textColorPrimary); dim = k != null ? k.dim : colour(android.R.attr.textColorSecondary);
++        onFg = k != null ? k.onSelected() : fg; onDim = k != null && k.flip != null ? 0xFFFFFFFF : k != null && PonyHome.flat(e) ? onFg : dim;
++        final int bar = k != null ? k.barText : fg;
++
++        LinearLayout root = new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL); root.setFitsSystemWindows(true);
++        root.setBackground(k != null ? k.background() : new ColorDrawable(colour(android.R.attr.colorBackground)));
++        getWindow().setStatusBarColor(k == null ? colour(android.R.attr.colorBackground) : k.flip != null ? k.bar : 0xFF000000);
++        boolean light = k == null && (getResources().getConfiguration().uiMode & 0x30) != 0x20;
++        root.setSystemUiVisibility(light ? View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR : 0);
++
++        field = new EditText(this); field.setId(FIELD); field.setSingleLine(); field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_FILTER);
++        field.setImeOptions(EditorInfo.IME_ACTION_SEARCH | EditorInfo.IME_FLAG_NO_EXTRACT_UI | EditorInfo.IME_FLAG_NO_FULLSCREEN);
++        field.setHint(R.string.pony_search_hint); field.setTextColor(bar); field.setHintTextColor(bar & 0xFFFFFF | 0x99000000); field.setTextSize(18); field.setHighlightColor(accent & 0xFFFFFF | 0x66000000);
++        field.setPadding(dp(14), 0, dp(12), 0); field.setGravity(Gravity.CENTER_VERTICAL); field.setDefaultFocusHighlightEnabled(false);
++        field.setBackground(k != null ? k.barBackground(d) : null); if (k != null && k.flip != null) field.setTypeface(Flip.bold());
++        Drawable lens = getDrawable(R.drawable.ic_search_24dp).mutate(); lens.setTint(bar); lens.setBounds(0, 0, dp(24), dp(24)); field.setCompoundDrawablesRelative(lens, null, null, null); field.setCompoundDrawablePadding(dp(12));
++        root.addView(field, new LinearLayout.LayoutParams(-1, dp(Math.max(48, k != null ? k.barDp : 56))));
++
++        note = new TextView(this); note.setTextColor(k != null && k.flip != null ? k.flip.on : dim); note.setTextSize(16); note.setGravity(Gravity.CENTER); note.setPadding(dp(16), dp(32), dp(16), dp(16)); note.setVisibility(View.GONE);
++        root.addView(note, new LinearLayout.LayoutParams(-1, -2));
++        list = new ListView(this); list.setId(2); list.setItemsCanFocus(false); list.setDefaultFocusHighlightEnabled(false); list.setSelector(new ColorDrawable(0)); list.setCacheColorHint(0);
++        list.setDivider(k != null && k.line != 0 ? new ColorDrawable(k.line) : null); if (k != null && k.line != 0) list.setDividerHeight(Math.max(1, dp(.7f)));
++        if (k != null && k.flip != null) { list.setPadding(0, dp(3), 0, dp(3)); list.setClipToPadding(false); }
++        list.setAdapter(rows); list.setOnItemClickListener((p, v, at, id) -> open(at));
++        list.setOnFocusChangeListener((v, f) -> { list.invalidateViews(); if (keys != null) keys.setVisibility(f ? View.VISIBLE : View.GONE); });
++        root.addView(list, new LinearLayout.LayoutParams(-1, 0, 1));
++        if (k != null && k.flip != null) {
++            final String open = getString(R.string.pony_search_open);
++            keys = new View(this) { @Override protected void onDraw(Canvas c) { k.flip.keys(c, getWidth(), 0, getHeight(), d / 1.4f, "OK", open); } };
++            keys.setVisibility(View.GONE); root.addView(keys, new LinearLayout.LayoutParams(-1, dp(38)));
++        }
++        setContentView(root);
++        field.addTextChangedListener(new TextWatcher() {
++            @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
++            @Override public void onTextChanged(CharSequence s, int a, int b, int c) { }
++            @Override public void afterTextChanged(Editable s) { filter(); list.setSelection(0); }
++        });
++        field.setOnEditorActionListener((v, a, x) -> { if (!shown.isEmpty()) list.requestFocus(); return true; });
++        field.requestFocus();
++    }
++
++    /** A number key in the list goes back to the field. */
++    @Override public boolean dispatchKeyEvent(KeyEvent e) {
++        int c = e.getKeyCode();
++        if (list.isFocused() && c >= KeyEvent.KEYCODE_0 && c <= KeyEvent.KEYCODE_9) {
++            if (e.getAction() == KeyEvent.ACTION_UP) { field.requestFocus(); field.setSelection(field.length()); getSystemService(InputMethodManager.class).showSoftInput(field, 0); }
++            return true;
++        }
++        return super.dispatchKeyEvent(e);
++    }
++
++    /** The results as rows: the name, and below it where it is. */
++    private final class Rows extends BaseAdapter {
++        @Override public int getCount() { return shown.size(); }
++        @Override public Object getItem(int i) { return shown.get(i); }
++        @Override public long getItemId(int i) { return i; }
++        @Override public View getView(int at, View old, ViewGroup parent) {
++            LinearLayout l = (LinearLayout) old;
++            if (l == null) {
++                boolean flip = k != null && k.flip != null; l = new LinearLayout(SearchActivity.this); l.setOrientation(LinearLayout.VERTICAL); l.setGravity(Gravity.CENTER_VERTICAL); l.setMinimumHeight(dp(flip ? 58 : 54));
++                l.setPadding(dp(flip ? 18 : 16), dp(8), dp(flip ? 18 : 16), dp(8));
++                if (k != null) l.setBackground(k.selector());
++                else { StateListDrawable s = new StateListDrawable(); for (int x : new int[]{android.R.attr.state_pressed, android.R.attr.state_selected}) s.addState(new int[]{x}, new ColorDrawable(accent & 0xFFFFFF | 0x4D000000)); l.setBackground(s); }
++                TextView t = new TextView(SearchActivity.this), s = new TextView(SearchActivity.this);
++                t.setTextSize(17); t.setMaxLines(2); t.setEllipsize(TextUtils.TruncateAt.END); t.setTextColor(two(fg, onFg)); if (flip) t.setTypeface(Flip.bold());
++                s.setTextSize(13); s.setSingleLine(); s.setEllipsize(TextUtils.TruncateAt.START); s.setTextColor(two(dim, onDim)); l.addView(t); l.addView(s);
++            }
++            Entry e = shown.get(at); ((TextView) l.getChildAt(0)).setText(e.title); TextView s = (TextView) l.getChildAt(1); s.setText(e.path); s.setVisibility(e.path.isEmpty() ? View.GONE : View.VISIBLE);
++            return l;
++        }
++    }
++
++    // ---- finding
+ 
+-public class SearchActivity extends FragmentActivity {
++    /** Lower case, without accents and hyphens; in Japanese both kana are the same. */
++    private static String plain(String s) { return (Locale.getDefault().equals(Locale.JAPAN) ? IndexData.normalizeJapaneseString(s) : IndexData.normalizeString(s)).toLowerCase(); }
++
++    /** Whether a word of the text begins with this. Languages that don't leave spaces may have it anywhere. */
++    private static boolean begins(String text, String w) {
++        for (int i = text.indexOf(w); i >= 0; i = text.indexOf(w, i + 1)) if (i == 0 || w.charAt(0) >= 0x0E00 || !Character.isLetterOrDigit(text.charAt(i - 1))) return true;
++        return false;
++    }
++
++    /** How well it matches, lower is better, -1 = not at all. */
++    private static int rank(Entry e, String q, String[] words) {
++        int r;
++        if (e.name.startsWith(q)) r = 1;
++        else {
++            r = 3;
++            for (String w : words) {
++                if (begins(e.name, w)) continue;
++                if (begins(e.sum, w)) r = Math.max(r, 7); else if (begins(e.words, w)) r = 9; else return -1;
++            }
++        }
++        if (e.top) return 0;
++        return r + (e.app ? 1 : 0) + (e.title.length() > 20 ? 1 : 0);
++    }
+ 
+-    @Override
+-    public void onCreate(Bundle savedInstanceState) {
+-        if (isAutomotive()) {
+-            // Automotive relies on a different theme. Apply before calling super so that
+-            // fragments are restored properly on configuration changes.
+-            setTheme(R.style.Theme_CarSettings);
++    /** Shows what fits the text in the field; without any the last searches. */
++    private void filter() {
++        final String q = plain(field.getText().toString()).trim(); shown.clear(); String say = null;
++        if (q.isEmpty()) {
++            for (String s : recent()) { Entry e = new Entry(); e.title = s; shown.add(e); }
++            if (!shown.isEmpty()) { Entry e = new Entry(); e.title = getString(R.string.search_clear_history); e.row = -1; shown.add(e); }
++        } else if (sSettings != null) {
++            final String[] words = q.split("\\s+");
++            for (List<Entry> l : Arrays.asList(sSettings, sOthers)) for (Entry e : l) { e.rank = rank(e, q, words); if (e.rank >= 0) shown.add(e); }
++            shown.sort((a, b) -> a.rank != b.rank ? a.rank - b.rank : a.title.length() - b.title.length());
++            if (shown.size() > MOST) shown.subList(MOST, shown.size()).clear();
++            if (shown.isEmpty()) say = getString(R.string.search_no_results);
+         }
+-        super.onCreate(savedInstanceState);
+-        setContentView(R.layout.search_main);
+-
+-        FragmentManager fragmentManager = getSupportFragmentManager();
+-        Fragment fragment = fragmentManager.findFragmentById(R.id.main_content);
+-        if (fragment == null) {
+-            fragment = isAutomotive() ?
+-                    new CarSearchFragment() : new SearchFragment();
+-            fragmentManager.beginTransaction()
+-                    .add(R.id.main_content, fragment)
+-                    .commit();
++        if (sSettings == null && preparing) say = getString(R.string.pony_search_preparing);
++        note.setText(say); note.setVisibility(say == null ? View.GONE : View.VISIBLE); rows.notifyDataSetChanged();
++    }
++
++    /** The last searches, newest first. */
++    private List<String> recent() { String s = getSharedPreferences(RECENT, MODE_PRIVATE).getString(LIST, ""); return s.isEmpty() ? new ArrayList<>() : new ArrayList<>(Arrays.asList(s.split("\n"))); }
++
++    /** Opens a result, or searches again for one of the last searches. */
++    private void open(int at) {
++        if (at < 0 || at >= shown.size()) return;
++        final Entry e = shown.get(at); final SharedPreferences p = getSharedPreferences(RECENT, MODE_PRIVATE);
++        final String typed = field.getText().toString().trim();
++        if (typed.isEmpty()) {
++            if (e.row == -1) { p.edit().clear().apply(); field.requestFocus(); filter(); } else { field.setText(e.title); field.setSelection(field.length()); list.requestFocus(); }
++            return;
+         }
++        List<String> r = recent(); r.remove(typed); r.add(0, typed); p.edit().putString(LIST, TextUtils.join("\n", r.subList(0, Math.min(KEPT, r.size())))).apply();
++        Intent i = e.intent != null ? e.intent : stored(e.row);
++        if (i == null) return;
++        try { if (e.app) startActivity(i); else startActivityForResult(i, 0); }   // Settings looks who asks, which it only sees this way
++        catch (ActivityNotFoundException | SecurityException x) { Log.w(TAG, "can't open a result", x); }
++    }
++
++    // ---- reading, in the background
++
++    /** What a row of the index opens. */
++    private Intent stored(long row) {
++        try (Cursor c = IndexDatabaseHelper.getInstance(this).getReadableDatabase().query(IndexDatabaseHelper.Tables.TABLE_PREFS_INDEX, new String[]{IndexColumns.PAYLOAD}, "rowid = " + row, null, null, null, null)) {
++            return c.moveToFirst() ? ResultPayloadUtils.unmarshall(c.getBlob(0), ResultPayload.CREATOR).getIntent() : null;
++        } catch (RuntimeException e) { Log.w(TAG, "can't read a result", e); return null; }
+     }
+ 
+-    @Override
+-    public boolean onNavigateUp() {
+-        finish();
+-        return true;
++    /** Asks Settings and other apps what they have and writes it to the index. */
++    private void index() {
++        Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND);
++        try { new DatabaseIndexingManager(getApplicationContext()).performIndexing(); sFresh = SystemClock.elapsedRealtime(); }
++        catch (RuntimeException e) { Log.w(TAG, "can't refresh the index", e); }
++        Process.setThreadPriority(Process.THREAD_PRIORITY_DEFAULT);
+     }
+ 
+-    private boolean isAutomotive() {
+-        return getPackageManager().hasSystemFeature(PackageManager.FEATURE_AUTOMOTIVE);
++    /** The way to a page: "Display > Font size". */
++    private String path(SiteMapManager map, String cls, String screen) { return TextUtils.join(" > ", map.buildBreadCrumb(this, cls, screen)); }
++    private static String text(String s) { return s == null ? "" : s; }
++
++    /** Reads the whole index into memory. */
++    private void read() {
++        final List<Entry> l = new ArrayList<>(); final Set<String> seen = new HashSet<>(); final HashMap<String, String> paths = new HashMap<>(); final SiteMapManager map = new SiteMapManager();
++        try (Cursor c = IndexDatabaseHelper.getInstance(this).getReadableDatabase().query(IndexDatabaseHelper.Tables.TABLE_PREFS_INDEX, new String[]{"rowid", IndexColumns.DATA_TITLE, IndexColumns.DATA_TITLE_NORMALIZED, IndexColumns.DATA_SUMMARY_ON_NORMALIZED, IndexColumns.DATA_KEYWORDS, IndexColumns.DATA_ENTRIES, IndexColumns.CLASS_NAME, IndexColumns.SCREEN_TITLE, IndexColumns.DATA_KEY_REF}, IndexColumns.ENABLED + " = 1", null, null, null, null)) {
++            while (c.moveToNext()) {
++                Entry e = new Entry(); e.row = c.getLong(0); e.title = text(c.getString(1)); if (e.title.isEmpty()) continue;
++                final String cls = c.getString(6), screen = c.getString(7), at = cls + "\n" + screen;
++                String way = paths.get(at); if (way == null) paths.put(at, way = path(map, cls, screen)); e.path = way;
++                if (!seen.add(e.title + "\n" + way)) continue;
++                e.name = text(c.getString(2)).toLowerCase(); e.sum = text(c.getString(3)).toLowerCase(); e.words = (text(c.getString(4)) + " " + text(c.getString(5))).replace("-", "").toLowerCase(); e.top = TOP.contains(c.getString(8)); l.add(e);
++            }
++        } catch (RuntimeException x) { Log.w(TAG, "can't read the index", x); }
++        main.post(() -> { sSettings = l; preparing = false; again(); });
++    }
++
++    /** Shows the results again without losing the place. */
++    private void again() { if (!isDestroyed() && field.length() > 0) { int at = list.getSelectedItemPosition(); filter(); if (at > 0 && list.isFocused()) list.setSelection(Math.min(at, shown.size() - 1)); } }
++
++    /** An entry that isn't in the index. */
++    private static Entry other(CharSequence title, String path, Intent i, boolean app) { Entry e = new Entry(); e.title = title.toString(); e.name = plain(e.title); e.path = path; e.intent = i; e.app = app; return e; }
++
++    /** Apps, keyboards and accessibility services: they come and go, so they are read anew each time. */
++    private void others() {
++        final List<Entry> l = new ArrayList<>(); final PackageManager pm = getPackageManager(); final SiteMapManager map = new SiteMapManager();
++        try {
++            String way = path(map, "com.android.settings.applications.ManageApplications", getString(R.string.applications_settings));
++            for (ApplicationInfo a : pm.getInstalledApplications(PackageManager.MATCH_DISABLED_COMPONENTS | PackageManager.MATCH_DISABLED_UNTIL_USED_COMPONENTS)) {
++                if (a.isResourceOverlay() || !a.enabled && pm.getApplicationEnabledSetting(a.packageName) != PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER) continue;
++                l.add(other(a.loadLabel(pm), way, new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", a.packageName, null)).putExtra(DatabaseIndexingUtils.EXTRA_SOURCE_METRICS_CATEGORY, DatabaseIndexingUtils.DASHBOARD_SEARCH_RESULTS), true));
++            }
++            String page = "com.android.settings.inputmethod.AvailableVirtualKeyboardFragment", name = getString(R.string.add_virtual_keyboard); way = path(map, page, name);
++            for (InputMethodInfo m : getSystemService(InputMethodManager.class).getInputMethodList()) l.add(other(m.loadLabel(pm), way, DatabaseIndexingUtils.buildSearchTrampolineIntent(this, page, m.getComponent().flattenToString(), name), false));
++            page = "com.android.settings.accessibility.AccessibilitySettings"; name = getString(R.string.accessibility_settings); way = path(map, page, name);
++            for (AccessibilityServiceInfo a : getSystemService(AccessibilityManager.class).getInstalledAccessibilityServiceList()) {
++                if (a == null || a.getResolveInfo() == null) continue;
++                ServiceInfo s = a.getResolveInfo().serviceInfo; l.add(other(a.getResolveInfo().loadLabel(pm), way, DatabaseIndexingUtils.buildSearchTrampolineIntent(this, page, new ComponentName(s.packageName, s.name).flattenToString(), name), false));
++            }
++        } catch (RuntimeException x) { Log.w(TAG, "can't list the apps", x); }
++        main.post(() -> { sOthers = l; again(); });
+     }
+ }
+diff --git a/src/com/android/settings/intelligence/search/SearchFeatureProvider.java b/src/com/android/settings/intelligence/search/SearchFeatureProvider.java
+index 2ccac53bfae60ca68e3fb78def603e7ec2580482..7518989f05f8f5d183cca07a2be323ae38324a01 100644
+--- a/src/com/android/settings/intelligence/search/SearchFeatureProvider.java
++++ b/src/com/android/settings/intelligence/search/SearchFeatureProvider.java
+@@ -12,115 +12,11 @@
+  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+- *
+  */
+-package com.android.settings.intelligence.search;
+-
+-import android.content.Context;
+-import android.util.Pair;
+-import android.view.View;
+ 
+-import com.android.settings.intelligence.search.indexing.DatabaseIndexingManager;
+-import com.android.settings.intelligence.search.indexing.IndexingCallback;
+-import com.android.settings.intelligence.search.query.SearchQueryTask;
+-import com.android.settings.intelligence.search.savedqueries.SavedQueryLoader;
+-import com.android.settings.intelligence.search.sitemap.SiteMapManager;
+-
+-import java.util.List;
+-import java.util.concurrent.ExecutorService;
+-import java.util.concurrent.FutureTask;
++package com.android.settings.intelligence.search;
+ 
+-/**
+- * FeatureProvider for Settings Search
+- */
++/** PonyDroidOS: only the switch for the index's log is left, SearchActivity does the rest itself. */
+ public interface SearchFeatureProvider {
+-
+     boolean DEBUG = false;
+-
+-    /**
+-     * Returns a new loader to get settings search results.
+-     */
+-    SearchResultLoader getSearchResultLoader(Context context, String query);
+-
+-    /**
+-     * Returns a list of {@link SearchQueryTask}, each responsible for searching a subsystem for
+-     * user query.
+-     */
+-    List<SearchQueryTask> getSearchQueryTasks(Context context, String query);
+-
+-    /**
+-     * Returns a new loader to get all recently saved queries search terms.
+-     */
+-    SavedQueryLoader getSavedQueryLoader(Context context);
+-
+-    /**
+-     * Returns the manager for indexing Settings data.
+-     */
+-    DatabaseIndexingManager getIndexingManager(Context context);
+-
+-    /**
+-     * Returns the manager for looking up breadcrumbs.
+-     */
+-    SiteMapManager getSiteMapManager();
+-
+-    /**
+-     * Updates the Settings indexes and calls {@link IndexingCallback#onIndexingFinished()} on
+-     * {@param callback} when indexing is complete.
+-     */
+-    void updateIndexAsync(Context context, IndexingCallback callback);
+-
+-    /**
+-     * @returns true when indexing is complete.
+-     */
+-    boolean isIndexingComplete(Context context);
+-
+-    /**
+-     * @return a {@link ExecutorService} to be shared between search tasks.
+-     */
+-    ExecutorService getExecutorService();
+-
+-    /**
+-     * Initializes the feedback button in case it was dismissed.
+-     */
+-    void initFeedbackButton();
+-
+-    /**
+-     * Show a button users can click to submit feedback on the quality of the search results.
+-     */
+-    void showFeedbackButton(SearchFragment fragment, View root);
+-
+-    /**
+-     * Hide the feedback button shown by
+-     * {@link #showFeedbackButton(SearchFragment fragment, View view) showFeedbackButton}
+-     */
+-    void hideFeedbackButton(View root);
+-
+-    /**
+-     * Notify that a search result is clicked.
+-     *
+-     * @param context      application context
+-     * @param query        input user query
+-     * @param searchResult clicked result
+-     */
+-    void searchResultClicked(Context context, String query, SearchResult searchResult);
+-
+-    /**
+-     * @return true to enable search ranking.
+-     */
+-    boolean isSmartSearchRankingEnabled(Context context);
+-
+-    /**
+-     * @return smart ranking timeout in milliseconds.
+-     */
+-    long smartSearchRankingTimeoutMs(Context context);
+-
+-    /**
+-     * Prepare for search ranking predictions to avoid latency on the first prediction call.
+-     */
+-    void searchRankingWarmup(Context context);
+-
+-    /**
+-     * Return a FutureTask to get a list of scores for search results.
+-     */
+-    FutureTask<List<Pair<String, Float>>> getRankerTask(Context context, String query);
+ }
+diff --git a/src/com/android/settings/intelligence/search/indexing/DatabaseIndexingManager.java b/src/com/android/settings/intelligence/search/indexing/DatabaseIndexingManager.java
+index 32add541d6ddf9dda13e44e42b350bc6246a45fa..2de76ab5132da569ed8daf591f6e10fd15c66365 100644
+--- a/src/com/android/settings/intelligence/search/indexing/DatabaseIndexingManager.java
++++ b/src/com/android/settings/intelligence/search/indexing/DatabaseIndexingManager.java
+@@ -16,7 +16,6 @@
+ 
+ package com.android.settings.intelligence.search.indexing;
+ 
+-import static com.android.settings.intelligence.search.query.DatabaseResultTask.SELECT_COLUMNS;
+ import static com.android.settings.intelligence.search.indexing.IndexDatabaseHelper.IndexColumns.DATA_AUTHORITY;
+ import static com.android.settings.intelligence.search.indexing.IndexDatabaseHelper.IndexColumns.DATA_PACKAGE;
+ import static com.android.settings.intelligence.search.indexing.IndexDatabaseHelper.IndexColumns.CLASS_NAME;
+@@ -70,6 +69,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
+ public class DatabaseIndexingManager {
+ 
+     private static final String TAG = "DatabaseIndexingManager";
++    private static final String[] SELECT_COLUMNS = {DATA_AUTHORITY, DATA_KEY_REF};   // K11h-search
+ 
+     @VisibleForTesting
+     final AtomicBoolean mIsIndexingComplete = new AtomicBoolean(false);
+@@ -83,6 +83,11 @@ public class DatabaseIndexingManager {
+         mContext = context;
+     }
+ 
++    /** K11h-search: whether everything has to be read anew: after an update or in another language. */
++    public boolean needsFull() {
++        return IndexDatabaseHelper.isFullIndex(mContext, mContext.getPackageManager().queryIntentContentProviders(new Intent(SearchIndexablesContract.PROVIDER_INTERFACE), 0));
++    }
++
+     public boolean isIndexingComplete() {
+         return mIsIndexingComplete.get();
+     }

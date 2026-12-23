@@ -11,7 +11,7 @@ from xml.sax.saxutils import escape
 C = os.path.expanduser('~/crdroid/'); DEV = C + 'device/kyocera/kyf42/'
 PARTS = {   # name: project, its res folder
     'android': ('frameworks/base', 'core/res/res'), 'systemui': ('frameworks/base', 'packages/SystemUI/res'), 'package-installer': ('frameworks/base', 'packages/PackageInstaller/res'),
-    'settings': ('packages/apps/Settings', 'res'), 'dialer': ('packages/apps/Dialer', 'java/com/android'), 'launcher3': ('packages/apps/Launcher3', 'res'),
+    'settings': ('packages/apps/Settings', 'res'), 'settings-search': ('packages/apps/SettingsIntelligence', 'res'), 'dialer': ('packages/apps/Dialer', 'java/com/android'), 'launcher3': ('packages/apps/Launcher3', 'res'),
     'setup-wizard': ('packages/apps/SetupWizard', 'res'), 'permissions': ('packages/apps/PermissionController', 'res'), 'crdroid-settings': ('packages/apps/crDroidSettings', 'res')}
 MINE = 'pony_translated.xml'
 git = lambda d, *a: subprocess.run(['git', '-C', d, *a], capture_output=True, text=True).stdout
