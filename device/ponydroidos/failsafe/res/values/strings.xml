@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) 2026 PonyDroidOS
+     The screen that comes when the phone cannot start. After a change: python3 make_font.py in the folder above. -->
+<resources>
+    <!-- The main message. あちゃー ("oh no") is written above it in every language. -->
+    <string name="failed">Uh oh! The boot sequence failed. Try reseating the battery, reinserting the microSD card, reflashing the firmware or angrily yelling at the developer about this.</string>
+    <!-- Keep the folder name FATALlogs. -->
+    <string name="saved">Logs have been saved on the microSD card or internal storage under FATALlogs.</string>
+    <string name="saved_cache">Internal storage can\'t be used and no microSD card works, so the logs were saved in the CACHE partition under FATALlogs.</string>
+    <string name="not_saved">The logs could NOT be saved: no microSD card, internal storage or cache can be written.</string>
+    <!-- The next four: at most 32 letters. -->
+    <string name="where_card">Saved to: microSD card</string>
+    <string name="where_internal">Saved to: internal storage</string>
+    <string name="where_cache">Saved to: CACHE partition</string>
+    <string name="where_nowhere">Saved to: NOWHERE</string>
+    <!-- What the two keys do: at most 32 letters. Keep [OK] and [End] as they are. -->
+    <string name="keys">[OK] try again   [End] power off</string>
+</resources>

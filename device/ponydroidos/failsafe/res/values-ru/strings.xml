@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) 2026 PonyDroidOS
+     The screen that comes when the phone cannot start. After a change: python3 make_font.py in the folder above. -->
+<resources>
+    <string name="failed">Ой! Загрузка не удалась. Попробуйте переставить аккумулятор, вынуть и вставить карту microSD, перепрошить телефон или гневно накричать на разработчика.</string>
+    <string name="saved">Журналы сохранены на карте microSD или во внутренней памяти, в папке FATALlogs.</string>
+    <string name="saved_cache">Внутренняя память недоступна, карта microSD не работает, поэтому журналы сохранены в разделе CACHE, в папке FATALlogs.</string>
+    <string name="not_saved">Журналы НЕ сохранены: запись невозможна ни на карту microSD, ни во внутреннюю память, ни в кэш.</string>
+    <string name="where_card">Сохранено: карта microSD</string>
+    <string name="where_internal">Сохранено: внутренняя память</string>
+    <string name="where_cache">Сохранено: раздел CACHE</string>
+    <string name="where_nowhere">Сохранено: НИГДЕ</string>
+    <string name="keys">[OK] повторить  [End] выключить</string>
+</resources>

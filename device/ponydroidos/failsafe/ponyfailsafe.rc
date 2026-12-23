@@ -2,14 +2,12 @@
 service ponyfailsafe /system/bin/ponyfailsafe
     user root
     group root
-    seclabel u:r:su:s0
     disabled
     oneshot
 
 service ponyfailsafe_test /system/bin/ponyfailsafe --test
     user root
     group root
-    seclabel u:r:su:s0
     disabled
     oneshot
 

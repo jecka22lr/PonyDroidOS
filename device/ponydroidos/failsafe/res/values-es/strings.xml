@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) 2026 PonyDroidOS
+     The screen that comes when the phone cannot start. After a change: python3 make_font.py in the folder above. -->
+<resources>
+    <string name="failed">¡Ups! El arranque ha fallado. Prueba a recolocar la batería, reinsertar la tarjeta microSD, reinstalar el firmware o gritarle con furia al desarrollador.</string>
+    <string name="saved">Los registros se han guardado en la tarjeta microSD o en el almacenamiento interno, en FATALlogs.</string>
+    <string name="saved_cache">El almacenamiento interno no está disponible y ninguna tarjeta microSD funciona, así que los registros están en la partición CACHE, en FATALlogs.</string>
+    <string name="not_saved">NO se han podido guardar los registros: ni en la tarjeta microSD, ni en el almacenamiento interno, ni en la caché.</string>
+    <string name="where_card">Guardado en: tarjeta microSD</string>
+    <string name="where_internal">Guardado en: memoria interna</string>
+    <string name="where_cache">Guardado en: partición CACHE</string>
+    <string name="where_nowhere">Guardado en: NINGÚN SITIO</string>
+    <string name="keys">[OK] reintentar   [End] apagar</string>
+</resources>

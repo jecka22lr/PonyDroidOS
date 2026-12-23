@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) 2026 PonyDroidOS
+     The screen that comes when the phone cannot start. After a change: python3 make_font.py in the folder above. -->
+<resources>
+    <string name="failed">起動に失敗しました。電池を入れ直す、microSDカードを挿し直す、ファームウェアを書き直す、または開発者に怒鳴ってみてください。</string>
+    <string name="saved">ログはmicroSDカードまたは内部ストレージのFATALlogsに保存しました。</string>
+    <string name="saved_cache">内部ストレージもmicroSDカードも使えないため、ログはCACHEパーティションのFATALlogsに保存しました。</string>
+    <string name="not_saved">ログを保存できませんでした。microSDカード、内部ストレージ、キャッシュのどれにも書き込めません。</string>
+    <string name="where_card">保存先: microSDカード</string>
+    <string name="where_internal">保存先: 内部ストレージ</string>
+    <string name="where_cache">保存先: CACHEパーティション</string>
+    <string name="where_nowhere">保存先: なし</string>
+    <string name="keys">[OK] 再試行   [End] 電源オフ</string>
+</resources>

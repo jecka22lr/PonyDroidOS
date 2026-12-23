@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) 2026 PonyDroidOS
+     The screen that comes when the phone cannot start. After a change: python3 make_font.py in the folder above. -->
+<resources>
+    <string name="failed">哎呀！启动失败了。请尝试重新安装电池、重新插入microSD卡、重新刷入固件，或者愤怒地对开发者大喊大叫。</string>
+    <string name="saved">日志已保存到microSD卡或内部存储的FATALlogs文件夹。</string>
+    <string name="saved_cache">内部存储无法使用，也没有可用的microSD卡，因此日志已保存到CACHE分区的FATALlogs文件夹。</string>
+    <string name="not_saved">无法保存日志：microSD卡、内部存储和缓存都无法写入。</string>
+    <string name="where_card">保存位置：microSD卡</string>
+    <string name="where_internal">保存位置：内部存储</string>
+    <string name="where_cache">保存位置：CACHE分区</string>
+    <string name="where_nowhere">保存位置：无</string>
+    <string name="keys">[OK] 重试   [End] 关机</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) 2026 PonyDroidOS
+     The screen that comes when the phone cannot start. After a change: python3 make_font.py in the folder above. -->
+<resources>
+    <!-- The main message is from a Hebrew speaker, the other lines are not checked yet. -->
+    <string name="failed">אוי לא! אתחול המכשיר נכשל! נסו להוציא ולהכניס את הסוללה מחדש, להוציא ולהכניס מחדש את המיקרו זכרון בזק, לצרוב מחדש את הקושחה או לצעוק על המפתח.</string>
+    <string name="saved">הלוגים נשמרו בכרטיס ה-microSD או באחסון הפנימי, בתיקייה FATALlogs.</string>
+    <string name="saved_cache">האחסון הפנימי אינו זמין ואף כרטיס microSD לא עובד, לכן הלוגים נשמרו במחיצת CACHE, בתיקייה FATALlogs.</string>
+    <string name="not_saved">לא ניתן היה לשמור את הלוגים: אין אפשרות לכתוב לכרטיס microSD, לאחסון הפנימי או למטמון.</string>
+    <string name="where_card">נשמר ב: כרטיס microSD</string>
+    <string name="where_internal">נשמר ב: אחסון פנימי</string>
+    <string name="where_cache">נשמר ב: מחיצת CACHE</string>
+    <string name="where_nowhere">לא נשמר בשום מקום</string>
+    <string name="keys">[OK] ניסיון חוזר   [End] כיבוי</string>
+</resources>

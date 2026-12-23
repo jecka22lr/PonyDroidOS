@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) 2026 PonyDroidOS
+     The screen that comes when the phone cannot start. After a change: python3 make_font.py in the folder above. -->
+<resources>
+    <string name="failed">عذرًا! فشل إقلاع الهاتف. جرّب إعادة تركيب البطارية، أو إعادة إدخال بطاقة microSD، أو إعادة تثبيت النظام، أو الصراخ بغضب على المطوّر.</string>
+    <string name="saved">حُفظت السجلات على بطاقة microSD أو في التخزين الداخلي داخل FATALlogs.</string>
+    <string name="saved_cache">تعذّر استخدام التخزين الداخلي ولا تعمل أي بطاقة microSD، لذا حُفظت السجلات في قسم CACHE داخل FATALlogs.</string>
+    <string name="not_saved">تعذّر حفظ السجلات: لا يمكن الكتابة على بطاقة microSD أو التخزين الداخلي أو ذاكرة التخزين المؤقت.</string>
+    <string name="where_card">مكان الحفظ: بطاقة microSD</string>
+    <string name="where_internal">مكان الحفظ: التخزين الداخلي</string>
+    <string name="where_cache">مكان الحفظ: قسم CACHE</string>
+    <string name="where_nowhere">مكان الحفظ: لا يوجد</string>
+    <string name="keys">[OK] إعادة المحاولة   [End] إيقاف</string>
+</resources>
