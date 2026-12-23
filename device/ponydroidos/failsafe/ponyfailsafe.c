@@ -6,6 +6,7 @@
  * Static and self-contained: draws straight to fb0, needs neither SurfaceFlinger nor Java.
  *   ponyfailsafe           watch this boot (init starts it early), ends when the boot is done
  *   ponyfailsafe --test    behave as if the boot had just failed
+ *   ponyfailsafe --drive   only the log drive, Android keeps running
  *   ponyfailsafe --render FILE [sd|internal|cache|none] [language or -] [log]   draw into a raw RGBX file, touch nothing
  */
 #include <ctype.h>
@@ -30,6 +31,7 @@
 #include <time.h>
 #include <unistd.h>
 #include "font.h"
+#include "drive.h"   /* K10y */
 #ifdef __ANDROID__
 #include <sys/system_properties.h>
 #else
@@ -49,7 +51,7 @@ static int __system_property_set(const char *n, const char *v) { (void)n; (void)
 
 enum { SD, INTERNAL, CACHE, NOWHERE };
 static char gReason[96] = "Unknown reason", gErr[5][160], gDir[256];
-static int gErrs, gWhere = NOWHERE;
+static int gErrs, gWhere = NOWHERE, gDrive;
 
 static long up(void) { struct timespec t; clock_gettime(CLOCK_BOOTTIME, &t); return t.tv_sec; }
 static void prop(const char *n, char *v) { if (__system_property_get(n, v) <= 0) v[0] = 0; }
@@ -196,6 +198,45 @@ static void collect(void) {
     if (f) { fprintf(f, "PonyDroidOS failsafe mode\nWhy: %s\nBuild: %s\nUp: %ld s\n\n", gReason, v, up()); for (int i = 0; i < gErrs; i++) fprintf(f, "%s\n", gErr[i]); fclose(f); }
 }
 
+/* ---- K10y: the logs as a USB drive, readable on any computer ---- */
+#define IMG "/dev/ponylogs.img"
+#define GAD "/config/usb_gadget/g1/"
+#define LUN GAD "functions/mass_storage.0/lun.0/"
+static void make_drive(void) {
+    static const char *const own[] = {"ro.product.model", "ro.product.device", "ro.product.brand", "ro.product.name", 0};
+    char v[PROP_VALUE_MAX], p[400];
+    prop("ro.serialno", v); secret(v, strlen(v)); prop("ro.boot.serialno", v); secret(v, strlen(v));
+    static const char *const wifi[] = {"/data/misc/apexdata/com.android.wifi/WifiConfigStore.xml", "/data/misc/wifi/WifiConfigStore.xml", "/data/misc/apexdata/com.android.wifi/WifiConfigStoreSoftAp.xml", 0};
+    for (int i = 0; wifi[i]; i++) { secrets(wifi[i], "SSID\">&quot;", "&quot;"); secrets(wifi[i], "PreSharedKey\">&quot;", "&quot;"); secrets(wifi[i], "SSID\">", "<"); secrets(wifi[i], "Passphrase\">", "<"); }
+    secrets("/data/misc/bluedroid/bt_config.conf", "Name = ", "\n");
+    secrets("/data/system/users/0/settings_global.xml", "name=\"device_name\" value=\"", "\"");
+    /* the model's name isn't private, and it is all over the logs */
+    for (int i = 0; own[i]; i++) { prop(own[i], v); for (int k = 0; k < gSecrets; k++) if (!strcmp(gSecret[k], v)) memmove(gSecret[k], gSecret[--gSecrets], sizeof gSecret[0]); }
+    /* the radio's log is full of numbers and places: not on the drive */
+    run(".short.txt", 20, "/system/bin/logcat -b main,system,events,crash -d -v threadtime -t 30000");
+    snprintf(p, sizeof p, "%s/.short.txt", gDir); gDrive = drive(gDir, p, IMG); unlink(p); say("log drive: %d files", gDrive);
+}
+static void get(const char *p, char *b, int n) { int f = open(p, O_RDONLY | O_CLOEXEC); ssize_t k = f < 0 ? 0 : read(f, b, n - 1); b[k > 0 ? k : 0] = 0; b[strcspn(b, "\n")] = 0; if (f >= 0) close(f); }
+/* offers the drive, next to adb where that was on, and puts it back when something took it away */
+static void usb(void) {
+    char udc[64], v[PROP_VALUE_MAX], p[320], t[320]; int waited = 0;
+    for (;; sleep(3)) {
+        get(GAD "UDC", udc, sizeof udc); int there = !access(GAD "configs/b.1/f9", F_OK), adb = 0;
+        if (there && udc[0] && strcmp(udc, "none")) { waited = 0; continue; }
+        int ready = is("sys.usb.ffs.ready", "1"); DIR *d = opendir(GAD "configs/b.1"); struct dirent *e;
+        for (int pass = 0; d && pass < 2; pass++, rewinddir(d)) while ((e = readdir(d))) {
+            snprintf(p, sizeof p, GAD "configs/b.1/%s", e->d_name); ssize_t n = readlink(p, t, sizeof t - 1); if (n <= 0) continue;
+            t[n] = 0; if (strstr(t, "ffs.adb")) { adb = 1; if (ready || waited < 5) continue; adb = 0; }
+            if (pass) unlink(p); else { put(GAD "UDC", "none"); usleep(200000); } }
+        if (d) closedir(d);
+        if (adb && !ready) { waited++; continue; }   /* adb is just restarting */
+        put(GAD "UDC", "none"); put(LUN "file", "\n"); put(LUN "cdrom", "0"); put(LUN "ro", "1"); put(LUN "removable", "1"); put(LUN "file", IMG);
+        symlink(GAD "functions/mass_storage.0", GAD "configs/b.1/f9"); put(GAD "configs/b.1/strings/0x409/configuration", adb ? "adb_logs" : "logs");
+        put(GAD "idVendor", "0x22b8"); put(GAD "idProduct", adb ? "0x2eb8" : "0x2eb7");   /* a number of its own, Windows remembers what it saw under the others */
+        prop("sys.usb.controller", v); put(GAD "UDC", v[0] ? v : "msm_hsusb"); get(LUN "file", t, sizeof t); say("log drive offered%s: %s", adb ? " next to adb" : "", t);
+    }
+}
+
 /* ---- the screen ---- */
 #define COLS 36
 #define ROWS 31
@@ -227,10 +268,10 @@ static void compose(void) {
     char b[200], v[PROP_VALUE_MAX]; gN = 0; memset(gT, 0, sizeof gT);
     pics(HEAD, 2, 0); row("", 0); say_it(0, 0); row("", 0); say_it(gWhere == CACHE ? 2 : gWhere == NOWHERE ? 3 : 1, 0); row("", 0);
     rule(); text(gReason, 0, 2);   /* the technical lines stay English: they are for the developer */
-    int room = ROWS - 2 - gN - 5; for (int i = 0; i < gErrs && room > 0; i++) { int was = gN; text(gErr[i], 0, room < 2 ? room : 2); room -= gN - was; }
+    int room = ROWS - 2 - gN - 5 - !!gDrive; for (int i = 0; i < gErrs && room > 0; i++) { int was = gN; text(gErr[i], 0, room < 2 ? room : 2); room -= gN - was; }
     rule(); prop("ro.build.date.utc", v); time_t t = atoll(v); struct tm tm; localtime_r(&t, &tm); char d[24]; strftime(d, sizeof d, "%b %d %H:%M", &tm);
     snprintf(b, sizeof b, "Build %s  up %02ld:%02ld", d, up() / 60, up() % 60); row(b, 1);
-    say_it(4 + gWhere, gWhere < CACHE); row("", 0); say_it(8, 0);
+    say_it(4 + gWhere, gWhere < CACHE); if (gDrive) row("USB cable: drive PONYLOGS", 1); row("", 0); say_it(8, 0);
 }
 typedef struct { unsigned char *p; int w, h, stride, r, g, b; } Surf;
 static void dot(Surf *s, int X, int Y, int a, int R, int G, int B) {
@@ -293,12 +334,14 @@ static void failed(const char *f, ...) {
 #endif
     unlink(STATE "/restarts");   /* the next boot gets a fresh chance, however this screen is left */
     if (sdcard()) gWhere = SD; else if (internal("")) gWhere = INTERNAL; else if (mounted("/cache", 0, 0) == 2 && stamp("/cache/FATALlogs", "")) gWhere = CACHE;
-    if (gWhere != NOWHERE) collect();
+    if (gWhere == NOWHERE) { snprintf(gDir, sizeof gDir, "/dev/ponylogs"); mkdir(gDir, 0700); }   /* in memory, just for the drive */
+    collect(); make_drive();
     if (gWhere == INTERNAL) own();
     sync(); if (gWhere == SD) umount("/mnt/ponyfailsafe");
     static const char *stop[] = {"zygote", "zygote_secondary", "bootanim", "surfaceflinger", "vendor.hwcomposer-2-1", "audioserver", "cameraserver", "media", 0};
     for (int i = 0; stop[i]; i++) { __system_property_set("ctl.stop", stop[i]); usleep(200000); }
     for (int i = 0; i < 30 && !(is("init.svc.surfaceflinger", "stopped") && is("init.svc.vendor.hwcomposer-2-1", "stopped")); i++) usleep(200000);
+    if (gDrive && !fork()) usb();
     language(); compose(); say("logs in %s", gWhere == NOWHERE ? "nowhere" : gDir); int fb = -1; for (int i = 0; i < 5 && (fb = screen()) < 0; i++) sleep(1);
     keys();
 }
@@ -345,6 +388,7 @@ int main(int c, char **a) {
 #ifdef __ANDROID__
     if (geteuid()) { fprintf(stderr, "needs root\n"); return 1; }
 #endif
+    if (c > 1 && !strcmp(a[1], "--drive")) { snprintf(gDir, sizeof gDir, "/dev/ponylogs"); mkdir(gDir, 0700); snprintf(gReason, sizeof gReason, "Just a test, nothing is broken"); collect(); make_drive(); if (gDrive) usb(); return 1; }
     if (c > 1 && !strcmp(a[1], "--test")) failed("Just a test, nothing is broken");
     watch(); return 0;
 }

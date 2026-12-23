@@ -4,5 +4,6 @@ cc_binary {
     cflags: ["-Wall", "-Werror", "-Wno-unused-result"],
     notice: "LICENSE-GoMono.txt",   // the baked font
     static_executable: true,
+    static_libs: ["libz"],   // K10y: the zip on the log drive
     init_rc: ["ponyfailsafe.rc"],
 }
