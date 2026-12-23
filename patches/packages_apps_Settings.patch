@@ -1,3 +1,17 @@
+diff --git a/res/color/pony_flipmenu_text.xml b/res/color/pony_flipmenu_text.xml
+new file mode 100644
+index 0000000000000000000000000000000000000000..5f1f4159e98188f2f9a0748b2d84b1820b8a76f8
+--- /dev/null
++++ b/res/color/pony_flipmenu_text.xml
+@@ -0,0 +1,8 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) 2026 PonyDroidOS. K11h: the accent colour on black, black on white -->
++<selector xmlns:android="http://schemas.android.com/apk/res/android">
++    <item android:state_enabled="false" android:color="#6617181A" />
++    <item android:state_selected="true" android:color="?android:attr/colorAccent" />
++    <item android:state_focused="true" android:color="?android:attr/colorAccent" />
++    <item android:color="#FF17181A" />
++</selector>
 diff --git a/res/drawable-hdpi/pony_bt_g_computer.png b/res/drawable-hdpi/pony_bt_g_computer.png
 new file mode 100644
 index 0000000000000000000000000000000000000000..6a04c1d92348acfaf241a49dd009b65806a493a7
@@ -4292,6 +4306,32 @@ zy+UJv*_%f!z?Ma!=h_%sjlOWh=dXG83U`rqLF@CznkOLzpM6{KzY5_4hEDMx(b3mD
 zZ4XjPDqKYQ004kc5E2#S>Kx>z;u7HI9OMR&m6o{)mzIaiNL$Lts>sW!$jQT{<yEAm
 kZx@1I{2zgjpR1SqqyJxEGV+220002=ktT?GEvK0O0mXvm9smFU
 
+diff --git a/res/drawable/pony_flipmenu_panel.xml b/res/drawable/pony_flipmenu_panel.xml
+new file mode 100644
+index 0000000000000000000000000000000000000000..25a5b164ac1a53cb580d41b4d50a4ca8af34f5f0
+--- /dev/null
++++ b/res/drawable/pony_flipmenu_panel.xml
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) 2026 PonyDroidOS. K11h: the menu is a white slip with a black edge, like the rows -->
++<shape xmlns:android="http://schemas.android.com/apk/res/android">
++    <solid android:color="#FFFFFFFF" />
++    <stroke android:width="2dp" android:color="#FF17181A" />
++</shape>
+diff --git a/res/drawable/pony_flipmenu_row.xml b/res/drawable/pony_flipmenu_row.xml
+new file mode 100644
+index 0000000000000000000000000000000000000000..9756ca318ec2bca0b792749a168da54734b650f4
+--- /dev/null
++++ b/res/drawable/pony_flipmenu_row.xml
+@@ -0,0 +1,8 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) 2026 PonyDroidOS. K11h: the row the d-pad is on is black -->
++<selector xmlns:android="http://schemas.android.com/apk/res/android">
++    <item android:state_selected="true" android:drawable="@color/pony_flipmenu_ink" />
++    <item android:state_focused="true" android:drawable="@color/pony_flipmenu_ink" />
++    <item android:state_pressed="true" android:drawable="@color/pony_flipmenu_ink" />
++    <item android:drawable="@android:color/transparent" />
++</selector>
 diff --git a/res/drawable/pony_n_about.xml b/res/drawable/pony_n_about.xml
 new file mode 100644
 index 0000000000000000000000000000000000000000..89f9b0c8d6de5dc4ed4b7f437ad008aa504598cf
@@ -4963,6 +5003,30 @@ index 6d511e2e49bd4581182af4a288cd52cf36dac90f..dc04576236c7fa79b810d1ebde72d747
 +        android:textColor="?android:attr/textColorSecondary"
 +        android:textSize="12sp" />
  </LinearLayout>
+diff --git a/res/layout/settings_base_layout.xml b/res/layout/settings_base_layout.xml
+index 9fbc2a29c195a8031a083dfcaa601621f96b77e7..55807302efda161bd601967cfaef9a889aa3632a 100644
+--- a/res/layout/settings_base_layout.xml
++++ b/res/layout/settings_base_layout.xml
+@@ -20,6 +20,7 @@
+     android:layout_width="match_parent"
+     android:layout_height="match_parent"
+     android:fitsSystemWindows="true"
++    android:clipChildren="true"
+     android:orientation="vertical">
+     <Toolbar
+         android:id="@+id/action_bar"
+diff --git a/res/layout/settings_main_prefs.xml b/res/layout/settings_main_prefs.xml
+index 5e006d9e4eca2a5bbef6ecac02e8e73e581907ee..671a9c42bc924ef1be5b932ed437f436dfbfc2a8 100644
+--- a/res/layout/settings_main_prefs.xml
++++ b/res/layout/settings_main_prefs.xml
+@@ -19,6 +19,7 @@
+ 
+ <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+               android:orientation="vertical"
++              android:clipChildren="true"
+               android:layout_height="match_parent"
+               android:layout_width="match_parent">
+ 
 diff --git a/res/values-af/pony_home_texts.xml b/res/values-af/pony_home_texts.xml
 new file mode 100644
 index 0000000000000000000000000000000000000000..0d41f2cb881adf22714318ccf282b01c83162e00
@@ -5671,12 +5735,44 @@ index 0000000000000000000000000000000000000000..3499fd42a0a265e0af0abcbe599489a8
 +    <string name="pony_abi_done">Changed</string>
 +    <string name="pony_abi_failed">That did not work, the app is as it was</string>
 +</resources>
+diff --git a/res/values/pony_flipmenu.xml b/res/values/pony_flipmenu.xml
+new file mode 100644
+index 0000000000000000000000000000000000000000..5bc7eacdbf7b4f97a7471ef00fd469e9c33f2176
+--- /dev/null
++++ b/res/values/pony_flipmenu.xml
+@@ -0,0 +1,26 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) 2026 PonyDroidOS. K11h: the three-dot menu in the Flipped look -->
++<resources>
++    <color name="pony_flipmenu_ink">#FF17181A</color>
++    <!-- put on the title bar's menu -->
++    <style name="PonyFlipMenu" parent="@android:style/ThemeOverlay.Material.Light">
++        <item name="android:popupMenuStyle">@style/PonyFlipMenu.Panel</item>
++        <item name="android:actionOverflowMenuStyle">@style/PonyFlipMenu.Panel</item>
++        <item name="android:dropDownListViewStyle">@style/PonyFlipMenu.List</item>
++        <item name="android:textAppearanceLargePopupMenu">@style/PonyFlipMenu.Text</item>
++    </style>
++    <!-- the box -->
++    <style name="PonyFlipMenu.Panel" parent="@android:style/Widget.Material.Light.PopupMenu.Overflow">
++        <item name="android:popupBackground">@drawable/pony_flipmenu_panel</item>
++    </style>
++    <!-- the rows -->
++    <style name="PonyFlipMenu.List" parent="@android:style/Widget.Material.Light.ListView.DropDown">
++        <item name="android:listSelector">@drawable/pony_flipmenu_row</item>
++        <item name="android:divider">@null</item>
++    </style>
++    <!-- the words -->
++    <style name="PonyFlipMenu.Text" parent="@android:style/TextAppearance.Material.Widget.PopupMenu.Large">
++        <item name="android:textColor">@color/pony_flipmenu_text</item>
++        <item name="android:textStyle">bold</item>
++    </style>
++</resources>
 diff --git a/res/values/pony_home_texts.xml b/res/values/pony_home_texts.xml
 new file mode 100644
-index 0000000000000000000000000000000000000000..9f94314c9b0d39ba20620522e4f12a5c0e26f97f
+index 0000000000000000000000000000000000000000..873048fde100f162224c4e6e8cd51aea3fff9c12
 --- /dev/null
 +++ b/res/values/pony_home_texts.xml
-@@ -0,0 +1,13 @@
+@@ -0,0 +1,15 @@
 +<?xml version="1.0" encoding="utf-8"?>
 +<!-- K10k: the section names of Android 5.1's Settings, Copyright (C) The Android Open Source Project, Apache 2.0 -->
 +<resources>
@@ -5689,6 +5785,8 @@ index 0000000000000000000000000000000000000000..9f94314c9b0d39ba20620522e4f12a5c
 +    <!-- K11a: the Flipped first page: what OK does (short, beside a key) and the line under "Outer Lab" -->
 +    <string name="pony_home_open">Open</string>
 +    <string name="pony_home_outer_sum">Clocks, launcher and games for the lid</string>
++    <!-- K11h: under the "Dark theme" switch, while a theme with its own colours is on -->
++    <string name="pony_dark_sum">Settings keeps the colours of your theme. Other apps follow this switch</string>
 +</resources>
 diff --git a/res/values/pony_settings_texts.xml b/res/values/pony_settings_texts.xml
 new file mode 100644
@@ -6012,6 +6110,23 @@ index 1c2952a3b46ca02df916aaf9e7282ca1f8491cae..a5ddd4b5f552294141c277f578eb1533
              actionBar.setHomeButtonEnabled(!isInSetupWizard);
              actionBar.setDisplayShowTitleEnabled(true);
          }
+diff --git a/src/com/android/settings/accessibility/BalanceSeekBar.java b/src/com/android/settings/accessibility/BalanceSeekBar.java
+index ecc226bd67d0ee027e43a0eb7ead09295d7d4960..d6e40c70062e541a73ecc12b8af4ac82993f261c 100644
+--- a/src/com/android/settings/accessibility/BalanceSeekBar.java
++++ b/src/com/android/settings/accessibility/BalanceSeekBar.java
+@@ -123,6 +123,12 @@ public class BalanceSeekBar extends SeekBar {
+         super.setOnSeekBarChangeListener(mProxySeekBarListener);
+     }
+ 
++    /** K11h: the colour of the mark in the middle, for themes. */
++    public void ponyMark(int colour) {
++        mCenterMarkerPaint.setColor(colour);
++        invalidate();
++    }
++
+     @Override
+     public void setOnSeekBarChangeListener(OnSeekBarChangeListener listener) {
+         synchronized (mListenerLock) {
 diff --git a/src/com/android/settings/applications/appinfo/AppButtonsPreferenceController.java b/src/com/android/settings/applications/appinfo/AppButtonsPreferenceController.java
 index 36ad2ce9746c7aa8ff94183c22def30724e054e2..8b9180f2931d030d7a44e77206527e246df5cbde 100644
 --- a/src/com/android/settings/applications/appinfo/AppButtonsPreferenceController.java
@@ -6275,6 +6390,93 @@ index 0000000000000000000000000000000000000000..cdd14b85f2f635c47a14dd4565b93c79
 +        return cr.isEmpty() ? pony : mContext.getString(R.string.ponydroid_version_summary, pony, cr);
 +    }
 +}
+diff --git a/src/com/android/settings/display/DarkUIPreferenceController.java b/src/com/android/settings/display/DarkUIPreferenceController.java
+index 98d9a69ea7c962da847a2901f1949ead5c7b3bb8..9758f372688367f7909590d7767fa33f79f1d390 100644
+--- a/src/com/android/settings/display/DarkUIPreferenceController.java
++++ b/src/com/android/settings/display/DarkUIPreferenceController.java
+@@ -68,7 +68,7 @@ public class DarkUIPreferenceController extends TogglePreferenceController imple
+ 
+     @Override
+     public boolean isChecked() {
+-         return (mContext.getResources().getConfiguration().uiMode
++         return (com.android.settings.pony.PonyRows.uiMode(mContext)
+                  & Configuration.UI_MODE_NIGHT_YES) != 0;
+     }
+ 
+@@ -81,6 +81,7 @@ public class DarkUIPreferenceController extends TogglePreferenceController imple
+     @Override
+     public void updateState(Preference preference) {
+         super.updateState(preference);
++        if (com.android.settings.pony.PonyRows.ownColours(mContext)) preference.setSummary(R.string.pony_dark_sum);   // K11h: nothing changes on this page
+         updateEnabledStateIfNeeded();
+     }
+ 
+@@ -89,7 +90,7 @@ public class DarkUIPreferenceController extends TogglePreferenceController imple
+         final boolean dialogSeen =
+                 Settings.Secure.getInt(mContext.getContentResolver(),
+                         Settings.Secure.DARK_MODE_DIALOG_SEEN, 0) == DIALOG_SEEN;
+-        if (!dialogSeen && isChecked) {
++        if (!dialogSeen && isChecked && !com.android.settings.pony.PonyRows.ownColours(mContext)) {   // K11h: the line under the switch says it
+             showDarkModeDialog();
+         }
+         return mUiModeManager.setNightModeActivated(isChecked);
+diff --git a/src/com/android/settings/display/darkmode/DarkModeActivationPreferenceController.java b/src/com/android/settings/display/darkmode/DarkModeActivationPreferenceController.java
+index 1027dac4e874f734c996ae73fc6aa4b93b5ea6b9..6f5b8e981aa5451b54247b69c168b2a8a4af3151 100644
+--- a/src/com/android/settings/display/darkmode/DarkModeActivationPreferenceController.java
++++ b/src/com/android/settings/display/darkmode/DarkModeActivationPreferenceController.java
+@@ -70,7 +70,7 @@ public class DarkModeActivationPreferenceController extends BasePreferenceContro
+             return;
+         }
+ 
+-        final boolean active = (mContext.getResources().getConfiguration().uiMode
++        final boolean active = (com.android.settings.pony.PonyRows.uiMode(mContext)
+                 & Configuration.UI_MODE_NIGHT_YES) != 0;
+         updateNightMode(active);
+     }
+@@ -109,7 +109,7 @@ public class DarkModeActivationPreferenceController extends BasePreferenceContro
+ 
+     @Override
+     public CharSequence getSummary() {
+-        final boolean isActivated = (mContext.getResources().getConfiguration().uiMode
++        final boolean isActivated = (com.android.settings.pony.PonyRows.uiMode(mContext)
+                 & Configuration.UI_MODE_NIGHT_YES) != 0;
+         final int mode = mUiModeManager.getNightMode();
+         if (mode == UiModeManager.MODE_NIGHT_AUTO) {
+@@ -136,7 +136,7 @@ public class DarkModeActivationPreferenceController extends BasePreferenceContro
+         @Override
+         public void onClick(View v) {
+             mMetricsFeatureProvider.logClickedPreference(mPreference, getMetricsCategory());
+-            final boolean active = (mContext.getResources().getConfiguration().uiMode
++            final boolean active = (com.android.settings.pony.PonyRows.uiMode(mContext)
+                     & Configuration.UI_MODE_NIGHT_YES) != 0;
+             mUiModeManager.setNightModeActivated(!active);
+             updateNightMode(!active);
+diff --git a/src/com/android/settings/display/darkmode/DarkModePreference.java b/src/com/android/settings/display/darkmode/DarkModePreference.java
+index 7fb80235730c60f0777c5e09e4bb866db72e88aa..7f7bd1df9e98ebdb1ee83b1e867c08d5c0197503 100644
+--- a/src/com/android/settings/display/darkmode/DarkModePreference.java
++++ b/src/com/android/settings/display/darkmode/DarkModePreference.java
+@@ -43,7 +43,7 @@ public class DarkModePreference extends MasterSwitchPreference {
+         mFormat = new TimeFormatter(context);
+         mCallback = () -> {
+             final boolean batterySaver = mPowerManager.isPowerSaveMode();
+-            final boolean active = (getContext().getResources().getConfiguration().uiMode
++            final boolean active = (com.android.settings.pony.PonyRows.uiMode(getContext())
+                     & Configuration.UI_MODE_NIGHT_YES) != 0;
+             setSwitchEnabled(!batterySaver);
+             updateSummary(batterySaver, active);
+diff --git a/src/com/android/settings/display/darkmode/DarkModeScheduleSelectorController.java b/src/com/android/settings/display/darkmode/DarkModeScheduleSelectorController.java
+index 61a8b4de0d1c665f828a54e69c2c52b881cd6c32..4aaf91e9799c061f15ec5e816c17f8e4c6131fa0 100644
+--- a/src/com/android/settings/display/darkmode/DarkModeScheduleSelectorController.java
++++ b/src/com/android/settings/display/darkmode/DarkModeScheduleSelectorController.java
+@@ -89,7 +89,7 @@ public class DarkModeScheduleSelectorController extends BasePreferenceController
+         }
+         if (newMode == mPreference.findIndexOfValue(
+                 mContext.getString(R.string.dark_ui_auto_mode_never))) {
+-            boolean active = (mContext.getResources().getConfiguration().uiMode
++            boolean active = (com.android.settings.pony.PonyRows.uiMode(mContext)
+                     & Configuration.UI_MODE_NIGHT_YES) != 0;
+             int mode = active ? UiModeManager.MODE_NIGHT_YES
+                     : UiModeManager.MODE_NIGHT_NO;
 diff --git a/src/com/android/settings/homepage/SettingsHomepageActivity.java b/src/com/android/settings/homepage/SettingsHomepageActivity.java
 index a8426437f57cbd937ceef533570f99c0367b0b31..a7d8f09d317c77b649eddf4ee5c56296ba275b1f 100644
 --- a/src/com/android/settings/homepage/SettingsHomepageActivity.java
@@ -6946,10 +7148,10 @@ index 0000000000000000000000000000000000000000..f40012da05d10b7d95d584d0e76738dc
 +}
 diff --git a/src/com/android/settings/pony/PonyRows.java b/src/com/android/settings/pony/PonyRows.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..25a50e94e44e54cd6d76c04368a2f8b2825def0f
+index 0000000000000000000000000000000000000000..c2ee4d3d0665eb4a560024d4d4fd0d99bbac94cc
 --- /dev/null
 +++ b/src/com/android/settings/pony/PonyRows.java
-@@ -0,0 +1,209 @@
+@@ -0,0 +1,249 @@
 +/*
 + * Copyright (C) 2026 PonyDroidOS
 + * SPDX-License-Identifier: GPL-3.0-or-later
@@ -6984,9 +7186,17 @@ index 0000000000000000000000000000000000000000..25a50e94e44e54cd6d76c04368a2f8b2
 +    /** 1.x to 4.x were always dark. Null = leave the phone's own setting. */
 +    public static Configuration night(Context c) {
 +        int e; try { e = PonyHome.style(c); } catch (RuntimeException x) { return null; }
++        // K11h: popups (AppCompat) look at the phone's setting on their own and switched the colours halfway: dark text on dark
++        androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(!PonyHome.bare(e) && !PonyHome.holo(e) ? androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
++                : PonyHome.flip(e) ? androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO : androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES);
 +        if (!PonyHome.bare(e) && !PonyHome.holo(e)) return null;
 +        Configuration o = new Configuration(); o.uiMode = PonyHome.flip(e) ? Configuration.UI_MODE_NIGHT_NO : Configuration.UI_MODE_NIGHT_YES; return o;   // K11a: Flipped has black on white rows
 +    }
++
++    /** K11h: whether this look brings its own colours, whatever the dark theme switch says. */
++    public static boolean ownColours(Context c) { int e = PonyHome.style(c); return PonyHome.bare(e) || PonyHome.holo(e); }
++    /** K11h: the phone's own light or dark setting. A page of Settings can't be asked: the look above overrides it there. */
++    public static int uiMode(Context c) { return c.getApplicationContext().getResources().getConfiguration().uiMode; }
 +
 +    /** Gives a page of Settings the look of an older Android. */
 +    public static void page(Activity a) {
@@ -6999,6 +7209,7 @@ index 0000000000000000000000000000000000000000..25a50e94e44e54cd6d76c04368a2f8b2
 +        t.setBackground(k.barBackground(d)); t.setElevation(0);
 +        t.setTitleTextColor(k.barText);
 +        if (PonyHome.flip(e)) {
++            t.setPopupTheme(R.style.PonyFlipMenu);   // K11h-menu: before the menu is made
 +            a.getWindow().setStatusBarColor(k.bar); t.setTitleTextAppearance(a, android.R.style.TextAppearance_DeviceDefault_Large); t.setTitleTextColor(k.barText);
 +            t.setContentInsetsRelative(Math.round(12 * d), 0); t.setContentInsetStartWithNavigation(Math.round(12 * d)); for (int i = 0; i < t.getChildCount(); i++) if (t.getChildAt(i) instanceof TextView) ((TextView) t.getChildAt(i)).setTypeface(org.ponydroidos.look.Flip.bold());
 +        } else if (PonyHome.flat(e)) {                                      // 1.x and 2.x had no arrow; CLR goes back
@@ -7100,9 +7311,40 @@ index 0000000000000000000000000000000000000000..25a50e94e44e54cd6d76c04368a2f8b2
 +        return flat ? R.drawable.pony_bt_g_phone : R.drawable.pony_bt_i_phone;
 +    }
 +
++    /** K11h: a row that can't be opened in the Flipped look: an explanation, "Searching for networks", the head of a page. */
++    private static void note(PonyHome.Look k, PreferenceViewHolder h, Preference p) {
++        final View v = h.itemView;
++        if (p instanceof LayoutPreference) { v.setBackground(k.selector()); return; }   // its own texts and buttons are made for white
++        final TextView t = (TextView) h.findViewById(android.R.id.title), s = (TextView) h.findViewById(android.R.id.summary);
++        final android.widget.ImageView i = pic(h.findViewById(android.R.id.icon));
++        v.setBackground(null); if (t != null) { t.setTypeface(org.ponydroidos.look.Flip.bold()); t.setTextColor(ink(k.flip.on)); } if (s != null) s.setTextColor(ink(k.flip.on));
++        if (i != null && i.getDrawable() instanceof android.graphics.drawable.VectorDrawable) i.setColorFilter(k.flip.on, android.graphics.PorterDuff.Mode.SRC_IN);
++    }
++
++    /** K11h: a row with a slider in the Flipped look. The slider has the d-pad, not the row, so it tells the row to turn black. */
++    private static void slider(PonyHome.Look k, PreferenceViewHolder h, android.widget.SeekBar b) {
++        final View v = h.itemView, frame = h.findViewById(R.id.icon_frame); final android.widget.ImageView i = pic(h.findViewById(android.R.id.icon));
++        final TextView t = (TextView) h.findViewById(android.R.id.title);
++        final TextView[] small = {(TextView) h.findViewById(R.id.left_text), (TextView) h.findViewById(R.id.right_text), (TextView) h.findViewById(R.id.suppression_text), (TextView) h.findViewById(android.R.id.text1), (TextView) h.findViewById(android.R.id.text2)};
++        if (t != null) { t.setTextSize(k.title); t.setTypeface(org.ponydroidos.look.Flip.bold()); }
++        if (frame != null) frame.setVisibility(i == null || i.getDrawable() == null ? View.GONE : View.VISIBLE);
++        v.setBackground(k.selector()); b.setDefaultFocusHighlightEnabled(false);
++        final View.OnFocusChangeListener paint = (x, f) -> {
++            int on = f ? k.onSelected() : k.fg, dim = f ? 0xFFFFFFFF : k.dim; ColorStateList c = ink(on);
++            v.setSelected(f); if (t != null) t.setTextColor(c); for (TextView s : small) if (s != null) s.setTextColor(ink(dim));
++            if (i != null) i.setColorFilter(on, android.graphics.PorterDuff.Mode.SRC_IN);
++            b.setThumbTintList(c); b.setProgressBackgroundTintList(ink(dim));
++            if (b instanceof com.android.settings.accessibility.BalanceSeekBar) ((com.android.settings.accessibility.BalanceSeekBar) b).ponyMark(on); else b.setProgressTintList(c);
++        };
++        b.setOnFocusChangeListener(paint); paint.onFocusChange(b, b.isFocused());
++    }
++
 +    /** Gives one row the look of an older Android. */
 +    public static void style(PonyHome.Look k, PreferenceViewHolder h, Preference p, boolean last) {
-+        if (k != null && k.flip != null && p != null && (p instanceof LayoutPreference || !p.isSelectable() && !(p instanceof PreferenceCategory))) { h.itemView.setBackgroundColor(0xFFFFFFFF); return; }   // K11a: explanations and page heads are on white too
++        if (k != null && k.flip != null && p instanceof com.android.settings.widget.SeekBarPreference && h.findViewById(com.android.internal.R.id.seekbar) instanceof android.widget.SeekBar) {   // K11h
++            slider(k, h, (android.widget.SeekBar) h.findViewById(com.android.internal.R.id.seekbar)); return;
++        }
++        if (k != null && k.flip != null && p != null && (p instanceof LayoutPreference || !p.isSelectable() && !(p instanceof PreferenceCategory))) { note(k, h, p); return; }   // K11h-note
 +        if (k == null || p == null || p instanceof LayoutPreference) return;
 +        TextView t = (TextView) h.findViewById(android.R.id.title), s = (TextView) h.findViewById(android.R.id.summary); if (t == null) return;
 +        View v = h.itemView; float d = v.getResources().getDisplayMetrics().density;
@@ -7160,7 +7402,7 @@ index 0000000000000000000000000000000000000000..25a50e94e44e54cd6d76c04368a2f8b2
 +    }
 +}
 diff --git a/src/com/android/settings/widget/HighlightablePreferenceGroupAdapter.java b/src/com/android/settings/widget/HighlightablePreferenceGroupAdapter.java
-index 81dc98b646c88e956a94b8637fd86156ba05e1f0..73b0478c70041cf5ca438ec0983ac164bc9c82a8 100644
+index 81dc98b646c88e956a94b8637fd86156ba05e1f0..c15d0780b6c632bccb70260daa0acbcf94135a2c 100644
 --- a/src/com/android/settings/widget/HighlightablePreferenceGroupAdapter.java
 +++ b/src/com/android/settings/widget/HighlightablePreferenceGroupAdapter.java
 @@ -57,6 +57,7 @@ public class HighlightablePreferenceGroupAdapter extends PreferenceGroupAdapter
@@ -7181,7 +7423,7 @@ index 81dc98b646c88e956a94b8637fd86156ba05e1f0..73b0478c70041cf5ca438ec0983ac164
          final TypedValue outValue = new TypedValue();
          context.getTheme().resolveAttribute(android.R.attr.selectableItemBackground,
                  outValue, true /* resolveRefs */);
-@@ -105,9 +109,33 @@ public class HighlightablePreferenceGroupAdapter extends PreferenceGroupAdapter
+@@ -105,9 +109,75 @@ public class HighlightablePreferenceGroupAdapter extends PreferenceGroupAdapter
          mHighlightColor = context.getColor(R.color.preference_highligh_color);
      }
  
@@ -7201,6 +7443,48 @@ index 81dc98b646c88e956a94b8637fd86156ba05e1f0..73b0478c70041cf5ca438ec0983ac164
 +            @Override
 +            public void onChildViewDetachedFromWindow(View row) { }
 +        });
++        // K11h: on the first or last row that can be used, show what is before or after it too
++        final android.view.ViewTreeObserver.OnGlobalFocusChangeListener ends = (old, now) -> {
++            final View row = now == null || now == list ? null : list.findContainingItemView(now);
++            if (row != null) list.post(() -> ponyShowEnds(list, row));
++        };
++        final View.OnAttachStateChangeListener there = new View.OnAttachStateChangeListener() {
++            @Override
++            public void onViewAttachedToWindow(View v) {
++                v.getViewTreeObserver().addOnGlobalFocusChangeListener(ends);
++            }
++
++            @Override
++            public void onViewDetachedFromWindow(View v) {
++                v.getViewTreeObserver().removeOnGlobalFocusChangeListener(ends);
++            }
++        };
++        list.addOnAttachStateChangeListener(there);
++        if (list.isAttachedToWindow()) there.onViewAttachedToWindow(list);
++    }
++
++    /** K11h: scrolls to the end when no row below can take the d-pad, or to the top when none above can. The row with the d-pad stays in view. */
++    private void ponyShowEnds(RecyclerView list, View row) {
++        final int at = list.getChildAdapterPosition(row);
++        if (at == RecyclerView.NO_POSITION || !row.hasFocus()) return;
++        int up = at - 1, down = at + 1;
++        while (up >= 0 && !ponyUsable(up)) up--;
++        while (down < getItemCount() && !ponyUsable(down)) down++;
++        if (down == getItemCount() && at < down - 1) {
++            list.stopScroll();
++            list.scrollBy(0, Math.max(0, row.getTop() - list.getPaddingTop()));
++        } else if (up < 0 && at > 0) {
++            list.stopScroll();
++            list.scrollBy(0, Math.min(0, row.getBottom() - list.getHeight() + list.getPaddingBottom()));
++        }
++    }
++
++    /** K11h: whether the d-pad can stop on a row: it can be opened, or it may have a slider or buttons. */
++    private boolean ponyUsable(int position) {
++        final androidx.preference.Preference p = getItem(position);
++        return p != null && p.isEnabled() && !(p instanceof androidx.preference.PreferenceCategory)
++                && (p.isSelectable() || p instanceof SeekBarPreference
++                || p instanceof com.android.settingslib.widget.LayoutPreference);
 +    }
 +
      @Override

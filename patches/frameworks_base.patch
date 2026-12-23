@@ -2685,6 +2685,18 @@ index 0000000000000000000000000000000000000000..c0f699fd9e176fe49052adea4381bfca
 +                .setOnCancelListener(d -> { a.setResult(Activity.RESULT_CANCELED); a.finish(); }).show();
 +    }
 +}
+diff --git a/packages/SettingsLib/HelpUtils/src/com/android/settingslib/HelpUtils.java b/packages/SettingsLib/HelpUtils/src/com/android/settingslib/HelpUtils.java
+index 541a2468db455eb1cadb6a1bebf2e5bbb99a4fff..96723a9896a367b067f3b0fe0036840a40d02189 100644
+--- a/packages/SettingsLib/HelpUtils/src/com/android/settingslib/HelpUtils.java
++++ b/packages/SettingsLib/HelpUtils/src/com/android/settingslib/HelpUtils.java
+@@ -108,6 +108,7 @@ public class HelpUtils {
+     static boolean prepareHelpMenuItem(final Activity activity, MenuItem helpMenuItem,
+             String helpUriString, String backupContext) {
+         if (Global.getInt(activity.getContentResolver(), Global.DEVICE_PROVISIONED, 0) == 0) {
++            helpMenuItem.setVisible(false);   // K11h: it stayed in the menu during the setup and did nothing
+             return false;
+         }
+         if (TextUtils.isEmpty(helpUriString)) {
 diff --git a/packages/SettingsLib/src/com/android/settingslib/graph/SignalDrawable.java b/packages/SettingsLib/src/com/android/settingslib/graph/SignalDrawable.java
 index 3b41fa99d6c492581f9d3b54a00b9eecb324974c..6921e3d70f8d5ddd019f860daf44a4c5cbdb89b9 100644
 --- a/packages/SettingsLib/src/com/android/settingslib/graph/SignalDrawable.java
