@@ -24,6 +24,13 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
+        <!-- K11d: learning the keys, from the setup and from Tweaks > Help -->
+        <activity android:name=".Keys" android:exported="true" android:screenOrientation="portrait" android:configChanges="keyboard|keyboardHidden">
+            <intent-filter>
+                <action android:name="org.ponydroidos.apps.KEYS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
         <activity android:name=".Main" android:exported="true" android:screenOrientation="portrait">
             <intent-filter>
                 <action android:name="com.android.settings.action.IA_SETTINGS" />

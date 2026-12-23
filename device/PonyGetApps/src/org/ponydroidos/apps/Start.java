@@ -50,7 +50,7 @@ import java.util.TimeZone;
  */
 public class Start extends Page {
     private static final String TAG = "PonyStart", PAGE = "page", SUW = "org.lineageos.settings.device.SUW_SETTINGS";
-    private static final int WELCOME = 0, LANGUAGE = 1, INTERNET = 2, TIME = 3, LOOK = 4, KEYS = 5, PRIVACY = 6, STORES = 7, DONE = 8;
+    private static final int WELCOME = 0, LANGUAGE = 1, INTERNET = 2, TIME = 3, PEOPLE = 4, LOOK = 5, KEYS = 6, PRIVACY = 7, STORES = 8, DONE = 9;
     /** The letters on the number keys, to jump through the languages. */
     private static final String[] LETTERS = {"", "", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};
 
@@ -89,17 +89,19 @@ public class Start extends Page {
     /** Another page. It is remembered at once. */
     private void turn(int to) {
         if (to < WELCOME) return;
-        if (to == STORES) { store.edit().putInt(PAGE, PRIVACY).apply(); startActivityForResult(new Intent(SUW).setClass(this, Main.class), STORES); return; }
+        if (to == KEYS && page == PRIVACY) to = LOOK;   // going back: the keys are known by now
+        if (to == KEYS) { startActivityForResult(new Intent(this, Keys.class), KEYS); return; }
+        if (to == STORES) { startActivityForResult(new Intent(SUW).setClass(this, Main.class), STORES); return; }
         if (to > DONE) { store.edit().clear().commit(); setResult(RESULT_OK); finish(); return; }
         page = to; store.edit().putInt(PAGE, to).apply(); show(0);
     }
-    /** The page with the stores was passed, or CLR came back from it. */
-    @Override protected void onActivityResult(int q, int r, Intent i) { if (q == STORES && r == RESULT_OK) turn(DONE); }
+    /** The keys or the stores were passed, or CLR came back from them. */
+    @Override protected void onActivityResult(int q, int r, Intent i) { if (r == RESULT_OK && (q == KEYS || q == STORES)) turn(q + 1); }
 
     /** Title, text and rows of the current page. */
     private void show(int at) {
         boolean drawn = page == WELCOME || page == DONE; art.setVisibility(drawn ? View.VISIBLE : View.GONE); lv.setVisibility(drawn ? View.GONE : View.VISIBLE); ((View) title.getParent()).setVisibility(drawn ? View.GONE : View.VISIBLE);
-        int[] t = {0, R.string.s_language, R.string.s_internet, R.string.s_time, R.string.s_look, R.string.s_keys, R.string.s_privacy}, s = {0, R.string.s_language_sub, R.string.s_internet_sub, R.string.s_time_sub, R.string.s_look_sub, R.string.s_keys_sub, R.string.s_privacy_sub};
+        int[] t = {0, R.string.s_language, R.string.s_internet, R.string.s_time, R.string.s_people, R.string.s_look, 0, R.string.s_privacy}, s = {0, R.string.s_language_sub, R.string.s_internet_sub, R.string.s_time_sub, R.string.s_people_sub, R.string.s_look_sub, 0, R.string.s_privacy_sub};
         if (!drawn) { title.setText(tr(t[page])); sub.setText(tr(s[page])); sub.setVisibility(View.VISIBLE); }
         fill(); if (page == LANGUAGE) at = current(); lv.setSelection(at); if (drawn) art.requestFocus(); else lv.requestFocus(); art.invalidate(); keys();
     }
@@ -118,14 +120,17 @@ public class Start extends Page {
                 rows.add(new Row(DateFormat.getTimeFormat(this).format(now) + ", " + DateFormat.getLongDateFormat(this).format(now), z.getDisplayName(z.inDaylightTime(now), TimeZone.LONG), null, () -> go(new Intent(Settings.ACTION_DATE_SETTINGS))));
                 rows.add(new Row(tr(R.string.s_auto), tr(R.string.s_auto_sub), auto, () -> { for (String k : new String[]{Settings.Global.AUTO_TIME, Settings.Global.AUTO_TIME_ZONE}) Settings.Global.putInt(getContentResolver(), k, auto ? 0 : 1); fill(); })); break;
             }
+            case PEOPLE: {
+                String cards = "org.ponydroidos.contacts.Cards";
+                rows.add(new Row(tr(R.string.s_from_sim), tr(R.string.s_from_sim_sub), null, () -> go(new Intent("sim").setClassName("org.ponydroidos.contacts", cards))));
+                rows.add(new Row(tr(R.string.s_from_file), tr(R.string.s_from_file_sub), null, () -> go(new Intent("file").setClassName("org.ponydroidos.contacts", cards))));
+                rows.add(new Row(tr(R.string.s_typing), tr(R.string.s_typing_sub), null, () -> go(new Intent(Intent.ACTION_MAIN).setClassName("org.ponydroidos.equestrian", "org.ponydroidos.equestrian.settings.Settings")))); break;
+            }
             case LOOK:
                 rows.add(new Row(tr(R.string.s_theme), tr(R.string.s_theme_sub), null, () -> go(new Intent("org.ponydroidos.setup.LOOK").setPackage("org.ponydroidos.setup").putExtra("themes", true))));
+                rows.add(new Row(tr(R.string.s_outer), tr(R.string.s_outer_sub), null, () -> go(new Intent(Intent.ACTION_MAIN).setClassName("org.ponydroidos.outerlab", "org.ponydroidos.outerlab.LabActivity"))));
                 rows.add(new Row(tr(R.string.s_size), tr(R.string.s_size_sub), null, () -> go(new Intent(Settings.ACTION_DISPLAY_SETTINGS))));
                 rows.add(new Row(tr(R.string.s_sound), tr(R.string.s_sound_sub), null, () -> go(new Intent(Settings.ACTION_SOUND_SETTINGS)))); break;
-            case KEYS: {
-                int[] n = {R.string.k_ok, R.string.k_clr, R.string.k_star, R.string.k_around, R.string.k_end, R.string.k_digits, R.string.k_side, R.string.k_change}, m = {R.string.k_ok_sub, R.string.k_clr_sub, R.string.k_star_sub, R.string.k_around_sub, R.string.k_end_sub, R.string.k_digits_sub, R.string.k_side_sub, R.string.k_change_sub};
-                for (int i = 0; i < n.length; i++) rows.add(new Row(tr(n[i]), tr(m[i]), null, null)); break;
-            }
             case PRIVACY: {
                 LocationManager l = getSystemService(LocationManager.class); boolean on = l.isLocationEnabled(), locked = getSystemService(android.app.KeyguardManager.class).isDeviceSecure();
                 rows.add(new Row(tr(R.string.s_lock), tr(locked ? R.string.s_lock_on : R.string.s_lock_sub), null, () -> go(new Intent(android.app.admin.DevicePolicyManager.ACTION_SET_NEW_PASSWORD))));

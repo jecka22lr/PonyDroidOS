@@ -198,6 +198,16 @@ public class Main extends Activity {
             help.setTitle(tr(R.string.help));
             help.setOrder(99980);
             root.addPreference(help);
+            Preference learn = new Preference(c);   // K11d
+            learn.setTitle(tr(R.string.learn_the_keys));
+            learn.setSummary(tr(R.string.learn_the_keys_sub));
+            learn.setOrder(99985);
+            learn.setOnPreferenceClickListener(p -> {
+                try { startActivity(new Intent("org.ponydroidos.apps.KEYS").setPackage("org.ponydroidos.apps")); }
+                catch (android.content.ActivityNotFoundException e) { android.util.Log.w("PonyTweaks", "keys: " + e); }
+                return true;
+            });
+            help.addPreference(learn);
             Preference bug = new Preference(c);
             bug.setTitle(tr(R.string.make_a_bug_report));
             bug.setOrder(99990);

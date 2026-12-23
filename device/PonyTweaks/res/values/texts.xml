@@ -213,4 +213,7 @@
     <plurals name="app_count"><item quantity="one">%1$s app.</item><item quantity="other">%1$s apps.</item></plurals>
     <!-- The Menu key old phones had (K10k) -->
     <string name="menu_key">Menu key</string>
+    <!-- K11d -->
+    <string name="learn_the_keys">Learn the keys</string>
+    <string name="learn_the_keys_sub">Try each key once, then see all of them in a list</string>
 </resources>
