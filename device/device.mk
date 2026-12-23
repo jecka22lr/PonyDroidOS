@@ -512,9 +512,9 @@ PRODUCT_COPY_FILES += \
 ifeq ($(PONY_PUBLIC),true)
 PRODUCT_PACKAGES += PonyWallpapersPublic
 PRODUCT_PRODUCT_PROPERTIES += \
-    ro.config.ringtone=Ring_Synth_04.ogg \
-    ro.config.notification_sound=pixiedust.ogg \
-    ro.config.alarm_alert=Alarm_Classic.ogg
+    ro.config.ringtone=Atria.ogg \
+    ro.config.notification_sound=Ariel.ogg \
+    ro.config.alarm_alert=Osmium.ogg
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/pointers-public/skins.txt:$(TARGET_COPY_OUT_SYSTEM)/media/ponydroidos/pointers/skins.txt \
     frameworks/base/data/sounds/effects/ogg/Effect_Tick.ogg:$(TARGET_COPY_OUT_SYSTEM)/media/audio/ui/kc_tick.ogg \
