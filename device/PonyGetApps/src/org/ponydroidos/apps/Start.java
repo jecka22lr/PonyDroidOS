@@ -78,7 +78,8 @@ public class Start extends Page {
     }
     /** Android has several home screens here and none is the default on a new phone, so it would ask. Themes may change it later. */
     private void home() {
-        RoleManager r = getSystemService(RoleManager.class); if (!r.getRoleHolders(RoleManager.ROLE_HOME).isEmpty()) return;
+        RoleManager r = getSystemService(RoleManager.class);         // K11h-home: until the end the setup itself (or Android's empty screen) holds this, that doesn't count
+        for (String now : r.getRoleHolders(RoleManager.ROLE_HOME)) if (!now.equals("org.lineageos.setupwizard") && !now.equals("org.ponydroidos.setup") && !now.equals("com.android.settings")) return;
         r.addRoleHolderAsUser(RoleManager.ROLE_HOME, "com.android.launcher3", 0, android.os.Process.myUserHandle(), getMainExecutor(), ok -> Log.i(TAG, "home screen set: " + ok));
     }
     /** Does something that may fail without stopping the setup. */
@@ -94,6 +95,7 @@ public class Start extends Page {
         if (to == STORES) { startActivityForResult(new Intent(SUW).setClass(this, Main.class), STORES); return; }
         if (to > DONE) { store.edit().clear().commit(); setResult(RESULT_OK); finish(); return; }
         page = to; store.edit().putInt(PAGE, to).apply(); show(0);
+        if (page == DONE) quietly(this::home);   // once more, in case it was refused at the start
     }
     /** The keys or the stores were passed, or CLR came back from them. */
     @Override protected void onActivityResult(int q, int r, Intent i) { if (r == RESULT_OK && (q == KEYS || q == STORES)) turn(q + 1); }
