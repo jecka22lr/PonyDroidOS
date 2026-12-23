@@ -6,7 +6,7 @@ PonyDroidOS R is built on crDroid and LineageOS, on the Android Open Source Proj
 
 Pony silhouette: the character belongs to Jecka, the art is by Coffixinie.
 
-Outer screen: builds on StarX-2401's kyf42-subdisplay, used with permission.
+Outer screen: builds on StarX-2401's kyf42-subdisplay, used and published with permission.
 
 App and status bar icon packs: icons from the Android Open Source Project (Apache License 2.0). Garakei packs: drawn for PonyDroidOS.
 
