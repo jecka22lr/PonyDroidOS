@@ -1,3 +1,23 @@
+diff --git a/AndroidManifest.xml b/AndroidManifest.xml
+index ce81d1244c618b61d0c166ece42c2256fbcaf65a..c96aa941fb7f0991fd54ae5372a8c9ad8b22ea0d 100644
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -236,6 +236,7 @@
+         </activity>
+ 
+         <activity android:name=".DeviceSpecificActivity"
++                  android:theme="@style/PonyBlack"
+                   android:label="@string/activity_label_empty"
+                   android:excludeFromRecents="true"
+                   android:immersive="true"
+@@ -297,6 +298,7 @@
+         </activity>
+ 
+         <activity android:name=".FinishActivity"
++                  android:theme="@style/PonyBlack"
+                   android:label="@string/activity_label_empty"
+                   android:excludeFromRecents="true"
+                   android:configChanges="mcc|mnc"
 diff --git a/res/drawable/logo.png b/res/drawable/logo.png
 deleted file mode 100755
 index e34b045c6920ccdbceae203be2ece188363bbf2d..0000000000000000000000000000000000000000
@@ -1148,10 +1168,25 @@ index 205ec0dbfab2f2f44943e0d334c808782c9f58c5..a11898de54c5a66a165bc579f9b70b5a
                  android:id="@+id/start"
                  android:layout_width="wrap_content"
 diff --git a/res/raw/lineage_wizard_script.xml b/res/raw/lineage_wizard_script.xml
-index 003bb9bc5c4ffdf61fe2db1bebc70ca417daa2f0..7338fd964c27938960729d73a6249b48d07e6bb1 100644
+index 003bb9bc5c4ffdf61fe2db1bebc70ca417daa2f0..13c9788040910250c33afe19e53a45dd40ca641b 100644
 --- a/res/raw/lineage_wizard_script.xml
 +++ b/res/raw/lineage_wizard_script.xml
-@@ -61,7 +61,7 @@
+@@ -18,7 +18,8 @@
+ -->
+ 
+ <WizardScript xmlns:wizard="http://schemas.android.com/apk/res/com.google.android.setupwizard"
+-    wizard:firstAction="bluetooth_setup">
++    wizard:firstAction="device_specific">
++    <!-- K11c: PonyDroidOS asks everything in its own pages, only that step and the end are used -->
+ 
+     <WizardAction wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.LINEAGE_BLUETOOTH_SETUP;end" id="bluetooth_setup">
+         <result wizard:action="welcome" />
+@@ -57,11 +58,11 @@
+     </WizardAction>
+ 
+     <WizardAction wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.DEVICE_SPECIFIC;end" id="device_specific">
+-        <result wizard:action="recovery_update" />
++        <result wizard:action="finish" />
      </WizardAction>
  
      <WizardAction wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.LINEAGE_RECOVERY_UPDATE;end" id="recovery_update">
@@ -2288,3 +2323,58 @@ index fc20afc579a9308522827a2aa738fdddfb9f8347..e7f8714bee0dd7ec22b9db291b243c5c
      <string name="intro_restore_button">Restore from backup</string>
  
      <!-- Update Recovery -->
+diff --git a/res/values/styles.xml b/res/values/styles.xml
+index 3927eae9ee25fc985a35990d17784fe7f2211d58..b3847f185483efbeb8468b1edef716940ecef6df 100644
+--- a/res/values/styles.xml
++++ b/res/values/styles.xml
+@@ -44,4 +44,9 @@
+     </style>
+ 
+     <style name="NoDisplay" parent="@android:style/Theme.NoDisplay" />
++    <!-- K11c: nothing to see between the steps -->
++    <style name="PonyBlack" parent="Theme.Setup">
++        <item name="android:windowBackground">@android:color/black</item>
++        <item name="android:windowAnimationStyle">@null</item>
++    </style>
+ </resources>
+diff --git a/src/org/lineageos/setupwizard/FinishActivity.java b/src/org/lineageos/setupwizard/FinishActivity.java
+index f081e2b9fa38a93958823170d762c0224b3a1e6a..7b64a1986d84aa9a6a240f900854d55fe47ce2ed 100644
+--- a/src/org/lineageos/setupwizard/FinishActivity.java
++++ b/src/org/lineageos/setupwizard/FinishActivity.java
+@@ -78,6 +78,7 @@ public class FinishActivity extends BaseSetupWizardActivity {
+         mEnableAccessibilityController =
+                 EnableAccessibilityController.getInstance(getApplicationContext());
+         setNextText(R.string.start);
++        mHandler.post(this::ponyFinish);   // K11c: our last page was the goodbye, nothing to ask here
+     }
+ 
+     @Override
+@@ -99,6 +100,15 @@ public class FinishActivity extends BaseSetupWizardActivity {
+         startFinishSequence();
+     }
+ 
++    /** Ends the setup at once, without a page and without the animation. */
++    private void ponyFinish() {
++        if (mIsFinishing) return;
++        mIsFinishing = true;
++        sendBroadcastAsUser(new Intent(ACTION_SETUP_COMPLETE).setPackage(getPackageName()),
++                getCallingUserHandle(), FINISH_SETUP);
++        completeSetup();
++    }
++
+     private void finishSetup() {
+         if (!mIsFinishing) {
+             mIsFinishing = true;
+diff --git a/src/org/lineageos/setupwizard/SetupWizardApp.java b/src/org/lineageos/setupwizard/SetupWizardApp.java
+index 38bba83a4c31a6f3ad95c307e11048e7c175b637..62dcfca02eb8df94c7d9408d7f90068c57a7d8db 100644
+--- a/src/org/lineageos/setupwizard/SetupWizardApp.java
++++ b/src/org/lineageos/setupwizard/SetupWizardApp.java
+@@ -93,7 +93,7 @@ public class SetupWizardApp extends Application {
+         NetworkMonitor.initInstance(this);
+         PhoneMonitor.initInstance(this);
+         SetupWizardUtils.disableComponentsForMissingFeatures(this);
+-        SetupWizardUtils.setMobileDataEnabled(this, false);
++        // K11c: mobile data keeps what our internet page says, also when this process starts again
+         sStatusBarManager = SetupWizardUtils.disableStatusBar(this);
+         mHandler.postDelayed(mRadioTimeoutRunnable, SetupWizardApp.RADIO_READY_TIMEOUT);
+     }

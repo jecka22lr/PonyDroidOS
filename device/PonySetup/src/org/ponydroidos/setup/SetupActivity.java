@@ -66,7 +66,8 @@ public class SetupActivity extends Activity {
         fitBelowStatusBar();
         if (looks == null) { finishSetup(); return; }
         if (b == null) {
-            Fragment f = firstRun() ? PickerFragment.of(-1, FIRST_RUN[0], 0) : new HomeFragment();
+            Fragment f = firstRun() ? PickerFragment.of(-1, FIRST_RUN[0], 0) : getIntent().getBooleanExtra("themes", false)   // K11c: from the first setup
+                    ? PageFragment.of(0) : new HomeFragment();
             getFragmentManager().beginTransaction().replace(android.R.id.content, f).commit();
         }
         getFragmentManager().addOnBackStackChangedListener(this::upButton);
