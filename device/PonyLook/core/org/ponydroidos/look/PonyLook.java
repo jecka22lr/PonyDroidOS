@@ -31,12 +31,14 @@ import android.view.Window;
  */
 public final class PonyLook {
     public static final String THEME = "pony_theme";
-    static final int STOCK = 0, GREY = 1, GINGER = 2, HOLO = 3, MATERIAL = 4, G2005 = 5, G2010 = 6, KYOCERA = 7;
+    static final int STOCK = 0, GREY = 1, GINGER = 2, HOLO = 3, MATERIAL = 4, G2005 = 5, G2010 = 6, KYOCERA = 7, FLIPPED = 8;   // K11a: 8
 
     public final int accent, text, dim, bg, barText;
     /** Corner size of small plates, 0 = square, 1 = round. */
     public final float round;
     final int kind; final float d; final boolean night;
+    /** The drawing of the Flipped theme, null in all others. */
+    public final Flip flip;
 
     /** Reads which theme is on and mixes its colours. Everything starts from the accent colour. */
     public PonyLook(Context c) {
@@ -44,7 +46,7 @@ public final class PonyLook {
         TypedArray a = c.obtainStyledAttributes(new int[]{android.R.attr.colorAccent, android.R.attr.textColorPrimary, android.R.attr.textColorSecondary, android.R.attr.colorBackground});
         accent = a.getColor(0, 0xFF607D8B) | 0xFF000000; text = a.getColor(1, 0xFFFFFFFF); dim = a.getColor(2, 0xFFB0B0B0); bg = a.getColor(3, 0xFF000000) | 0xFF000000; a.recycle();
         night = Color.luminance(bg) < 0.4f;
-        barText = kind == STOCK ? text : 0xFFFFFFFF;
+        flip = kind == FLIPPED ? new Flip(accent) : null; barText = kind == STOCK ? text : flip != null ? flip.glow : 0xFFFFFFFF;
         round = kind == HOLO ? 0.12f : kind == G2005 ? 0 : kind == STOCK || kind == MATERIAL ? 0.35f : 0.3f;
     }
 
@@ -60,10 +62,11 @@ public final class PonyLook {
             case "g2005": return G2005;
             case "g2010": return G2010;
             case "kyf42": return KYOCERA;
+            case "flipped": return FLIPPED;
             default: return STOCK;
         }
     }
-    private static final String[] STYLES = {null, "Grey", "Ginger", "Holo", "Material", "G2005", "G2010", "Kyocera"};
+    private static final String[] STYLES = {null, "Grey", "Ginger", "Holo", "Material", "G2005", "G2010", "Kyocera", "Flipped"};
     /** Everything but today's Android and 5.1 / 7.1 is a dark look, whatever the dark mode switch says. */
     static boolean dark(int kind) { return kind != STOCK && kind != MATERIAL; }
 
@@ -79,6 +82,7 @@ public final class PonyLook {
             case G2005: return new Bar(new int[]{shade(accent, .3f), shade(accent, .3f)}, null, accent, 2 * d, false);
             case G2010: return gloss(false);
             case KYOCERA: return new Bar(new int[]{0xFF2A2A2E, 0xFF050506}, null, 0x66FFFFFF, d, false);
+            case FLIPPED: return new Bar(new int[]{Flip.INK, Flip.INK}, null, accent, 3 * d, false);
             default: return new ColorDrawable(bg);
         }
     }
@@ -91,6 +95,7 @@ public final class PonyLook {
             case G2005: return new Bar(new int[]{shade(accent, .3f), shade(accent, .3f)}, null, accent, 2 * d, true);
             case G2010: return gloss(true);
             case KYOCERA: return new Bar(new int[]{0xFF2A2A2E, 0xFF050506}, null, 0x66FFFFFF, d, true);
+            case FLIPPED: return new Bar(new int[]{0xFF4C4F53, 0xFF2C2E31, 0xFF17181A, 0xFF26282A}, new float[]{0, .48f, .5f, 1}, 0xFF6B6F74, d, true);
             default: int b = mix(bg, night ? 0xFFFFFFFF : 0xFF000000, night ? .07f : .05f); return new Bar(new int[]{b, b}, null, mix(b, night ? 0xFFFFFFFF : 0xFF000000, .12f), d, true);
         }
     }
@@ -115,6 +120,7 @@ public final class PonyLook {
             case GREY: case GINGER: return new Bar(row(), ROW, 0, 0, false);
             case G2010: return gloss(false);
             case G2005: return new ColorDrawable(shade(accent, .55f));
+            case FLIPPED: return new Plate(new int[]{0xFF26282A, 0xFF26282A}, null, 0, accent, 3 * d);
             case HOLO: return new Plate(new int[]{accent & 0xFFFFFF | 0x4D000000, accent & 0xFFFFFF | 0x4D000000}, null, 0, accent & 0xFFFFFF | 0x99000000, 2 * d);
             default: return new ColorDrawable(accent & 0xFFFFFF | 0x4D000000);
         }
@@ -144,13 +150,14 @@ public final class PonyLook {
     /** Rows run edge to edge, tabs are marked by their own shape instead of a line. */
     public boolean flush() { return kind == GREY || kind == GINGER; }
     /** The highlighted tab is marked by its shape alone, without a line under it. */
-    public boolean plain() { return kind == GREY || kind == G2005 || kind == G2010; }
+    public boolean plain() { return kind == GREY || kind == G2005 || kind == G2010 || kind == FLIPPED; }
     /** Behind a whole screen that paints itself. */
     public int screen() {
         switch (kind) {
             case STOCK: return bg;
             case MATERIAL: return night ? 0xFF263238 : 0xFFECEFF1;
             case G2005: return shade(accent, .1f);
+            case FLIPPED: return Flip.INK;
             default: return 0xFF000000;
         }
     }
@@ -201,6 +208,13 @@ public final class PonyLook {
                 if (lit) return new Plate(new int[]{mix(a, w, .15f), shade(a, .7f)}, null, 3 * d, sel ? w : 0x66FFFFFF, (sel ? 2 : 1) * d);
                 if (sel) return new Plate(new int[]{shade(a, .62f), shade(a, .32f)}, null, 3 * d, a, d);
                 return new Plate(new int[]{0xFF2E2E33, 0xFF141416}, null, 3 * d, 0x33FFFFFF, d);
+            case FLIPPED: {
+                float u = d / 1.4f;
+                if (what == CARD) return new Plate(new int[]{0xFF26282A, 0xFF26282A}, null, 0, sel ? a : 0, 3 * d);
+                if (what == TAB && !lit) return new ColorDrawable(0);
+                if (what == FIELD) return new Flip.Plate(flip, Flip.WELL, sel, 8 * u, u, 2 * u);
+                return new Flip.Plate(flip, lit || sel && what == BUTTON ? Flip.CAP : Flip.STEEL, sel, (what == TILE ? 12 : 9) * u, u, what == TAB ? 3 * u : what == TILE ? 9 * u : 5 * u);
+            }
             default: int m = sel ? mix(bg, accent, .35f) : lit ? accent : mix(bg, text | 0xFF000000, .12f); return new Plate(new int[]{m, m}, null, 8 * d, 0, 0);
         }
     }
@@ -215,6 +229,7 @@ public final class PonyLook {
             case G2005: return lit ? on(accent) : 0xFFFFFFFF;
             case G2010: return lit || sel ? on(accent) : 0xFFFFFFFF;
             case KYOCERA: return lit && what != TAB ? on(accent) : 0xFFFFFFFF;
+            case FLIPPED: return what == CARD || what == FIELD || what == TAB && !lit ? 0xFFFFFFFF : lit || sel && what == BUTTON ? flip.on : Flip.INK;
             default: return lit && !sel ? on(accent) : text | 0xFF000000;
         }
     }

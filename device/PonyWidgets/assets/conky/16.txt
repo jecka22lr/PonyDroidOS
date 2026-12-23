@@ -1,0 +1,7 @@
+name @@flipped
+// The clock of the Flipped theme: large, in the accent colour, one line below it
+size 480 160
+every 5
+font sans bold
+text 10 112 148 accent "{time}"
+text 14 148 25 text "{date EEE d MMM}, {temp}, {battery} %"

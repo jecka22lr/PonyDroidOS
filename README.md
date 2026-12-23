@@ -13,7 +13,7 @@ This is a work in development. Here be ponies, bugs, and possibly a couple annoy
 
 ## Features
 
-- Kisekae: a theming app with themes based on Android 1.6 to 13 and on Japanese phones from 2005 and 2010. A theme changes the icons, status bar, lock screen, home screen and font.
+- Kisekae: a theming app with themes based on Android 1.6 to 13, on Japanese phones from 2005 and 2010, and Flipped, which looks like the project's website. A theme changes the icons, status bar, lock screen, home screen and font.
 - Outer Lab: clocks, music, lyrics, timer, voice recorder and 14 games for the outer screen, controlled with the side key.
 - Pony Camera: camera and gallery made for the keypad, based on Open Camera. The outer screen can show the viewfinder.
 - Pony Pointer: a mouse pointer for apps that need touch, based on C9.

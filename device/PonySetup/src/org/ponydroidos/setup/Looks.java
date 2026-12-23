@@ -71,6 +71,7 @@ final class Looks {
             {"kyf42", tr(R.string.kyf42_classic), tr(R.string.kyoceras_own_icons_pony_red_clock_on), "roboto", "org.ponydroidos.icons.kyf42", "ponyred", 2, -1, null, 0, 0, 0},
             {"g2005", tr(R.string.garakei_2005), tr(R.string.ponymincho_pixel_icons_centred_clock_crt_screen), "mincho", "org.ponydroidos.icons.garakei2005", "ponyred", 1, -1, null, 1, 5, 15},
             {"g2010", tr(R.string.garakei_2010), tr(R.string.ponymincho_rounded_icons_centred_clock_crimson), "mincho", "org.ponydroidos.icons.garakei2010", "crimson", 1, -1, null, 1, 4, 16},
+            {"flipped", tr(R.string.flipped), tr(R.string.flipped_sum), "droid", "system", "flipyellow", 0, 2, FlipLook.ID, 0, 0, 0},   // K11a: icons and wallpaper are drawn by FlipLook
             {"a16", tr(R.string.android_1_6_donut), tr(R.string.droid_sans_g1_icons_mono_lake_wallpaper), "droid", "org.ponydroidos.icons.android16", "gborange", 0, 2, "android-1x.jpg", 0, 0, 0},
             {"a22", tr(R.string.android_2_2_froyo), tr(R.string.droid_sans_froyo_icons_mono_lake_wallpaper), "droid", "org.ponydroidos.icons.android22", "gborange", 0, 2, "android-1x.jpg", 0, 0, 0},
             {"a23", tr(R.string.android_2_3_gingerbread), tr(R.string.droid_sans_green_bars_orange_highlights), "droid", "org.ponydroidos.icons.android23", "gborange", 0, 2, "android-1x.jpg", 1, 0, 0},
@@ -182,7 +183,7 @@ final class Looks {
                        Sys.pick(Arrays.asList("com.android.system.theme.charcoalblack", "com.android.system.theme.amoledblack"),
                                v == 1 ? "com.android.system.theme.charcoalblack" : v == 2 ? "com.android.system.theme.amoledblack" : null); }));
         p.items.add(new Choice(tr(R.string.accent_colour), null, this::accentOpts, o -> curOverlay(o, Sys.CAT_ACCENT),
-                o -> { Sys.pickManaged(c, Sys.byCategory(ovs, Sys.CAT_ACCENT), Sys.CAT_ACCENT, (String) o.v); applyControls(c); refresh(); focusFollowAccent(); }));
+                o -> { Sys.pickManaged(c, Sys.byCategory(ovs, Sys.CAT_ACCENT), Sys.CAT_ACCENT, (String) o.v); applyControls(c); refresh(); focusFollowAccent(); flipFollowAccent(false); }));
         pages.add(p);
 
         p = new Page(tr(R.string.text), tr(R.string.the_font_for_the_whole_phone));
@@ -522,6 +523,7 @@ final class Looks {
             if (all.contains("org.ponydroidos.accent." + k)) l.add(accentOpt("org.ponydroidos.accent." + k, tr(R.string.pony_palette)));
         for (String k : new String[]{"gborange", "holoblue", "lpteal", "googleblue", "youpurple"})
             if (all.contains("org.ponydroidos.accent." + k)) l.add(accentOpt("org.ponydroidos.accent." + k, tr(R.string.classic_android)));
+        if (all.contains("org.ponydroidos.accent.flipyellow")) l.add(accentOpt("org.ponydroidos.accent.flipyellow", tr(R.string.flipped_accent_sum)));   // K11a
         for (String s : all) if (!s.startsWith("org.ponydroidos.")) rest.add(s);
         for (String s : rest) l.add(accentOpt(s, null));
         return l;
@@ -983,6 +985,11 @@ final class Looks {
             o.tintIcons = false;
             l.add(o);
         }
+        Opt flip = new Opt(tr(R.string.flipped), tr(R.string.flipped_icons_sum), FlipLook.ID);   // K11a
+        flip.icons = new ArrayList<>();
+        for (String pkg : APPICON_PREVIEW) flip.icons.add(new android.graphics.drawable.BitmapDrawable(c.getResources(), FlipLook.icon(pkg, accentNow(), 72)));
+        flip.tintIcons = false;
+        l.add(flip);
         // K10d: installed third-party icon packs (IconPacks: copied once into /data/ponyicons/x_<pack>/ when picked)
         for (java.util.Map.Entry<String, String> e : IconPacks.installed(c).entrySet()) {
             Opt o = new Opt(e.getValue(), tr(R.string.icon_pack_app_apps_it_covers_get),
@@ -1072,18 +1079,33 @@ final class Looks {
         return cx -> {
             android.widget.LinearLayout v = new android.widget.LinearLayout(cx);
             v.setOrientation(android.widget.LinearLayout.VERTICAL);
-            v.addView(bar.make(cx));
+            View top = bar.make(cx);
+            final boolean flip = FlipLook.ID.equals(t[8]);   // K11a: its bar takes the accent, its icons and wallpaper are drawn
+            Integer own = flip ? color("org.ponydroidos.accent." + t[5], "accent_device_default_dark", null) : null;
+            final int ac = own == null ? accentNow() : own;
+            if (flip) {
+                android.graphics.Paint q = new android.graphics.Paint();
+                q.setColorFilter(new android.graphics.PorterDuffColorFilter(ac, android.graphics.PorterDuff.Mode.SRC_IN));
+                ((android.view.ViewGroup) top).getChildAt(0).setBackground(null);
+                top.setLayerType(View.LAYER_TYPE_HARDWARE, q);
+                android.widget.FrameLayout black = new android.widget.FrameLayout(cx);
+                black.setBackgroundColor(0xFF000000);
+                black.addView(top);
+                top = black;
+            }
+            v.addView(top);
             android.widget.LinearLayout row = new android.widget.LinearLayout(cx);
             row.setOrientation(android.widget.LinearLayout.HORIZONTAL);
             row.setGravity(android.view.Gravity.CENTER_VERTICAL);
             row.setPadding(dp(6), dp(4), dp(6), dp(4));
             File wf = t[8] == null ? null : new File(WALLS + t[8]);
-            if (wf != null && wf.exists()) row.setBackground(thumb(wf)); else row.setBackgroundColor(0xFF202124);
+            if (flip) row.setBackground(new android.graphics.drawable.BitmapDrawable(cx.getResources(), android.graphics.Bitmap.createBitmap(FlipLook.wall(ac, 240, 427), 0, 170, 240, 48)));
+            else if (wf != null && wf.exists()) row.setBackground(thumb(wf)); else row.setBackgroundColor(0xFF202124);
             String ap = "system".equals(pack) ? "system" : pack.replace("org.ponydroidos.icons.", "");
             boolean hasPack = !"system".equals(ap) && appIconsInstalled(ap);
             for (String pkg : APPICON_PREVIEW) {
                 android.widget.ImageView iv = new android.widget.ImageView(cx);
-                android.graphics.Bitmap b = hasPack ? previewIcon(APPICONS + ap + "/" + pkg + ".png") : null;   // K8o: cached
+                android.graphics.Bitmap b = flip ? FlipLook.icon(pkg, ac, 72) : hasPack ? previewIcon(APPICONS + ap + "/" + pkg + ".png") : null;   // K8o: cached
                 Drawable d = b != null ? new android.graphics.drawable.BitmapDrawable(cx.getResources(), b) : ownIcon(pkg);
                 if (d == null) continue;
                 iv.setImageDrawable(d);
@@ -1134,10 +1156,11 @@ final class Looks {
         l.add(off);
         String pack = Sys.prop(P_APPICONS, "system");
         boolean sys = "system".equals(pack) || !appIconsInstalled(pack);
+        final String from = pack.startsWith("x_") ? IconPacks.DIR : APPICONS;   // K11a
         Opt on = new Opt(tr(R.string.t_on), sys ? tr(R.string.works_with_an_app_icon_pack_on) : tr(R.string.two_browsers_will_share_the_browser_icon), "1");
         on.icons = new ArrayList<>();
         for (String pkg : new String[]{"org.lineageos.jelly", "org.ponydroidos.music", "com.android.gallery3d"}) {
-            android.graphics.Bitmap b = sys ? null : android.graphics.BitmapFactory.decodeFile(APPICONS + pack + "/" + pkg + ".png");
+            android.graphics.Bitmap b = sys ? null : android.graphics.BitmapFactory.decodeFile(from + pack + "/" + pkg + ".png");
             on.icons.add(b != null ? new android.graphics.drawable.BitmapDrawable(c.getResources(), b) : c.getDrawable(android.R.drawable.sym_def_app_icon));
         }
         on.tintIcons = false;
@@ -1171,6 +1194,12 @@ final class Looks {
 
     /** K8k: the framework reads the property, Launcher3 keys its icon cache on the setting; the launcher restarts. */
     void applyAppIcons(String id) {
+        if (FlipLook.ID.equals(id)) {   // K11a: drawn in the accent of this moment
+            if (!FlipLook.icons(accentNow())) return;
+            Sys.setProp(P_APPICONS, id);
+            refreshIcons();
+            return;
+        }
         if (id != null && id.startsWith("x_")) {   // K10d: (re)copy the pack's icons, so apps installed since get theirs too
             String pkg = sXPacks.get(id);
             int n = pkg == null ? 0 : IconPacks.extract(c, pkg);
@@ -1258,6 +1287,7 @@ final class Looks {
 
     /** Sets the wallpaper, away from the screen. */
     void setWallpaper(String file) {
+        if (FlipLook.ID.equals(file)) { new Thread(() -> FlipLook.setWall(c, accentNow())).start(); return; }   // K11a
         final File f = new File(WALLS + file);
         new Thread(() -> {
             try (java.io.FileInputStream in = new java.io.FileInputStream(f)) {
@@ -1287,7 +1317,7 @@ final class Looks {
         setFont((String) t[3]);
         String pack = (String) t[4];
         applyPack(packInstalled(pack) ? pack : "system");
-        applyAppIcons(pack.replace("org.ponydroidos.icons.", ""));   // K8k: the theme's own era app icons, else the apps' own
+        if (!FlipLook.ID.equals(t[8])) applyAppIcons(pack.replace("org.ponydroidos.icons.", ""));   // K8k: the theme's own era app icons, else the apps' own
         String accent = t[5] == null ? null : "org.ponydroidos.accent." + t[5];
         if (accent != null && !Sys.installed(c, accent)) accent = null;
         Sys.pickManaged(c, Sys.byCategory(ovs, Sys.CAT_ACCENT), Sys.CAT_ACCENT, accent);
@@ -1295,6 +1325,7 @@ final class Looks {
         refresh();
         Sys.sysPut(c, FOCUS_FOLLOW, 1);
         focusFollowAccent();
+        flipFollowAccent(FlipLook.ID.equals(t[8]));   // K11a: after the accent, because its icons take it
         String set = THEME_SOUNDS.get(id);
         if (set != null) applySoundSet(set);
         String ui = THEME_UI.get(id);
@@ -1302,7 +1333,7 @@ final class Looks {
         Sys.sysPut(c, "lockscreen_lock_icon", 0);   // K8k: hidden in every theme, Lock screen > Lock icon turns it on
         Sys.lineagePut(c, "status_bar_clock", (Integer) t[6]);
         if ((Integer) t[7] > 0) Sys.nightMode(c, (Integer) t[7]);
-        if (t[8] != null && new File(WALLS + t[8]).exists()) askThemeWallpaper((String) t[8], (String) t[1]);   // K9r: asks
+        if (t[8] != null && (FlipLook.ID.equals(t[8]) || new File(WALLS + t[8]).exists())) askThemeWallpaper((String) t[8], (String) t[1]);   // K9r: asks
         Sys.sysPut(c, "screen_off_animation", (Integer) t[9]);
         Sys.sysPut(c, "status_bar_battery_style", 0);
         applyVal(find(tr(R.string.switch_style)), (Integer) t[10]);
@@ -1439,6 +1470,20 @@ final class Looks {
         setFocusProp("color", col == null ? "B3263A" : String.format("%06X", col & 0xFFFFFF));
     }
 
+    /** K11a: the accent colour in use, as the highlight shows it. */
+    int accentNow() {
+        String acc = Sys.enabledOf(ovs, Sys.byCategory(ovs, Sys.CAT_ACCENT));
+        Integer col = acc == null ? null : color(acc, "accent_device_default_dark", null);
+        if (col == null && acc != null) col = color(acc, "accent_device_default_light", null);
+        return col == null ? 0xFFB3263A : col | 0xFF000000;
+    }
+
+    /** K11a: the Flipped icons and wallpaper take the accent: drawn again when it changes, but only while they are in use. */
+    void flipFollowAccent(boolean start) {
+        if (start || FlipLook.ID.equals(Sys.prop(P_APPICONS, "system"))) applyAppIcons(FlipLook.ID);
+        if (FlipLook.wallOn(c)) setWallpaper(FlipLook.ID);
+    }
+
     // ------------------------------------------------------------ lock screen clocks (SystemUI ClockManager)
     static final String[][] LOCK_CLOCKS = {
             {"", tr(R.string.t_default), tr(R.string.androids_own)},
@@ -1465,6 +1510,7 @@ final class Looks {
     static final String[][] LOCK_STYLES = {
             {"", tr(R.string.follow_the_theme), tr(R.string.each_android_theme_gets_the_lock_screen)},
             {"a11", tr(R.string.android_11), tr(R.string.androids_own_with_the_clock_you_pick)},
+            {"flipped", tr(R.string.flipped), tr(R.string.flipped_lock_sum)},   // K11a
             {"kyf42", tr(R.string.kyf42_classic), tr(R.string.kyoceras_own_with_its_notification_list)},   // K10f: the stock lock screen
             {"a16", tr(R.string.android_1_6_donut), tr(R.string.the_dark_panel_press_ok_to_unlock)},
             {"a22", tr(R.string.android_2_2_froyo), tr(R.string.glass_tabs_left_or_ok_unlocks_right)},
@@ -1487,7 +1533,7 @@ final class Looks {
             {"a51", tr(R.string.android_5_1_and_7_1), tr(R.string.material_with_square_corners)},
     };
     /** The pack a theme id uses (some versions looked the same). */
-    static String controlsEra(String id) { return "a16".equals(id) ? "a22" : "a32".equals(id) ? "a40" : "a71".equals(id) ? "a51" : id; }
+    static String controlsEra(String id) { return "a16".equals(id) ? "a22" : "a32".equals(id) ? "a40" : "a71".equals(id) ? "a51" : "flipped".equals(id) ? "a11" : id; }
 
     /** The styles for switches, buttons and the like. */
     List<Opt> controlStyleOpts() {
@@ -1527,6 +1573,7 @@ final class Looks {
     static final String[][] PANEL_STYLES = {
             {"", tr(R.string.follow_the_theme), tr(R.string.each_android_theme_gets_the_menus_of)},
             {"a11", tr(R.string.android_11), tr(R.string.androids_own_power_menu_and_volume_window)},
+            {"flipped", tr(R.string.flipped), tr(R.string.flipped_panel_sum)},   // K11a
             {"a16", tr(R.string.android_1_6_donut), tr(R.string.phone_options_and_the_volume_in_the)},
             {"a22", tr(R.string.android_2_2_froyo), tr(R.string.phone_options_and_the_volume_in_the)},
             {"a23", tr(R.string.android_2_3_gingerbread), tr(R.string.phone_options_and_the_volume_in_the)},
@@ -1547,7 +1594,7 @@ final class Looks {
     List<Opt> settingsStyleOpts() {
         List<Opt> l = new ArrayList<>();
         for (String[] s : PANEL_STYLES) {
-            int note = s[0].isEmpty() ? R.string.settings_follow_sum : s[0].equals("a11") ? R.string.settings_a11_sum : s[0].equals("a51") ? R.string.settings_a51_sum
+            int note = s[0].isEmpty() ? R.string.settings_follow_sum : s[0].equals("flipped") ? R.string.flipped_settings_sum : s[0].equals("a11") ? R.string.settings_a11_sum : s[0].equals("a51") ? R.string.settings_a51_sum
                     : s[0].equals("a71") ? R.string.settings_a71_sum : s[0].startsWith("a1") || s[0].startsWith("a2") ? R.string.settings_flat_sum : R.string.settings_holo_sum;
             Opt o = new Opt(s[1], tr(note), s[0]);
             int shot = c.getResources().getIdentifier("setshot_" + (s[0].isEmpty() ? nz(Sys.sysStr(c, "pony_theme")) : s[0]), "drawable", c.getPackageName());
@@ -1661,7 +1708,7 @@ final class Looks {
         for (String t : new String[]{"kyf42", "g2005", "g2010"}) THEME_SOUNDS.put(t, "kyocera");
         THEME_SOUNDS.put("a16", "a1"); THEME_SOUNDS.put("a22", "a1"); THEME_SOUNDS.put("a23", "a2");
         THEME_SOUNDS.put("a32", "a4"); THEME_SOUNDS.put("a40", "a4"); THEME_SOUNDS.put("a44", "a44");
-        for (String t : new String[]{"a51", "a71", "a90", "a10", "a13", "a16b"}) THEME_SOUNDS.put(t, "a5");
+        for (String t : new String[]{"a51", "a71", "a90", "a10", "a13", "a16b", "flipped"}) THEME_SOUNDS.put(t, "a5");
     }
 
     /** Sounds Android has indexed in its internal media store, by file name. */
@@ -1848,7 +1895,7 @@ final class Looks {
         for (String t : new String[]{"kyf42", "g2005", "g2010"}) THEME_UI.put(t, "kyocera");
         for (String t : new String[]{"a16", "a22", "a23", "a32", "a40", "a44"}) THEME_UI.put(t, "classic");
         for (String t : new String[]{"a51", "a71", "a90"}) THEME_UI.put(t, "lollipop");
-        for (String t : new String[]{"a10", "a13", "a16b", "default"}) THEME_UI.put(t, "modern");
+        for (String t : new String[]{"a10", "a13", "a16b", "default", "flipped"}) THEME_UI.put(t, "modern");
     }
 
     static final String SILENT = "/system/media/audio/ui/kc_silence";   // Tweaks' "Android stays quiet" path

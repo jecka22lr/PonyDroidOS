@@ -5,6 +5,7 @@
     <string name="pony_lock_charging_old">Charging (%1$d%%)</string>
     <string name="pony_lock_charging_at">Charging, %1$d%%</string>
     <string name="pony_lock_low">Low battery, %1$d%%</string>
+    <string name="pony_lock_ok_unlock">OK to unlock</string>
     <string name="pony_lock_press_ok">Press OK to unlock.</string>
     <string name="pony_lock_center_open">Press [Center key] to open</string>
     <string name="pony_lock_center_start">Press [Center key] to start</string>
@@ -53,4 +54,6 @@
     <string name="pony_recents_close">Close %1$s</string>
     <string name="pony_recents_pin">Pin %1$s</string>
     <string name="pony_recents_unpin">Unpin %1$s</string>
+    <string name="pony_shade_on">On</string>
+    <string name="pony_shade_off">Off</string>
 </resources>

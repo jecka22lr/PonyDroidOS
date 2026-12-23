@@ -727,6 +727,7 @@ PRODUCT_PACKAGES += \
 
 # PonyDroidOS K8f: classic Android (AOSP, Apache 2.0): status bar packs, accents, fonts, wallpapers
 PRODUCT_PACKAGES += \
+    PonyAccentFlipyellow \
     PonyAccentGborange \
     PonyAccentGoogleblue \
     PonyAccentHoloblue \

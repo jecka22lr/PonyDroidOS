@@ -15,6 +15,8 @@
     <string name="pony_home_more">More</string>
     <string name="pony_home_wireless_sum">Wi\u2011Fi, mobile networks, hotspot</string>
     <string name="pony_home_free">%1$s free</string>
+    <string name="pony_home_open">Open</string>
+    <string name="pony_home_outer_sum">Clocks, launcher and games for the lid</string>
     <string name="pony_kisekae_title">Looks are set in Kisekae</string>
     <string name="pony_kisekae_summary">Colours, fonts, icons, clock, battery, styles and animations</string>
     <string name="ponydroid_version">PonyDroidOS version</string>

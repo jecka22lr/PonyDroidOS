@@ -127,6 +127,7 @@
     <string name="z_quarter">Quarter</string>
     <string name="z_small">Small</string>
     <string name="t_half">Half page</string>
+    <string name="t_flipped">Flipped</string>   <!-- K11a: the clock that goes with the theme of the same name -->
     <string name="t_trio">Three rings</string>
     <string name="ponyfetch">Ponyfetch</string>
     <string name="pony_picture">Photo or GIF</string>

@@ -21,6 +21,7 @@ public final class KeyPlate extends ReplacementSpan {
     /** Draws the key and what is on it. */
     @Override public void draw(Canvas c, CharSequence s, int a, int b, float x, int top, int y, int bottom, Paint p) {
         Paint q = paint(p); float w = wide(q, s, a, b), mid = y + (p.ascent() + p.descent()) / 2, h = px * .74f, r = px * .5f * k.round;
+        if (k.flip != null) { k.flip.key(c, Flip.CAP, x, mid - h, x + w, mid + h, px * .3f, k.d / 1.4f); q.setColor(k.flip.on); c.drawText(s, a, b, x + (w - q.measureText(s, a, b)) / 2, mid - (q.ascent() + q.descent()) / 2, q); return; }   // K11a: a glossy key
         q.setColor(k.accent); c.drawRoundRect(x, mid - h, x + w, mid + h, r, r, q);
         q.setColor(PonyLook.on(k.accent)); c.drawText(s, a, b, x + (w - q.measureText(s, a, b)) / 2, mid - (q.ascent() + q.descent()) / 2, q);
     }

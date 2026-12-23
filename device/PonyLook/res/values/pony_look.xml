@@ -25,6 +25,15 @@
     <style name="PonyLook.G2005" parent="PonyLook.Dark" />
     <style name="PonyLook.G2010" parent="PonyLook.Dark" />
     <style name="PonyLook.Kyocera" parent="PonyLook.Dark" />
+    <!-- K11a: Flipped: black with the accent on it -->
+    <style name="PonyLook.Flipped" parent="PonyLook.Dark">
+        <item name="android:colorBackground">#FF17181A</item>
+        <item name="android:windowBackground">#FF17181A</item>
+        <item name="android:statusBarColor">#FF17181A</item>
+        <item name="android:navigationBarColor">#FF17181A</item>
+        <item name="android:actionBarSize">44dp</item>
+        <item name="android:actionBarStyle">@style/PonyLookBar.Flipped</item>
+    </style>
     <!-- 5.1 and 7.1 keep light and dark, only the bar has their dark blue -->
     <style name="PonyLook.Material">
         <item name="android:actionBarSize">52dp</item>
@@ -45,6 +54,9 @@
         <item name="android:titleTextStyle">@style/PonyLookTitle.Material</item>
         <item name="android:contentInsetStart">16dp</item>
     </style>
+    <style name="PonyLookBar.Flipped">
+        <item name="android:titleTextStyle">@style/PonyLookTitle.Flipped</item>
+    </style>
     <style name="PonyLookTitle">
         <item name="android:textSize">18sp</item>
         <item name="android:textColor">@android:color/white</item>
@@ -52,6 +64,11 @@
     <style name="PonyLookTitle.Small">
         <item name="android:textSize">15sp</item>
         <item name="android:textStyle">bold</item>
+    </style>
+    <style name="PonyLookTitle.Flipped">
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?android:attr/colorAccent</item>
     </style>
     <style name="PonyLookTitle.Material">
         <item name="android:textSize">20sp</item>

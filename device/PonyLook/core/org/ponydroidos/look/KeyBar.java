@@ -34,6 +34,7 @@ public final class KeyBar extends LinearLayout {
         key.setTextSize(17); key.setTypeface(key.getTypeface(), Typeface.BOLD); key.setGravity(Gravity.CENTER); key.setSingleLine(); key.setIncludeFontPadding(false);
         key.setMinWidth(dp(30)); key.setPadding(dp(6), 0, dp(6), 0);
         GradientDrawable g = new GradientDrawable(); g.setColor(k.accent); g.setCornerRadius(dp(15) * k.round); key.setBackground(g); key.setTextColor(PonyLook.on(k.accent));
+        if (k.flip != null) { float u = k.d / 1.4f; key.setBackground(new Flip.Plate(k.flip, Flip.CAP, false, 6 * u, u, 3 * u)); key.setTypeface(Flip.bold()); key.setTextColor(k.flip.on); }   // K11a: glossy keys
         what.setTextColor(k.keyText()); what.setMaxLines(1); what.setEllipsize(TextUtils.TruncateAt.END); what.setGravity(Gravity.CENTER_VERTICAL); what.setIncludeFontPadding(false);
         what.setAutoSizeTextTypeUniformWithConfiguration(12, 18, 1, TypedValue.COMPLEX_UNIT_SP);
         l.addView(key, new LayoutParams(-2, dp(30)));
