@@ -21455,7 +21455,7 @@ index da7558c1826d61108eb89d46c123a8525e071474..a8f50072e4369e41d8c14333af9a644c
          }
 diff --git a/packages/SystemUI/src/com/android/systemui/PonyOpen.java b/packages/SystemUI/src/com/android/systemui/PonyOpen.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..ac44f5c317a8a4edef498ecf938f925e4216f21a
+index 0000000000000000000000000000000000000000..ac7e0d2595084154edea2e8e86099ee6d10682bf
 --- /dev/null
 +++ b/packages/SystemUI/src/com/android/systemui/PonyOpen.java
 @@ -0,0 +1,225 @@
@@ -21516,7 +21516,7 @@ index 0000000000000000000000000000000000000000..ac44f5c317a8a4edef498ecf938f925e
 +
 +    /** Finds the apps and shows them; with only one left it opens at once. */
 +    @Override protected void onCreate(Bundle state) {
-+        getTheme().applyStyle(android.R.style.ThemeOverlay_DeviceDefault_Accent_DayNight, true);   // K11h: the window has to be see-through, and that old theme has its own accent, red
++        getTheme().applyStyle(android.R.style.ThemeOverlay_DeviceDefault_Accent_DayNight, true);   // K11h: the window has to be see-through, and that old theme doesn't know the accent colour
 +        super.onCreate(state);
 +        int from = -1;
 +        try { from = ActivityTaskManager.getService().getLaunchedFromUid(getActivityToken()); } catch (RemoteException e) { Log.w(TAG, "who asked?", e); }
@@ -27987,10 +27987,23 @@ index 09512e63ad282c0c2dd83c2d8d6602537269bb26..727a02381a5276ac80df44b236e323b2
  
      boolean setPriority(@NonNull final String packageName,
 diff --git a/services/core/java/com/android/server/pm/PackageManagerService.java b/services/core/java/com/android/server/pm/PackageManagerService.java
-index badd2f9d56658f1d0fa42b659e16f41aa53b424c..6a41a589f1879401c16ba5337300bdca1314be79 100644
+index badd2f9d56658f1d0fa42b659e16f41aa53b424c..36442562228ebdc34f62af53bf5ee6dbd1a5cc97 100644
 --- a/services/core/java/com/android/server/pm/PackageManagerService.java
 +++ b/services/core/java/com/android/server/pm/PackageManagerService.java
-@@ -12706,8 +12706,16 @@ public class PackageManagerService extends IPackageManager.Stub
+@@ -6861,6 +6861,12 @@ public class PackageManagerService extends IPackageManager.Stub
+                 }
+                 ri.activityInfo.applicationInfo = new ApplicationInfo(
+                         ri.activityInfo.applicationInfo);
++                if (mResolverReplaced) {   // K11h-red: the theme's colours as they are now
++                    synchronized (mLock) {
++                        final PackageSetting pony = mSettings.mPackages.get(ri.activityInfo.packageName);
++                        if (pony != null) ri.activityInfo.applicationInfo.resourceDirs = pony.readUserState(userId).getAllOverlayPaths();
++                    }
++                }
+                 if (userId != 0) {
+                     ri.activityInfo.applicationInfo.uid = UserHandle.getUid(userId,
+                             UserHandle.getAppId(ri.activityInfo.applicationInfo.uid));
+@@ -12706,8 +12712,16 @@ public class PackageManagerService extends IPackageManager.Stub
              mResolveActivity.processName = pkg.getProcessName();
              mResolveActivity.launchMode = ActivityInfo.LAUNCH_MULTIPLE;
              mResolveActivity.flags = ActivityInfo.FLAG_EXCLUDE_FROM_RECENTS |
@@ -28009,7 +28022,7 @@ index badd2f9d56658f1d0fa42b659e16f41aa53b424c..6a41a589f1879401c16ba5337300bdca
              mResolveActivity.exported = true;
              mResolveActivity.enabled = true;
              mResolveInfo.activityInfo = mResolveActivity;
-@@ -16441,7 +16449,17 @@ public class PackageManagerService extends IPackageManager.Stub
+@@ -16441,7 +16455,17 @@ public class PackageManagerService extends IPackageManager.Stub
      }
  
      @GuardedBy({"mInstallLock", "mLock"})
@@ -28027,7 +28040,7 @@ index badd2f9d56658f1d0fa42b659e16f41aa53b424c..6a41a589f1879401c16ba5337300bdca
          try {
              Trace.traceBegin(TRACE_TAG_PACKAGE_MANAGER, "installPackages");
              installPackagesLI(requests);
-@@ -17754,6 +17772,7 @@ public class PackageManagerService extends IPackageManager.Stub
+@@ -17754,6 +17778,7 @@ public class PackageManagerService extends IPackageManager.Stub
                  }
                  String abiOverride =
                          (pkgSetting == null || TextUtils.isEmpty(pkgSetting.cpuAbiOverrideString)
