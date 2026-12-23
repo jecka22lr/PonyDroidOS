@@ -105,10 +105,15 @@ final class FlipLook {
         return false;
     }
 
-    /** The pony in front of a moon in the accent colour. */
-    static Bitmap wall(int accent, int w, int h) {
+    /** Everything in the accent colour, the pony and the grass black. The strip behind the status bar is black, as on the lock screen, so its icons stay readable. */
+    static Bitmap wall(int accent, int w, int h) { return wall(accent, w, h, 0); }
+    /** The same with the height of the status bar, 0 = in proportion. */
+    private static Bitmap wall(int accent, int w, int h, int bar) {
         Bitmap b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
-        new Flip.Meadow(w, h, 0xFF0A0A0B, new Flip(accent).glow, 0xFF000000, 9, 250, 500, 150, 470).draw(new Canvas(b));
+        Canvas c = new Canvas(b);
+        new Flip.Meadow(w, h, accent | 0xFF000000, accent | 0xFF000000, Flip.INK, 9, 250, 560, 0, 470, 100).draw(c);
+        Paint q = new Paint(); q.setColor(Flip.INK);
+        c.drawRect(0, 0, w, bar > 0 ? bar : 39 * w / 480f, q);
         return b;
     }
 
@@ -117,7 +122,8 @@ final class FlipLook {
         try {
             Point s = new Point();
             c.getSystemService(DisplayManager.class).getDisplay(Display.DEFAULT_DISPLAY).getRealSize(s);
-            int id = WallpaperManager.getInstance(c).setBitmap(wall(accent, Math.min(s.x, s.y), Math.max(s.x, s.y)), null, true, WallpaperManager.FLAG_SYSTEM);
+            int d = c.getResources().getIdentifier("status_bar_height", "dimen", "android"), bar = d == 0 ? 0 : c.getResources().getDimensionPixelSize(d);
+            int id = WallpaperManager.getInstance(c).setBitmap(wall(accent, Math.min(s.x, s.y), Math.max(s.x, s.y), bar), null, true, WallpaperManager.FLAG_SYSTEM);
             Sys.sysPut(c, WALL, id);
         } catch (Throwable e) { Log.e(TAG, "wallpaper", e); }
     }

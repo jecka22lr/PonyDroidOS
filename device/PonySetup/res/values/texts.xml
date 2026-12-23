@@ -491,7 +491,7 @@
     <string name="settings_a71_sum">Sections with a line of details under each entry</string>
     <!-- K11a: the theme that looks like the project's website after the "Flip it" button: the accent colour everywhere, black type, glossy keys -->
     <string name="flipped">Flipped</string>
-    <string name="flipped_sum">The website turned over: big type, glossy keys, the pony at night</string>
+    <string name="flipped_sum">The website turned over: big type, glossy keys, a black pony in the grass</string>
     <string name="flipped_icons_sum">Glossy keys that take the accent colour</string>
     <string name="flipped_lock_sum">The time as large as the screen, the pony in the grass. OK unlocks</string>
     <string name="flipped_panel_sum">Dark, with a frame in the accent colour</string>

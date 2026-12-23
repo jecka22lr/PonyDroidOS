@@ -147,11 +147,13 @@ public final class Flip {
         private final List<Path> back = new ArrayList<>(), front = new ArrayList<>(); private final int[] far, near; private final Path pony = new Path(); private final int sky, sun, dark; private final float x, sunY, sunR;
         private final Paint q = new Paint(Paint.ANTI_ALIAS_FLAG);
         /** Everything is measured for a width of 480, like the design: w and h are the real size, px the pony's middle. */
-        public Meadow(int w, int h, int sky, int sun, int dark, long seed, float px, float tall, float sunR, float sunY) {
+        public Meadow(int w, int h, int sky, int sun, int dark, long seed, float px, float tall, float sunR, float sunY) { this(w, h, sky, sun, dark, seed, px, tall, sunR, sunY, 0); }
+        /** The same with the pony moved down by drop, deeper into the grass. */
+        public Meadow(int w, int h, int sky, int sun, int dark, long seed, float px, float tall, float sunR, float sunY, float drop) {
             float u = w / 480f; this.sky = sky; this.sun = sun; this.dark = dark; x = px * u; this.sunR = sunR * u; this.sunY = h - (854 - sunY) * u; Random a = new Random(seed);
             far = grass(back, a, 46, 0, .4f, w, h, u); near = grass(front, a, 64, .4f, 1, w, h, u);
             if (sPony == null) sPony = path(PONY);
-            float k = tall * u / 17580; Matrix m = new Matrix(); m.setScale(k, -k); m.postTranslate(x - 5540 * k, h - tall * u * .13f + 0); sPony.transform(m, pony);
+            float k = tall * u / 17580; Matrix m = new Matrix(); m.setScale(k, -k); m.postTranslate(x - 5540 * k, h - tall * u * .13f + drop * u); sPony.transform(m, pony);
         }
         /** Blades in four depths, the nearer the darker and larger. Each depth is one shape, so drawing stays light. */
         private int[] grass(List<Path> to, Random a, int n, float z0, float z1, int w, int h, float u) {

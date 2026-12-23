@@ -1,6 +1,7 @@
 name @@flipped
-// The clock of the Flipped theme: large, in the accent colour, one line below it
+// The clock of the Flipped theme: large, in the accent colour, one line below it, on black so it stands out from the yellow wallpaper
 size 480 160
+back black 8
 every 5
 font sans bold
 text 10 112 148 accent "{time}"
