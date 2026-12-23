@@ -183,7 +183,7 @@ final class Looks {
                        Sys.pick(Arrays.asList("com.android.system.theme.charcoalblack", "com.android.system.theme.amoledblack"),
                                v == 1 ? "com.android.system.theme.charcoalblack" : v == 2 ? "com.android.system.theme.amoledblack" : null); }));
         p.items.add(new Choice(tr(R.string.accent_colour), null, this::accentOpts, o -> curOverlay(o, Sys.CAT_ACCENT),
-                o -> { Sys.pickManaged(c, Sys.byCategory(ovs, Sys.CAT_ACCENT), Sys.CAT_ACCENT, (String) o.v); applyControls(c); refresh(); focusFollowAccent(); flipFollowAccent(false); }));
+                o -> { Sys.pickManaged(c, Sys.byCategory(ovs, Sys.CAT_ACCENT), Sys.CAT_ACCENT, (String) o.v); applyControls(c); refresh(); focusFollowAccent(); flipFollowAccent(false); freshApps(); }));
         pages.add(p);
 
         p = new Page(tr(R.string.text), tr(R.string.the_font_for_the_whole_phone));
@@ -607,7 +607,12 @@ final class Looks {
             boolean keep = bool(u, "pony_statusbar_keep_colors", false);
             int tone = integer(u, "pony_statusbar_tone", -1);
             final int fg = tone == 1 ? 0xFF1A1A1A : Color.WHITE;
-            android.widget.LinearLayout bar = new android.widget.LinearLayout(cx);
+            // K11b: on the highlighted row, text and icons turn dark, except inside something that can be clicked: this picture keeps its colours
+            android.widget.LinearLayout bar = new android.widget.LinearLayout(cx) {
+                @Override public boolean onTouchEvent(android.view.MotionEvent e) { return false; }   // clicks still go to the row
+            };
+            bar.setClickable(true);
+            bar.setFocusable(false);
             bar.setGravity(android.view.Gravity.CENTER_VERTICAL);
             bar.setPadding(gap * 2, 0, gap * 2, 0);
             Drawable bg = sys ? null : drawable(u, "pony_statusbar_bg");
@@ -1339,6 +1344,19 @@ final class Looks {
         applyVal(find(tr(R.string.switch_style)), (Integer) t[10]);
         applyVal(find(tr(R.string.quick_settings_tiles)), (Integer) t[11]);
         refresh();
+        freshApps();
+    }
+
+    /** K11b: our apps waiting in the background still hold the old colours. They are ended once the new ones are in, and start fresh. */
+    void freshApps() {
+        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> new Thread(() -> {
+            try {
+                android.app.ActivityManager am = (android.app.ActivityManager) c.getSystemService(Context.ACTIVITY_SERVICE);
+                for (android.content.pm.ApplicationInfo a : c.getPackageManager().getInstalledApplications(0))
+                    if (a.packageName.startsWith("org.ponydroidos.") && !a.packageName.contains(".launcher.") && !a.packageName.equals(c.getPackageName()))
+                        am.killBackgroundProcesses(a.packageName);   // whatever is playing, recording or on screen stays
+            } catch (Throwable e) { Log.w(TAG, "fresh apps", e); }
+        }).start(), 2500);
     }
 
     // ------------------------------------------------------------ boot animations (K9g)
