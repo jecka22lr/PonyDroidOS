@@ -49,7 +49,6 @@ Outer Lab puts the small screen on the lid to use. With the lid closed, everythi
 
 ## Known issues
 
-- After a clean install of prerelease 1 or its hotfix 1, charging stops at 85%. To charge to 100%, open Tweaks > Battery, turn "Battery care: stop at 85%" on, then off again. This will be fixed in the next release.
 - VoLTE works on the one carrier it has been tested with. Others are untested. Without it, calls need a 3G or 2G network.
 - VoWiFi (Wi-Fi calling) is an inconclusive WIP as of right now.
 - The phone only supports 4G bands 1, 3, 17 and 18. In Europe that means no band 20 or 28, so 4G can be weak indoors. This is a limit of the phone, not of the ROM.
