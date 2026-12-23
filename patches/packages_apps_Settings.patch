@@ -1,3 +1,23 @@
+diff --git a/Android.bp b/Android.bp
+index 08e0d59b16985a3cc16bf05ef2e18bb1d87f46bf..df9cc69afc4cf31d79d5b88ca2ba36795de237fa 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -80,6 +80,15 @@ android_library {
+     },
+ }
+ 
++// PonyDroidOS: the colours of each look, shared with the search (SettingsIntelligence)
++filegroup {
++    name: "settings-pony-look",
++    srcs: [
++        "src/com/android/settings/pony/PonyHome.java",
++        "src/org/ponydroidos/look/Flip.java",
++    ],
++}
++
+ platform_compat_config {
+     name: "settings-platform-compat-config",
+     src: ":Settings-core",
 diff --git a/res/color/pony_flipmenu_text.xml b/res/color/pony_flipmenu_text.xml
 new file mode 100644
 index 0000000000000000000000000000000000000000..5f1f4159e98188f2f9a0748b2d84b1820b8a76f8
@@ -5003,6 +5023,64 @@ index 6d511e2e49bd4581182af4a288cd52cf36dac90f..dc04576236c7fa79b810d1ebde72d747
 +        android:textColor="?android:attr/textColorSecondary"
 +        android:textSize="12sp" />
  </LinearLayout>
+diff --git a/res/layout/pony_meter.xml b/res/layout/pony_meter.xml
+new file mode 100644
+index 0000000000000000000000000000000000000000..c354bcab1b629082ddd6ae83d3f532d2ed949a2d
+--- /dev/null
++++ b/res/layout/pony_meter.xml
+@@ -0,0 +1,7 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) 2026 PonyDroidOS -->
++<!-- K11h: the head of Storage and Battery -->
++<com.android.settings.pony.PonyMeter xmlns:android="http://schemas.android.com/apk/res/android"
++    android:id="@+id/pony_meter"
++    android:layout_width="match_parent"
++    android:layout_height="wrap_content" />
+diff --git a/res/layout/pony_storage_row.xml b/res/layout/pony_storage_row.xml
+new file mode 100644
+index 0000000000000000000000000000000000000000..e7b4158639835339234481128ab13084cde76db1
+--- /dev/null
++++ b/res/layout/pony_storage_row.xml
+@@ -0,0 +1,39 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) 2026 PonyDroidOS -->
++<!-- K11h: a row of the storage page: the name, how much, and a bar of its share -->
++<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
++    android:layout_width="match_parent"
++    android:layout_height="wrap_content"
++    android:paddingStart="16dp"
++    android:paddingEnd="16dp"
++    android:paddingTop="12dp"
++    android:paddingBottom="14dp"
++    android:background="?android:attr/selectableItemBackground">
++    <TextView
++        android:id="@android:id/summary"
++        android:layout_width="wrap_content"
++        android:layout_height="wrap_content"
++        android:layout_alignParentEnd="true"
++        android:layout_alignBaseline="@android:id/title"
++        android:singleLine="true"
++        android:textAppearance="@*android:style/TextAppearance.DeviceDefault.Body1"
++        android:textColor="?android:attr/textColorSecondary" />
++    <TextView
++        android:id="@android:id/title"
++        android:layout_width="wrap_content"
++        android:layout_height="wrap_content"
++        android:layout_alignParentStart="true"
++        android:layout_toStartOf="@android:id/summary"
++        android:layout_marginEnd="8dp"
++        android:singleLine="true"
++        android:ellipsize="end"
++        android:textAppearance="@*android:style/TextAppearance.DeviceDefault.Subhead" />
++    <ProgressBar
++        android:id="@android:id/progress"
++        style="?android:attr/progressBarStyleHorizontal"
++        android:layout_width="match_parent"
++        android:layout_height="8dp"
++        android:layout_below="@android:id/title"
++        android:layout_marginTop="8dp"
++        android:max="100" />
++</RelativeLayout>
 diff --git a/res/layout/settings_base_layout.xml b/res/layout/settings_base_layout.xml
 index 9fbc2a29c195a8031a083dfcaa601621f96b77e7..55807302efda161bd601967cfaef9a889aa3632a 100644
 --- a/res/layout/settings_base_layout.xml
@@ -5790,16 +5868,20 @@ index 0000000000000000000000000000000000000000..873048fde100f162224c4e6e8cd51aea
 +</resources>
 diff --git a/res/values/pony_settings_texts.xml b/res/values/pony_settings_texts.xml
 new file mode 100644
-index 0000000000000000000000000000000000000000..c771c3cc919ab0c69c68df62102bfff62e7f3cae
+index 0000000000000000000000000000000000000000..75bc414325c315025d567e98ad5a04838598a7ac
 --- /dev/null
 +++ b/res/values/pony_settings_texts.xml
-@@ -0,0 +1,7 @@
+@@ -0,0 +1,11 @@
 +<?xml version="1.0" encoding="utf-8"?>
 +<!-- SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) 2026 PonyDroidOS -->
 +<resources>
 +    <!-- A row in the display settings. Kisekae is a name -->
 +    <string name="pony_kisekae_title">Looks are set in Kisekae</string>
 +    <string name="pony_kisekae_summary">Colours, fonts, icons, clock, battery, styles and animations</string>
++    <!-- K11h: on top of the storage page, large. The number is a size, e.g. 3.6 GB -->
++    <string name="pony_storage_free"><xliff:g xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" id="size" example="3.6 GB">%1$s</xliff:g> free</string>
++    <!-- Below the bar: 1.5 GB of 5.1 GB used -->
++    <string name="pony_storage_used"><xliff:g xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" id="used" example="1.5 GB">%1$s</xliff:g> of <xliff:g xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" id="total" example="5.1 GB">%2$s</xliff:g> used</string>
 +</resources>
 diff --git a/res/values/ponydroid_strings.xml b/res/values/ponydroid_strings.xml
 new file mode 100644
@@ -5997,7 +6079,7 @@ index 8fcfe4a09e9c0d553cf52f42db9d60a7a00334ae..d705a30346be89abdeede389d4f1cf2c
          android:summary="@string/summary_placeholder" />
  
 diff --git a/res/xml/firmware_version.xml b/res/xml/firmware_version.xml
-index a5abedc922c3d44475d38c77d107a2bd5c73ba4f..7de4bcdcbb5916f87b592e0d51aa760b26f0436f 100644
+index a5abedc922c3d44475d38c77d107a2bd5c73ba4f..130b85c52319cb862f270629c41b899a2bbddf35 100644
 --- a/res/xml/firmware_version.xml
 +++ b/res/xml/firmware_version.xml
 @@ -44,13 +44,13 @@
@@ -6018,6 +6100,14 @@ index a5abedc922c3d44475d38c77d107a2bd5c73ba4f..7de4bcdcbb5916f87b592e0d51aa760b
  
      <!-- Lineage API version
      <Preference
+@@ -117,6 +117,6 @@
+         android:title="@string/build_number"
+         android:summary="@string/summary_placeholder"
+         settings:enableCopying="true"
+-        settings:controller="com.android.settings.deviceinfo.firmwareversion.SimpleBuildNumberPreferenceController"/>
++        settings:controller="com.android.settings.deviceinfo.firmwareversion.PonyBuildNumberPreferenceController"/>
+ 
+ </PreferenceScreen>
 diff --git a/res/xml/location_settings.xml b/res/xml/location_settings.xml
 index 93cea584eda10a98ba4ce185645d739f4820b774..70b5cd2cfeb4326036fa323cbb62cfdba773e667 100644
 --- a/res/xml/location_settings.xml
@@ -6051,6 +6141,19 @@ index 8eb7ddfe1169b822e9dca2a3511e0394a8312a45..f6388d58d0e971f459ca42679a2bba5a
  
      <PreferenceCategory
          android:key="multi_network_header"
+diff --git a/res/xml/power_usage_summary.xml b/res/xml/power_usage_summary.xml
+index f5153eb54ad276e0f08712ca1456cf976b165e86..773d2f55ec2270bd6db4e94a46a53b14efe8451a 100644
+--- a/res/xml/power_usage_summary.xml
++++ b/res/xml/power_usage_summary.xml
+@@ -26,7 +26,7 @@
+         android:key="battery_header"
+         android:title="@string/summary_placeholder"
+         android:selectable="true"
+-        android:layout="@layout/battery_header" />
++        android:layout="@layout/pony_meter" />
+ 
+     <com.android.settings.widget.CardPreference
+         android:key="battery_tip"
 diff --git a/res/xml/privacy_dashboard_settings.xml b/res/xml/privacy_dashboard_settings.xml
 index d366cc4c930ae21c58d5f4e756b0e90428b28375..1050c2268c1c6e502aafb4da490d257d9e5affc9 100644
 --- a/res/xml/privacy_dashboard_settings.xml
@@ -6125,6 +6228,42 @@ index 33b43ec63fd0fa25a929e02729f9da93e6240696..58a12b6956ecc0877ef0914bcc85f646
      <!-- Interruptions -->
      <com.android.settingslib.RestrictedPreference
          android:key="zen_mode"
+diff --git a/res/xml/storage_dashboard_fragment.xml b/res/xml/storage_dashboard_fragment.xml
+index a6f3f910aa0ba51d2766df740a0018cb562c282b..ab9a88b87a9db1eb6c58cc3e71add562e6fb9f56 100644
+--- a/res/xml/storage_dashboard_fragment.xml
++++ b/res/xml/storage_dashboard_fragment.xml
+@@ -30,15 +30,12 @@
+         android:key="toggle_asm"
+         android:title="@string/automatic_storage_manager_preference_title"
+         android:icon="@drawable/ic_storage"
+-        android:order="1"
+-        settings:allowDividerAbove="true"
+-        settings:allowDividerBelow="true"
++        android:order="102"
+         settings:controller="com.android.settings.deviceinfo.storage.AutomaticStorageManagementSwitchPreferenceController" />
+     <com.android.settings.deviceinfo.StorageItemPreference
+         android:key="pref_photos_videos"
+         android:title="@string/storage_photos_videos"
+         android:icon="@drawable/ic_photo_library"
+-        settings:allowDividerAbove="true"
+         android:order="2" />
+     <com.android.settings.deviceinfo.StorageItemPreference
+         android:key="pref_music_audio"
+@@ -71,6 +68,14 @@
+         android:title="@string/storage_detail_system"
+         android:icon="@drawable/ic_system_update"
+         android:order="100" />
++    <!-- K11h-meter: was a button in the head -->
++    <Preference
++        android:key="pony_free_up"
++        android:title="@string/storage_menu_free"
++        android:order="101"
++        settings:searchable="false">
++        <intent android:action="android.os.storage.action.MANAGE_STORAGE" />
++    </Preference>
+     <PreferenceCategory
+         android:key="pref_secondary_users"
+         android:title="@string/storage_other_users"
 diff --git a/res/xml/system_dashboard_fragment.xml b/res/xml/system_dashboard_fragment.xml
 index 1e6a40b9c0c0f22c65ab487e2bf4b00c52055bf3..b01220fc6236afbf28df2752d83026fbaa4ae17a 100644
 --- a/res/xml/system_dashboard_fragment.xml
@@ -6409,6 +6548,95 @@ index b4724ae569868bbc13eec6b97af3fcee01df6de7..d28c9dbf259140f02871dce2adbce9fa
          if (!isVolumeValid()) {
              getActivity().finish();
              return;
+diff --git a/src/com/android/settings/deviceinfo/StorageDashboardFragment.java b/src/com/android/settings/deviceinfo/StorageDashboardFragment.java
+index 10c3a43fe8e54d7254b21b9e4a040246f6e35667..0e37dc3506e04eb611859f7ab521b58a45afd7d4 100644
+--- a/src/com/android/settings/deviceinfo/StorageDashboardFragment.java
++++ b/src/com/android/settings/deviceinfo/StorageDashboardFragment.java
+@@ -121,7 +121,7 @@ public class StorageDashboardFragment extends DashboardFragment
+     public void onViewCreated(View v, Bundle savedInstanceState) {
+         super.onViewCreated(v, savedInstanceState);
+         initializeCacheProvider();
+-        maybeSetLoading(isQuotaSupported());
++        // K11h-meter: no waiting circle, the page is there at once and the numbers follow
+ 
+         final Activity activity = getActivity();
+         EntityHeaderController.newInstance(activity, this /*fragment*/,
+diff --git a/src/com/android/settings/deviceinfo/StorageItemPreference.java b/src/com/android/settings/deviceinfo/StorageItemPreference.java
+index 0766a740b3f2b9f7ef255673f936984c0a53c0bd..f55dd06c0cf8b155951703031a05c46f71664f9e 100644
+--- a/src/com/android/settings/deviceinfo/StorageItemPreference.java
++++ b/src/com/android/settings/deviceinfo/StorageItemPreference.java
+@@ -42,17 +42,15 @@ public class StorageItemPreference extends Preference {
+ 
+     public StorageItemPreference(Context context, AttributeSet attrs) {
+         super(context, attrs);
+-        setLayoutResource(R.layout.storage_item);
++        setLayoutResource(R.layout.pony_storage_row);   // K11h-meter
+         setSummary(R.string.memory_calculating_size);
+     }
+ 
++    public long ponySize;   // K11h: the page sorts by it
+     public void setStorageSize(long size, long total) {
++        ponySize = size;
+         setSummary(
+-                FileSizeFormatter.formatFileSize(
+-                        getContext(),
+-                        size,
+-                        getGigabyteSuffix(getContext().getResources()),
+-                        FileSizeFormatter.GIGABYTE_IN_BYTES));
++                android.text.format.Formatter.formatShortFileSize(getContext(), size));   // K11h: "0.02 GB" says little
+         if (total == 0) {
+             mProgressPercent = 0;
+         } else {
+diff --git a/src/com/android/settings/deviceinfo/firmwareversion/FirmwareVersionSettings.java b/src/com/android/settings/deviceinfo/firmwareversion/FirmwareVersionSettings.java
+index 2ade3c29352c8ec80183d07fdaef2a5b0e3618b7..92622787086336dde4b0e2d2ec2c1ffc5f3c45f8 100644
+--- a/src/com/android/settings/deviceinfo/firmwareversion/FirmwareVersionSettings.java
++++ b/src/com/android/settings/deviceinfo/firmwareversion/FirmwareVersionSettings.java
+@@ -32,6 +32,19 @@ import java.util.List;
+ @SearchIndexable
+ public class FirmwareVersionSettings extends DashboardFragment {
+ 
++    /** K11h-build: the row needs the page to ask for the screen lock. */
++    @Override
++    public void onAttach(Context context) {
++        super.onAttach(context);
++        use(PonyBuildNumberPreferenceController.class).setHost(this);
++    }
++
++    /** The answer of the screen lock. */
++    @Override
++    public void onActivityResult(int request, int result, android.content.Intent data) {
++        if (!use(PonyBuildNumberPreferenceController.class).onActivityResult(request, result, data)) super.onActivityResult(request, result, data);
++    }
++
+     @Override
+     protected int getPreferenceScreenResId() {
+         return R.xml.firmware_version;
+diff --git a/src/com/android/settings/deviceinfo/firmwareversion/PonyBuildNumberPreferenceController.java b/src/com/android/settings/deviceinfo/firmwareversion/PonyBuildNumberPreferenceController.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..5cf426f9d16db86702ec0c67e2c80477fc5a76f0
+--- /dev/null
++++ b/src/com/android/settings/deviceinfo/firmwareversion/PonyBuildNumberPreferenceController.java
+@@ -0,0 +1,20 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Copyright (C) 2026 PonyDroidOS
++package com.android.settings.deviceinfo.firmwareversion;
++
++import android.content.Context;
++
++import com.android.settings.deviceinfo.BuildNumberPreferenceController;
++
++/** K11h: the second "Build number" row, inside Android version. Does the same as the one in About phone, but search only finds that one. */
++public class PonyBuildNumberPreferenceController extends BuildNumberPreferenceController {
++    /** Made by the page. */
++    public PonyBuildNumberPreferenceController(Context context, String key) {
++        super(context, key);
++    }
++
++    @Override
++    public int getAvailabilityStatus() {
++        return AVAILABLE_UNSEARCHABLE;
++    }
++}
 diff --git a/src/com/android/settings/deviceinfo/firmwareversion/PonyDroidVersionPreferenceController.java b/src/com/android/settings/deviceinfo/firmwareversion/PonyDroidVersionPreferenceController.java
 new file mode 100644
 index 0000000000000000000000000000000000000000..cdd14b85f2f635c47a14dd4565b93c79c46931a4
@@ -6456,6 +6684,100 @@ index 0000000000000000000000000000000000000000..cdd14b85f2f635c47a14dd4565b93c79
 +        return cr.isEmpty() ? pony : mContext.getString(R.string.ponydroid_version_summary, pony, cr);
 +    }
 +}
+diff --git a/src/com/android/settings/deviceinfo/storage/StorageItemPreferenceController.java b/src/com/android/settings/deviceinfo/storage/StorageItemPreferenceController.java
+index c2a0b6261962dcb99eb8ff8328ef719a8f0297bc..85ade9225444f5ac3e37c03afe8119336c788a7e 100644
+--- a/src/com/android/settings/deviceinfo/storage/StorageItemPreferenceController.java
++++ b/src/com/android/settings/deviceinfo/storage/StorageItemPreferenceController.java
+@@ -257,12 +257,12 @@ public class StorageItemPreferenceController extends AbstractPreferenceControlle
+         final StorageAsyncLoader.AppsStorageResult profileData = result.get(
+                 Utils.getManagedProfileId(mContext.getSystemService(UserManager.class), userId));
+ 
+-        mPhotoPreference.setStorageSize(getPhotosSize(data, profileData), mTotalSize);
+-        mAudioPreference.setStorageSize(getAudioSize(data, profileData), mTotalSize);
+-        mGamePreference.setStorageSize(getGamesSize(data, profileData), mTotalSize);
+-        mMoviesPreference.setStorageSize(getMoviesSize(data, profileData), mTotalSize);
+-        mAppPreference.setStorageSize(getAppsSize(data, profileData), mTotalSize);
+-        mFilePreference.setStorageSize(getFilesSize(data, profileData), mTotalSize);
++        mPhotoPreference.setStorageSize(getPhotosSize(data, profileData), mUsedBytes);
++        mAudioPreference.setStorageSize(getAudioSize(data, profileData), mUsedBytes);
++        mGamePreference.setStorageSize(getGamesSize(data, profileData), mUsedBytes);
++        mMoviesPreference.setStorageSize(getMoviesSize(data, profileData), mUsedBytes);
++        mAppPreference.setStorageSize(getAppsSize(data, profileData), mUsedBytes);
++        mFilePreference.setStorageSize(getFilesSize(data, profileData), mUsedBytes);
+ 
+         if (mSystemPreference != null) {
+             // Everything else that hasn't already been attributed is tracked as
+@@ -280,9 +280,18 @@ public class StorageItemPreferenceController extends AbstractPreferenceControlle
+                         - otherData.externalStats.appBytes;
+             }
+ 
+-            final long systemSize = Math.max(TrafficStats.GB_IN_BYTES, mUsedBytes - attributedSize);
+-            mSystemPreference.setStorageSize(systemSize, mTotalSize);
++            final long systemSize = Math.max(0, mUsedBytes - attributedSize);   // K11h-meter: the real number, not at least 1 GB
++            mSystemPreference.setStorageSize(systemSize, mUsedBytes);
+         }
++        ponySort();
++    }
++
++    /** K11h: the largest first; what takes nothing isn't listed. */
++    private void ponySort() {
++        final List<StorageItemPreference> all = new ArrayList<>();
++        for (StorageItemPreference p : new StorageItemPreference[]{mPhotoPreference, mAudioPreference, mGamePreference, mMoviesPreference, mAppPreference, mFilePreference, mSystemPreference}) if (p != null) all.add(p);
++        all.sort((a, b) -> Long.compare(b.ponySize, a.ponySize));
++        for (int i = 0; i < all.size(); i++) { all.get(i).setOrder(2 + i); all.get(i).setVisible(all.get(i).ponySize > 0); }
+     }
+ 
+     public void setUsedSize(long usedSizeBytes) {
+diff --git a/src/com/android/settings/deviceinfo/storage/StorageSummaryDonutPreference.java b/src/com/android/settings/deviceinfo/storage/StorageSummaryDonutPreference.java
+index caf5b4e1f795b2420b9077ecaa0985a94973ed21..8a275b479011320d834bfb46b0a05e6720a78081 100644
+--- a/src/com/android/settings/deviceinfo/storage/StorageSummaryDonutPreference.java
++++ b/src/com/android/settings/deviceinfo/storage/StorageSummaryDonutPreference.java
+@@ -47,7 +47,7 @@ public class StorageSummaryDonutPreference extends Preference implements View.On
+     public StorageSummaryDonutPreference(Context context, AttributeSet attrs) {
+         super(context, attrs);
+ 
+-        setLayoutResource(R.layout.storage_summary_donut);
++        setLayoutResource(R.layout.pony_meter);   // K11h-meter: a bar, not a ring
+         setEnabled(false);
+     }
+ 
+@@ -64,15 +64,8 @@ public class StorageSummaryDonutPreference extends Preference implements View.On
+         super.onBindViewHolder(view);
+         view.itemView.setClickable(false);
+ 
+-        final DonutView donut = (DonutView) view.findViewById(R.id.donut);
+-        if (donut != null) {
+-            donut.setPercentage(mPercent);
+-        }
+-
+-        final Button deletionHelperButton = (Button) view.findViewById(R.id.deletion_helper_button);
+-        if (deletionHelperButton != null) {
+-            deletionHelperButton.setOnClickListener(this);
+-        }
++        final com.android.settings.pony.PonyMeter meter = view.itemView instanceof com.android.settings.pony.PonyMeter ? (com.android.settings.pony.PonyMeter) view.itemView : null;   // K11h-itself: its id is taken away
++        if (meter != null) meter.set(getTitle(), getSummary(), (float) mPercent);
+     }
+ 
+     @Override
+diff --git a/src/com/android/settings/deviceinfo/storage/StorageSummaryDonutPreferenceController.java b/src/com/android/settings/deviceinfo/storage/StorageSummaryDonutPreferenceController.java
+index d8ee7118ff3fcadd254f1d82bde09cd795172e1a..c527b20f99e94a56ec0889b8e5426165245d3241 100644
+--- a/src/com/android/settings/deviceinfo/storage/StorageSummaryDonutPreferenceController.java
++++ b/src/com/android/settings/deviceinfo/storage/StorageSummaryDonutPreferenceController.java
+@@ -86,9 +86,11 @@ public class StorageSummaryDonutPreferenceController extends BasePreferenceContr
+     @Override
+     public void updateState(Preference preference) {
+         super.updateState(preference);
+-        mSummary.setTitle(convertUsedBytesToFormattedText(mContext, mUsedBytes));
+-        mSummary.setSummary(mContext.getString(R.string.storage_volume_total,
+-                Formatter.formatShortFileSize(mContext, mTotalBytes)));
++        // K11h-meter: what is free matters most
++        if (mTotalBytes > 0) {
++            mSummary.setTitle(mContext.getString(R.string.pony_storage_free, Formatter.formatShortFileSize(mContext, mTotalBytes - mUsedBytes)));
++            mSummary.setSummary(mContext.getString(R.string.pony_storage_used, Formatter.formatShortFileSize(mContext, mUsedBytes), Formatter.formatShortFileSize(mContext, mTotalBytes)));
++        }
+         mSummary.setPercent(mUsedBytes, mTotalBytes);
+         mSummary.setEnabled(true);
+     }
 diff --git a/src/com/android/settings/display/DarkUIPreferenceController.java b/src/com/android/settings/display/DarkUIPreferenceController.java
 index 98d9a69ea7c962da847a2901f1949ead5c7b3bb8..9758f372688367f7909590d7767fa33f79f1d390 100644
 --- a/src/com/android/settings/display/DarkUIPreferenceController.java
@@ -6543,6 +6865,155 @@ index 61a8b4de0d1c665f828a54e69c2c52b881cd6c32..4aaf91e9799c061f15ec5e816c17f8e4
                      & Configuration.UI_MODE_NIGHT_YES) != 0;
              int mode = active ? UiModeManager.MODE_NIGHT_YES
                      : UiModeManager.MODE_NIGHT_NO;
+diff --git a/src/com/android/settings/fuelgauge/PowerUsageSummary.java b/src/com/android/settings/fuelgauge/PowerUsageSummary.java
+index f2632bad3f0ab15cba947f835a4147698db035a0..cae77fc295304ffc6fa5d868eb3d518550d3a275 100644
+--- a/src/com/android/settings/fuelgauge/PowerUsageSummary.java
++++ b/src/com/android/settings/fuelgauge/PowerUsageSummary.java
+@@ -18,8 +18,6 @@ package com.android.settings.fuelgauge;
+ 
+ import static com.android.settings.fuelgauge.BatteryBroadcastReceiver.BatteryUpdateType;
+ 
+-import android.animation.Animator;
+-import android.animation.ValueAnimator;
+ import android.annotation.Nullable;
+ import android.app.settings.SettingsEnums;
+ import android.content.Context;
+@@ -43,7 +41,6 @@ import android.view.MenuInflater;
+ import android.view.MenuItem;
+ import android.view.View;
+ import android.view.View.OnLongClickListener;
+-import android.view.animation.AnimationUtils;
+ import android.widget.TextView;
+ 
+ import androidx.annotation.VisibleForTesting;
+@@ -85,7 +82,6 @@ public class PowerUsageSummary extends PowerUsageBase implements OnLongClickList
+     static final String TAG = "PowerUsageSummary";
+ 
+     private static final String KEY_BATTERY_HEADER = "battery_header";
+-    private static final int BATTERY_ANIMATION_DURATION_MS_PER_LEVEL = 30;
+ 
+     @VisibleForTesting
+     static final String ARG_BATTERY_LEVEL = "key_battery_level";
+@@ -187,12 +183,8 @@ public class PowerUsageSummary extends PowerUsageBase implements OnLongClickList
+             };
+ 
+     protected void updateViews(List<BatteryInfo> batteryInfos) {
+-        final BatteryMeterView batteryView = mBatteryLayoutPref
+-                .findViewById(R.id.battery_header_icon);
+-        final TextView summary1 = mBatteryLayoutPref.findViewById(R.id.summary1);
+         BatteryInfo oldInfo = batteryInfos.get(0);
+         BatteryInfo newInfo = batteryInfos.get(1);
+-        batteryView.setText(Utils.formatPercentage(oldInfo.batteryLevel));
+ 
+         // set the text to the old estimate (copied from battery info). Note that this
+         // can sometimes say 0 time remaining because battery stats requires the phone
+@@ -203,10 +195,7 @@ public class PowerUsageSummary extends PowerUsageBase implements OnLongClickList
+         final String NewEstimateString = mPowerFeatureProvider.getEnhancedEstimateDebugString(
+                 Formatter.formatShortElapsedTime(getContext(),
+                         PowerUtil.convertUsToMs(newInfo.remainingTimeUs)));
+-        summary1.setText(OldEstimateString + "\n" + NewEstimateString);
+-
+-        batteryView.setBatteryLevel(oldInfo.batteryLevel);
+-        batteryView.setCharging(!oldInfo.discharging);
++        ponyMeter(oldInfo.batteryLevel, OldEstimateString + ", " + NewEstimateString);
+     }
+ 
+     private LoaderManager.LoaderCallbacks<List<BatteryTip>> mBatteryTipsCallbacks =
+@@ -464,57 +453,22 @@ public class PowerUsageSummary extends PowerUsageBase implements OnLongClickList
+         if (context == null) {
+             return;
+         }
+-        final BatteryMeterView batteryView = (BatteryMeterView) mBatteryLayoutPref
+-                .findViewById(R.id.battery_header_icon);
+-        final TextView timeText = (TextView) mBatteryLayoutPref.findViewById(R.id.battery_percent);
+-        final TextView summary1 = (TextView) mBatteryLayoutPref.findViewById(R.id.summary1);
+-        if (info.remainingLabel == null ) {
+-            summary1.setText(info.statusLabel);
+-        } else {
+-            summary1.setText(info.remainingLabel);
+-        }
+-        batteryView.setCharging(!info.discharging);
+-        batteryView.setPowerSave(mPowerManager.isPowerSaveMode());
+-        startBatteryHeaderAnimationIfNecessary(batteryView, timeText, mBatteryLevel,
+-                info.batteryLevel);
++        mBatteryLevel = info.batteryLevel;
++        ponyMeter(mBatteryLevel, info.remainingLabel == null ? info.statusLabel : info.remainingLabel);
+     }
+ 
+-    @VisibleForTesting
+-    void initHeaderPreference() {
+-        if (getContext() != null) {
+-            final BatteryMeterView batteryView = (BatteryMeterView) mBatteryLayoutPref
+-                  .findViewById(R.id.battery_header_icon);
+-            final TextView timeText = (TextView) mBatteryLayoutPref.findViewById(R.id.battery_percent);
+-
+-            batteryView.setBatteryLevel(mBatteryLevel);
+-            batteryView.setPowerSave(mPowerManager.isPowerSaveMode());
+-            batteryView.setText(formatBatteryPercentageText(mBatteryLevel));
+-        }
++    /** K11h-meter: the level as a number and a bar, nothing moves. */
++    private void ponyMeter(int level, CharSequence text) {
++        final com.android.settings.pony.PonyMeter m = mBatteryLayoutPref.findViewById(R.id.pony_meter);
++        m.set(Utils.formatPercentage(level), text, level / 100f);
+     }
+ 
+     @VisibleForTesting
+-    void startBatteryHeaderAnimationIfNecessary(BatteryMeterView batteryView, TextView timeTextView,
+-                int prevLevel, int currentLevel) {
+-        if (getContext() != null) {
+-        mBatteryLevel = currentLevel;
+-        final int diff = Math.abs(prevLevel - currentLevel);
+-        if (diff != 0) {
+-            final ValueAnimator animator = ValueAnimator.ofInt(prevLevel, currentLevel);
+-            animator.setDuration(BATTERY_ANIMATION_DURATION_MS_PER_LEVEL * diff);
+-            animator.setInterpolator(AnimationUtils.loadInterpolator(getContext(),
+-                    android.R.interpolator.fast_out_slow_in));
+-            animator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+-                @Override
+-                public void onAnimationUpdate(ValueAnimator animation) {
+-                    final Integer level = (Integer) animation.getAnimatedValue();
+-                    batteryView.setBatteryLevel(level);
+-                    batteryView.setPowerSave(mPowerManager.isPowerSaveMode());
+-                    batteryView.setText(formatBatteryPercentageText(level));
+-                }
+-            });
+-            animator.start();
+-        }
+-      }
++    void initHeaderPreference() {
++        if (getContext() == null) return;
++        final android.content.Intent now = getContext().registerReceiver(null, new android.content.IntentFilter(android.content.Intent.ACTION_BATTERY_CHANGED));
++        if (now != null) mBatteryLevel = Utils.getBatteryLevel(now);
++        ponyMeter(mBatteryLevel, "");
+     }
+ 
+     @VisibleForTesting
+@@ -537,7 +491,7 @@ public class PowerUsageSummary extends PowerUsageBase implements OnLongClickList
+                 mBatteryInfoLoaderCallbacks);
+         if (mPowerFeatureProvider.isEstimateDebugEnabled()) {
+             // Set long click action for summary to show debug info
+-            View header = mBatteryLayoutPref.findViewById(R.id.summary1);
++            View header = mBatteryLayoutPref.findViewById(R.id.pony_meter);
+             header.setOnLongClickListener(this);
+         }
+     }
+@@ -565,16 +519,6 @@ public class PowerUsageSummary extends PowerUsageBase implements OnLongClickList
+         restartBatteryTipLoader();
+     }
+ 
+-    private CharSequence formatBatteryPercentageText(int batteryLevel) {
+-        try {
+-            return TextUtils.expandTemplate(getContext().getText(R.string.battery_header_title_alternate),
+-                  NumberFormat.getIntegerInstance().format(batteryLevel));
+-        }
+-        catch (Exception e) {
+-            return null;
+-        }
+-    }
+-
+     private String parseBatterymAhText(String file) {
+         try {
+             return Integer.parseInt(readLine(file)) / 1000 + " mAh";
 diff --git a/src/com/android/settings/homepage/SettingsHomepageActivity.java b/src/com/android/settings/homepage/SettingsHomepageActivity.java
 index a8426437f57cbd937ceef533570f99c0367b0b31..a7d8f09d317c77b649eddf4ee5c56296ba275b1f 100644
 --- a/src/com/android/settings/homepage/SettingsHomepageActivity.java
@@ -6695,10 +7166,10 @@ index 1bfdac9556976284624600c8590a734bf6223359..40aa38163e67b97fe2ea3712c82c562c
                  // screen feature.
 diff --git a/src/com/android/settings/pony/PonyHome.java b/src/com/android/settings/pony/PonyHome.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..0799a00cdb0d9532455477fddcdc60c9288559e4
+index 0000000000000000000000000000000000000000..41300bf43b9b71d97e1d2ab999fd32197b7673c7
 --- /dev/null
 +++ b/src/com/android/settings/pony/PonyHome.java
-@@ -0,0 +1,325 @@
+@@ -0,0 +1,327 @@
 +/*
 + * Copyright (C) 2026 PonyDroidOS
 + * SPDX-License-Identifier: GPL-3.0-or-later
@@ -6898,8 +7369,10 @@ index 0000000000000000000000000000000000000000..0799a00cdb0d9532455477fddcdc60c9
 +            @Override public void onNothingSelected(android.widget.AdapterView<?> p) { tint(); }
 +        });
 +        list.setOnFocusChangeListener((v, f) -> tint());
++        list.addOnLayoutChangeListener((v, l, u, r, b, ol, ou, or, ob) -> v.setClipBounds(new android.graphics.Rect(0, 0, r - l, b - u)));   // K11h-clip: rows went over the title
 +        addView(list, new LayoutParams(-1, 0, 1));
-+        if (k.flip != null) addView(drawn((q, v) -> k.flip.keys(q, v.getWidth(), 0, v.getHeight(), d / 1.4f, "OK", c.getString(com.android.settings.R.string.pony_home_open), "✱", c.getString(android.R.string.search_go))), new LayoutParams(-1, dp(38)));
++        final int open = k.flip == null ? 0 : getResources().getIdentifier("pony_home_open", "string", c.getPackageName());   // K11h-share: also used by the search, which has other texts
++        if (k.flip != null) addView(drawn((q, v) -> k.flip.keys(q, v.getWidth(), 0, v.getHeight(), d / 1.4f, "OK", c.getString(open), "✱", c.getString(android.R.string.search_go))), new LayoutParams(-1, dp(38)));
 +        refresh(); list.requestFocus();
 +    }
 +    /** Screen pixels for a size that is the same on every screen. */
@@ -7212,12 +7685,82 @@ index 0000000000000000000000000000000000000000..719a521eff260d5dcdf6beac652a62ab
 +    @Override public CharSequence title() { return s(R.string.settings_label); }
 +    @Override public Drawable logo() { return a.getDrawable(R.mipmap.ic_launcher_settings); }
 +}
+diff --git a/src/com/android/settings/pony/PonyMeter.java b/src/com/android/settings/pony/PonyMeter.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..1fecb6594f9dc3c8c1f758027123e9dd2d833174
+--- /dev/null
++++ b/src/com/android/settings/pony/PonyMeter.java
+@@ -0,0 +1,64 @@
++/*
++ * Copyright (C) 2026 PonyDroidOS
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ */
++package com.android.settings.pony;
++
++import android.content.Context;
++import android.content.res.TypedArray;
++import android.graphics.Canvas;
++import android.graphics.Paint;
++import android.graphics.Typeface;
++import android.text.TextPaint;
++import android.text.TextUtils;
++import android.util.AttributeSet;
++import android.view.View;
++
++import org.ponydroidos.look.Flip;
++
++/** K11h: how full something is: a large text, a bar, a small text. Stands on top of Storage and Battery and never moves. */
++public final class PonyMeter extends View {
++    private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
++    private final TextPaint t = new TextPaint(Paint.ANTI_ALIAS_FLAG);
++    private final Flip flip;               // only in the Flipped look
++    private final int fg, dim, accent;
++    private final float d;
++    private String big = "", small = "";
++    private float part;
++
++    /** Takes the colours of the theme. */
++    public PonyMeter(Context c, AttributeSet a) {
++        super(c, a);
++        d = getResources().getDisplayMetrics().density;
++        int e = PonyHome.style(c);
++        if (e != PonyHome.NONE) { PonyHome.Look k = new PonyHome.Look(c, e); flip = k.flip; fg = k.fg; dim = k.dim; accent = k.accent; return; }
++        flip = null; fg = colour(c, android.R.attr.textColorPrimary); dim = colour(c, android.R.attr.textColorSecondary); accent = colour(c, android.R.attr.colorAccent);
++    }
++    /** A colour of the theme. */
++    private static int colour(Context c, int attr) { TypedArray a = c.obtainStyledAttributes(new int[]{attr}); int x = a.getColor(0, 0xFF808080); a.recycle(); return x; }
++
++    /** What to show; part goes from 0 to 1. */
++    public void set(CharSequence big, CharSequence small, float part) {
++        this.big = big == null ? "" : big.toString(); this.small = small == null ? "" : small.toString(); this.part = Math.max(0, Math.min(1, part));
++        setContentDescription(this.big + ", " + this.small); invalidate();
++    }
++
++    @Override protected void onMeasure(int w, int h) { setMeasuredDimension(getDefaultSize(0, w), Math.round((flip != null ? 116 : 104) * d)); }
++
++    @Override protected void onDraw(Canvas c) {
++        float w = getWidth(), h = getHeight();
++        if (flip != null) {                // a black box like the panels, the words as wide as they go
++            float u = d / 1.4f, l = 26 * u, r = w - 26 * u, top = 78 * u, end = top + 30 * u;
++            p.setColor(Flip.INK); c.drawRect(6 * u, 6 * u, w - 6 * u, h - 6 * u, p);
++            flip.wide(c, big, l, 18 * u, r - l, 46 * u, 1.8f, flip.glow);
++            flip.well(c, l, top, r, end, 15 * u);
++            if (part > 0) flip.fill(c, Flip.CAP, l + 4 * u, top + 4 * u, Math.max(l + 26 * u, l + 4 * u + (r - l - 8 * u) * part), end - 4 * u, 11 * u);
++            flip.line(c, small, l, 129 * u, 20 * u, r - l, false, 0, 0xFFFFFFFF); return;
++        }
++        float l = 16 * d, r = w - 16 * d, top = 54 * d, end = top + 10 * d;
++        t.setTypeface(Typeface.DEFAULT); t.setColor(fg); t.setTextSize(28 * d); c.drawText(TextUtils.ellipsize(big, t, r - l, TextUtils.TruncateAt.END).toString(), l, 40 * d, t);
++        p.setColor(fg & 0xFFFFFF | 0x33000000); c.drawRoundRect(l, top, r, end, 5 * d, 5 * d, p);
++        if (part > 0) { p.setColor(accent); c.drawRoundRect(l, top, Math.max(l + 10 * d, l + (r - l) * part), end, 5 * d, 5 * d, p); }
++        t.setColor(dim); t.setTextSize(14 * d); c.drawText(TextUtils.ellipsize(small, t, r - l, TextUtils.TruncateAt.END).toString(), l, 86 * d, t);
++    }
++}
 diff --git a/src/com/android/settings/pony/PonyRows.java b/src/com/android/settings/pony/PonyRows.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..84a3e5875625a9e33ea26d3c815023d59ac0af18
+index 0000000000000000000000000000000000000000..aa13d6e59e76436f3daceab22584cfdc8e5ac970
 --- /dev/null
 +++ b/src/com/android/settings/pony/PonyRows.java
-@@ -0,0 +1,286 @@
+@@ -0,0 +1,313 @@
 +/*
 + * Copyright (C) 2026 PonyDroidOS
 + * SPDX-License-Identifier: GPL-3.0-or-later
@@ -7275,6 +7818,7 @@ index 0000000000000000000000000000000000000000..84a3e5875625a9e33ea26d3c815023d5
 +        int h = Math.round(k.barDp * d); ViewGroup.LayoutParams p = t.getLayoutParams(); p.height = h; t.setLayoutParams(p); t.setMinimumHeight(h);
 +        t.setBackground(k.barBackground(d)); t.setElevation(0);
 +        t.setTitleTextColor(k.barText);
++        final int barInk = k.barText; t.addOnLayoutChangeListener((v, l, u, r, b, ol, ou, or, ob) -> barIcons(t, barInk));   // K11h-ink: search and menu, which each page adds later
 +        if (PonyHome.flip(e)) {
 +            t.setPopupTheme(R.style.PonyFlipMenu);   // K11h-menu: before the menu is made
 +            a.getWindow().setStatusBarColor(k.bar); t.setTitleTextAppearance(a, android.R.style.TextAppearance_DeviceDefault_Large); t.setTitleTextColor(k.barText);
@@ -7285,10 +7829,23 @@ index 0000000000000000000000000000000000000000..84a3e5875625a9e33ea26d3c815023d5
 +            for (int i = 0; i < t.getChildCount(); i++) if (t.getChildAt(i) instanceof TextView) ((TextView) t.getChildAt(i)).setTypeface(Typeface.DEFAULT_BOLD);
 +        } else if (t.getNavigationIcon() != null) t.getNavigationIcon().mutate().setTint(k.barText);
 +    }
++    /** K11h-ink: the title bar's icons in the colour of its words. */
++    private static void barIcons(Toolbar t, int c) {
++        for (int i = 0; i < t.getChildCount(); i++) if (t.getChildAt(i) instanceof android.widget.ActionMenuView) {
++            ViewGroup m = (ViewGroup) t.getChildAt(i);
++            for (int n = 0; n < m.getChildCount(); n++) {
++                View x = m.getChildAt(n);
++                if (x instanceof TextView) { for (Drawable y : ((TextView) x).getCompoundDrawables()) if (y != null) y.mutate().setTint(c); }
++                else if (x instanceof android.widget.ImageView && ((android.widget.ImageView) x).getDrawable() != null) ((android.widget.ImageView) x).getDrawable().mutate().setTint(c);
++            }
++        }
++    }
 +    /** K11h: pages that aren't lists of rows lie on white paper, not directly on the accent colour. */
 +    private static void forms(androidx.fragment.app.FragmentActivity a, int accent, float d) {
 +        a.getSupportFragmentManager().registerFragmentLifecycleCallbacks(new androidx.fragment.app.FragmentManager.FragmentLifecycleCallbacks() {
 +            @Override public void onFragmentViewCreated(androidx.fragment.app.FragmentManager m, androidx.fragment.app.Fragment f, View v, android.os.Bundle b) {
++                if (v.findViewById(android.R.id.empty) instanceof TextView) ((TextView) v.findViewById(android.R.id.empty)).setTextColor(new org.ponydroidos.look.Flip(accent).on);   // "nothing here"
++                if (f instanceof com.android.settings.localepicker.LocaleListEditor) { v.setBackgroundColor(0xFFF5F5F5); return; }
 +                if (f instanceof androidx.preference.PreferenceFragmentCompat || f instanceof com.android.settings.wifi.calling.WifiCallingSettings) return;   // the second one only holds a list
 +                if (v.getBackground() == null) v.setBackgroundColor(0xFFF5F5F5);
 +                com.android.internal.widget.PonyDialog.form(v, accent, d, true);
@@ -7330,6 +7887,7 @@ index 0000000000000000000000000000000000000000..84a3e5875625a9e33ea26d3c815023d5
 +     */
 +    private static final class Ink implements View.OnFocusChangeListener {
 +        int onSum;   // K11a: the second line may have its own colour
++        int rest; android.widget.ProgressBar bar;   // K11h-ink: drawn icons and bars on white, 0 = as they are
 +        final View.OnFocusChangeListener next; final TextView title, sum; final android.widget.ImageView[] pics; final int on, fg, dim;
 +        /** The colours of a row, with and without the highlight. */
 +        Ink(View.OnFocusChangeListener next, TextView title, TextView sum, int on, int fg, int dim, android.widget.ImageView... pics) {
@@ -7339,13 +7897,16 @@ index 0000000000000000000000000000000000000000..84a3e5875625a9e33ea26d3c815023d5
 +        void paint(boolean f) {
 +            if (title != null) title.setTextColor(ink(f ? on : fg));
 +            if (sum != null) sum.setTextColor(ink(f ? onSum : dim));
-+            for (android.widget.ImageView i : pics) if (i != null) { if (f) i.setColorFilter(on, android.graphics.PorterDuff.Mode.SRC_IN); else i.clearColorFilter(); }
++            for (android.widget.ImageView i : pics) if (i != null) { if (f) i.setColorFilter(on, android.graphics.PorterDuff.Mode.SRC_IN); else if (rest != 0 && drawn(i.getDrawable())) i.setColorFilter(i.isEnabled() ? rest : rest & 0xFFFFFF | 0x66000000, android.graphics.PorterDuff.Mode.SRC_IN); else i.clearColorFilter(); }
++            if (bar != null) { bar.setProgressTintList(ColorStateList.valueOf(f ? on : fg)); bar.setProgressBackgroundTintList(ColorStateList.valueOf(f ? 0xFFFFFFFF : fg)); }
 +        }
 +        /** The d-pad reached or left the row. */
 +        @Override public void onFocusChange(View v, boolean f) { paint(f); if (next != null) next.onFocusChange(v, f); }
 +        /** Uses these colours for a row. */
 +        static void on(View row, Ink i) { row.setOnFocusChangeListener(i); i.paint(row.isFocused()); }
 +    }
++    /** Whether this is one of Android's one-colour icons, not an app's. */
++    private static boolean drawn(Drawable d) { return d instanceof android.graphics.drawable.VectorDrawable || d instanceof android.graphics.drawable.AnimatedVectorDrawable || d instanceof android.graphics.drawable.DrawableContainer; }
 +    /** A colour that is paler when the row can't be used. */
 +    private static ColorStateList ink(int c) {
 +        return new ColorStateList(new int[][]{{-android.R.attr.state_enabled}, {}}, new int[]{c & 0xFFFFFF | 0x66000000, c});
@@ -7417,6 +7978,7 @@ index 0000000000000000000000000000000000000000..84a3e5875625a9e33ea26d3c815023d5
 +    /** K11h: a row that can't be opened in the Flipped look: an explanation, "Searching for networks", the head of a page. */
 +    private static void note(PonyHome.Look k, PreferenceViewHolder h, Preference p) {
 +        final View v = h.itemView;
++        com.android.internal.widget.PonyDialog.form(v, k.accent, v.getResources().getDisplayMetrics().density, true);   // K11h-ink: its buttons as keys
 +        if (p instanceof LayoutPreference) { v.setBackground(k.selector()); return; }   // its own texts and buttons are made for white
 +        final TextView t = (TextView) h.findViewById(android.R.id.title), s = (TextView) h.findViewById(android.R.id.summary);
 +        final android.widget.ImageView i = pic(h.findViewById(android.R.id.icon));
@@ -7432,6 +7994,7 @@ index 0000000000000000000000000000000000000000..84a3e5875625a9e33ea26d3c815023d5
 +        if (t != null) { t.setTextSize(k.title); t.setTypeface(org.ponydroidos.look.Flip.bold()); }
 +        if (frame != null) frame.setVisibility(i == null || i.getDrawable() == null ? View.GONE : View.VISIBLE);
 +        v.setBackground(k.selector()); b.setDefaultFocusHighlightEnabled(false);
++        final int air = Math.round(8 * v.getResources().getDisplayMetrics().density); v.setPaddingRelative(v.getPaddingStart(), Math.max(air, v.getPaddingTop()), v.getPaddingEnd(), Math.max(air, v.getPaddingBottom()));
 +        final View.OnFocusChangeListener paint = (x, f) -> {
 +            int on = f ? k.onSelected() : k.fg, dim = f ? 0xFFFFFFFF : k.dim; ColorStateList c = ink(on);
 +            v.setSelected(f); if (t != null) t.setTextColor(c); for (TextView s : small) if (s != null) s.setTextColor(ink(dim));
@@ -7444,6 +8007,8 @@ index 0000000000000000000000000000000000000000..84a3e5875625a9e33ea26d3c815023d5
 +
 +    /** Gives one row the look of an older Android. */
 +    public static void style(PonyHome.Look k, PreferenceViewHolder h, Preference p, boolean last) {
++        if (h.itemView instanceof PonyMeter || h.findViewById(R.id.pony_meter) != null) { h.itemView.setBackground(null); h.itemView.setPadding(0, 0, 0, 0); h.itemView.setFocusable(false); return; }   // K11h-meter: draws itself
++        if (k != null && p instanceof LayoutPreference) { View head = h.findViewById(R.id.entity_header); if (head != null) head.setBackground(null); }   // K11h-head: Android's grey box
 +        if (k != null && k.flip != null && p instanceof com.android.settings.widget.SeekBarPreference && h.findViewById(com.android.internal.R.id.seekbar) instanceof android.widget.SeekBar) {   // K11h
 +            slider(k, h, (android.widget.SeekBar) h.findViewById(com.android.internal.R.id.seekbar)); return;
 +        }
@@ -7451,6 +8016,10 @@ index 0000000000000000000000000000000000000000..84a3e5875625a9e33ea26d3c815023d5
 +        if (k == null || p == null || p instanceof LayoutPreference) return;
 +        TextView t = (TextView) h.findViewById(android.R.id.title), s = (TextView) h.findViewById(android.R.id.summary); if (t == null) return;
 +        View v = h.itemView; float d = v.getResources().getDisplayMetrics().density;
++        if (v instanceof ViewGroup && ((ViewGroup) v).getChildCount() == 1 && ((ViewGroup) v).getChildAt(0) instanceof androidx.cardview.widget.CardView) {   // K11h-card
++            final androidx.cardview.widget.CardView c = (androidx.cardview.widget.CardView) ((ViewGroup) v).getChildAt(0);
++            c.setCardBackgroundColor(0); c.setCardElevation(0); if (c instanceof com.google.android.material.card.MaterialCardView) ((com.google.android.material.card.MaterialCardView) c).setStrokeWidth(0);
++        }
 +        if (p instanceof PreferenceCategory) {
 +            if (TextUtils.isEmpty(p.getTitle())) return;
 +            t.setTextSize(14);
@@ -7465,9 +8034,10 @@ index 0000000000000000000000000000000000000000..84a3e5875625a9e33ea26d3c815023d5
 +        }
 +        if (!p.isSelectable()) return;
 +        if (k.flip != null) {
-+            android.widget.ImageView i = pic(h.findViewById(android.R.id.icon)); if (i != null && !(i.getDrawable() instanceof android.graphics.drawable.VectorDrawable)) i = null;   // apps keep their colours
++            android.widget.ImageView i = pic(h.findViewById(android.R.id.icon)); if (i != null && !drawn(i.getDrawable())) i = null;   // apps keep their colours
 +            t.setTextSize(k.title); t.setTypeface(org.ponydroidos.look.Flip.bold());
 +            Ink ink = new Ink(v.getOnFocusChangeListener(), t, s, k.onSelected(), k.fg, k.dim, i, pic(h.findViewById(R.id.settings_button)), pic(h.findViewById(R.id.settings_button_no_background)), pic(h.findViewById(android.R.id.widget_frame)));
++            ink.rest = k.fg; if (h.findViewById(android.R.id.progress) instanceof android.widget.ProgressBar) ink.bar = (android.widget.ProgressBar) h.findViewById(android.R.id.progress);
 +            ink.onSum = 0xFFFFFFFF; Ink.on(v, ink); v.setBackground(k.selector()); v.setDefaultFocusHighlightEnabled(false); return;
 +        }
 +        boolean flat = PonyHome.flat(k.era);
@@ -7518,7 +8088,7 @@ index 11363bc33b72b7bb35681cfbbf31ddac5fc4d789..b6b7090540b4350da357759bec6f7c7a
                  new ColorDrawable(
                          Utils.getColorAttrDefaultColor(activity, android.R.attr.colorPrimaryDark)));
 diff --git a/src/com/android/settings/widget/HighlightablePreferenceGroupAdapter.java b/src/com/android/settings/widget/HighlightablePreferenceGroupAdapter.java
-index 81dc98b646c88e956a94b8637fd86156ba05e1f0..6d39ac366f4cc1fe8e83cef23c2d5ed885f576f4 100644
+index 81dc98b646c88e956a94b8637fd86156ba05e1f0..d56a3753d8e2f141e219e5f4592d7645a9d8d2fd 100644
 --- a/src/com/android/settings/widget/HighlightablePreferenceGroupAdapter.java
 +++ b/src/com/android/settings/widget/HighlightablePreferenceGroupAdapter.java
 @@ -57,6 +57,7 @@ public class HighlightablePreferenceGroupAdapter extends PreferenceGroupAdapter
@@ -7616,6 +8186,22 @@ index 81dc98b646c88e956a94b8637fd86156ba05e1f0..6d39ac366f4cc1fe8e83cef23c2d5ed8
          updateBackground(holder, position);
      }
  
+@@ -133,9 +204,12 @@ public class HighlightablePreferenceGroupAdapter extends PreferenceGroupAdapter
+                 return;
+             }
+             mHighlightRequested = true;
+-            recyclerView.smoothScrollToPosition(position);
+-            mHighlightPosition = position;
+-            notifyItemChanged(position);
++            // K11h-found: the d-pad marks it
++            recyclerView.scrollToPosition(position);
++            recyclerView.post(() -> {
++                final RecyclerView.ViewHolder row = recyclerView.findViewHolderForAdapterPosition(position);
++                if (row != null) row.itemView.requestFocus();
++            });
+         }, DELAY_HIGHLIGHT_DURATION_MILLIS);
+     }
+ 
 diff --git a/src/com/android/settings/widget/MasterSwitchPreference.java b/src/com/android/settings/widget/MasterSwitchPreference.java
 index 7221035bb250f092446915ec36a861aa72834319..4a701ae98e62a89cf083b99cc6a0af7acaa175c8 100644
 --- a/src/com/android/settings/widget/MasterSwitchPreference.java
@@ -7660,6 +8246,26 @@ index de0d98b4a37d708a1c8a3611cf0db97bca1ef905..b8ba0d45b663ca412adc6d476c116842
      public void setMetricsTag(String tag) {
          mMetricsTag = tag;
      }
+diff --git a/src/com/android/settings/widget/VideoPreference.java b/src/com/android/settings/widget/VideoPreference.java
+index fe916691604d3a7273b373aa5253ac7a513e0898..922741ad4adc03cc78d337b7ccc014bd5134548d 100644
+--- a/src/com/android/settings/widget/VideoPreference.java
++++ b/src/com/android/settings/widget/VideoPreference.java
+@@ -39,6 +39,7 @@ import com.android.settings.R;
+ public class VideoPreference extends Preference {
+ 
+     private static final String TAG = "VideoPreference";
++    private static final boolean PONY_NO_CLIPS = true;   // K11h-clips: they fit no theme and kept the video decoder busy
+     private final Context mContext;
+ 
+     @VisibleForTesting
+@@ -68,6 +69,7 @@ public class VideoPreference extends Preference {
+     }
+ 
+     private void initialize(Context context, AttributeSet attrs) {
++        if (PONY_NO_CLIPS) { mAnimationAvailable = false; setVisible(false); return; }
+         TypedArray attributes = context.getTheme().obtainStyledAttributes(
+                 attrs,
+                 R.styleable.VideoPreference,
 diff --git a/src/org/ponydroidos/look/Flip.java b/src/org/ponydroidos/look/Flip.java
 new file mode 100644
 index 0000000000000000000000000000000000000000..6d8bb8a2d648e86cf90a99fd162d24a12e495cad

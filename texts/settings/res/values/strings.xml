@@ -20,6 +20,8 @@
     <string name="pony_dark_sum">Settings keeps the colours of your theme. Other apps follow this switch</string>
     <string name="pony_kisekae_title">Looks are set in Kisekae</string>
     <string name="pony_kisekae_summary">Colours, fonts, icons, clock, battery, styles and animations</string>
+    <string name="pony_storage_free"><xliff:g xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" id="size" example="3.6 GB">%1$s</xliff:g> free</string>
+    <string name="pony_storage_used"><xliff:g xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" id="used" example="1.5 GB">%1$s</xliff:g> of <xliff:g xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" id="total" example="5.1 GB">%2$s</xliff:g> used</string>
     <string name="ponydroid_version">PonyDroidOS version</string>
     <string name="ponydroid_version_summary">%1$s (based on crDroid %2$s)</string>
 </resources>
