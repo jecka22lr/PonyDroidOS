@@ -52,6 +52,8 @@ public class Gallery extends Activity {
     }
 
     private SharedPreferences mP;
+    /** The theme's colours. */
+    private org.ponydroidos.look.PonyLook mLook;
     private int mCat;
     private final List<Item> mItems = new ArrayList<>();
     private ListView mList;
@@ -81,11 +83,12 @@ public class Gallery extends Activity {
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(0xff000000);
+        mLook = new org.ponydroidos.look.PonyLook(this);   // K11h: the theme's colours, was always black and red
+        root.setBackgroundColor(mLook.screen());
         TextView hint = new TextView(this);
         hint.setText(tr(R.string.gallery_hint));
         hint.setTextSize(12);
-        hint.setTextColor(0xffaaaaaa);
+        hint.setTextColor(org.ponydroidos.look.Flip.mix(mLook.screenText(), mLook.screen(), .25f));
         hint.setPadding(dp(8), dp(6), dp(8), dp(4));
         root.addView(hint);
         mList = new ListView(this);
@@ -366,7 +369,7 @@ public class Gallery extends Activity {
         /** Draws the preview and its name. */
         @Override protected void onDraw(Canvas c) {
             boolean sel = mList.getSelectedItemPosition() == pos && mList.hasFocus();
-            c.drawColor(sel ? 0xff3a0d14 : 0xff000000);
+            c.drawColor(sel ? org.ponydroidos.look.Flip.mix(mLook.screen(), mLook.accent, .25f) : mLook.screen());
             int pw = getWidth() - dp(16), ph = pw * Scenes.H / Scenes.W;
             if (scene != null) {
                 if (scene.finished) scene = mItems.get(pos).make.get();   // events loop
@@ -379,14 +382,14 @@ public class Gallery extends Activity {
             if (sel) {
                 lp.setStyle(Paint.Style.STROKE);
                 lp.setStrokeWidth(dp(2));
-                lp.setColor(0xffE0384F);
+                lp.setColor(mLook.accent);
                 c.drawRect(dst.left - dp(2), dst.top - dp(2), dst.right + dp(2), dst.bottom + dp(2), lp);
                 lp.setStyle(Paint.Style.FILL);
             }
             Item it = mItems.get(pos);
-            lp.setColor(sel ? 0xffffffff : 0xffbbbbbb);
+            lp.setColor(sel ? mLook.screenText() : org.ponydroidos.look.Flip.mix(mLook.screenText(), mLook.screen(), .2f));
             lp.setTypeface(it.current ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
-            c.drawText(it.label + (it.current ? "   ✓ in use" : ""), dp(10), dp(4) + ph + dp(20), lp);
+            c.drawText((it.current ? tr(R.string.gallery_in_use, it.label) : it.label), dp(10), dp(4) + ph + dp(20), lp);
         }
     }
 

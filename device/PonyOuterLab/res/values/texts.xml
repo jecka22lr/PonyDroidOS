@@ -482,4 +482,10 @@
     <string name="tile_speaker">Speaker</string>
     <string name="tile_headphones">Headphones</string>
     <string name="outer_screen_running">Outer screen running</string>
+    <!-- K11h: a setting's name and the smallest and largest number it takes -->
+    <string name="label_from_to">%1$s (%2$d to %3$d)</string>
+    <!-- K11h: under a preview in the galleries: the name of the look that is in use -->
+    <string name="gallery_in_use">%s   ✓ in use</string>
+    <!-- K11h: under a game's name: the best result so far -->
+    <string name="best_result">Best: %s</string>
 </resources>

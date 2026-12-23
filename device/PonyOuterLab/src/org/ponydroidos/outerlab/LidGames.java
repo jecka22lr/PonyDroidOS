@@ -32,6 +32,7 @@ public class LidGames extends ListActivity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         setTitle(tr(R.string.lid_games));
+        Dress.up(getListView());   // K11h
     }
 
     /** Shows the games with the best results. */
@@ -45,7 +46,7 @@ public class LidGames extends ListActivity {
             Map<String, String> m = new HashMap<>();
             String n = g.name.charAt(0) + g.name.substring(1).toLowerCase(Locale.ROOT);
             m.put("t", n);
-            m.put("s", "Best: " + g.best(sp).toLowerCase(Locale.ROOT));
+            m.put("s", tr(R.string.best_result, g.best(sp).toLowerCase(Locale.ROOT)));
             rows.add(m);
         }
         setListAdapter(new SimpleAdapter(this, rows, android.R.layout.simple_list_item_2,

@@ -67,6 +67,7 @@ public class LabActivity extends Activity {
         buildUi();
         mBuilding = false;
         ponyCategories();   // K9e: Kisekae-style categories
+        Dress.up(mRoot);   // K11h: the theme's buttons, fields and rows
     }
 
     /** Keeps the preview up to date while on the screen. */
@@ -166,7 +167,7 @@ public class LabActivity extends Activity {
             LinearLayout row = new LinearLayout(this);
             row.setOrientation(LinearLayout.VERTICAL);
             row.setPadding(dp(8), dp(12), dp(8), dp(12));
-            row.setBackgroundResource(bg.resourceId);
+            row.setBackgroundResource(bg.resourceId); row.setTag("pony_row");
             row.setFocusable(true); row.setClickable(true);
             TextView t = new TextView(this); t.setText(e.getKey());
             t.setTextAppearance(android.R.style.TextAppearance_DeviceDefault_Medium);
@@ -248,7 +249,9 @@ public class LabActivity extends Activity {
     private Spinner spinner(String label, String[] items, int sel, Consumer<Integer> onSel) {
         small(label);
         Spinner s = new Spinner(this, Spinner.MODE_DIALOG);
-        ArrayAdapter<String> a = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, items);
+        ArrayAdapter<String> a = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, items) {
+            @Override public View getView(int i, View v, ViewGroup g) { View r = super.getView(i, v, g); Dress.choice((TextView) r); return r; }
+        };
         a.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         s.setAdapter(a);
         s.setSelection(Math.max(0, Math.min(items.length - 1, sel)));
@@ -389,6 +392,7 @@ public class LabActivity extends Activity {
             row.addView(rm);
             mCledBox.addView(row);
         }
+        Dress.up(mCledBox);
     }
 
     /** Adds a picked contact to those. */
@@ -445,7 +449,7 @@ public class LabActivity extends Activity {
 
     /** PonyDroidOS K5c: typed numbers for times instead of fiddly sliders. */
     private EditText numPref(String label, String key, int min, int max, int def, Runnable after) {
-        small(label + " (" + min + " to " + max + ")");
+        small(tr(R.string.label_from_to, label, min, max));
         EditText e = new EditText(this);
         e.setSingleLine(true);
         e.setInputType(android.text.InputType.TYPE_CLASS_NUMBER
@@ -554,7 +558,7 @@ public class LabActivity extends Activity {
         mPreview = new ImageView(this);
         mPreview.setScaleType(ImageView.ScaleType.FIT_CENTER);
         mPreview.setAdjustViewBounds(true);
-        mPreview.setBackgroundColor(0xff101018);
+        Dress.screen(mPreview);
         mRoot.addView(mPreview, new LinearLayout.LayoutParams(-1, dp(64)));
         mStatus = small("");
 
@@ -964,6 +968,7 @@ public class LabActivity extends Activity {
             mRotBox.addView(r);
             if (id == focusId) toFocus = "up".equals(focusWhich) ? up : "down".equals(focusWhich) ? down : del;
         }
+        Dress.up(mRotBox);
         if (toFocus != null) toFocus.requestFocus();
     }
 
