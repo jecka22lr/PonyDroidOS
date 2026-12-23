@@ -128,6 +128,12 @@ final class FlipLook {
         } catch (Throwable e) { Log.e(TAG, "wallpaper", e); }
     }
 
+    /** K11g: back to Android's own wallpaper, for a theme that brings none. */
+    static void clearWall(Context c) {
+        try { WallpaperManager.getInstance(c).clear(WallpaperManager.FLAG_SYSTEM); Sys.sysPut(c, WALL, 0); }
+        catch (Throwable e) { Log.e(TAG, "wallpaper off", e); }
+    }
+
     /** Whether our drawing is still the wallpaper. */
     static boolean wallOn(Context c) {
         int id = Sys.sys(c, WALL, 0);

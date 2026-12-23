@@ -476,6 +476,12 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     vendor.audio.feature.multi_voice_session.enable=true
 
+# K11g: a new phone starts in the Flipped theme: its font and highlight. The accent is on by default in
+# OverlayManagerServiceImpl, pony_theme in SettingsProvider, the rest is Kisekae's Looks.firstLook()
+PRODUCT_PRODUCT_PROPERTIES += \
+    persist.sys.pony.font=droid \
+    persist.sys.ponydroidos.focus_color=FFD21F
+
 # Stock Kyocera assets: sounds, wallpapers, stickers
 ifneq ($(PONY_PUBLIC),true)
 $(call inherit-product, device/kyocera/kyf42/kyf42-sounds.mk)

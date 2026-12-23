@@ -2715,6 +2715,20 @@ index 3b41fa99d6c492581f9d3b54a00b9eecb324974c..6921e3d70f8d5ddd019f860daf44a4c5
          int colorForeground = mForegroundPaint.getColor();
          mForegroundPaint.setColor(tint.getDefaultColor());
          if (colorForeground != mForegroundPaint.getColor()) invalidateSelf();
+diff --git a/packages/SettingsProvider/src/com/android/providers/settings/DatabaseHelper.java b/packages/SettingsProvider/src/com/android/providers/settings/DatabaseHelper.java
+index 87157f0bbe595da3065fe3629e2143ef2f21a246..95b7194fcb03aa5b93c81c48f1d4e7a228dfd579 100644
+--- a/packages/SettingsProvider/src/com/android/providers/settings/DatabaseHelper.java
++++ b/packages/SettingsProvider/src/com/android/providers/settings/DatabaseHelper.java
+@@ -2251,6 +2251,9 @@ class DatabaseHelper extends SQLiteOpenHelper {
+             // Set default cdma DTMF type
+             loadSetting(stmt, Settings.System.DTMF_TONE_TYPE_WHEN_DIALING, 0);
+ 
++            // K11g: the theme of a new phone, see Looks.firstLook() in PonySetup
++            loadSetting(stmt, "pony_theme", "flipped");
++
+             // Set default hearing aid
+             loadSetting(stmt, Settings.System.HEARING_AID, 0);
+ 
 diff --git a/packages/SystemUI/AndroidManifest.xml b/packages/SystemUI/AndroidManifest.xml
 index ca09ff4628f1e2cd41d63556281ad5ca88c3d154..6ddd6603cf44704a1f1b9220d7137601f4035d0b 100644
 --- a/packages/SystemUI/AndroidManifest.xml
@@ -27429,6 +27443,22 @@ index fdaf544b4855686bd9ad5f3208ff80226c354c78..709fcdcd84a5eb1fc0a56b672a3e5201
                          vibration, insistent ? 0 : -1 /*repeatIndex*/);
              } catch (IllegalArgumentException e) {
                  Slog.e(TAG, "Error creating vibration waveform with pattern: " +
+diff --git a/services/core/java/com/android/server/om/OverlayManagerServiceImpl.java b/services/core/java/com/android/server/om/OverlayManagerServiceImpl.java
+index 09512e63ad282c0c2dd83c2d8d6602537269bb26..727a02381a5276ac80df44b236e323b2b33c6732 100644
+--- a/services/core/java/com/android/server/om/OverlayManagerServiceImpl.java
++++ b/services/core/java/com/android/server/om/OverlayManagerServiceImpl.java
+@@ -593,7 +593,10 @@ final class OverlayManagerServiceImpl {
+     }
+ 
+     private boolean isPackageConfiguredEnabled(@NonNull final String packageName) {
+-        return mOverlayConfig.isEnabled(packageName);
++        // K11g: the accent of the Flipped theme is on until another one is picked. Only asked for overlays without
++        // stored state. Not in overlay/config/config.xml: that file would switch off all static overlays it doesn't list.
++        return "org.ponydroidos.accent.flipyellow".equals(packageName)
++                || mOverlayConfig.isEnabled(packageName);
+     }
+ 
+     boolean setPriority(@NonNull final String packageName,
 diff --git a/services/core/java/com/android/server/pm/PackageManagerService.java b/services/core/java/com/android/server/pm/PackageManagerService.java
 index badd2f9d56658f1d0fa42b659e16f41aa53b424c..6a41a589f1879401c16ba5337300bdca1314be79 100644
 --- a/services/core/java/com/android/server/pm/PackageManagerService.java

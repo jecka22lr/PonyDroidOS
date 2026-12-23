@@ -1219,10 +1219,12 @@ final class Looks {
         refreshIcons();
     }
 
+    /** What the home screen compares to know whether its icons are still right. */
+    static String iconStamp() { return Sys.prop(P_APPICONS, "system") + "|" + Sys.prop(P_ROLES, "0") + "|" + Sys.prop(P_LABELS, "1") + "|" + System.currentTimeMillis(); }
+
     /** K8k2: Launcher3 keys its icon cache on pony_app_icons, so any change here redraws every icon; then it restarts. */
     void refreshIcons() {
-        Sys.sysStrPut(c, "pony_app_icons", Sys.prop(P_APPICONS, "system") + "|" + Sys.prop(P_ROLES, "0") + "|"
-                + Sys.prop(P_LABELS, "1") + "|" + System.currentTimeMillis());   // K8l: names are cached with the icons
+        Sys.sysStrPut(c, "pony_app_icons", iconStamp());   // K8l: names are cached with the icons
         try {
             Intent home = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME);
             android.content.pm.ResolveInfo ri = c.getPackageManager().resolveActivity(home, 0);
@@ -1312,6 +1314,24 @@ final class Looks {
         } catch (Throwable e) { return new GradientDrawable(); }
     }
 
+    /** K11g: a phone that starts in Flipped by default and has no drawn icons yet. Once they are there this is over. */
+    static boolean wantsFirstLook(Context c) { return "flipped".equals(Sys.sysStr(c, "pony_theme")) && Sys.sysStr(c, "pony_app_icons") == null; }
+
+    /** K11g: the parts of the Flipped theme that can't be built-in defaults. Runs behind the first setup, so it restarts nothing. */
+    void firstLook() {
+        if (!wantsFirstLook(c)) return;   // another theme was picked meanwhile
+        String accent = "org.ponydroidos.accent.flipyellow";
+        if (Sys.installed(c, accent)) Sys.pickManaged(c, Sys.byCategory(ovs, Sys.CAT_ACCENT), Sys.CAT_ACCENT, accent);   // into SystemUI's list, or the next change there drops it
+        refresh();
+        Sys.lineagePut(c, "status_bar_clock", 0);
+        if (Sys.sys(c, "pony_flip_wall", -1) < 0) FlipLook.setWall(c, accentNow());   // never twice: by then it may be a photo
+        applySoundSet(THEME_SOUNDS.get("flipped"));
+        applyUiSounds(THEME_UI.get("flipped"));
+        if (!FlipLook.icons(accentNow()) || !wantsFirstLook(c)) return;   // no icons: the next start tries again
+        Sys.setProp(P_APPICONS, FlipLook.ID);
+        Sys.sysStrPut(c, "pony_app_icons", iconStamp());
+    }
+
     /** Uses a whole theme: font, icons, colours, sounds, home screen and the rest. */
     void applyTheme(String id) {
         Object[] t = null;
@@ -1330,6 +1350,7 @@ final class Looks {
         refresh();
         Sys.sysPut(c, FOCUS_FOLLOW, 1);
         focusFollowAccent();
+        if (t[8] == null && FlipLook.wallOn(c)) FlipLook.clearWall(c);   // K11g: the yellow one is ours, not a picture someone picked
         flipFollowAccent(FlipLook.ID.equals(t[8]));   // K11a: after the accent, because its icons take it
         String set = THEME_SOUNDS.get(id);
         if (set != null) applySoundSet(set);
