@@ -9,6 +9,8 @@ PonyDroidOS R is a custom ROM for the Kyocera GRATINA KYF42, an au flip phone fr
 
 This is a work in development. Here be ponies, bugs, and possibly a couple annoyances. The first prerelease is for testers: see [Releases](https://github.com/jecka22lr/PonyDroidOS/releases).
 
+[Discord server](https://discord.gg/qkkRQFtv8z) for questions and testing
+
 [Support the project on Ko-fi](https://ko-fi.com/jecka22lr)
 
 ## Features
