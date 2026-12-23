@@ -34,3 +34,7 @@ Found on Dec 21 while preparing the public build. In order of how much trouble e
 7. Post about the first prerelease on XDA Developers (Jecka, Dec 22). Claude drafts it, Jecka posts it: features, VoLTE (works, depends on the carrier), known issues (4G bands, no Wi-Fi calling), what a dump is and why to make one first, flashing steps, screenshots, credits, links to the source. A ROM with a kernel needs its kernel source linked. Read XDA's current forum rules before writing it, and look for a KYF42 or Kyocera section.
 
 Tell buyers before they install: the KYF42 reports 4G bands 1, 3, 17 and 18 only. In Europe that means 1800 and 2100 MHz, no band 20 or 28, so 4G (and VoLTE) can be weak indoors.
+
+## Verified boot (dm-verity), checked Dec 23, 2026
+
+Off on purpose: `vbmeta.img` is built with flags 3 (`BoardConfig.mk:146`), the phone reports `verifiedbootstate=orange` (unlocked). The kernel supports it and the build already adds the hash trees to the images. Turning it on would mean: `vbmeta` has to be flashed together with every system, vendor or product image, any change to those partitions (root by editing files too) stops the phone from starting normally, and reading gets a bit slower. With an unlocked bootloader someone can replace `vbmeta` as well, so the gain is small. Say in the public text that it is off. Never tell people to lock the bootloader with our ROM on it: whether Kyocera's bootloader accepts our own key was never tested, and a refusal could leave the phone unable to start.
