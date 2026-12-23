@@ -640,17 +640,17 @@ index 1b5c70d8f9910f07059aad503c49c5ba6619230f..269547544cc5633bd34c13aec8f4787f
          if (itemInfo.packageName != null) {
              dr = getDrawable(itemInfo.packageName, itemInfo.icon, appInfo);
 diff --git a/core/java/android/app/Dialog.java b/core/java/android/app/Dialog.java
-index 5e05506eb416ee6e89c9a3de31ef20ed4650453c..8cf757a6d10e69fda62fb499b2c3459203becc12 100644
+index 5e05506eb416ee6e89c9a3de31ef20ed4650453c..ff1aba201e569e0807c13b0fc1ac356779e21340 100644
 --- a/core/java/android/app/Dialog.java
 +++ b/core/java/android/app/Dialog.java
-@@ -320,6 +320,7 @@ public class Dialog implements DialogInterface, Window.Callback,
+@@ -319,6 +319,7 @@ public class Dialog implements DialogInterface, Window.Callback,
+         }
  
          onStart();
++        com.android.internal.widget.PonyDialog.dress(mWindow, mContext);   // K11h-dress: before mDecor is known, or setting the background throws
          mDecor = mWindow.getDecorView();
-+        com.android.internal.widget.PonyDialog.dress(mWindow, mContext);   // K11h
  
          if (mActionBar == null && mWindow.hasFeature(Window.FEATURE_ACTION_BAR)) {
-             final ApplicationInfo info = mContext.getApplicationInfo();
 diff --git a/core/java/android/app/IActivityManager.aidl b/core/java/android/app/IActivityManager.aidl
 index f2bf96b8cddb50f0a6811ae7cd39dacfd9908329..cc143f5d6454a54a7f08837e67d783b03589a2c6 100644
 --- a/core/java/android/app/IActivityManager.aidl
@@ -21455,10 +21455,10 @@ index da7558c1826d61108eb89d46c123a8525e071474..a8f50072e4369e41d8c14333af9a644c
          }
 diff --git a/packages/SystemUI/src/com/android/systemui/PonyOpen.java b/packages/SystemUI/src/com/android/systemui/PonyOpen.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..5fd703883db044f3a4dd0971b524529fb58cfeed
+index 0000000000000000000000000000000000000000..ac44f5c317a8a4edef498ecf938f925e4216f21a
 --- /dev/null
 +++ b/packages/SystemUI/src/com/android/systemui/PonyOpen.java
-@@ -0,0 +1,224 @@
+@@ -0,0 +1,225 @@
 +// SPDX-License-Identifier: GPL-3.0-or-later
 +// Copyright (C) 2026 PonyDroidOS
 +package com.android.systemui;
@@ -21516,6 +21516,7 @@ index 0000000000000000000000000000000000000000..5fd703883db044f3a4dd0971b524529f
 +
 +    /** Finds the apps and shows them; with only one left it opens at once. */
 +    @Override protected void onCreate(Bundle state) {
++        getTheme().applyStyle(android.R.style.ThemeOverlay_DeviceDefault_Accent_DayNight, true);   // K11h: the window has to be see-through, and that old theme has its own accent, red
 +        super.onCreate(state);
 +        int from = -1;
 +        try { from = ActivityTaskManager.getService().getLaunchedFromUid(getActivityToken()); } catch (RemoteException e) { Log.w(TAG, "who asked?", e); }
