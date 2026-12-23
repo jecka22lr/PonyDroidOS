@@ -50,12 +50,6 @@ This needs a public repository first. The licence is done (GPL 3.0). Weblate the
 5. Turn on "Suggest" review: machine text must not be saved as finished by itself.
 6. Commits have to follow our rules. Commit message: `chore(i18n): update {{ language_name }} translation`, and switch on the add-on that adds a sign-off line.
 
-LibreTranslate can be added under the project's Automatic suggestions. Its public server needs an API key; our own copy needs none. Check on hosted.weblate.org whether it's offered there.
-
-## LibreTranslate
-
-It makes first drafts. Weblate connects to it under the project's "Automatic suggestions" and needs an address and a key: the public server sells keys, an own server needs none. Drafts are saved as suggestions, a person accepts them.
-
 ## Getting the translations into the phone
 
 Weblate commits to this repository. The ROM is built from our source tree, so before each build or export the maintainer runs `git pull` in all three repositories and then `python3 tools/texts.py in FOLDER` (`FOLDER` holds the three). It copies the translations into the tree and draws the boot failure screen again if its texts changed.

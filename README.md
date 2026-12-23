@@ -5,9 +5,9 @@
 </picture>
 </p>
 
-PonyDroidOS R is a custom ROM for the Kyocera GRATINA KYF42, an au flip phone from Japan. It is based on crDroid 11 (Android 11) and works entirely with the keypad.
+PonyDroidOS R is a custom ROM for the Kyocera GRATINA KYF42, an au flip phone from Japan. It is based on crDroid 11 (Android 11) and the system applications work entirely without the pointer.
 
-It is still in development. The first prerelease is for testers: see [Releases](https://github.com/jecka22lr/PonyDroidOS/releases).
+This is a work in development. Here be ponies, bugs, and possibly a couple annoyances. The first prerelease is for testers: see [Releases](https://github.com/jecka22lr/PonyDroidOS/releases).
 
 [Support the project on Ko-fi](https://ko-fi.com/jecka22lr)
 
@@ -20,7 +20,7 @@ It is still in development. The first prerelease is for testers: see [Releases](
 - Tweaks: change what each key does, sound profiles, torch gesture.
 - Files, Reader, Contacts, Messages, Phone, Music, Clock, Calendar, Calculator and Recorder: small apps made for the keypad that follow the theme. Files unpacks archives, Reader opens documents such as PDF, Word and Markdown.
 - Pony Conky: a home screen widget with clock, battery, memory, weather and more, inspired by conky.
-- EquestrianT9: a T9 keyboard, based on Traditional T9, with Japanese typing.
+- EquestrianT9: TT9, slimmed down and now with a proper writing engine for Japanese users, as Japanese input is largely inspired by Google's open implementation and OpenWnn.
 
 <p align="center"><img src="images/icons.png" alt="App icons of the 1.6, 2.3, 4.4, 5.1, 2005 and 2010 themes" width="640"></p>
 <p align="center"><img src="images/apps.png" alt="Kisekae, the theme list and Outer Lab" width="750"></p>
@@ -29,7 +29,7 @@ It is still in development. The first prerelease is for testers: see [Releases](
 ## Known issues
 
 - VoLTE depends on the carrier. It worked with one of the two carriers tested so far. Without it, calls need a 3G or 2G network.
-- Wi-Fi calling doesn't work.
+- VoWiFi (Wi-Fi calling) is an inconclusive WIP as of right now.
 - The phone only supports 4G bands 1, 3, 17 and 18. In Europe that means no band 20 or 28, so 4G can be weak indoors. This is a limit of the phone, not of the ROM.
 - SELinux is permissive and verified boot is off, so apps are less strictly separated than on a normal phone.
 - The internal storage isn't encrypted.
@@ -62,7 +62,7 @@ Kyocera's ringtones, wallpapers and stickers are not included. You can extract t
 
 The full list is in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-This project was made with AI assistance. It is not affiliated with Kyocera, KDDI or Google.
+This project was a mix of vibecoding, LLM-assisted code, and human code review and creation. It is not affiliated with Kyocera, KDDI or Google. I will more than gladly accept any and all replacements for AI generated assets or poor AI code with better, human-made assets and code (provided it is actually better).
 
 ## License
 
