@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts PonyDroidOS adds to this part of Android. A copy for translators, the code itself is in patches/. -->
+<resources>
+    <string name="pony_abi_title">32 or 64 bit</string>
+    <string name="pony_abi_32">Runs as 32 bit, needs less memory</string>
+    <string name="pony_abi_64">Runs as 64 bit</string>
+    <string name="pony_abi_busy">Changing…</string>
+    <string name="pony_abi_to_32">Run as 32 bit?</string>
+    <string name="pony_abi_to_64">Run as 64 bit?</string>
+    <string name="pony_abi_text">The app is closed and installed again. Its data stays.</string>
+    <string name="pony_abi_done">Changed</string>
+    <string name="pony_abi_failed">That did not work, the app is as it was</string>
+    <string name="pony_home_device">Device</string>
+    <string name="pony_home_personal">Personal</string>
+    <string name="pony_home_more">More</string>
+    <string name="pony_home_wireless_sum">Wi\u2011Fi, mobile networks, hotspot</string>
+    <string name="pony_home_free">%1$s free</string>
+    <string name="pony_kisekae_title">Looks are set in Kisekae</string>
+    <string name="pony_kisekae_summary">Colours, fonts, icons, clock, battery, styles and animations</string>
+    <string name="ponydroid_version">PonyDroidOS version</string>
+    <string name="ponydroid_version_summary">%1$s (based on crDroid %2$s)</string>
+</resources>

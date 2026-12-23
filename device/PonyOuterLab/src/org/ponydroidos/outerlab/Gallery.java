@@ -1,5 +1,7 @@
 package org.ponydroidos.outerlab;
 
+import static org.ponydroidos.t.Tr.*;
+
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
@@ -38,7 +40,7 @@ import java.util.function.Supplier;
 public class Gallery extends Activity {
     static final String EXTRA = "cat";
     static final int CLOCK = 0, FONT = 1, CHARGE = 2, PLUG_IN = 3, PLUG_OUT = 4, TRANSITION = 5;
-    static final String[] TITLES = {"Clock faces", "Fonts", "Charging screen", "Plug in", "Unplug", "Screen changes"};
+    static final String[] TITLES = {tr(R.string.clock_faces), tr(R.string.fonts), tr(R.string.charging_screen_title), tr(R.string.plug_in), tr(R.string.unplug), tr(R.string.screen_changes)};
 
     /** One thing to pick, with its preview. */
     static final class Item {
@@ -81,7 +83,7 @@ public class Gallery extends Activity {
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(0xff000000);
         TextView hint = new TextView(this);
-        hint.setText("The tile you're on plays on the outer screen.  OK picks it,  CLR leaves.");
+        hint.setText(tr(R.string.gallery_hint));
         hint.setTextSize(12);
         hint.setTextColor(0xffaaaaaa);
         hint.setPadding(dp(8), dp(6), dp(8), dp(4));
@@ -105,9 +107,9 @@ public class Gallery extends Activity {
 
         if (!mP.getBoolean("gal_note_seen", false)) {
             new AlertDialog.Builder(this)
-                    .setTitle("Flip the phone around")
-                    .setMessage("While you browse, the outer screen shows the tile you're on. Turn the phone over to watch it.")
-                    .setPositiveButton("Got it", (d, w) -> mP.edit().putBoolean("gal_note_seen", true).apply())
+                    .setTitle(tr(R.string.gallery_flip))
+                    .setMessage(tr(R.string.gallery_flip_text))
+                    .setPositiveButton(tr(R.string.gallery_got_it), (d, w) -> mP.edit().putBoolean("gal_note_seen", true).apply())
                     .show();
         }
     }
@@ -164,17 +166,16 @@ public class Gallery extends Activity {
             case FONT: {
                 String cur = mP.getString("font", "Default");
                 boolean own = mP.getBoolean("face_own_font", true);
-                mItems.add(new Item("Custom: your own font", () -> new Scenes.Text("Put .ttf files in\\nthe Fonts folder", Typeface.DEFAULT, 11),
+                mItems.add(new Item(tr(R.string.gallery_own_font), () -> new Scenes.Text("Put .ttf files in\\nthe Fonts folder", Typeface.DEFAULT, 11),
                         () -> {
                             mPicked = false;
-                            new AlertDialog.Builder(this).setTitle("Your own font")
-                                    .setMessage("Copy .ttf or .otf files into the Fonts folder of your phone storage (/sdcard/Fonts). "
-                                            + "They show up here after Outer Lab restarts.")
+                            new AlertDialog.Builder(this).setTitle(tr(R.string.gallery_own_font_title))
+                                    .setMessage(tr(R.string.gallery_own_font_text))
                                     .setPositiveButton("OK", null).show();
                         }, false));
                 // K7b: faces can keep the font they were designed with, or all use yours
                 final int face = mP.getInt("clock_face", 0);
-                mItems.add(new Item("Each clock face's own font", () -> PonyFaces.face(face == 0 ? 1 : face, userFont(), true),
+                mItems.add(new Item(tr(R.string.gallery_face_font), () -> PonyFaces.face(face == 0 ? 1 : face, userFont(), true),
                         () -> { mP.edit().putBoolean("face_own_font", true).apply(); done(() -> with(OuterService::applyScene)); },
                         own && face != 0));
                 List<String> names = new ArrayList<>();
@@ -196,7 +197,7 @@ public class Gallery extends Activity {
                 int[] order = {4, 0, 6, 1, 2, 3, 5};
                 for (int m : order) {
                     final int mm = m;
-                    String label = m == 4 ? "Custom: text, image or GIF" : PonyFaces.LIVE[m];
+                    String label = m == 4 ? tr(R.string.gallery_custom) : Lib.label(PonyFaces.LIVE[m]);
                     mItems.add(new Item(label, () -> PonyFaces.liveCharge(mP, mm, userFont()), () -> {
                         if (mm == 4) { askText("chg_live_custom", "Charging!", () -> pickCharge(4)); return; }
                         if (mm == 2) { askMinimal(() -> pickCharge(2)); return; }
@@ -211,19 +212,19 @@ public class Gallery extends Activity {
                 int mode = mP.getInt(key, 0);
                 String custom = mP.getString(ck, in ? "Charging!" : "Unplugged");
                 boolean isAndroin = custom.trim().toLowerCase().startsWith("androin");
-                mItems.add(new Item("Custom: text, image or GIF", () -> plugCustom(custom.startsWith("androin") ? (in ? "Charging!" : "Unplugged") : custom),
+                mItems.add(new Item(tr(R.string.gallery_custom), () -> plugCustom(custom.startsWith("androin") ? (in ? "Charging!" : "Unplugged") : custom),
                         () -> askText(ck, in ? "Charging!" : "Unplugged", () -> pickPlug(key, 1)), mode == 1 && !isAndroin));
-                mItems.add(new Item(in ? "Water pours in" : "Water drains away", () -> new PonyWater.Water(in ? 1 : 2, 1500,
+                mItems.add(new Item(in ? tr(R.string.gallery_water_in) : tr(R.string.gallery_water_out), () -> new PonyWater.Water(in ? 1 : 2, 1500,
                         mP.getInt("chg_dir", 0) == 0, mP.getBoolean("chg_outline", true), userFont()),
                         () -> pickPlug(key, 0), mode == 0));
-                mItems.add(new Item(in ? "Waves fill up" : "Waves drain away", () -> new PonyScenes.Fluid(in ? 1 : 2, 1500,
+                mItems.add(new Item(in ? tr(R.string.gallery_waves_in) : tr(R.string.gallery_waves_out), () -> new PonyScenes.Fluid(in ? 1 : 2, 1500,
                         mP.getInt("chg_dir", 0) == 0, mP.getBoolean("chg_outline", true), mP.getBoolean("chg_fade", false), userFont()),
                         () -> pickPlug(key, 3), mode == 3));
                 mItems.add(new Item("androin", () -> plugCustom("androin"),
                         () -> { mP.edit().putString(ck, "androin").apply(); pickPlug(key, 1); }, mode == 1 && isAndroin && !custom.trim().endsWith("fast")));
                 mItems.add(new Item("androin fast", () -> plugCustom("androin fast"),
                         () -> { mP.edit().putString(ck, "androin fast").apply(); pickPlug(key, 1); }, mode == 1 && custom.trim().endsWith("fast")));
-                mItems.add(new Item("Nothing", () -> new Scenes.Text("(nothing)", Typeface.DEFAULT, 12),
+                mItems.add(new Item(tr(R.string.gallery_nothing), () -> new Scenes.Text("(nothing)", Typeface.DEFAULT, 12),
                         () -> pickPlug(key, 2), mode == 2));
                 break;
             }
@@ -231,7 +232,7 @@ public class Gallery extends Activity {
                 int cur = mP.getInt("tr_mode", 1);
                 for (int i = 0; i < PonyScenes.TRANSITIONS.length; i++) {
                     final int m = i;
-                    mItems.add(new Item(PonyScenes.TRANSITIONS[i], () -> new TransitionDemo(m, userFont()),
+                    mItems.add(new Item(Lib.label(PonyScenes.TRANSITIONS[i]), () -> new TransitionDemo(m, userFont()),
                             () -> { mP.edit().putInt("tr_mode", m).apply(); done(() -> with(OuterService::applyTransition)); },
                             i == cur));
                 }
@@ -239,7 +240,7 @@ public class Gallery extends Activity {
             }
             default: {   // CLOCK
                 int cur = mP.getInt("clock_face", 0);
-                mItems.add(new Item("Custom: classic clock in your font", () -> new Scenes.Clock(userFont()), () -> {
+                mItems.add(new Item(tr(R.string.gallery_classic), () -> new Scenes.Clock(userFont()), () -> {
                     mP.edit().putInt("clock_face", 0).apply();
                     with(o -> o.gotoScene(0));
                     with(OuterService::endPreview);
@@ -249,7 +250,7 @@ public class Gallery extends Activity {
                 for (int f = 1; f < PonyFaces.FACES.length; f++) {
                     final int ff = f;
                     final boolean ownF = mP.getBoolean("face_own_font", true);
-                    mItems.add(new Item(PonyFaces.FACES[f], () -> PonyFaces.face(ff, userFont(), ownF), () -> {
+                    mItems.add(new Item(Lib.label(PonyFaces.FACES[f]), () -> PonyFaces.face(ff, userFont(), ownF), () -> {
                         mP.edit().putInt("clock_face", ff).apply();
                         done(() -> with(o -> o.gotoScene(0)));
                     }, f == cur));
@@ -281,10 +282,10 @@ public class Gallery extends Activity {
         e.setInputType(InputType.TYPE_CLASS_TEXT);
         e.setText(mP.getString(key, def));
         e.setSelectAllOnFocus(true);
-        new AlertDialog.Builder(this).setTitle("Text, or a file path (/sdcard/... .png or .gif)")
+        new AlertDialog.Builder(this).setTitle(tr(R.string.gallery_text_or_file))
                 .setView(e)
-                .setPositiveButton("Use it", (d, w) -> { mP.edit().putString(key, e.getText().toString()).apply(); then.run(); })
-                .setNegativeButton("Cancel", (d, w) -> mPicked = false)
+                .setPositiveButton(tr(R.string.gallery_use), (d, w) -> { mP.edit().putString(key, e.getText().toString()).apply(); then.run(); })
+                .setNegativeButton(getString(android.R.string.cancel), (d, w) -> mPicked = false)
                 .setOnCancelListener(d -> mPicked = false)
                 .show();
     }
@@ -294,15 +295,15 @@ public class Gallery extends Activity {
         int mask = mP.getInt("chg_min_items", PonyFaces.I_PCT | PonyFaces.I_CLOCK);
         boolean[] on = new boolean[PonyFaces.CHG_ITEMS.length];
         for (int i = 0; i < on.length; i++) on[i] = (mask & (1 << i)) != 0;
-        new AlertDialog.Builder(this).setTitle("Show on the minimal screen")
-                .setMultiChoiceItems(PonyFaces.CHG_ITEMS, on, (d, i, c) -> on[i] = c)
-                .setPositiveButton("Use it", (d, w) -> {
+        new AlertDialog.Builder(this).setTitle(tr(R.string.gallery_minimal))
+                .setMultiChoiceItems(Lib.labels(PonyFaces.CHG_ITEMS), on, (d, i, c) -> on[i] = c)
+                .setPositiveButton(tr(R.string.gallery_use), (d, w) -> {
                     int m = 0;
                     for (int i = 0; i < on.length; i++) if (on[i]) m |= 1 << i;
                     mP.edit().putInt("chg_min_items", m == 0 ? PonyFaces.I_PCT : m).apply();
                     then.run();
                 })
-                .setNegativeButton("Cancel", (d, w) -> mPicked = false)
+                .setNegativeButton(getString(android.R.string.cancel), (d, w) -> mPicked = false)
                 .setOnCancelListener(d -> mPicked = false)
                 .show();
     }

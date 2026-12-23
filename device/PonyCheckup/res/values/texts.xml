@@ -98,4 +98,9 @@
     <!-- 1 = app name, 2 = percent, 3 = how many other apps -->
     <plurals name="cpu_and_more"><item quantity="one">%1$s %2$s%%, and %3$s more</item><item quantity="other">%1$s %2$s%%, and %3$s more</item></plurals>
     <plurals name="things_to_look_at"><item quantity="one">%1$s thing to look at</item><item quantity="other">%1$s things to look at</item></plurals>
+
+    <!-- K10z texts -->
+    <!-- the file -->
+    <string name="report_saved">Saved to %1$s</string>
+    <string name="report_not_saved">Couldn\'t save the report</string>
 </resources>

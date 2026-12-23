@@ -46,7 +46,7 @@ def main():
         if not directory.endswith("/res/values"):
             continue
         for filename in files:
-            if filename not in ("texts.xml", "pony_texts.xml"):
+            if filename not in ("texts.xml", "pony_texts.xml", "strings.xml", "conky.xml") or "iconpacks" in directory or "/PonyLaunchers/" in directory and filename == "strings.xml":
                 continue
             english = load(os.path.join(directory, filename))
             app = os.path.relpath(directory, root).removesuffix("/res/values")

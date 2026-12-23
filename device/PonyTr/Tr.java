@@ -24,6 +24,9 @@ public class Tr extends Application {
     /** The languages of the phone, for noticing a change. */
     private static String locale(Configuration c) { return c.getLocales().toLanguageTags(); }
 
+    /** The texts themselves, for looking one up by name. */
+    public static android.content.res.Resources res() { return sApp.getResources(); }
+
     /** A text in the language of the phone. */
     public static String tr(int id) { return sApp.getString(id); }
 

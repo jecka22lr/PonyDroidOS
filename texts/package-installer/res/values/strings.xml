@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts PonyDroidOS adds to this part of Android. A copy for translators, the code itself is in patches/. -->
+<resources>
+    <string name="pony_which_bit">It comes in two kinds</string>
+    <string name="pony_bit32">32-bit, uses less memory</string>
+    <string name="pony_bit64">64-bit, if the other one causes trouble</string>
+    <string name="pony_as_now">(as it is now)</string>
+</resources>

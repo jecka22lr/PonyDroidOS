@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts PonyDroidOS adds to this part of Android. A copy for translators, the code itself is in patches/. -->
+<resources>
+    <string name="pony_old_app_message">This app was built for an older version of Android, but PonyDroidOS can run it anyway. Some parts of it may not work right.\n\nHold CLR to open the app\u2019s menu.\n\nRun this app?</string>
+    <string name="pony_old_app_message_plain">This app was built for an older version of Android, but PonyDroidOS can run it anyway. Some parts of it may not work right.\n\nRun this app?</string>
+    <string name="pony_old_app_run">Run</string>
+    <string name="pony_old_app_no">Don\u2019t run</string>
+</resources>

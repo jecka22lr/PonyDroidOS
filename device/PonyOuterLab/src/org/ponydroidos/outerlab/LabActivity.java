@@ -586,12 +586,12 @@ public class LabActivity extends Activity {
         small(tr(R.string.never_while_music_plays_or_a_call));
 
         header(tr(R.string.outer_screen));
-        mScene = spinner(tr(R.string.show_now), Lib.SCENES, mP.getInt("scene", 0), p -> {
+        mScene = spinner(tr(R.string.show_now), Lib.labels(Lib.SCENES), mP.getInt("scene", 0), p -> {
             saveEdits();
             with(s -> { if (s.scene() != p) s.gotoScene(p); });   // ignore our own sync from the service
         });
         editPref(tr(R.string.text_n_new_line), "text", "PonyDroidOS\\nOuter Lab");
-        int fi = Math.max(0, Lib.fontNames.indexOf(mP.getString("font", "Default")));
+        int fi = Math.max(0, Lib.index(mP.getString("font", "Default")));
         spinner(tr(R.string.font), Lib.fontNames.toArray(new String[0]), fi,
                 p -> { mP.edit().putString("font", Lib.fontNames.get(p)).apply(); mSceneR.run(); });
         seekPref(tr(R.string.font_size), "size", 6, 36, 14, mSceneR);
@@ -621,7 +621,7 @@ public class LabActivity extends Activity {
                 () -> with(OuterService::btCheck));
 
         header(tr(R.string.screen_changes));
-        spinnerPref(tr(R.string.transition), "tr_mode", PonyScenes.TRANSITIONS, 1, () -> with(OuterService::applyTransition));
+        spinnerPref(tr(R.string.transition), "tr_mode", Lib.labels(PonyScenes.TRANSITIONS), 1, () -> with(OuterService::applyTransition));
         numPref(tr(R.string.transition_length_ms), "tr_ms", 50, 2000, 250, () -> with(OuterService::applyTransition));
         checkPref(tr(R.string.also_animate_into_and_out_of_the), "tr_charge", false,   // K5f
                 () -> with(OuterService::applyTransition));
@@ -688,14 +688,14 @@ public class LabActivity extends Activity {
                 () -> with(OuterService::scheduleAuto));
 
         header(tr(R.string.launcher));   // K8l: the launcher
-        spinnerPref(tr(R.string.style), "ln_style", Launcher.STYLES, 0,
+        spinnerPref(tr(R.string.style), "ln_style", Lib.labels(Launcher.STYLES), 0,
                 () -> with(s -> { if (s.mNav != null && s.mNav.active()) s.mNav.open(); }));
         Lib.loadFonts();
         String[] lnFonts = new String[Lib.fontNames.size() + 1];
         lnFonts[0] = tr(R.string.the_styles_own);
         for (int i = 0; i < Lib.fontNames.size(); i++) lnFonts[i + 1] = Lib.fontNames.get(i);
         String lnCur = mP.getString("ln_font", "");
-        spinner(tr(R.string.font), lnFonts, lnCur.isEmpty() ? 0 : Math.max(0, Lib.fontNames.indexOf(lnCur) + 1), i -> {
+        spinner(tr(R.string.font), lnFonts, lnCur.isEmpty() ? 0 : Math.max(0, Lib.index(lnCur) + 1), i -> {
             mP.edit().putString("ln_font", i == 0 ? "" : Lib.fontNames.get(i - 1)).apply();
             with(s -> { if (s.mNav != null && s.mNav.active()) s.mNav.open(); });
         });
@@ -940,7 +940,7 @@ public class LabActivity extends Activity {
             final int id = order.get(pos), at = pos;
             LinearLayout r = new LinearLayout(this);
             CheckBox c = new CheckBox(this);
-            c.setText((pos + 1) + ". " + Lib.SCENES[id]);
+            c.setText((pos + 1) + ". " + Lib.label(Lib.SCENES[id]));
             c.setChecked(on.contains(id));
             c.setOnCheckedChangeListener((x, checked) -> {
                 List<Integer> cur = Lib.ints(mP.getString("rot_on", Lib.DEFAULT_ROT));
@@ -983,7 +983,7 @@ public class LabActivity extends Activity {
         List<Integer> order = Lib.screens(mP);
         List<Integer> ids = new ArrayList<>();
         List<String> labels = new ArrayList<>();
-        for (int i = 0; i < Lib.SCENES.length; i++) if (!order.contains(i)) { ids.add(i); labels.add(Lib.SCENES[i]); }
+        for (int i = 0; i < Lib.SCENES.length; i++) if (!order.contains(i)) { ids.add(i); labels.add(Lib.label(Lib.SCENES[i])); }
         if (ids.isEmpty()) {
             new android.app.AlertDialog.Builder(this).setMessage(tr(R.string.every_screen_is_already_in_your_list))
                     .setPositiveButton("OK", null).show();

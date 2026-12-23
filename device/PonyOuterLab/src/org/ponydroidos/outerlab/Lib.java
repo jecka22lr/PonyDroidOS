@@ -100,18 +100,54 @@ final class Lib {
     /** A font by its name, the default one when it is gone. */
     static Typeface font(String name) {
         loadFonts();
-        int i = fontNames.indexOf(name);
+        int i = index(name);
         return fonts.get(i < 0 ? 0 : i);
     }
 
+    /** Where a font is in the list. K10z: DotGothic16 is now PonyGothic16, the same letters with their dots on the grid. */
+    static int index(String name) { return fontNames.indexOf("DotGothic16.ttf".equals(name) ? "PonyGothic16.ttf" : name); }
+
+    /** Fonts drawn dot by dot. They have no bold of their own, and a made-up bold runs their letters together. */
+    private static final List<String> DOTS = Arrays.asList("PonyGothic16.ttf", "PonyPixel.ttf", "Silkscreen.ttf", "VT323.ttf", "Doto.ttf");
+
+    /** K10z: the bold version of a font; a dot font stays as it is. */
+    static Typeface bold(Typeface tf) {
+        int i = fonts.indexOf(tf);
+        return i >= 0 && DOTS.contains(fontNames.get(i)) ? tf : Typeface.create(tf, Typeface.BOLD);
+    }
+
+    /** K10z: the nearest size at which a dot font keeps all its dots; 0 = too small for it, the default font reads better. */
+    static float cleanSize(Typeface tf, float size) {
+        int i = fonts.indexOf(tf);
+        switch (i < 0 ? "" : fontNames.get(i)) {
+            case "PonyGothic16.ttf": return size < 13 ? 0 : size >= 15 && size <= 20 ? 16 : size;
+            case "PonyPixel.ttf": return size < 14 ? 0 : size >= 14 && size <= 18 ? 16 : size;
+            case "VT323.ttf": return size < 13 ? 0 : size < 19 ? 16 : size;
+            case "DSEG14-Classic.ttf": return size < 14 ? 0 : size;
+            case "Silkscreen.ttf": return size > 8 && size < 12 ? 0 : size;
+            case "Doto.ttf": return size >= 9 && size <= 12 ? 10 : size == 15 ? 16 : size >= 19 && size <= 23 ? 20 : size;
+            default: return size;
+        }
+    }
+
     // ---------------------------------------------------------------- GIFs
+
+    /** The translated name of a face, scene or style for the main screen; the name itself when there is no text for it. */
+    static String label(String en) {
+        android.content.res.Resources r = org.ponydroidos.t.Tr.res(); int id = r.getIdentifier("n_" + slug(en), "string", "org.ponydroidos.outerlab");
+        return id == 0 ? en : r.getString(id);
+    }
+    /** label() for a whole list. */
+    static String[] labels(String[] en) { String[] o = new String[en.length]; for (int i = 0; i < o.length; i++) o[i] = label(en[i]); return o; }
+    /** "Garakei (Japanese)" becomes garakei_japanese, the name of its text. */
+    static String slug(String s) { return s.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "_").replaceAll("^_|_$", ""); }
 
     /** Whether a file is a GIF. */
     static boolean isGif(String n) { return n.toLowerCase(Locale.ROOT).endsWith(".gif"); }
 
     /** Parallel lists: label, path ("*" = everything). */
     static void gifFolders(List<String> names, List<String> paths) {
-        names.add("All stickers");
+        names.add(org.ponydroidos.t.Tr.tr(R.string.all_stickers));
         paths.add("*");
         for (String root : GIF_ROOTS) addGifDirs(new File(root), root, 0, names, paths);
     }

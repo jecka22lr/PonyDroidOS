@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts PonyDroidOS adds to this part of Android. A copy for translators, the code itself is in patches/. -->
+<resources>
+    <string name="ponydroid_all_apps_button">Apps</string>
+</resources>

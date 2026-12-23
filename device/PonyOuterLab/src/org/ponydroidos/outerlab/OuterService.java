@@ -180,12 +180,12 @@ public class OuterService extends Service implements SideKey.Listener {
         NotificationManager nm = getSystemService(NotificationManager.class);
         // PonyDroidOS: persistent system app (oom -800) only needs this if it ever is not persistent
         if ((getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_PERSISTENT) == 0) {
-        nm.createNotificationChannel(new NotificationChannel(CHANNEL, "Outer screen", NotificationManager.IMPORTANCE_MIN));
+        nm.createNotificationChannel(new NotificationChannel(CHANNEL, org.ponydroidos.t.Tr.tr(R.string.outer_screen), NotificationManager.IMPORTANCE_MIN));
         PendingIntent pi = PendingIntent.getActivity(this, 0, new Intent(this, LabActivity.class),
                 PendingIntent.FLAG_IMMUTABLE);
         startForeground(1, new Notification.Builder(this, CHANNEL)
                 .setSmallIcon(android.R.drawable.ic_menu_view)
-                .setContentTitle("Outer screen running")
+                .setContentTitle(org.ponydroidos.t.Tr.tr(R.string.outer_screen_running))
                 .setContentIntent(pi)
                 .setOngoing(true)
                 .build());
@@ -607,6 +607,9 @@ public class OuterService extends Service implements SideKey.Listener {
         updateWake();
     }
 
+    /** The direction the boot picture was last told. */
+    private String mBootFlip;
+
     /** Turns the picture the right way up. */
     void applyFlags() { applyFlags(false); }
 
@@ -614,6 +617,8 @@ public class OuterService extends Service implements SideKey.Listener {
     void applyFlags(boolean force) {
         OuterDisplay d = engine.display;
         boolean want = mP.getBoolean("flip", false) ^ (mP.getBoolean("autoflip", true) && lidOpen());
+        String boot = mP.getBoolean("flip", false) ^ mP.getBoolean("autoflip", true) ? "1" : "0";   // K10z: for the boot picture (ponyouterboot.sh)
+        if (!boot.equals(mBootFlip)) sysprop("persist.sys.ponydroid.outerflip", mBootFlip = boot);
         if (force || !engine.current().orientationFree()) d.flip180 = want;
         d.invert = mP.getBoolean("invert", false);
         d.dither = mP.getBoolean("dither", false);
@@ -1839,7 +1844,7 @@ public class OuterService extends Service implements SideKey.Listener {
 
     /** K10v: the key was let go in the launcher. It may be gone by now (lid opened): then nothing happens. */
     @Override public void onHeld(long ms) {
-        if (launcherKey() && mFmpPlayer == null && mFmpScene == null && !waking() && !sideKeyBlocked()) { mNav.hold(ms >= SideKey.holdMs + Hold.MORE); log("HELD " + ms + " -> launcher"); }
+        if (launcherKey() && mFmpPlayer == null && mFmpScene == null && !waking() && !sideKeyBlocked()) { mNav.hold(mNav.isFar(ms)); log("HELD " + ms + " -> launcher"); }
         else if (engine.overlay() != null || mFmpPlayer != null || mFmpScene != null) onHold();
     }
 

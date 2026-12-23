@@ -436,9 +436,9 @@ public class CheckupActivity extends Activity {
             v.put(MediaStore.MediaColumns.RELATIVE_PATH, "Download/PonyDroidOS");
             Uri u = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
             try (OutputStream o = getContentResolver().openOutputStream(u)) { o.write(r.toString().getBytes()); }
-            Toast.makeText(this, "Saved to Download/PonyDroidOS/" + name, Toast.LENGTH_LONG).show();
+            Toast.makeText(this, tr(R.string.report_saved, "Download/PonyDroidOS/" + name), Toast.LENGTH_LONG).show();
         } catch (Throwable e) {
-            Toast.makeText(this, "Couldn't save the report", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, tr(R.string.report_not_saved), Toast.LENGTH_SHORT).show();
         }
     }
 

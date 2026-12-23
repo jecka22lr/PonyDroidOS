@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts PonyDroidOS adds to this part of Android. A copy for translators, the code itself is in patches/. -->
+<resources>
+    <string name="pony_lock_charging">Charging</string>
+    <string name="pony_lock_charging_old">Charging (%1$d%%)</string>
+    <string name="pony_lock_charging_at">Charging, %1$d%%</string>
+    <string name="pony_lock_low">Low battery, %1$d%%</string>
+    <string name="pony_lock_press_ok">Press OK to unlock.</string>
+    <string name="pony_lock_center_open">Press [Center key] to open</string>
+    <string name="pony_lock_center_start">Press [Center key] to start</string>
+    <string name="pony_lock_more">%1$d more</string>
+    <string name="pony_lock_information">Information</string>
+    <string name="pony_lock_missed">Missed Call</string>
+    <string name="pony_lock_message">New Message</string>
+    <string name="pony_lock_other">Other</string>
+    <string name="pony_lock_hidden">Contents hidden</string>
+    <string name="pony_power_restart_confirm">Your phone will restart.</string>
+    <string name="pony_power_sound">Sound</string>
+    <string name="pony_volume_system">System volume</string>
+    <string name="pony_torch_hint">Press any key\nto turn the light off</string>
+    <string name="pony_shade_notes">Notifications</string>
+    <string name="pony_shade_tiles">Quick settings</string>
+    <string name="pony_shade_empty">No notifications</string>
+    <string name="pony_shade_open">Open</string>
+    <string name="pony_shade_dismiss">Dismiss</string>
+    <string name="pony_shade_clear">Clear all</string>
+    <string name="pony_shade_send">Send</string>
+    <string name="pony_shade_now">now</string>
+    <string name="pony_shade_note_settings">Notification settings</string>
+    <string name="pony_shade_more">More settings</string>
+    <string name="pony_shade_edit">Arrange</string>
+    <string name="pony_shade_settings">Settings</string>
+    <string name="pony_shade_power">Power</string>
+    <string name="pony_shade_arrange">Arrange tiles</string>
+    <string name="pony_shade_add">Add a tile</string>
+    <string name="pony_shade_add_short">Add</string>
+    <string name="pony_shade_defaults">Back to the default tiles</string>
+    <string name="pony_shade_k_switch">On/off</string>
+    <string name="pony_shade_k_holdok">Hold OK</string>
+    <string name="pony_shade_k_list">List</string>
+    <string name="pony_shade_k_more">More</string>
+    <string name="pony_shade_k_brightness">Brightness</string>
+    <string name="pony_shade_k_pick">Pick up</string>
+    <string name="pony_shade_k_move">Move</string>
+    <string name="pony_shade_k_drop">Put down</string>
+    <string name="pony_shade_k_remove">Remove</string>
+    <string name="pony_shade_k_done">Done</string>
+    <string name="pony_shade_hu_hint">Notifications key: buttons and reply</string>
+    <string name="pony_recents_title">Recent apps</string>
+    <string name="pony_recents_none">No recent apps</string>
+    <string name="pony_recents_clear">Clear all</string>
+    <string name="pony_recents_clear_kept">Clear all but pinned</string>
+    <string name="pony_recents_close">Close %1$s</string>
+    <string name="pony_recents_pin">Pin %1$s</string>
+    <string name="pony_recents_unpin">Unpin %1$s</string>
+</resources>
