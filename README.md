@@ -5,7 +5,7 @@
 </picture>
 </p>
 
-PonyDroidOS R is a custom ROM for the Kyocera GRATINA KYF42, an au flip phone from Japan. It is based on crDroid 11 (Android 11) and the system applications work entirely without the pointer.
+PonyDroidOS R is a custom ROM for the Kyocera GRATINA KYF42, an au flip phone from Japan. It is based on crDroid (Android 11) and the system applications work entirely without the pointer.
 
 This is a work in development. Here be ponies, bugs, and possibly a couple annoyances. The first prerelease is for testers: see [Releases](https://github.com/jecka22lr/PonyDroidOS/releases).
 
