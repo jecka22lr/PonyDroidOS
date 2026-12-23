@@ -24,7 +24,8 @@ final class Bar extends View {
 	Emojis emojis;
 	private final EquestrianT9 ime;
 	private final PonyLook look;
-	private final Drawable back, picked;
+	/** cap = the glossy key of the Flipped theme, null with the others. */
+	private final Drawable back, picked, cap;
 	private final TextPaint words = new TextPaint(Paint.ANTI_ALIAS_FLAG), small = new TextPaint(Paint.ANTI_ALIAS_FLAG);
 	private final Paint plate = new Paint(Paint.ANTI_ALIAS_FLAG);
 	private final float d;
@@ -47,6 +48,7 @@ final class Bar extends View {
 		row = Math.round(words.getFontSpacing() + 12 * d);
 		cell = Math.round(Math.max(small.getFontSpacing() + 14 * d, 34 * d));
 		back = look.keyBar(); picked = look.plate(PonyLook.TILE, true, true);
+		cap = look.flip == null ? null : new org.ponydroidos.look.Flip.Plate(look.flip, org.ponydroidos.look.Flip.CAP, false, 6 * d / 1.4f, d / 1.4f, 3 * d / 1.4f);
 	}
 	/** Changes when the bar has to be made anew. Accent and dark mode are the system's business: it asks for a new one itself. */
 	static String look(EquestrianT9 c) { return android.provider.Settings.System.getString(c.getContentResolver(), PonyLook.THEME) + c.settings.getTextSize(); }
@@ -127,9 +129,12 @@ final class Bar extends View {
 		small.setTypeface(Typeface.DEFAULT_BOLD);
 		s = TextUtils.ellipsize(s, small, max, TextUtils.TruncateAt.END).toString();
 		float t = small.measureText(s), wide = Math.max(h, t + 12 * d), r = h / 2 * look.round;
-		plate.setColor(look.accent);
-		c.drawRoundRect(x, mid - h / 2, x + wide, mid + h / 2, r, r, plate);
-		small.setColor(PonyLook.on(look.accent));
+		if (cap != null) { cap.setBounds(Math.round(x), Math.round(mid - h / 2), Math.round(x + wide), Math.round(mid + h / 2)); cap.draw(c); small.setColor(look.flip.on); }
+		else {
+			plate.setColor(look.accent);
+			c.drawRoundRect(x, mid - h / 2, x + wide, mid + h / 2, r, r, plate);
+			small.setColor(PonyLook.on(look.accent));
+		}
 		c.drawText(s, x + (wide - t) / 2, mid - (small.ascent() + small.descent()) / 2, small);
 		small.setTypeface(Typeface.DEFAULT);
 		return wide;
