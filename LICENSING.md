@@ -9,7 +9,7 @@ Copyright (C) 2026 Jecka and the PonyDroidOS contributors.
 | Our apps: Kisekae, Tweaks, Outer Lab, Pony Checkup, System updates, Pony Widgets, GPS Test, the failsafe screen | GPL 3.0 or later |
 | Our scripts and tools, the ripper, the garakei icons and our other drawings | GPL 3.0 or later |
 | Our changes to Android, crDroid, the old home screens and the device tree (`patches/`, `device/`) | GPL 3.0 or later; the original code stays Apache 2.0 |
-| Kernel changes (`patches/kernel_kyocera_kyf42.patch`) | GPL 2.0, like the kernel |
+| Kernel changes (own repository, see `patches/KERNEL.md`) | GPL 2.0, like the kernel |
 | Pony Camera | GPL 3.0 or later, like Open Camera |
 | Pony Pointer | our changes GPL 3.0 or later; C9 itself stays Apache 2.0 |
 | Everything else | its own license, see [the notices](THIRD-PARTY-NOTICES.md) |

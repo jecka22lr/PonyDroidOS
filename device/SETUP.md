@@ -67,8 +67,8 @@ Keep kyf42_full.img: ky-edl can put the whole phone back.
 ## Notes
 
 - Kernel: built from `kernel/kyocera/kyf42` with `KYF42_INLINE_KERNEL=true`;
-  the patch in `patches/kernel_kyocera_kyf42.patch` is applied by
-  `tools/apply_patches.sh`.
+  our changes are in the kernel's own repository, see `patches/KERNEL.md`
+  (K11a: it used to be one patch).
 - Wi-Fi: prima is built into the kernel, the HAL writes "sta" to
   /sys/module/wlan/parameters/fwpath (no module).
 - Legacy system-as-root, exactly like stock (boot.img has no ramdisk).
