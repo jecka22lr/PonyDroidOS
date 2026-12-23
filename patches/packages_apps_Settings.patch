@@ -6685,10 +6685,18 @@ index 0000000000000000000000000000000000000000..cdd14b85f2f635c47a14dd4565b93c79
 +    }
 +}
 diff --git a/src/com/android/settings/deviceinfo/storage/StorageItemPreferenceController.java b/src/com/android/settings/deviceinfo/storage/StorageItemPreferenceController.java
-index c2a0b6261962dcb99eb8ff8328ef719a8f0297bc..85ade9225444f5ac3e37c03afe8119336c788a7e 100644
+index c2a0b6261962dcb99eb8ff8328ef719a8f0297bc..1e321744e8b18b3657f457c0cf67f968158bff66 100644
 --- a/src/com/android/settings/deviceinfo/storage/StorageItemPreferenceController.java
 +++ b/src/com/android/settings/deviceinfo/storage/StorageItemPreferenceController.java
-@@ -257,12 +257,12 @@ public class StorageItemPreferenceController extends AbstractPreferenceControlle
+@@ -249,6 +249,7 @@ public class StorageItemPreferenceController extends AbstractPreferenceControlle
+         mFilePreference = screen.findPreference(FILES_KEY);
+ 
+         setFilesPreferenceVisibility();
++        for (StorageItemPreference p : new StorageItemPreference[]{mPhotoPreference, mAudioPreference, mGamePreference, mMoviesPreference, mAppPreference, mFilePreference, mSystemPreference}) if (p != null) p.setVisible(false);   // K11h-wait: ponySort shows them
+     }
+ 
+     public void onLoadFinished(SparseArray<StorageAsyncLoader.AppsStorageResult> result,
+@@ -257,12 +258,12 @@ public class StorageItemPreferenceController extends AbstractPreferenceControlle
          final StorageAsyncLoader.AppsStorageResult profileData = result.get(
                  Utils.getManagedProfileId(mContext.getSystemService(UserManager.class), userId));
  
@@ -6707,7 +6715,7 @@ index c2a0b6261962dcb99eb8ff8328ef719a8f0297bc..85ade9225444f5ac3e37c03afe811933
  
          if (mSystemPreference != null) {
              // Everything else that hasn't already been attributed is tracked as
-@@ -280,9 +280,18 @@ public class StorageItemPreferenceController extends AbstractPreferenceControlle
+@@ -280,9 +281,18 @@ public class StorageItemPreferenceController extends AbstractPreferenceControlle
                          - otherData.externalStats.appBytes;
              }
  
