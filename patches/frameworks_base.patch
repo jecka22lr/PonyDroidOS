@@ -2202,7 +2202,8 @@ index 0000000000000000000000000000000000000000..af76ba8aa2218a184cc9d17ea167b4eb
 +    private static void field(EditText e, int accent, float dp) {
 +        GradientDrawable box = new GradientDrawable(); box.setColor(0xFFFFFFFF); box.setCornerRadius(4 * dp); box.setStroke(Math.round(dp), INK);
 +        GradientDrawable caret = new GradientDrawable(); caret.setColor(INK); caret.setSize(Math.round(2 * dp), 0);
-+        e.setBackground(box); e.setForeground(ring(accent, dp)); e.setTextCursorDrawable(caret); e.setDefaultFocusHighlightEnabled(false);
++        e.setBackground(new LayerDrawable(new Drawable[]{box, ring(accent, dp)})); e.setForeground(null);   // not as foreground: that one slides away with a long text
++        e.setTextCursorDrawable(caret); e.setDefaultFocusHighlightEnabled(false);
 +        int x = Math.round(10 * dp), y = Math.round(8 * dp); e.setPadding(x, y, x, y);
 +        e.setTextColor(new ColorStateList(new int[][]{{-android.R.attr.state_enabled}, {}}, new int[]{0xFF8A8A8C, INK}));
 +    }
