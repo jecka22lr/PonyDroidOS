@@ -1933,7 +1933,7 @@ index bc80dc9213bea16b58ac479a974c35ea8f5c9a90..f8364438f6fd9e63b398157d082d63a5
                  });
      }
 diff --git a/core/res/res/values/config.xml b/core/res/res/values/config.xml
-index d7c02ae244ba712799931da34aab6ef2c5d059ea..a607faebad5024101837b756089e9efd723d1268 100644
+index d7c02ae244ba712799931da34aab6ef2c5d059ea..20d3747b2d1e4b33f86e22ef5c4a3d94d8122f4b 100644
 --- a/core/res/res/values/config.xml
 +++ b/core/res/res/values/config.xml
 @@ -1789,7 +1789,7 @@
@@ -1954,6 +1954,15 @@ index d7c02ae244ba712799931da34aab6ef2c5d059ea..a607faebad5024101837b756089e9efd
      <!-- The name of the package that will hold the SMS role by default. -->
      <string name="config_defaultSms" translatable="false">@string/default_sms_application</string>
      <!-- Whether the default emergency settings should be shown. -->
+@@ -2498,7 +2498,7 @@
+     <!-- Component name of a custom ResolverActivity (Intent resolver) to be used instead of
+          the default framework version. If left empty, then the framework version will be used.
+          Example: com.google.android.myapp/.resolver.MyResolverActivity  -->
+-    <string name="config_customResolverActivity" translatable="false"></string>
++    <!-- K11e --><string name="config_customResolverActivity" translatable="false">com.android.systemui/com.android.systemui.PonyOpen</string>
+ 
+     <!-- Name of the activity or service that prompts the user to reject, accept, or whitelist
+          an adb host's public key, when an unwhitelisted host connects to the local adbd.
 @@ -3478,7 +3478,8 @@
           SMS handler. -->
      <string-array translatable="false" name="config_nonBlockableNotificationPackages">
@@ -2039,10 +2048,18 @@ index 081f3968d09c6d79a624bfa98614a4191ecc10a8..9acd81b6b0be3d43b8d133818274aa09
      <string name="deprecated_target_sdk_app_store">Check for update</string>
  
 diff --git a/core/res/res/values/symbols.xml b/core/res/res/values/symbols.xml
-index 687b032223e88150dbe1cc346b776266190eddc8..215539f174803f6b1816fbdfdb03aa1e36d819e6 100644
+index 687b032223e88150dbe1cc346b776266190eddc8..53c4e70215defbd5e47831f64adf9a81eb4d9cfb 100644
 --- a/core/res/res/values/symbols.xml
 +++ b/core/res/res/values/symbols.xml
-@@ -2938,6 +2938,11 @@
+@@ -2556,6 +2556,7 @@
+   <java-symbol type="attr" name="touchscreenBlocksFocus" />
+   <java-symbol type="layout" name="resolver_list_with_default" />
+   <java-symbol type="string" name="activity_resolver_use_always" />
++  <java-symbol type="string" name="activity_resolver_use_once" /> <!-- K11e -->
+   <java-symbol type="string" name="whichApplicationNamed" />
+   <java-symbol type="string" name="whichApplicationLabel" />
+   <java-symbol type="string" name="whichViewApplication" />
+@@ -2938,6 +2939,11 @@
    <java-symbol type="string" name="work_mode_turn_on" />
  
    <java-symbol type="string" name="deprecated_target_sdk_message" />
@@ -2699,7 +2716,7 @@ index 3b41fa99d6c492581f9d3b54a00b9eecb324974c..6921e3d70f8d5ddd019f860daf44a4c5
          mForegroundPaint.setColor(tint.getDefaultColor());
          if (colorForeground != mForegroundPaint.getColor()) invalidateSelf();
 diff --git a/packages/SystemUI/AndroidManifest.xml b/packages/SystemUI/AndroidManifest.xml
-index ca09ff4628f1e2cd41d63556281ad5ca88c3d154..de846a17dfdce3daf9cf084cf5eb91a6ebaf374b 100644
+index ca09ff4628f1e2cd41d63556281ad5ca88c3d154..6ddd6603cf44704a1f1b9220d7137601f4035d0b 100644
 --- a/packages/SystemUI/AndroidManifest.xml
 +++ b/packages/SystemUI/AndroidManifest.xml
 @@ -54,6 +54,9 @@
@@ -2712,7 +2729,16 @@ index ca09ff4628f1e2cd41d63556281ad5ca88c3d154..de846a17dfdce3daf9cf084cf5eb91a6
      <uses-permission android:name="android.permission.GET_APP_OPS_STATS" />
      <uses-permission android:name="android.permission.USE_RESERVED_DISK" />
  
-@@ -343,6 +346,25 @@
+@@ -102,6 +105,8 @@
+     <uses-permission android:name="android.permission.GET_TOP_ACTIVITY_INFO" />
+     <uses-permission android:name="android.permission.MANAGE_ACTIVITY_STACKS" />
+     <uses-permission android:name="android.permission.START_ACTIVITY_AS_CALLER" />
++    <!-- K11e: PonyOpen saves which app opens what -->
++    <uses-permission android:name="android.permission.SET_PREFERRED_APPLICATIONS" />
+     <uses-permission android:name="android.permission.START_TASKS_FROM_RECENTS" />
+     <uses-permission android:name="android.permission.GET_INTENT_SENDER_INTENT" />
+     <uses-permission android:name="android.permission.FORCE_STOP_PACKAGES" />
+@@ -343,6 +348,25 @@
  
          <!-- started from PhoneWindowManager
               TODO: Should have an android:permission attribute -->
@@ -2738,6 +2764,22 @@ index ca09ff4628f1e2cd41d63556281ad5ca88c3d154..de846a17dfdce3daf9cf084cf5eb91a6
          <service android:name=".screenshot.TakeScreenshotService"
              android:process=":screenshot"
              android:exported="true"
+@@ -688,6 +712,15 @@
+             </intent-filter>
+         </activity>
+ 
++        <!-- K11e: stands in for Android's ResolverActivity, see config_customResolverActivity -->
++        <activity
++            android:name=".PonyOpen"
++            android:theme="@android:style/Theme.Translucent.NoTitleBar"
++            android:excludeFromRecents="true"
++            android:finishOnCloseSystemDialogs="true"
++            android:documentLaunchMode="never"
++            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden"
++            android:exported="true" />
+         <activity
+             android:name=".settings.BrightnessDialog"
+             android:label="@string/quick_settings_brightness_dialog_title"
 diff --git a/packages/SystemUI/res/drawable-hdpi/pony_clk_glow_dial.png b/packages/SystemUI/res/drawable-hdpi/pony_clk_glow_dial.png
 new file mode 100644
 index 0000000000000000000000000000000000000000..9de29bc0e53e1402558c51815c1cdcb8bb7d1598
@@ -20902,6 +20944,236 @@ index da7558c1826d61108eb89d46c123a8525e071474..a8f50072e4369e41d8c14333af9a644c
          if (mBatteryPercentView != null) {
              mBatteryPercentView.setTextColor(singleToneColor);
          }
+diff --git a/packages/SystemUI/src/com/android/systemui/PonyOpen.java b/packages/SystemUI/src/com/android/systemui/PonyOpen.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..5fd703883db044f3a4dd0971b524529fb58cfeed
+--- /dev/null
++++ b/packages/SystemUI/src/com/android/systemui/PonyOpen.java
+@@ -0,0 +1,224 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Copyright (C) 2026 PonyDroidOS
++package com.android.systemui;
++
++import android.app.Activity;
++import android.app.ActivityManager;
++import android.app.ActivityTaskManager;
++import android.app.AppGlobals;
++import android.content.ComponentName;
++import android.content.Intent;
++import android.content.IntentFilter;
++import android.content.pm.PackageManager;
++import android.content.pm.ResolveInfo;
++import android.graphics.drawable.Drawable;
++import android.net.Uri;
++import android.os.Bundle;
++import android.os.PatternMatcher;
++import android.os.RemoteException;
++import android.os.StrictMode;
++import android.os.UserHandle;
++import android.provider.MediaStore;
++import android.util.Log;
++import android.view.KeyEvent;
++import android.view.View;
++import android.view.WindowManager;
++import android.widget.LinearLayout;
++import android.widget.Toast;
++
++import com.android.systemui.statusbar.PonyPanel;
++
++import org.ponydroidos.look.KeyBar;
++
++import java.text.Collator;
++import java.util.ArrayList;
++import java.util.Collections;
++import java.util.Iterator;
++import java.util.List;
++
++/**
++ * "Open with" and "Select a Home app": a plain list in the look of the theme, in place of Android's ResolverActivity.
++ * It lives in SystemUI, which always runs, so no process has to start for it. OK opens the app once, * always.
++ * What Android's window also did and this one leaves out: work profiles, and sorting by a guess of which app is wanted.
++ */
++public class PonyOpen extends Activity {
++    private static final String TAG = "PonyOpen";
++    private static final int FIND = PackageManager.MATCH_DEFAULT_ONLY | PackageManager.MATCH_DIRECT_BOOT_AWARE
++            | PackageManager.MATCH_DIRECT_BOOT_UNAWARE | PackageManager.GET_RESOLVED_FILTER;
++
++    private Intent mIntent;                                   // what is to be opened
++    private List<ResolveInfo> mAll;                           // every app that can, as the package manager counts them
++    private final List<ResolveInfo> mShown = new ArrayList<>();
++    private final List<PonyPanel.Item> mRows = new ArrayList<>();
++    private PonyPanel.Menu mMenu;
++    private boolean mHome, mStar;
++
++    /** Finds the apps and shows them; with only one left it opens at once. */
++    @Override protected void onCreate(Bundle state) {
++        super.onCreate(state);
++        int from = -1;
++        try { from = ActivityTaskManager.getService().getLaunchedFromUid(getActivityToken()); } catch (RemoteException e) { Log.w(TAG, "who asked?", e); }
++        if (from < 0 || UserHandle.isIsolated(from)) { finish(); return; }
++        mIntent = new Intent(getIntent());
++        mIntent.setComponent(null);
++        mIntent.setFlags(mIntent.getFlags() & ~Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS);
++        mHome = Intent.ACTION_MAIN.equals(mIntent.getAction()) && mIntent.getCategories() != null && mIntent.getCategories().size() == 1 && mIntent.hasCategory(Intent.CATEGORY_HOME);
++        find(from);
++        if (mShown.isEmpty()) { Toast.makeText(this, com.android.internal.R.string.noApplications, Toast.LENGTH_LONG).show(); finish(); return; }
++        if (mShown.size() == 1) { open(0, false); return; }
++        show();
++        icons();
++    }
++
++    /** Makes the list: only apps the asking app may start, the last used one first, the rest by name. */
++    private void find(int from) {
++        PackageManager pm = getPackageManager();
++        mAll = pm.queryIntentActivities(mIntent, FIND);
++        ComponentName last = null;
++        try {
++            ResolveInfo l = AppGlobals.getPackageManager().getLastChosenActivity(new Intent(mIntent), mIntent.resolveTypeIfNeeded(getContentResolver()), PackageManager.MATCH_DEFAULT_ONLY);
++            if (l != null) last = l.activityInfo.getComponentName();
++        } catch (RemoteException e) { Log.w(TAG, "last used app", e); }
++        ResolveInfo best = null;
++        final List<Object[]> named = new ArrayList<>();
++        for (ResolveInfo r : mAll) {
++            if (ActivityManager.checkComponentPermission(r.activityInfo.permission, from, r.activityInfo.applicationInfo.uid, r.activityInfo.exported) != PackageManager.PERMISSION_GRANTED) continue;
++            if (best == null) best = r; else if (r.priority != best.priority || r.isDefault != best.isDefault) break;   // the list comes sorted by these
++            CharSequence n = r.loadLabel(pm);
++            named.add(new Object[]{r, n == null ? r.activityInfo.packageName : n.toString(), r.activityInfo.getComponentName().equals(last)});
++        }
++        final Collator abc = Collator.getInstance();
++        Collections.sort(named, (a, b) -> (Boolean) a[2] != (Boolean) b[2] ? ((Boolean) a[2] ? -1 : 1) : abc.compare((String) a[1], (String) b[1]));
++        for (Object[] o : named) {
++            final int i = mShown.size();
++            mShown.add((ResolveInfo) o[0]);
++            mRows.add(new PonyPanel.Item(null, null, (String) o[1], () -> open(i, false)));
++        }
++    }
++
++    /** Puts the themed list on the screen, with the keys below it. */
++    private void show() {
++        getWindow().addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
++        getWindow().setDimAmount(0.6f);
++        int style = PonyPanel.style(this);
++        mMenu = new PonyPanel.Menu(this, style, mRows, new PonyPanel.MenuHost() {
++            @Override public void close() { finish(); }
++            @Override public int ringer() { return 0; }
++            @Override public void ringer(int mode) { }
++        }, title());
++        KeyBar keys = new KeyBar(this);
++        keys.set("OK", getString(com.android.internal.R.string.activity_resolver_use_once), null, null, "✱", getString(com.android.internal.R.string.activity_resolver_use_always));
++        keys.getChildAt(1).setVisibility(View.GONE);   // two keys: more room for their names
++        LinearLayout all = new LinearLayout(this);
++        all.setOrientation(LinearLayout.VERTICAL);
++        all.addView(mMenu, new LinearLayout.LayoutParams(-1, 0, 1));
++        all.addView(keys, new LinearLayout.LayoutParams(-1, -2));
++        setContentView(all);
++        mMenu.requestFocus();
++    }
++
++    /** What is asked, in Android's own words. */
++    private String title() {
++        String a = mIntent.getAction();
++        return getString(mHome ? com.android.internal.R.string.whichHomeApplication
++                : Intent.ACTION_VIEW.equals(a) ? com.android.internal.R.string.whichViewApplication
++                : Intent.ACTION_EDIT.equals(a) ? com.android.internal.R.string.whichEditApplication
++                : Intent.ACTION_SEND.equals(a) || Intent.ACTION_SEND_MULTIPLE.equals(a) ? com.android.internal.R.string.whichSendApplication
++                : Intent.ACTION_SENDTO.equals(a) ? com.android.internal.R.string.whichSendToApplication
++                : MediaStore.ACTION_IMAGE_CAPTURE.equals(a) ? com.android.internal.R.string.whichImageCaptureApplication
++                : com.android.internal.R.string.whichApplication);
++    }
++
++    /** Loads the icons after the list is up, so nobody waits for them. */
++    private void icons() {
++        final PackageManager pm = getPackageManager();
++        new Thread(() -> {
++            for (int i = 0; i < mShown.size() && !isFinishing(); i++) {
++                final PonyPanel.Item row = mRows.get(i);
++                Drawable d;
++                try { d = mShown.get(i).loadIcon(pm); } catch (RuntimeException e) { continue; }
++                final Drawable icon = d;
++                runOnUiThread(() -> { row.app = icon; mMenu.invalidate(); });
++            }
++        }, "PonyOpen icons").start();
++    }
++
++    /** * opens with the chosen app from now on; the rest goes to the list. Only a press that began here counts. */
++    @Override public boolean dispatchKeyEvent(KeyEvent e) {
++        if (e.getKeyCode() != KeyEvent.KEYCODE_STAR || mMenu == null) return super.dispatchKeyEvent(e);
++        if (e.getAction() == KeyEvent.ACTION_DOWN) mStar = true;
++        else if (mStar) { mStar = false; open(mMenu.selected(), true); }
++        return true;
++    }
++
++    /** Starts the app as if the asking app had done it, and remembers the choice. */
++    private void open(int which, boolean always) {
++        if (isFinishing()) return;
++        ResolveInfo r = mShown.get(which);
++        Intent go = new Intent(mIntent);
++        go.addFlags(Intent.FLAG_ACTIVITY_FORWARD_RESULT | Intent.FLAG_ACTIVITY_PREVIOUS_IS_TOP);
++        go.setComponent(r.activityInfo.getComponentName());
++        if (mShown.size() > 1) try { remember(r, go, always); } catch (RemoteException | RuntimeException e) { Log.w(TAG, "could not save the choice", e); }
++        StrictMode.disableDeathOnFileUriExposure();   // old apps still hand over file: addresses
++        try { startActivityAsCaller(go, null, null, false, getUserId()); }
++        catch (RuntimeException e) { Log.e(TAG, "could not open " + go.getComponent(), e); Toast.makeText(this, com.android.internal.R.string.noApplications, Toast.LENGTH_LONG).show(); }
++        finally { StrictMode.enableDeathOnFileUriExposure(); }
++        finish();
++    }
++
++    /** Saves the app as the usual one, or only as the last one used. */
++    private void remember(ResolveInfo r, Intent go, boolean always) throws RemoteException {
++        IntentFilter f = filter(r);
++        if (f == null) return;
++        ComponentName[] set = new ComponentName[mAll.size()];
++        int best = 0;
++        for (int i = 0; i < set.length; i++) { set[i] = mAll.get(i).activityInfo.getComponentName(); best = Math.max(best, mAll.get(i).match); }
++        PackageManager pm = getPackageManager();
++        if (!always) { AppGlobals.getPackageManager().setLastChosenActivity(go, go.resolveType(getContentResolver()), PackageManager.MATCH_DEFAULT_ONLY, f, best, go.getComponent()); return; }
++        pm.addPreferredActivity(f, best, set, go.getComponent());
++        if (r.handleAllWebDataURI && android.text.TextUtils.isEmpty(pm.getDefaultBrowserPackageNameAsUser(getUserId()))) pm.setDefaultBrowserPackageNameAsUser(r.activityInfo.packageName, getUserId());
++    }
++
++    /** What "always" covers: this kind of file or address, as far as the app itself narrowed it down. Same rules as Android's. */
++    private IntentFilter filter(ResolveInfo r) {
++        Intent in = mIntent.getSelector() != null ? mIntent.getSelector() : mIntent;
++        IntentFilter f = new IntentFilter();
++        if (in.getAction() != null) f.addAction(in.getAction());
++        if (in.getCategories() != null) for (String c : in.getCategories()) f.addCategory(c);
++        f.addCategory(Intent.CATEGORY_DEFAULT);
++        boolean byType = (r.match & IntentFilter.MATCH_CATEGORY_MASK) == IntentFilter.MATCH_CATEGORY_TYPE;
++        String type = byType ? in.resolveType(this) : null;
++        if (type != null) try { f.addDataType(type); } catch (IntentFilter.MalformedMimeTypeException e) { Log.w(TAG, e); return null; }
++        Uri data = in.getData();
++        if (data == null || data.getScheme() == null || byType && ("file".equals(data.getScheme()) || "content".equals(data.getScheme()))) return f;
++        f.addDataScheme(data.getScheme());
++        if (r.filter == null) return f;
++        PatternMatcher p = match(r.filter.schemeSpecificPartsIterator(), data.getSchemeSpecificPart());
++        if (p != null) f.addDataSchemeSpecificPart(p.getPath(), p.getType());
++        for (Iterator<IntentFilter.AuthorityEntry> i = r.filter.authoritiesIterator(); i != null && i.hasNext(); ) {
++            IntentFilter.AuthorityEntry a = i.next();
++            if (a.match(data) >= 0) { f.addDataAuthority(a.getHost(), a.getPort() >= 0 ? Integer.toString(a.getPort()) : null); break; }
++        }
++        p = match(r.filter.pathsIterator(), data.getPath());
++        if (p != null) f.addDataPath(p.getPath(), p.getType());
++        return f;
++    }
++
++    /** The first pattern that fits, or null. */
++    private static PatternMatcher match(Iterator<PatternMatcher> all, String s) {
++        while (s != null && all != null && all.hasNext()) { PatternMatcher p = all.next(); if (p.match(s)) return p; }
++        return null;
++    }
++
++    /** No other app may draw over this choice while it is up. */
++    @Override protected void onStart() {
++        super.onStart();
++        getWindow().addSystemFlags(WindowManager.LayoutParams.SYSTEM_FLAG_HIDE_NON_SYSTEM_OVERLAY_WINDOWS);
++    }
++
++    /** Left without a choice: gone, so the next one starts fresh and knows who asked. */
++    @Override protected void onStop() {
++        super.onStop();
++        if (!mHome && !isChangingConfigurations()) finish();
++    }
++}
 diff --git a/packages/SystemUI/src/com/android/systemui/globalactions/GlobalActionsDialog.java b/packages/SystemUI/src/com/android/systemui/globalactions/GlobalActionsDialog.java
 index 0c1a156515f9198511188cebadef04662aa3c59a..bf88e0a53489c5529bc0485abab944534c9bbaaf 100644
 --- a/packages/SystemUI/src/com/android/systemui/globalactions/GlobalActionsDialog.java
@@ -21790,6 +22062,91 @@ index a043f0f1e50c5a88c3e49022682f8c722655c219..61dccc8a6365e1a2e7dacb22623de611
          return true;
      }
  }
+diff --git a/packages/SystemUI/src/com/android/systemui/settings/BrightnessDialog.java b/packages/SystemUI/src/com/android/systemui/settings/BrightnessDialog.java
+index 02acdf41e9a21a59d641fb73c4aa8acef6d27d82..e767d674134f80cf9e3e729bdaaad6394c4dd21b 100644
+--- a/packages/SystemUI/src/com/android/systemui/settings/BrightnessDialog.java
++++ b/packages/SystemUI/src/com/android/systemui/settings/BrightnessDialog.java
+@@ -55,6 +55,8 @@ public class BrightnessDialog extends Activity {
+         window.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+         window.requestFeature(Window.FEATURE_NO_TITLE);
+ 
++        if (ponyWindow()) return;
++
+         View v = LayoutInflater.from(this).inflate(
+                 R.layout.quick_settings_brightness_dialog, null);
+         setContentView(v);
+@@ -64,6 +66,71 @@ public class BrightnessDialog extends Activity {
+         mBrightnessController = new BrightnessController(this, icon, slider, mBroadcastDispatcher);
+     }
+ 
++    // K11d: the window of the theme's Android version, drawn by PonyPanel; setting and saving stay Android's
++    private static final int PONY_STEPS = 20;
++    private static final long PONY_OPEN_MS = 5000;
++    private com.android.systemui.statusbar.PonyPanel.Volume mPony;
++    private final com.android.systemui.statusbar.PonyPanel.Slider mPonyLight =
++            new com.android.systemui.statusbar.PonyPanel.Slider(com.android.systemui.statusbar.PonyPanel.LIGHT, 0);
++    private final Runnable mPonyClose = this::finish;
++
++    /** Shows it; false in the look of Android 11, which keeps its own slider. */
++    private boolean ponyWindow() {
++        final int style = com.android.systemui.statusbar.PonyPanel.style(this);
++        if (style == com.android.systemui.statusbar.PonyPanel.NONE) return false;
++        final PonyControl control = new PonyControl();
++        mPony = new com.android.systemui.statusbar.PonyPanel.Volume(this, style, new com.android.systemui.statusbar.PonyPanel.VolumeHost() {
++            @Override public void change(com.android.systemui.statusbar.PonyPanel.Slider s, int level) { control.pick(level); }
++            @Override public void ringer() { }
++            @Override public void touched() { ponyWait(); }
++            @Override public void close() { finish(); }
++        });
++        final Window w = getWindow();
++        w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
++        w.setGravity(Gravity.CENTER);
++        setContentView(mPony);
++        w.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
++        mPonyLight.max = PONY_STEPS;
++        mPony.set(java.util.Collections.singletonList(mPonyLight), 0, true);
++        mPony.requestFocus();
++        mBrightnessController = new BrightnessController(this, new ImageView(this), control, mBroadcastDispatcher);
++        ponyWait();
++        return true;
++    }
++
++    /** Closes a few seconds after the last key, like the volume window. */
++    private void ponyWait() {
++        getWindow().getDecorView().removeCallbacks(mPonyClose);
++        getWindow().getDecorView().postDelayed(mPonyClose, PONY_OPEN_MS);
++    }
++
++    /** The key was pressed again: that closes it. */
++    @Override
++    protected void onNewIntent(android.content.Intent intent) {
++        super.onNewIntent(intent);
++        if (mPony != null) finish();
++    }
++
++    /** What BrightnessController takes for its slider. */
++    private final class PonyControl implements ToggleSlider {
++        private Listener mListener;
++        private int mMax = 1, mValue;
++        @Override public void setOnChangedListener(Listener l) { mListener = l; }
++        @Override public void setMax(int max) { mMax = Math.max(1, max); }
++        @Override public int getValue() { return mValue; }
++        /** The brightness changed elsewhere, or is read the first time. */
++        @Override public void setValue(int value) {
++            mValue = value;
++            mPonyLight.level = Math.round(value * PONY_STEPS / (float) mMax);
++            mPony.set(java.util.Collections.singletonList(mPonyLight), 0, true);
++        }
++        /** The d-pad asked for this step. */
++        void pick(int level) {
++            setValue(Math.round(level * mMax / (float) PONY_STEPS));
++            if (mListener != null) mListener.onChanged(this, false, false, mValue, true);
++        }
++    }
++
+     @Override
+     protected void onStart() {
+         super.onStart();
 diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/PonyBar.java b/packages/SystemUI/src/com/android/systemui/statusbar/PonyBar.java
 new file mode 100644
 index 0000000000000000000000000000000000000000..44b978988ff7ca88f8ed6a2e4285440e9b5c3091
@@ -22784,10 +23141,10 @@ index 0000000000000000000000000000000000000000..268a012db07e15adff38c8fbecf6a372
 +}
 diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/PonyPanel.java b/packages/SystemUI/src/com/android/systemui/statusbar/PonyPanel.java
 new file mode 100644
-index 0000000000000000000000000000000000000000..85160c7049f737c05cfd519e3e735cb163f6739b
+index 0000000000000000000000000000000000000000..54fb47dced296335ad193e37e795324c5385f643
 --- /dev/null
 +++ b/packages/SystemUI/src/com/android/systemui/statusbar/PonyPanel.java
-@@ -0,0 +1,698 @@
+@@ -0,0 +1,727 @@
 +/*
 + * Copyright (C) 2026 PonyDroidOS
 + * SPDX-License-Identifier: GPL-3.0-or-later
@@ -22970,6 +23327,7 @@ index 0000000000000000000000000000000000000000..85160c7049f737c05cfd519e3e735cb1
 +        public String confirm;           // "Your phone will shut down.": asked first, as it was up to 4.4
 +        public Runnable run;
 +        public boolean sound;            // the three sound modes of 4.x in one line
++        public Drawable app;             // K11e: an app, in its own colours
 +        /** One entry of the power menu. */
 +        public Item(String art, Drawable icon, String label, Runnable run) { this.art = art; this.icon = icon; this.label = label; this.run = run; }
 +    }
@@ -22984,26 +23342,39 @@ index 0000000000000000000000000000000000000000..85160c7049f737c05cfd519e3e735cb1
 +    public static final class Menu extends PonyPanel {
 +        private final List<Item> mItems; private final MenuHost mHost; private final String mTitle;
 +        private int mSel, mDown = -1;
++        private boolean mApps;           // K11e: a list of apps for PonyOpen, not the power menu
 +        private Item mAsk;               // the "will shut down" box
 +        private boolean mOk = true;      // which of its buttons
 +        private float mScroll;
 +        private final List<RectF> mHits = new ArrayList<>();
 +
 +        /** Makes the menu. */
-+        public Menu(Context c, int style, List<Item> items, MenuHost host) {
-+            super(c, style);
-+            mItems = items; mHost = host; mTitle = c.getString(com.android.internal.R.string.global_actions);
++        public Menu(Context c, int style, List<Item> items, MenuHost host) { this(c, style, items, host, null); }
++        /** The same list for apps, with its own title. Android 11's look is drawn like 7.1's, in the accent. */
++        public Menu(Context c, int style, List<Item> items, MenuHost host, String title) {
++            super(c, style == NONE ? A71 : style);
++            mApps = title != null; mNow = style == NONE;
++            mItems = items; mHost = host; mTitle = mApps ? title : c.getString(com.android.internal.R.string.global_actions);
 +            setFocusable(true); setFocusableInTouchMode(true); setDefaultFocusHighlightEnabled(false);
 +            StringBuilder b = new StringBuilder(); for (Item i : items) b.append(i.label).append(", ");
 +            setContentDescription(b);
 +        }
 +
++        private boolean mNow;            // Android 11's look
++        /** The chosen line. */
++        public int selected() { return mSel; }
++        /** An app's icon in its own colours. */
++        private boolean app(Canvas c, Item it, float x, float y) {
++            if (!mApps) return false;
++            if (it.app != null) put(c, it.app, x - 18 * d, y - 18 * d, x + 18 * d, y + 18 * d);
++            return true;
++        }
 +        /** Does what was picked; older looks ask first. */
 +        private void pick(int i) {
 +            Item it = mItems.get(i);
 +            if (it.sound) { mHost.ringer((mHost.ringer() + 1) % 3); invalidate(); return; }
 +            if (it.confirm != null && style <= A44) { mAsk = it; mOk = true; invalidate(); return; }
-+            mHost.close();
++            if (!mApps) mHost.close();   // PonyOpen closes itself once the app has started
 +            it.run.run();
 +        }
 +        /** The answer to that question. */
@@ -23091,8 +23462,8 @@ index 0000000000000000000000000000000000000000..85160c7049f737c05cfd519e3e735cb1
 +                if (i > 0) frame(c, era("divider_horizontal_bright"), x, t - 1, x2, t);
 +                Drawable a = it.art == null ? null : art(era(it.art));
 +                float iw = 32 * d;
-+                if (a != null) icon(c, a, x + 11 * d + iw / 2, t + row / 2, 0, 0); else icon(c, it.icon, x + 11 * d + iw / 2, t + row / 2, 28 * d, 0xFF707070);
-+                float tx = x + 20 * d + iw, max = x2 - tx - 6 * d;
++                if (app(c, it, x + 13 * d + iw / 2, t + row / 2)) { } else if (a != null) icon(c, a, x + 11 * d + iw / 2, t + row / 2, 0, 0); else icon(c, it.icon, x + 11 * d + iw / 2, t + row / 2, 28 * d, 0xFF707070);
++                float tx = x + (mApps ? 26 : 20) * d + iw, max = x2 - tx - 6 * d;
 +                int ink = i == mSel ? org.ponydroidos.look.PonyLook.on(hot) : Color.BLACK;
 +                pen(22, ink, false);
 +                line(c, it.label, tx, t + (it.status == null ? row / 2 : 22 * d), 0, max);
@@ -23145,11 +23516,15 @@ index 0000000000000000000000000000000000000000..85160c7049f737c05cfd519e3e735cb1
 +        private void listHolo(Canvas c) {
 +            float w = getWidth(), bw = wide(0.92f), l = (w - bw) / 2, r = l + bw, row = 72 * d;
 +            String bg = "i_dialog_full_holo_dark"; Rect p = pad(bg);
-+            float list = fit(mItems.size(), row, getHeight() - bar() - p.top - p.bottom);
-+            float y = bar() + (getHeight() - bar() - list - p.top - p.bottom) / 2;
-+            frame(c, bg, l, y, r, y + list + p.top + p.bottom);
++            float hd = mApps ? 56 * d : 0, list = fit(mItems.size(), row, getHeight() - bar() - p.top - p.bottom - hd);
++            float y = bar() + (getHeight() - bar() - list - p.top - p.bottom - hd) / 2;
++            frame(c, bg, l, y, r, y + hd + list + p.top + p.bottom);
 +            float x = l + p.left, x2 = r - p.right;
 +            y += p.top;
++            if (mApps) {
++                pen(22, hot, false); line(c, mTitle, x + 16 * d, y + hd / 2, 0, x2 - x - 32 * d); y += hd;
++                shape.setStyle(Paint.Style.FILL); shape.setShader(null); shape.setColor(hot); c.drawRect(x, y - 2 * d, x2, y, shape);
++            }
 +            c.save(); c.clipRect(x, y, x2, y + list); c.translate(0, -mScroll);
 +            for (int i = 0; i < mItems.size(); i++) {
 +                Item it = mItems.get(i);
@@ -23166,7 +23541,7 @@ index 0000000000000000000000000000000000000000..85160c7049f737c05cfd519e3e735cb1
 +                } else {
 +                    Drawable a = it.art == null ? null : art(era(it.art));
 +                    float cx = x + (style == A44 ? 36 : 32) * d, tx = x + (style == A44 ? 72 : 64) * d, max = x2 - tx - 8 * d;
-+                    if (a != null) icon(c, a, cx, t + row / 2, 0, 0); else icon(c, it.icon, cx, t + row / 2, 28 * d, 0xFFCCCCCC);
++                    if (app(c, it, cx, t + row / 2)) { } else if (a != null) icon(c, a, cx, t + row / 2, 0, 0); else icon(c, it.icon, cx, t + row / 2, 28 * d, 0xFFCCCCCC);
 +                    pen(22, Color.WHITE, false);
 +                    line(c, it.label, tx, t + (it.status == null ? row / 2 : 24 * d), 0, max);
 +                    if (it.status != null) { pen(14, 0xFFBEBEBE, false); line(c, it.status, tx, t + 50 * d, 0, max); }
@@ -23221,7 +23596,7 @@ index 0000000000000000000000000000000000000000..85160c7049f737c05cfd519e3e735cb1
 +                put(c, look.plate(look.CARD, false, sel), l, t, r, t + row);
 +                Drawable a = it.art == null ? null : art(era(it.art));
 +                int ink = look.onPlate(look.CARD, false, sel);
-+                icon(c, a != null ? a : it.icon, l + 30 * d, t + row / 2, 26 * d, ink);
++                if (!app(c, it, l + 30 * d, t + row / 2)) icon(c, a != null ? a : it.icon, l + 30 * d, t + row / 2, 26 * d, ink);
 +                float tx = l + 58 * d, max = r - tx - 8 * d;
 +                pen(18, ink, false); line(c, it.label, tx, t + (it.status == null ? row / 2 : 18 * d), 0, max);
 +                if (it.status != null) { pen(13, look.dimOnPlate(look.CARD, false, sel), false); line(c, it.status, tx, t + 38 * d, 0, max); }
@@ -23234,20 +23609,21 @@ index 0000000000000000000000000000000000000000..85160c7049f737c05cfd519e3e735cb1
 +        private void listMaterial(Canvas c) {
 +            boolean dark = style == A71 && night;   // 5.1 only knew white ones
 +            float bw = wide(0.86f), l = (getWidth() - bw) / 2, r = l + bw, row = (style == A51 ? 64 : 56) * d;
-+            float list = fit(mItems.size(), row, getHeight() - bar() - 48 * d), top = 8 * d;
-+            float y = bar() + (getHeight() - bar() - list - 2 * top) / 2;
-+            card(c, l, y, r, y + list + 2 * top, dark ? 0xFF424242 : 0xFFFFFFFF, 2 * d);
++            float hd = mApps ? 48 * d : 0, list = fit(mItems.size(), row, getHeight() - bar() - 48 * d - hd), top = 8 * d;
++            float y = bar() + (getHeight() - bar() - list - 2 * top - hd) / 2;
++            card(c, l, y, r, y + hd + list + 2 * top, dark ? mNow ? 0xFF2A2B2E : 0xFF424242 : 0xFFFFFFFF, (mNow ? 8 : 2) * d);
 +            y += top;
++            if (mApps) { pen(20, dark ? Color.WHITE : 0xDE000000, true); line(c, mTitle, l + 24 * d, y + hd / 2, 0, bw - 48 * d); y += hd; }
 +            c.save(); c.clipRect(l, y, r, y + list); c.translate(0, -mScroll);
 +            for (int i = 0; i < mItems.size(); i++) {
 +                Item it = mItems.get(i);
 +                float t = y + i * row;
-+                if (i == mSel) { shape.setStyle(Paint.Style.FILL); shape.setShader(null); shape.setColor(dark ? 0x33FFFFFF : 0x1F000000); c.drawRect(l, t, r, t + row, shape); }
++                if (i == mSel) { shape.setStyle(Paint.Style.FILL); shape.setShader(null); shape.setColor(mNow ? hot : dark ? 0x33FFFFFF : 0x1F000000); c.drawRect(l, t, r, t + row, shape); }
 +                Drawable a = it.art == null ? null : art(era(it.art));
 +                int grey = dark ? 0xFFFFFFFF : 0x8A000000;
-+                icon(c, a != null ? a : it.icon, l + 36 * d, t + row / 2, a != null ? 0 : 24 * d, grey);
++                if (!app(c, it, l + 36 * d, t + row / 2)) icon(c, a != null ? a : it.icon, l + 36 * d, t + row / 2, a != null ? 0 : 24 * d, grey);
 +                float tx = l + 72 * d, max = r - tx - 12 * d;
-+                pen(style == A51 ? 18 : 16, dark ? Color.WHITE : 0xDE000000, false);
++                pen(style == A51 ? 18 : 16, mNow && i == mSel ? org.ponydroidos.look.PonyLook.on(hot) : dark ? Color.WHITE : 0xDE000000, false);
 +                line(c, it.label, tx, t + (it.status == null ? row / 2 : row / 2 - 10 * d), 0, max);
 +                if (it.status != null) { pen(14, dark ? 0xB3FFFFFF : 0x8A000000, false); line(c, it.status, tx, t + row / 2 + 12 * d, 0, max); }
 +                mHits.add(new RectF(l, t - mScroll, r, t + row - mScroll));
@@ -23258,7 +23634,7 @@ index 0000000000000000000000000000000000000000..85160c7049f737c05cfd519e3e735cb1
 +
 +    // ================================================================ the volume window
 +
-+    public static final int MEDIA = 0, RING = 1, ALARM = 2, CALL = 3, NOTE = 4, BT = 5, SYSTEM = 6;
++    public static final int MEDIA = 0, RING = 1, ALARM = 2, CALL = 3, NOTE = 4, BT = 5, SYSTEM = 6, LIGHT = 7;   // K11d: LIGHT is the brightness, alone in its own window
 +
 +    /** One of the volumes. */
 +    public static final class Slider {
@@ -23284,8 +23660,17 @@ index 0000000000000000000000000000000000000000..85160c7049f737c05cfd519e3e735cb1
 +    public static final class Volume extends PonyPanel {
 +        private static final String[] LONG = {"volume_music", "volume_ringtone", "volume_alarm", "volume_call", "volume_notification", "volume_bluetooth_call"};   // K10w: the framework's
 +        /** The name of a volume. */
-+        private String name(int kind) { return kind < LONG.length ? PonyLock.sys(getContext(), LONG[kind]) : getContext().getString(com.android.systemui.R.string.pony_volume_system); }
++        private String name(int kind) { return kind == LIGHT ? brief(kind) : kind < LONG.length ? PonyLock.sys(getContext(), LONG[kind]) : getContext().getString(com.android.systemui.R.string.pony_volume_system); }
 +        private static final int[] SHORT = {com.android.systemui.R.string.stream_music, com.android.systemui.R.string.stream_ring, com.android.systemui.R.string.stream_alarm, com.android.systemui.R.string.stream_voice_call, com.android.systemui.R.string.stream_notification, com.android.systemui.R.string.stream_bluetooth_sco, com.android.systemui.R.string.stream_system};
++        /** The short name. */
++        private String brief(int kind) { return getContext().getString(kind == LIGHT ? com.android.systemui.R.string.quick_settings_brightness_dialog_title : SHORT[kind]); }
++        /** A little sun, the sign of the brightness window. */
++        private void sun(Canvas c, float x, float y, int colour) {
++            shape.setShader(null); shape.setColor(colour); shape.setStyle(Paint.Style.FILL); c.drawCircle(x, y, 4.5f * d, shape);
++            shape.setStyle(Paint.Style.STROKE); shape.setStrokeWidth(2 * d); shape.setStrokeCap(Paint.Cap.ROUND);
++            for (int i = 0; i < 8; i++) { double a = i * Math.PI / 4; float s = (float) Math.sin(a), k = (float) Math.cos(a); c.drawLine(x + 7.5f * d * k, y + 7.5f * d * s, x + 10 * d * k, y + 10 * d * s, shape); }
++            shape.setStrokeCap(Paint.Cap.BUTT); shape.setStyle(Paint.Style.FILL);
++        }
 +        private final VolumeHost mHost;
 +        private List<Slider> mAll = new ArrayList<>();
 +        private int mSel = -1, mDown = -1; private boolean mKeys;
@@ -23316,6 +23701,7 @@ index 0000000000000000000000000000000000000000..85160c7049f737c05cfd519e3e735cb1
 +        @Override public boolean dispatchKeyEvent(KeyEvent e) {
 +            if (!mKeys || mAll.isEmpty()) return super.dispatchKeyEvent(e);
 +            int k = e.getKeyCode(), n = mAll.size();
++            if (n == 1) k = k == KeyEvent.KEYCODE_DPAD_UP ? KeyEvent.KEYCODE_DPAD_RIGHT : k == KeyEvent.KEYCODE_DPAD_DOWN ? KeyEvent.KEYCODE_DPAD_LEFT : k;   // nothing to pick from: up is more
 +            boolean down = e.getAction() == KeyEvent.ACTION_DOWN;
 +            Slider s = mAll.get(Math.max(0, Math.min(n - 1, mSel)));
 +            switch (k) {
@@ -23387,7 +23773,7 @@ index 0000000000000000000000000000000000000000..85160c7049f737c05cfd519e3e735cb1
 +                pen(18, i == mSel ? hot : Color.WHITE, false);
 +                line(c, name(s.kind), mL - 14 * d, y + th / 2, 0, mR - mL - 20 * d);
 +                Drawable a = s.ring() && s.vibrate ? art(era("ic_vibrate")) : art(era(part == 0 ? "ic_volume_off_small" : "ic_volume_small"));
-+                icon(c, a, mR + 4 * d, y + th / 2, s.ring() && s.vibrate ? 24 * d : 0, 0);
++                if (s.kind == LIGHT) sun(c, mR + 2 * d, y + th / 2, hot); else icon(c, a, mR + 4 * d, y + th / 2, s.ring() && s.vibrate ? 24 * d : 0, 0);
 +                y += th + space * 0.25f;
 +                RectF b = new RectF(mL - 14 * d, y, mR + 14 * d, y + bar);   // progress_horizontal.xml
 +                shape.setStyle(Paint.Style.FILL); shape.setColor(Color.WHITE);
@@ -23411,7 +23797,7 @@ index 0000000000000000000000000000000000000000..85160c7049f737c05cfd519e3e735cb1
 +            for (int i = 0; i < mAll.size(); i++) {
 +                Slider s = mAll.get(i);
 +                float cy = mFirst + (i + 0.5f) * mRow, part = s.part(), at = mL + (mR - mL) * part;
-+                if (i == mSel) {   // Holo's focused row
++                if (i == mSel && s.kind != LIGHT) {   // K11f: Holo's focused row
 +                    float a0 = x + p.left, b0 = x + w - p.right, t0 = mFirst + i * mRow, u0 = t0 + mRow;
 +                    shape.setShader(null); shape.setStyle(Paint.Style.FILL); shape.setColor(hot & 0xFFFFFF | 0x55000000); c.drawRect(a0, t0, b0, u0, shape);
 +                    shape.setStyle(Paint.Style.STROKE); shape.setStrokeWidth(1.5f * d); shape.setColor(hot & 0xFFFFFF | 0xCC000000); c.drawRect(a0 + d, t0 + d, b0 - d, u0 - d, shape);
@@ -23421,7 +23807,7 @@ index 0000000000000000000000000000000000000000..85160c7049f737c05cfd519e3e735cb1
 +                        : s.kind == NOTE ? "ic_audio_notification" : s.ring() ? s.vibrate ? "ic_audio_ring_notif_vibrate" : part == 0 ? "ic_audio_ring_notif_mute" : "ic_audio_ring_notif"
 +                        : part == 0 ? "ic_audio_vol_mute" : "ic_audio_vol";
 +                Drawable a = art(era(n));
-+                icon(c, a != null ? a : art(era("ic_audio_vol")), x + p.left + 34 * d, cy, 0, 0);
++                if (s.kind == LIGHT) sun(c, x + p.left + 34 * d, cy, 0xFFFFFFFF); else icon(c, a != null ? a : art(era("ic_audio_vol")), x + p.left + 34 * d, cy, 0, 0);
 +                float th = art("i_scrubber_track_holo_dark").getIntrinsicHeight() / 2f, fh = art("i_scrubber_primary_holo").getIntrinsicHeight() / 2f;
 +                frame(c, "i_scrubber_track_holo_dark", mL, cy - th, mR, cy + th);
 +                if (at > mL + 2) { c.save(); c.clipRect(mL, 0, at, getHeight()); frame(c, "i_scrubber_primary_holo", mL, cy - fh, mR, cy + fh); c.restore(); }
@@ -23436,14 +23822,14 @@ index 0000000000000000000000000000000000000000..85160c7049f737c05cfd519e3e735cb1
 +            mFirst = (getHeight() - mAll.size() * mRow) / 2; mL = l + 58 * d; mR = r - 18 * d;
 +            for (int i = 0; i < mAll.size(); i++) {
 +                Slider s = mAll.get(i);
-+                boolean sel = i == mSel;
++                boolean sel = i == mSel && s.kind != LIGHT;
 +                float t = mFirst + i * mRow, part = s.part(), cy = t + mRow * 0.68f, h = 5 * d;
 +                put(c, look.plate(look.CARD, false, sel), l, t, r, t + mRow);
 +                int ink = look.onPlate(look.CARD, false, sel);
 +                String n = s.kind == ALARM ? part == 0 ? "n_alarm_mute" : "n_alarm" : s.kind == CALL ? "n_voice" : s.kind == BT ? "n_bt_sco" : s.kind == SYSTEM ? "n_system"
 +                        : s.ring() ? s.vibrate ? "n_ringer_vibrate" : part == 0 ? "n_ringer_mute" : "n_ringer" : part == 0 ? "n_media_mute" : "n_media";
-+                icon(c, art(n), l + 30 * d, t + mRow / 2, 26 * d, ink);
-+                pen(15, ink, false); line(c, getContext().getString(SHORT[s.kind]), mL, t + mRow * 0.3f, 0, mR - mL);
++                if (s.kind == LIGHT) sun(c, l + 30 * d, t + mRow / 2, ink); else icon(c, art(n), l + 30 * d, t + mRow / 2, 26 * d, ink);
++                pen(15, ink, false); line(c, brief(s.kind), mL, t + mRow * 0.3f, 0, mR - mL);
 +                if (look.flip != null) {   // a black groove with a steel knob, like the brightness
 +                    float q = d / 1.4f, at = mL + 12 * q + (mR - mL - 24 * q) * part; look.flip.well(c, mL, cy - 9 * q, mR, cy + 9 * q, 9 * q);
 +                    look.flip.fill(c, org.ponydroidos.look.Flip.CAP, mL + 3 * q, cy - 6 * q, at, cy + 6 * q, 6 * q); look.flip.key(c, org.ponydroidos.look.Flip.STEEL, at - 12 * q, cy - 13 * q, at + 12 * q, cy + 13 * q, 5 * q, q); continue;
@@ -23464,7 +23850,7 @@ index 0000000000000000000000000000000000000000..85160c7049f737c05cfd519e3e735cb1
 +                float top = mFirst + i * mRow, part = s.part(), at = mL + (mR - mL) * part, cy;
 +                String n;
 +                if (style == A71) {
-+                    pen(14, i == mSel ? accent : 0xB3FFFFFF, false); line(c, getContext().getString(SHORT[s.kind]), l + 16 * d, top + 13 * d, 0, r - l - 32 * d);
++                    pen(14, i == mSel ? accent : 0xB3FFFFFF, false); line(c, brief(s.kind), l + 16 * d, top + 13 * d, 0, r - l - 32 * d);
 +                    cy = top + mRow * 0.63f;
 +                    n = s.kind == ALARM ? part == 0 ? "n_alarm_mute" : "n_alarm" : s.kind == CALL ? "n_voice" : s.kind == BT ? "n_bt_sco" : s.kind == SYSTEM ? "n_system"
 +                            : s.ring() ? s.vibrate ? "n_ringer_vibrate" : part == 0 ? "n_ringer_mute" : "n_ringer" : part == 0 ? "n_media_mute" : "n_media";
@@ -23473,7 +23859,7 @@ index 0000000000000000000000000000000000000000..85160c7049f737c05cfd519e3e735cb1
 +                    n = s.kind == ALARM ? "l_ic_audio_alarm" : s.kind == CALL || s.kind == BT ? "n_voice" : s.ring() ? s.vibrate ? "l_ic_audio_ring_notif_vibrate"
 +                            : part == 0 ? "l_ic_audio_ring_notif_mute" : "l_ic_audio_ring_notif" : part == 0 ? "l_ic_audio_vol_mute" : "l_ic_audio_vol";
 +                }
-+                icon(c, art(n), l + 32 * d, cy, 24 * d, i == mSel ? accent : 0xFFFFFFFF);
++                if (s.kind == LIGHT) sun(c, l + 32 * d, cy, accent); else icon(c, art(n), l + 32 * d, cy, 24 * d, i == mSel ? accent : 0xFFFFFFFF);
 +                shape.setShader(null); shape.setStyle(Paint.Style.FILL);
 +                shape.setColor(0x4DFFFFFF); c.drawRect(mL, cy - d, mR, cy + d, shape);
 +                if (i == mSel) { shape.setColor(accent & 0x40FFFFFF); c.drawCircle(at, cy, 15 * d, shape); }
@@ -26743,6 +27129,20 @@ index 0000000000000000000000000000000000000000..cfbfc04affa84f708b3c2a4ff5d29159
 +        @Override public void onActivityDestroyed(Activity a) { worn.remove(a); }
 +    }
 +}
+diff --git a/services/core/java/com/android/server/PinnerService.java b/services/core/java/com/android/server/PinnerService.java
+index 53af88e684687d9d9be648d7368e5b3e030aa1f0..a19afd08c407684199ce1897be2d2062601f7d26 100644
+--- a/services/core/java/com/android/server/PinnerService.java
++++ b/services/core/java/com/android/server/PinnerService.java
+@@ -410,7 +410,8 @@ public final class PinnerService extends SystemService {
+     }
+ 
+     private boolean isResolverActivity(ActivityInfo info) {
+-        return ResolverActivity.class.getName().equals(info.name);
++        return ResolverActivity.class.getName().equals(info.name)
++                || "com.android.systemui.PonyOpen".equals(info.name);   // K11e
+     }
+ 
+     private ApplicationInfo getCameraInfo(int userHandle) {
 diff --git a/services/core/java/com/android/server/VibratorService.java b/services/core/java/com/android/server/VibratorService.java
 index 76610b7e64995329d44ffe2cc533b57143e4d0e7..59f535d68b0e2f0c3e7e2787361ed1ec2cabb1dd 100644
 --- a/services/core/java/com/android/server/VibratorService.java
@@ -27030,10 +27430,29 @@ index fdaf544b4855686bd9ad5f3208ff80226c354c78..709fcdcd84a5eb1fc0a56b672a3e5201
              } catch (IllegalArgumentException e) {
                  Slog.e(TAG, "Error creating vibration waveform with pattern: " +
 diff --git a/services/core/java/com/android/server/pm/PackageManagerService.java b/services/core/java/com/android/server/pm/PackageManagerService.java
-index badd2f9d56658f1d0fa42b659e16f41aa53b424c..36bd2aa4234c530352f1a890ba600ee585d59eb3 100644
+index badd2f9d56658f1d0fa42b659e16f41aa53b424c..6a41a589f1879401c16ba5337300bdca1314be79 100644
 --- a/services/core/java/com/android/server/pm/PackageManagerService.java
 +++ b/services/core/java/com/android/server/pm/PackageManagerService.java
-@@ -16441,7 +16441,17 @@ public class PackageManagerService extends IPackageManager.Stub
+@@ -12706,8 +12706,16 @@ public class PackageManagerService extends IPackageManager.Stub
+             mResolveActivity.processName = pkg.getProcessName();
+             mResolveActivity.launchMode = ActivityInfo.LAUNCH_MULTIPLE;
+             mResolveActivity.flags = ActivityInfo.FLAG_EXCLUDE_FROM_RECENTS |
+-                    ActivityInfo.FLAG_FINISH_ON_CLOSE_SYSTEM_DIALOGS;
+-            mResolveActivity.theme = 0;
++                    ActivityInfo.FLAG_FINISH_ON_CLOSE_SYSTEM_DIALOGS
++                    | ActivityInfo.FLAG_HARDWARE_ACCELERATED;
++            // K11e: see-through, and the same handling as Android's own window
++            mResolveActivity.theme = android.R.style.Theme_Translucent_NoTitleBar;
++            mResolveActivity.documentLaunchMode = ActivityInfo.DOCUMENT_LAUNCH_NEVER;
++            mResolveActivity.resizeMode = ActivityInfo.RESIZE_MODE_RESIZEABLE;
++            mResolveActivity.configChanges = ActivityInfo.CONFIG_SCREEN_SIZE
++                    | ActivityInfo.CONFIG_SMALLEST_SCREEN_SIZE | ActivityInfo.CONFIG_SCREEN_LAYOUT
++                    | ActivityInfo.CONFIG_ORIENTATION | ActivityInfo.CONFIG_KEYBOARD
++                    | ActivityInfo.CONFIG_KEYBOARD_HIDDEN;
+             mResolveActivity.exported = true;
+             mResolveActivity.enabled = true;
+             mResolveInfo.activityInfo = mResolveActivity;
+@@ -16441,7 +16449,17 @@ public class PackageManagerService extends IPackageManager.Stub
      }
  
      @GuardedBy({"mInstallLock", "mLock"})
@@ -27051,7 +27470,7 @@ index badd2f9d56658f1d0fa42b659e16f41aa53b424c..36bd2aa4234c530352f1a890ba600ee5
          try {
              Trace.traceBegin(TRACE_TAG_PACKAGE_MANAGER, "installPackages");
              installPackagesLI(requests);
-@@ -17754,6 +17764,7 @@ public class PackageManagerService extends IPackageManager.Stub
+@@ -17754,6 +17772,7 @@ public class PackageManagerService extends IPackageManager.Stub
                  }
                  String abiOverride =
                          (pkgSetting == null || TextUtils.isEmpty(pkgSetting.cpuAbiOverrideString)
@@ -27060,7 +27479,7 @@ index badd2f9d56658f1d0fa42b659e16f41aa53b424c..36bd2aa4234c530352f1a890ba600ee5
                  boolean isUpdatedSystemAppFromExistingSetting = pkgSetting != null
                          && pkgSetting.getPkgState().isUpdatedSystemApp();
 diff --git a/services/core/java/com/android/server/policy/PhoneWindowManager.java b/services/core/java/com/android/server/policy/PhoneWindowManager.java
-index c969771f091e5b2cdbfb58bf63472077ae2cfae7..f45c05bddf8aa1722f047255e8d86c3e3c3dd5db 100644
+index c969771f091e5b2cdbfb58bf63472077ae2cfae7..bfa31cc3e69e20855b350fb04f9683de4e584978 100644
 --- a/services/core/java/com/android/server/policy/PhoneWindowManager.java
 +++ b/services/core/java/com/android/server/policy/PhoneWindowManager.java
 @@ -592,6 +592,10 @@ public class PhoneWindowManager implements WindowManagerPolicy {
@@ -27155,7 +27574,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..f45c05bddf8aa1722f047255e8d86c3e
                      UserHandle.USER_CURRENT);
              mIncallPowerBehavior = Settings.Secure.getIntForUser(resolver,
                      Settings.Secure.INCALL_POWER_BUTTON_BEHAVIOR,
-@@ -3143,6 +3162,329 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -3143,6 +3162,335 @@ public class PhoneWindowManager implements WindowManagerPolicy {
  
      // TODO(b/117479243): handle it in InputPolicy
      /** {@inheritDoc} */
@@ -27339,6 +27758,12 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..f45c05bddf8aa1722f047255e8d86c3e
 +        return "played " + path + " stream=" + stream + " vol=" + v + " sid=" + sid;
 +    }
 +
++    /** K11d: whether the screen that teaches the keys is in front (PonyGetApps, Keys.java). */
++    private boolean ponyLesson(IBinder focusedToken) {
++        final KeyInterceptionInfo info = mWindowManagerInternal.getKeyInterceptionInfoFromToken(focusedToken);
++        return info != null && "org.ponydroidos.apps/org.ponydroidos.apps.Keys".equals(info.windowTitle);
++    }
++
 +    private String ponyKey(String name) {
 +        String v = Settings.System.getStringForUser(mContext.getContentResolver(),
 +                "pony_key_" + name, UserHandle.USER_CURRENT);
@@ -27485,7 +27910,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..f45c05bddf8aa1722f047255e8d86c3e
      @Override
      public long interceptKeyBeforeDispatching(IBinder focusedToken, KeyEvent event,
              int policyFlags) {
-@@ -3157,6 +3499,62 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -3157,6 +3505,64 @@ public class PhoneWindowManager implements WindowManagerPolicy {
          final boolean longPress = (flags & KeyEvent.FLAG_LONG_PRESS) != 0;
          final boolean virtualKey = event.getDeviceId() == KeyCharacterMap.VIRTUAL_KEYBOARD;
  
@@ -27495,6 +27920,8 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..f45c05bddf8aa1722f047255e8d86c3e
 +
 +        // K3b: a key-up that went elsewhere must not block this key's hold forever
 +        if (down && repeatCount == 0 && mPonyLongKey == keyCode) mPonyLongKey = -1;
++
++        if (keyCode >= KeyEvent.KEYCODE_F1 && keyCode <= KeyEvent.KEYCODE_F4 && ponyLesson(focusedToken)) return 0;
 +
 +        if (keyCode >= KeyEvent.KEYCODE_F1 && keyCode <= KeyEvent.KEYCODE_F4) {
 +            // K3b: the lower pair (F3 + F4) held together = screenshot
@@ -27548,7 +27975,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..f45c05bddf8aa1722f047255e8d86c3e
          if (DEBUG_INPUT) {
              Log.d(TAG, "interceptKeyTi keyCode=" + keyCode + " down=" + down + " repeatCount="
                      + repeatCount + " keyguardOn=" + keyguardOn + " canceled=" + canceled);
-@@ -3318,6 +3716,10 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -3318,6 +3724,10 @@ public class PhoneWindowManager implements WindowManagerPolicy {
                      }
                      if (repeatCount == 0) {
                          mAppSwitchLongPressed = false;
@@ -27559,7 +27986,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..f45c05bddf8aa1722f047255e8d86c3e
                      } else if (longPress) {
                          if (!keyguardOn && mAppSwitchLongPressAction != Action.NOTHING) {
                              if (mAppSwitchLongPressAction != Action.APP_SWITCH) {
-@@ -4212,6 +4614,19 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -4212,6 +4622,19 @@ public class PhoneWindowManager implements WindowManagerPolicy {
      }
  
      /** {@inheritDoc} */
@@ -27579,7 +28006,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..f45c05bddf8aa1722f047255e8d86c3e
      @Override
      public void notifyLidSwitchChanged(long whenNanos, boolean lidOpen) {
          // lid changed state
-@@ -4223,6 +4638,10 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -4223,6 +4646,10 @@ public class PhoneWindowManager implements WindowManagerPolicy {
          mDefaultDisplayPolicy.setLidState(newLidState);
          applyLidSwitchState();
          updateRotation(true);
@@ -27590,7 +28017,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..f45c05bddf8aa1722f047255e8d86c3e
  
          if (lidOpen) {
              wakeUp(SystemClock.uptimeMillis(), mAllowTheaterModeWakeFromLidSwitch,
-@@ -4658,6 +5077,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -4658,6 +5085,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
  
              case KeyEvent.KEYCODE_ENDCALL: {
                  result &= ~ACTION_PASS_TO_USER;
@@ -27598,7 +28025,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..f45c05bddf8aa1722f047255e8d86c3e
                  if (down) {
                      TelecomManager telecomManager = getTelecommService();
                      boolean hungUp = false;
-@@ -4675,6 +5095,9 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -4675,6 +5103,9 @@ public class PhoneWindowManager implements WindowManagerPolicy {
                      if (!mEndCallKeyHandled) {
                          mHandler.removeCallbacks(mEndCallLongPress);
                          if (!canceled) {
@@ -27608,7 +28035,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..f45c05bddf8aa1722f047255e8d86c3e
                              if ((mEndcallBehavior
                                      & Settings.System.END_BUTTON_BEHAVIOR_HOME) != 0) {
                                  if (goHome()) {
-@@ -5861,6 +6284,41 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -5861,6 +6292,41 @@ public class PhoneWindowManager implements WindowManagerPolicy {
      /** {@inheritDoc} */
      @Override
      public void systemBooted() {
@@ -27650,7 +28077,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..f45c05bddf8aa1722f047255e8d86c3e
          bindKeyguard();
          synchronized (mLock) {
              mSystemBooted = true;
-@@ -5876,7 +6334,40 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -5876,7 +6342,40 @@ public class PhoneWindowManager implements WindowManagerPolicy {
  
      @Override
      public boolean canDismissBootAnimation() {
@@ -27692,7 +28119,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..f45c05bddf8aa1722f047255e8d86c3e
      }
  
      ProgressDialog mBootMsgDialog = null;
-@@ -6075,6 +6566,8 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -6075,6 +6574,8 @@ public class PhoneWindowManager implements WindowManagerPolicy {
          final int lidState = mDefaultDisplayPolicy.getLidState();
          if (mLidControlsDisplayFold && mDisplayFoldController != null) {
              mDisplayFoldController.requestDeviceFolded(lidState == LID_CLOSED);
@@ -27701,7 +28128,7 @@ index c969771f091e5b2cdbfb58bf63472077ae2cfae7..f45c05bddf8aa1722f047255e8d86c3e
          } else if (lidState == LID_CLOSED) {
              int lidBehavior = getLidBehavior();
              switch (lidBehavior) {
-@@ -6540,7 +7033,23 @@ public class PhoneWindowManager implements WindowManagerPolicy {
+@@ -6540,7 +7041,23 @@ public class PhoneWindowManager implements WindowManagerPolicy {
          }
      }
  
@@ -27882,11 +28309,66 @@ index 11fd7953e08f5d8c7832be8a150c1a1ab83773e1..ae209b0bfe4b24c0f872015f7d2ac378
              AsyncTask.THREAD_POOL_EXECUTOR.execute(this::startZygoteWhenReady);
          }
      }
+diff --git a/services/core/java/com/android/server/wm/ActivityRecord.java b/services/core/java/com/android/server/wm/ActivityRecord.java
+index eaa8e2fe6240c26d3236f0ca8b5926f911fbfe79..7c1855d7817fdbd34e0e18aa4c7ed3a4058b8377 100644
+--- a/services/core/java/com/android/server/wm/ActivityRecord.java
++++ b/services/core/java/com/android/server/wm/ActivityRecord.java
+@@ -1482,8 +1482,19 @@ final class ActivityRecord extends WindowToken implements WindowManagerService.A
+         }
+     }
+ 
++    /** K11e: our "Open with", which stands in for Android's. */
++    static final ComponentName PONY_OPEN =
++            new ComponentName("com.android.systemui", "com.android.systemui.PonyOpen");
++
+     static boolean isResolverActivity(String className) {
+-        return ResolverActivity.class.getName().equals(className);
++        return ResolverActivity.class.getName().equals(className)
++                || PONY_OPEN.getClassName().equals(className);
++    }
++
++    /** K11e: whether this is exactly that window; only the system's own SystemUI can have it. */
++    boolean isPonyOpen() {
++        return PONY_OPEN.equals(mActivityComponent) && PONY_OPEN.getPackageName().equals(packageName)
++                && info.applicationInfo.isSystemApp();
+     }
+ 
+     boolean isResolverOrDelegateActivity() {
+@@ -1492,6 +1503,7 @@ final class ActivityRecord extends WindowToken implements WindowManagerService.A
+     }
+ 
+     boolean isResolverOrChildActivity() {
++        if (isPonyOpen()) return true;   // K11e
+         if (!"android".equals(packageName)) {
+             return false;
+         }
 diff --git a/services/core/java/com/android/server/wm/ActivityTaskManagerService.java b/services/core/java/com/android/server/wm/ActivityTaskManagerService.java
-index 0ef4e147ed0da30df05bae07abffb31dbdcb307d..88888db8b832775f0c4b77dc54b102d880c35cac 100644
+index 0ef4e147ed0da30df05bae07abffb31dbdcb307d..060455e6ebe09f8d41cc06f448e974954117d1ea 100644
 --- a/services/core/java/com/android/server/wm/ActivityTaskManagerService.java
 +++ b/services/core/java/com/android/server/wm/ActivityTaskManagerService.java
-@@ -5485,7 +5485,64 @@ public class ActivityTaskManagerService extends IActivityTaskManager.Stub {
+@@ -1461,14 +1461,19 @@ public class ActivityTaskManagerService extends IActivityTaskManager.Stub {
+                 throw new SecurityException("Called without a process attached to activity");
+             }
+ 
++            // K11e: our "Open with" lives in SystemUI. Only that one window, only itself (no token handed on),
++            // and it can't ask for the target's own protection to be skipped.
++            final boolean ponyOpen = sourceRecord.isPonyOpen() && permissionToken == null
++                    && !ignoreTargetSecurity && sourceRecord.app.mUid == Binder.getCallingUid();
++
+             // Whether called directly or from a delegate, the source activity must be from the
+             // android package.
+-            if (!sourceRecord.info.packageName.equals("android")) {
++            if (!ponyOpen && !sourceRecord.info.packageName.equals("android")) {
+                 throw new SecurityException("Must be called from an activity that is "
+                         + "declared in the android package");
+             }
+ 
+-            if (UserHandle.getAppId(sourceRecord.app.mUid) != SYSTEM_UID) {
++            if (!ponyOpen && UserHandle.getAppId(sourceRecord.app.mUid) != SYSTEM_UID) {
+                 // This is still okay, as long as this activity is running under the
+                 // uid of the original calling activity.
+                 if (sourceRecord.app.mUid != sourceRecord.launchedFromUid) {
+@@ -5485,7 +5490,64 @@ public class ActivityTaskManagerService extends IActivityTaskManager.Stub {
      }
  
      /** Update AMS states when an activity is resumed. */
@@ -28077,6 +28559,19 @@ index 8a502cac5391bd5013bd3ac9b079b027a3176be4..ff48663a11a404bff506613b4cd525aa
      RefreshRatePolicy getRefreshRatePolicy() {
          return mRefreshRatePolicy;
      }
+diff --git a/services/core/java/com/android/server/wm/RootWindowContainer.java b/services/core/java/com/android/server/wm/RootWindowContainer.java
+index 7dcfaf342174bdff4a23577022fc18561a9a8439..885ff89a671e0d3b758e422c7900b860678a06f0 100644
+--- a/services/core/java/com/android/server/wm/RootWindowContainer.java
++++ b/services/core/java/com/android/server/wm/RootWindowContainer.java
+@@ -1617,7 +1617,7 @@ class RootWindowContainer extends WindowContainer<DisplayContent>
+         Intent homeIntent = mService.getHomeIntent();
+         ActivityInfo aInfo = resolveHomeActivity(userId, homeIntent);
+         if (aInfo != null) {
+-            if (ResolverActivity.class.getName().equals(aInfo.name)) {
++            if (ActivityRecord.isResolverActivity(aInfo.name)) {   // K11e
+                 // Always fallback to secondary home component if default home is not set.
+                 aInfo = null;
+             } else {
 diff --git a/services/core/java/com/android/server/wm/WindowManagerService.java b/services/core/java/com/android/server/wm/WindowManagerService.java
 index c0d5dc97f7c84ca3287be2071e241a62887374ec..9f100646688d0b119e684ec232bd8658faaffff9 100644
 --- a/services/core/java/com/android/server/wm/WindowManagerService.java
