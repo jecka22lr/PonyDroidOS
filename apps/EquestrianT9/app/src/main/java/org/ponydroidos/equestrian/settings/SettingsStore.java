@@ -166,5 +166,15 @@ public final class SettingsStore {
 		r.add(Math.min(7, r.size()), Suggestions.SHOW_GROUP_0_SUGGESTION);
 		return r;
 	}
+	/** The same in one list: letter and number mode can't open the "more" entry, so the currency signs come with the others, $ next to %. */
+	public ArrayList<String> getAllKeyChars(Language l, int key) {
+		ArrayList<String> r = getOrderedKeyChars(l, key);
+		if (key != 0 || !r.remove(Suggestions.SHOW_GROUP_0_SUGGESTION)) return r;
+		for (String c : Characters.getCurrencies(l)) {
+			if (r.contains(c)) continue;
+			if (c.equals("$") && r.contains("%")) r.add(r.indexOf("%") + 1, c); else r.add(c);
+		}
+		return r;
+	}
 	public ArrayList<String> getCharsExtraAsList(Language l, String group) { return CHARS_GROUP_0.equals(group) ? new ArrayList<>(Characters.getCurrencies(l)) : new ArrayList<>(); }
 }
