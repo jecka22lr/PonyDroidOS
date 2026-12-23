@@ -1,10 +1,13 @@
 # PonyDroidOS K4g: one-tap bug report (Tweaks sets the property)
-service ponybugreport /system/bin/sh /system/bin/ponybugreport
+service ponybugreport /system/bin/ponybugreport
     user root
-    group root sdcard_rw media_rw
+    group root sdcard_rw media_rw everybody log
     oneshot
     disabled
-    seclabel u:r:su:s0
+
+# K10z: its own work folder, /data/local/tmp belongs to adb
+on post-fs-data
+    mkdir /data/ponybug 0700 root root
 
 on property:sys.ponydroidos.bugreport=1
     start ponybugreport

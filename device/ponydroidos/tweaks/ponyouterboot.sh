@@ -5,16 +5,14 @@ LOG=$(getprop persist.sys.ponydroid.bootlog)   # K9y: the boot log goes here too
 [ "$(getprop sys.boot_completed)" = "1" ] && exit 0
 D=/product/media/bootanimations
 # orientation like Outer Lab: flip pref XOR (auto-flip AND lid open); at boot the lid is taken as open
-fp=0; ap=1
-x=$(cat /data/data/org.ponydroidos.outerlab/shared_prefs/*.xml 2>/dev/null)
-case "$x" in *'name="flip" value="true"'*) fp=1 ;; esac
-case "$x" in *'name="autoflip" value="false"'*) ap=0 ;; esac
+# K10z: Outer Lab says which way round the picture goes with the lid open (not set yet: turned)
+FLIP=$(getprop persist.sys.ponydroid.outerflip); [ "$FLIP" = "0" ] || FLIP=1
 if [ "$LOG" = "1" ]; then
-    [ $((fp ^ ap)) = 1 ] && exec /system/bin/ponyouterlog flip
+    [ $FLIP = 1 ] && exec /system/bin/ponyouterlog flip
     exec /system/bin/ponyouterlog
 fi
 F=$D/handshake-outer.raw
-[ $((fp ^ ap)) = 1 ] && F=$D/handshake-outer-flip.raw
+[ $FLIP = 1 ] && F=$D/handshake-outer-flip.raw
 [ -f "$F" ] || exit 0
 FB=/dev/graphics/fb2; S=/sys/class/graphics/fb2
 echo 0 > $S/blank

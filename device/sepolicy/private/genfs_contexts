@@ -1,0 +1,12 @@
+# K10z: the outer screen, the side light and the names of keys and sensors
+genfscon sysfs /devices/virtual/graphics/fb2 u:object_r:sysfs_pony:s0
+genfscon sysfs /devices/platform/soc/7af5000.i2c/i2c-5/5-0040/pony_rgb u:object_r:sysfs_pony:s0
+genfscon sysfs /devices/platform/soc/7af5000.i2c/i2c-5/5-0040/pony_current u:object_r:sysfs_pony:s0
+genfscon sysfs /module/leds_lp5569kc/parameters u:object_r:sysfs_pony:s0
+genfscon sysfs /module/thermal_sys/parameters/pony_thermal_uevents u:object_r:sysfs_pony:s0
+genfscon sysfs /class/input u:object_r:sysfs_pony_input:s0
+genfscon sysfs /devices/virtual/input u:object_r:sysfs_pony_input:s0
+genfscon sysfs /devices/platform/soc/soc:matrix_keypad@0/input u:object_r:sysfs_pony_input:s0
+genfscon sysfs /devices/platform/soc/soc:kc,keyptr/input u:object_r:sysfs_pony_input:s0
+genfscon sysfs /devices/platform/soc/soc:gpio_keys/input u:object_r:sysfs_pony_input:s0
+genfscon sysfs /devices/platform/soc/c051000.sound/sound/card0 u:object_r:sysfs_pony_input:s0

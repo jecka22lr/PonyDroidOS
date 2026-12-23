@@ -19,3 +19,9 @@ genfscon sysfs /devices/platform/soc/200f000.qcom,spmi/spmi-0/spmi0-00/200f000.q
 
 # Show IRQ
 genfscon sysfs /module/msm_show_resume_irq u:object_r:sysfs_show_irq:s0
+
+# K10z: this phone's battery gauge, LED controller (buttons, side light, both panels) and clock
+genfscon sysfs /devices/platform/soc/78b6000.i2c/i2c-2/2-0057/power_supply u:object_r:sysfs_battery_supply:s0
+genfscon sysfs /devices/platform/soc/200f000.qcom,spmi/spmi-0/spmi0-00/200f000.qcom,spmi:pm8916@0:oem_hkadc/power_supply u:object_r:sysfs_battery_supply:s0
+genfscon sysfs /devices/platform/soc/7af5000.i2c/i2c-5/5-0040/leds u:object_r:sysfs_leds:s0
+genfscon sysfs /devices/platform/soc/200f000.qcom,spmi/spmi-0/spmi0-00/200f000.qcom,spmi:pm8916@0:qcom,pm8916_rtc/rtc u:object_r:sysfs_rtc:s0

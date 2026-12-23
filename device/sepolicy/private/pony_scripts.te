@@ -1,0 +1,169 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# PonyDroidOS K10z: domains for our own scripts. They ran as init, or with adb's or root's label before.
+
+# What every one of them needs: the shell, its small tools, and a line in the log
+attribute ponyscript;
+allow ponyscript { shell_exec toolbox_exec system_file }:file rx_file_perms;
+allow ponyscript shell_exec:file entrypoint;
+allow ponyscript self:fifo_file rw_file_perms;
+allow ponyscript null_device:chr_file rw_file_perms;
+allow init ponyscript:process transition;
+allow init ponyscript:process { siginh rlimitinh };
+
+# The ones that ask Android something: settings, am, pm, ime, cmd, dumpsys
+attribute ponyasks;
+binder_use(ponyasks)
+binder_call(ponyasks, system_server)
+binder_call(system_server, ponyasks)
+allow system_server ponyasks:fd use;
+allow system_server ponyasks:fifo_file rw_file_perms;
+allow ponyasks { activity_service settings_service package_service input_method_service appops_service notification_service content_service }:service_manager find;
+# content and am run on a small Java machine of their own
+allow ponyasks zygote_exec:file rx_file_perms;
+r_dir_file(ponyasks, dalvikcache_data_file)
+allow ponyasks self:process { getsched setsched };
+
+# A small folder in memory for locks
+type pony_tmp_file, file_type;
+allow pony_tmp_file tmpfs:filesystem associate;
+# Icons, names and Kyocera files the user brought along: Kisekae writes them, apps and the boot animation read them
+type pony_data_file, file_type, data_file_type, core_data_file_type;
+allow system_app pony_data_file:dir create_dir_perms;
+allow system_app pony_data_file:file create_file_perms;
+r_dir_file({ appdomain -isolated_app }, pony_data_file)
+r_dir_file(system_server, pony_data_file)
+r_dir_file(zygote, pony_data_file)
+r_dir_file(bootanim, pony_data_file)
+allow bootanim cache_file:dir search;
+allow { system_app system_server } cache_file:dir search;
+allow init pony_data_file:dir { create_dir_perms relabelto };
+allow init pony_data_file:file { getattr relabelto };
+allow init pony_tmp_file:dir { create_dir_perms relabelto };
+
+# One-time defaults and the keeper of cursor and keyboard
+type ponydefaults, domain, coredomain, ponyscript, ponyasks;
+type ponydefaults_exec, system_file_type, exec_type, file_type;
+init_daemon_domain(ponydefaults)
+set_prop(ponydefaults, logd_prop)
+get_prop(ponydefaults, logd_prop)
+control_logd(ponydefaults)
+allow ponydefaults logcat_exec:file rx_file_perms;
+
+# Loads the user's icons into the icon store, copies the stickers into Pictures
+type ponyfiles, domain, coredomain, ponyscript, ponyasks;
+type ponyfiles_exec, system_file_type, exec_type, file_type;
+init_daemon_domain(ponyfiles)
+allow ponyfiles self:global_capability_class_set { chown fowner fsetid };
+allow ponyfiles pony_data_file:dir create_dir_perms;
+allow ponyfiles pony_data_file:file create_file_perms;
+allow ponyfiles pony_data_file:lnk_file { getattr read unlink };
+allow ponyfiles media_rw_data_file:dir create_dir_perms;
+allow ponyfiles media_rw_data_file:file create_file_perms;
+allow ponyfiles { storage_file mnt_user_file fuse sdcardfs }:dir create_dir_perms;
+allow ponyfiles { fuse sdcardfs }:file create_file_perms;
+allow ponyfiles { storage_file mnt_user_file }:lnk_file r_file_perms;
+set_prop(ponyfiles, system_prop)
+set_prop(ponyfiles, pony_vendor_prop)
+
+# Performance mode and the end of the boot boost
+type ponyperf, domain, coredomain, ponyscript, ponyasks;
+allow ponyperf system_data_file:dir search;
+allow ponyperf system_data_file:file r_file_perms;
+r_dir_file(ponyperf, sysfs_devices_system_cpu)
+allow ponyperf sysfs_devices_system_cpu:file w_file_perms;
+r_dir_file(ponyperf, sysfs_zram)
+allow ponyperf sysfs_zram:file w_file_perms;
+allow ponyperf pony_tmp_file:dir create_dir_perms;
+set_prop(ponyperf, system_prop)
+set_prop(ponyperf, pony_lmkd_prop)
+set_prop(ponyperf, ctl_pony_prop)
+get_prop(lmkd, pony_lmkd_prop)
+get_prop(system_server, pony_lmkd_prop)
+
+# Volume of USB DACs
+type ponydac, domain, coredomain, ponyscript;
+r_dir_file(ponydac, proc_asound)
+allow ponydac audio_device:dir r_dir_perms;
+allow ponydac audio_device:chr_file rw_file_perms;
+set_prop(ponydac, system_prop)
+
+# The outer screen during the boot, and handing it and the side key to the system user
+type ponyouter, domain, coredomain, ponyscript;
+type ponyouter_exec, system_file_type, exec_type, file_type;
+init_daemon_domain(ponyouter)
+allow ponyouter self:global_capability_class_set { chown fowner };
+allow ponyouter graphics_device:dir search;
+allow ponyouter graphics_device:chr_file { rw_file_perms setattr };
+allow ponyouter input_device:dir r_dir_perms;
+allow ponyouter input_device:chr_file { getattr setattr };
+r_dir_file(ponyouter, system_app)
+read_logd(ponyouter)
+allow ponyouter kmsg_device:chr_file r_file_perms;
+allow ponyouter self:global_capability2_class_set syslog;
+allow ponyouter kernel:system syslog_read;
+
+# The bug report the user asks for in Tweaks
+type ponybugreport, domain, coredomain, ponyscript, ponyasks;
+type ponybugreport_exec, system_file_type, exec_type, file_type;
+init_daemon_domain(ponybugreport)
+allow ponybugreport self:global_capability_class_set { chown fowner fsetid };
+allow ponybugreport self:global_capability2_class_set syslog;
+allow ponybugreport kernel:system syslog_read;
+read_logd(ponybugreport)
+allow ponybugreport logcat_exec:file rx_file_perms;
+allow ponybugreport dumpstate_exec:file getattr;
+allow ponybugreport { battery_service batterystats_service deviceidle_service meminfo_service window_service }:service_manager find;
+get_prop(ponybugreport, { property_type -vendor_internal_property_type -rebootescrow_hal_prop -serialno_prop -firstboot_prop -bootloader_boot_reason_prop -last_boot_reason_prop -netd_stable_secret_prop -init_svc_debug_prop -net_dns_prop -system_jvmti_agent_prop })
+allow ponybugreport { proc_meminfo proc_pressure_mem proc_pressure_cpu proc_pressure_io }:file r_file_perms;
+r_dir_file(ponybugreport, sysfs_thermal)
+# its work folder, /data/ponybug
+type pony_report_file, file_type, data_file_type, core_data_file_type;
+allow ponybugreport pony_report_file:dir create_dir_perms;
+allow ponybugreport pony_report_file:file create_file_perms;
+allow init pony_report_file:dir { create_dir_perms relabelto };
+r_dir_file(ponybugreport, sysfs_suspend_stats)
+allow ponybugreport media_rw_data_file:dir create_dir_perms;
+allow ponybugreport media_rw_data_file:file create_file_perms;
+allow ponybugreport { storage_file mnt_user_file fuse sdcardfs vfat }:dir create_dir_perms;
+allow ponybugreport { fuse sdcardfs vfat }:file create_file_perms;
+allow ponybugreport storage_file:lnk_file r_file_perms;
+set_prop(ponybugreport, system_prop)
+
+# Properties of ours that need their own label
+system_internal_prop(pony_lmkd_prop)
+system_internal_prop(ctl_pony_prop)
+system_internal_prop(pony_vendor_prop)
+system_internal_prop(pony_bootvibe_prop)
+# The boot animation asks init to vibrate: writing to the motor itself is forbidden for it
+set_prop(bootanim, pony_bootvibe_prop)
+
+# This phone's own switches: the outer screen, the side light, names of the keys and sensors, and the side key itself
+type sysfs_pony, fs_type, sysfs_type;
+type sysfs_pony_input, fs_type, sysfs_type;
+type pony_sidekey_device, dev_type;
+r_dir_file({ system_app ponyouter ponyfailsafe hal_graphics_composer_server }, sysfs_pony)
+allow { system_app ponyouter init } sysfs_pony:file w_file_perms;
+allow { ponyouter init } sysfs_pony:file setattr;
+r_dir_file({ system_app ponyouter ponyfailsafe }, sysfs_pony_input)
+allow { system_app system_server ponyfailsafe } pony_sidekey_device:chr_file rw_file_perms;
+allow ponyouter pony_sidekey_device:chr_file { getattr setattr };
+
+# Compressed swap: sets up zram after the boot, with a file for what was not used in a long time
+type ponyzram, domain, coredomain, ponyscript, ponyasks;
+type pony_swap_file, file_type, data_file_type, core_data_file_type;
+allow ponyzram self:global_capability_class_set sys_admin;
+r_dir_file(ponyzram, sysfs_zram)
+allow ponyzram sysfs_zram:file w_file_perms;
+allow ponyzram pony_swap_file:dir create_dir_perms;
+allow ponyzram pony_swap_file:file create_file_perms;
+allow ponyzram block_device:dir r_dir_perms;
+allow ponyzram loop_control_device:chr_file rw_file_perms;
+allow ponyzram { loop_device swap_block_device }:blk_file rw_file_perms;
+allow ponyzram proc_swaps:file r_file_perms;
+allow init pony_swap_file:dir { create_dir_perms relabelto };
+# the kernel writes to that file by itself
+allow kernel ponyzram:fd use;
+allow kernel pony_swap_file:file { read write };
+
+# Media storage looks at the link to the main storage
+allow mediaprovider_app mnt_pass_through_file:lnk_file r_file_perms;

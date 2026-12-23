@@ -102,12 +102,11 @@ on init
     # Drop write bit from cpu_min_freq so that libqti-perfd can't set it
     chmod 0444 /sys/module/msm_performance/parameters/cpu_min_freq
   
-# Bring-up: run through sh so qseecomd's stdout/stderr (incl. linker errors) reach dmesg
-service vendor.qseecomd /vendor/bin/sh -c "exec /vendor/bin/qseecomd > /dev/kmsg 2>&1"
+# K10z: started directly, so it gets its own SELinux label (tee)
+service vendor.qseecomd /vendor/bin/qseecomd
     class core
     user root
     group root
-    seclabel u:r:shell:s0
 
 on boot
     # Add a cpuset for the camera daemon

@@ -1,7 +1,7 @@
-service kyf42_stickers /vendor/bin/kyf42-stickers.sh
+service kyf42_stickers /system/bin/kyf42-stickers.sh
     class late_start
     user root
-    group root media_rw sdcard_rw
+    group root media_rw sdcard_rw everybody
     oneshot
     disabled
 

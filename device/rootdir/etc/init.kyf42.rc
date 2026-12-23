@@ -24,14 +24,8 @@ on early-boot
 # USB: enable configfs gadget and auto-detect the UDC name
 on boot
     setprop sys.usb.configfs 1
-    start vendor.usbudc
-
-service vendor.usbudc /vendor/bin/sh -c "setprop vendor.usb.controller $$(ls /sys/class/udc)"
-    user root
-    group root
-    seclabel u:r:shell:s0
-    disabled
-    oneshot
+    # K10z: a script looked it up before
+    setprop vendor.usb.controller msm_hsusb
 
 on property:sys.boot_completed=1
     # PonyDroidOS memory: as Kyocera's stock Go build (lz4 must be set before swapon sizes the disk)

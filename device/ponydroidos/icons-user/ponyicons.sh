@@ -14,6 +14,9 @@ for p in /data/media/0/PonyDroidOS "$SRC" "$DST"; do
 done
 
 # folders for the user to fill, owned like the rest of their storage
+# K10z: no right to ignore owners anymore: open the source for our group, own the target while working (given back below)
+chmod 0775 /data/media/0/PonyDroidOS 2>/dev/null; chmod -R g+rwX "$SRC" 2>/dev/null
+[ -d "$DST" ] && chown -hR 0:0 "$DST"
 for p in $PACKS; do
     [ -L "$SRC/$p" ] && continue
     if [ ! -d "$SRC/$p" ]; then

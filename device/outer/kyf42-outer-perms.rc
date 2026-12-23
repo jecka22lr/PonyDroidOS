@@ -1,4 +1,4 @@
-service kyf42_outer_perms /vendor/bin/kyf42-outer-perms.sh
+service kyf42_outer_perms /system/bin/kyf42-outer-perms.sh
     class late_start
     user root
     group root

@@ -1,0 +1,15 @@
+# K10z: PonyDroidOS's own services
+/system/bin/ponyfailsafe              u:object_r:ponyfailsafe_exec:s0
+/system/bin/ponydefaults\.sh          u:object_r:ponydefaults_exec:s0
+/system/bin/ponydroidos-firstboot\.sh u:object_r:ponydefaults_exec:s0
+/system/bin/ponyicons\.sh             u:object_r:ponyfiles_exec:s0
+/system/bin/kyf42-stickers\.sh        u:object_r:ponyfiles_exec:s0
+/system/bin/kyf42-outer-perms\.sh     u:object_r:ponyouter_exec:s0
+/system/bin/ponybugreport             u:object_r:ponybugreport_exec:s0
+/dev/pony(/.*)?                       u:object_r:pony_tmp_file:s0
+/data/ponyicons(/.*)?                 u:object_r:pony_data_file:s0
+/data/ponystock(/.*)?                 u:object_r:pony_data_file:s0
+/cache/ponystock(/.*)?                u:object_r:pony_data_file:s0
+/dev/input/event8                     u:object_r:pony_sidekey_device:s0
+/data/ponybug(/.*)?                   u:object_r:pony_report_file:s0
+/data/ponyswap(/.*)?                  u:object_r:pony_swap_file:s0

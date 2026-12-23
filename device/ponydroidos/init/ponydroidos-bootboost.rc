@@ -1,3 +1,8 @@
+# PonyDroidOS K10z: the vibration instead of the boot sound (bootanimation asks for it)
+on property:sys.pony.bootvibe=*
+    write /sys/class/leds/vibrator/duration ${sys.pony.bootvibe}
+    write /sys/class/leds/vibrator/activate 1
+
 # PonyDroidOS K7h: full CPU clocks while booting and for 90 s after, then back to normal
 on early-boot
     write /sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq 1209600
@@ -9,9 +14,9 @@ on early-boot
 # first app starts settle; then back to the normal 960 MHz minimum.
 # K8n: leaves the minimum alone if performance mode is on for the app in front by then (no $ here: init expands it)
 service pony_bootboost_end /system/bin/sh -c "sleep 90; getprop sys.ponydroidos.perf_on | grep -qx 1 && exit 0; echo 960000 > /sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq; echo 960000 > /sys/devices/system/cpu/cpu1/cpufreq/scaling_min_freq; echo 960000 > /sys/devices/system/cpu/cpu2/cpufreq/scaling_min_freq; echo 960000 > /sys/devices/system/cpu/cpu3/cpufreq/scaling_min_freq"
-    user root
-    group root
-    seclabel u:r:su:s0
+    user system
+    group system
+    seclabel u:r:ponyperf:s0
     oneshot
     disabled
 

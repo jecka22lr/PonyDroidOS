@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# PonyDroidOS K10z: Kyocera's outer screen service gets a domain of its own, it ran as init before.
+type hal_pony_subdisplay, domain;
+type hal_pony_subdisplay_exec, exec_type, vendor_file_type, file_type;
+type hal_pony_subdisplay_hwservice, hwservice_manager_type;
+init_daemon_domain(hal_pony_subdisplay)
+
+hwbinder_use(hal_pony_subdisplay)
+get_prop(hal_pony_subdisplay, hwservicemanager_prop)
+add_hwservice(hal_pony_subdisplay, hal_pony_subdisplay_hwservice)
+allow hal_pony_subdisplay graphics_device:dir search;
+allow hal_pony_subdisplay graphics_device:chr_file rw_file_perms;

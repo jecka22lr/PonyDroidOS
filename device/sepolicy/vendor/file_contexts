@@ -33,3 +33,8 @@
 /dev/dnand_cdev                                          u:object_r:dnand_device:s0
 /sys/devices/virtual/keyptr/keyptr/onoff                 u:object_r:sysfs_keyptr:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.vibrator@1\.0-service\.pony u:object_r:hal_vibrator_default_exec:s0
+
+# K10z
+/dev/leds-ledlight                                       u:object_r:pony_led_device:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.light@2\.0-service\.pony u:object_r:hal_light_default_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.kyocera\.hardware\.subdisplay@1\.0-service u:object_r:hal_pony_subdisplay_exec:s0

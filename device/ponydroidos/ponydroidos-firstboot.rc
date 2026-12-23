@@ -1,4 +1,4 @@
-service ponydroidos_firstboot /vendor/bin/ponydroidos-firstboot.sh
+service ponydroidos_firstboot /system/bin/ponydroidos-firstboot.sh
     class late_start
     user root
     group root

@@ -1,7 +1,7 @@
 # Stock Kyocera deco-emoji, seeded to Pictures/Stickers on first boot
 PRODUCT_COPY_FILES += \
-    device/kyocera/kyf42/stickers/kyf42-stickers.sh:$(TARGET_COPY_OUT_VENDOR)/bin/kyf42-stickers.sh \
-    device/kyocera/kyf42/stickers/kyf42-stickers.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/kyf42-stickers.rc \
+    device/kyocera/kyf42/stickers/kyf42-stickers.sh:$(TARGET_COPY_OUT_SYSTEM)/bin/kyf42-stickers.sh \
+    device/kyocera/kyf42/stickers/kyf42-stickers.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/kyf42-stickers.rc \
     device/kyocera/kyf42/stickers/files/critter/2001.gif:$(TARGET_COPY_OUT_PRODUCT)/media/stickers/critter/2001.gif \
     device/kyocera/kyf42/stickers/files/critter/2002.gif:$(TARGET_COPY_OUT_PRODUCT)/media/stickers/critter/2002.gif \
     device/kyocera/kyf42/stickers/files/critter/2003.gif:$(TARGET_COPY_OUT_PRODUCT)/media/stickers/critter/2003.gif \

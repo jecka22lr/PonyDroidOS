@@ -1,0 +1,252 @@
+diff --git a/prebuilts/api/30.0/private/coredomain.te b/prebuilts/api/30.0/private/coredomain.te
+index 86e800962724d8b2d09250a6fe51f0d836c4e5b8..0e410a22d3acd811a9aa0c93653c92cb9e18ce17 100644
+--- a/prebuilts/api/30.0/private/coredomain.te
++++ b/prebuilts/api/30.0/private/coredomain.te
+@@ -7,6 +7,7 @@ neverallow {
+ 
+     # for chowning
+     -init
++    -ponyfailsafe   # K10z: the backlight
+ 
+     # generic access to sysfs_type
+     -ueventd
+@@ -149,6 +150,7 @@ full_treble_only(`
+   # pstorefs
+   neverallow {
+     coredomain
++    -ponyfailsafe   # K10z
+     -bootstat
+     -charger
+     -dumpstate
+@@ -167,6 +169,7 @@ full_treble_only(`
+   neverallow {
+     coredomain
+     -init
++    -ponyfailsafe   # K10z
+     -system_server
+   } configfs:file no_rw_file_perms;
+ 
+diff --git a/prebuilts/api/30.0/private/domain.te b/prebuilts/api/30.0/private/domain.te
+index 7116dadfd9c4c2fec50ffec3eccd874aa2fa767e..b4145368d6ad2eff525635992f34c873a481fb1f 100644
+--- a/prebuilts/api/30.0/private/domain.te
++++ b/prebuilts/api/30.0/private/domain.te
+@@ -145,8 +145,9 @@ neverallow {
+ 
+ # System_server owns dropbox data, and init creates/restorecons the directory
+ # Disallow direct access by other processes.
+-neverallow { domain -init -system_server } dropbox_data_file:dir *;
+-neverallow { domain -init -system_server } dropbox_data_file:file ~{ getattr read };
++# K10z: the failsafe mode reads crash notes
++neverallow { domain -init -system_server -ponyfailsafe } dropbox_data_file:dir *;
++neverallow { domain -init -system_server -ponyfailsafe } dropbox_data_file:file ~{ getattr read };
+ 
+ ###
+ # Services should respect app sandboxes
+@@ -300,6 +301,7 @@ define(`dac_override_allowed', `{
+   lmkd
+   migrate_legacy_obb_data
+   netd
++  ponyfailsafe   # K10z
+   postinstall_dexopt
+   recovery
+   rss_hwm_reset
+diff --git a/prebuilts/api/30.0/private/ponyfailsafe.te b/prebuilts/api/30.0/private/ponyfailsafe.te
+new file mode 100644
+index 0000000000000000000000000000000000000000..4d00ac6b06e6546b38522d4c7c178836fe3d3283
+--- /dev/null
++++ b/prebuilts/api/30.0/private/ponyfailsafe.te
+@@ -0,0 +1,68 @@
++# SPDX-License-Identifier: GPL-3.0-or-later
++# PonyDroidOS K10z: failsafe mode. It watches the boot, and when Android can't start it saves the logs, takes the screen
++# and offers the logs as a USB drive. It works while nothing else does, so it may look in more places than other services.
++type ponyfailsafe, domain, coredomain;
++type ponyfailsafe_exec, system_file_type, exec_type, file_type;
++init_daemon_domain(ponyfailsafe)
++
++allow ponyfailsafe self:global_capability_class_set { dac_override dac_read_search chown fowner fsetid kill sys_admin };
++allow ponyfailsafe { shell_exec toolbox_exec system_file logcat_exec }:file rx_file_perms;
++allow ponyfailsafe devpts:chr_file rw_file_perms;
++
++# The log: Android's, the kernel's, and that of the boot before
++read_logd(ponyfailsafe)
++allow ponyfailsafe self:global_capability2_class_set syslog;
++allow ponyfailsafe kernel:system { syslog_read syslog_console };
++allow ponyfailsafe kmsg_device:chr_file w_file_perms;
++r_dir_file(ponyfailsafe, pstorefs)
++allow ponyfailsafe pstorefs:dir { write remove_name };
++allow ponyfailsafe pstorefs:file unlink;
++r_dir_file(ponyfailsafe, domain)
++allow ponyfailsafe { proc_meminfo proc_uptime proc_stat proc_filesystems }:file r_file_perms;
++r_dir_file(ponyfailsafe, tombstone_data_file)
++r_dir_file(ponyfailsafe, anr_data_file)
++r_dir_file(ponyfailsafe, dropbox_data_file)
++r_dir_file(ponyfailsafe, system_data_file)
++allow ponyfailsafe packages_list_file:file r_file_perms;
++allow ponyfailsafe { fs_type dev_type }:filesystem getattr;
++allow ponyfailsafe file_type:filesystem getattr;
++allow ponyfailsafe { system_data_root_file bluetooth_data_file apex_data_file }:dir search;
++# Names and passwords it has to know to take them out of the logs
++r_dir_file(ponyfailsafe, wifi_data_file)
++r_dir_file(ponyfailsafe, bluetooth_data_file)
++r_dir_file(ponyfailsafe, apex_module_data_file)
++r_dir_file(ponyfailsafe, apex_wifi_data_file)
++
++# Where the logs go: the memory card, internal storage or /cache
++allow ponyfailsafe { cache_file media_rw_data_file }:dir create_dir_perms;
++allow ponyfailsafe { cache_file media_rw_data_file }:file create_file_perms;
++allow ponyfailsafe { block_device }:dir search;
++allow ponyfailsafe tmpfs:dir create_dir_perms;
++allow ponyfailsafe tmpfs:file create_file_perms;
++allow ponyfailsafe tmpfs:dir mounton;
++allow ponyfailsafe { vfat exfat }:filesystem { mount unmount };
++allow ponyfailsafe { vfat exfat }:dir create_dir_perms;
++allow ponyfailsafe { vfat exfat }:file create_file_perms;
++
++# Which services came up, stopping them, restart and power off
++# all properties but the serial number and those Android keeps to single services
++get_prop(ponyfailsafe, { property_type -vendor_internal_property_type -rebootescrow_hal_prop -serialno_prop -firstboot_prop -bootloader_boot_reason_prop -last_boot_reason_prop -netd_stable_secret_prop -init_svc_debug_prop -net_dns_prop -system_jvmti_agent_prop })
++set_prop(ponyfailsafe, ctl_stop_prop)
++set_prop(ponyfailsafe, powerctl_prop)
++binder_use(ponyfailsafe)
++allow ponyfailsafe servicemanager:service_manager list;
++allow ponyfailsafe proc_sysrq:file w_file_perms;
++
++# The screen and the keys
++allow ponyfailsafe graphics_device:dir search;
++allow ponyfailsafe graphics_device:chr_file rw_file_perms;
++r_dir_file(ponyfailsafe, input_device)
++allow ponyfailsafe input_device:chr_file r_file_perms;
++allow ponyfailsafe sysfs_leds:dir r_dir_perms;
++allow ponyfailsafe sysfs_leds:file rw_file_perms;
++allow ponyfailsafe sysfs_leds:lnk_file r_file_perms;
++
++# The drive
++allow ponyfailsafe configfs:dir create_dir_perms;
++allow ponyfailsafe configfs:file create_file_perms;
++allow ponyfailsafe configfs:lnk_file { create unlink getattr read };
+diff --git a/private/coredomain.te b/private/coredomain.te
+index 86e800962724d8b2d09250a6fe51f0d836c4e5b8..0e410a22d3acd811a9aa0c93653c92cb9e18ce17 100644
+--- a/private/coredomain.te
++++ b/private/coredomain.te
+@@ -7,6 +7,7 @@ neverallow {
+ 
+     # for chowning
+     -init
++    -ponyfailsafe   # K10z: the backlight
+ 
+     # generic access to sysfs_type
+     -ueventd
+@@ -149,6 +150,7 @@ full_treble_only(`
+   # pstorefs
+   neverallow {
+     coredomain
++    -ponyfailsafe   # K10z
+     -bootstat
+     -charger
+     -dumpstate
+@@ -167,6 +169,7 @@ full_treble_only(`
+   neverallow {
+     coredomain
+     -init
++    -ponyfailsafe   # K10z
+     -system_server
+   } configfs:file no_rw_file_perms;
+ 
+diff --git a/private/domain.te b/private/domain.te
+index 7116dadfd9c4c2fec50ffec3eccd874aa2fa767e..b4145368d6ad2eff525635992f34c873a481fb1f 100644
+--- a/private/domain.te
++++ b/private/domain.te
+@@ -145,8 +145,9 @@ neverallow {
+ 
+ # System_server owns dropbox data, and init creates/restorecons the directory
+ # Disallow direct access by other processes.
+-neverallow { domain -init -system_server } dropbox_data_file:dir *;
+-neverallow { domain -init -system_server } dropbox_data_file:file ~{ getattr read };
++# K10z: the failsafe mode reads crash notes
++neverallow { domain -init -system_server -ponyfailsafe } dropbox_data_file:dir *;
++neverallow { domain -init -system_server -ponyfailsafe } dropbox_data_file:file ~{ getattr read };
+ 
+ ###
+ # Services should respect app sandboxes
+@@ -300,6 +301,7 @@ define(`dac_override_allowed', `{
+   lmkd
+   migrate_legacy_obb_data
+   netd
++  ponyfailsafe   # K10z
+   postinstall_dexopt
+   recovery
+   rss_hwm_reset
+diff --git a/private/ponyfailsafe.te b/private/ponyfailsafe.te
+new file mode 100644
+index 0000000000000000000000000000000000000000..4d00ac6b06e6546b38522d4c7c178836fe3d3283
+--- /dev/null
++++ b/private/ponyfailsafe.te
+@@ -0,0 +1,68 @@
++# SPDX-License-Identifier: GPL-3.0-or-later
++# PonyDroidOS K10z: failsafe mode. It watches the boot, and when Android can't start it saves the logs, takes the screen
++# and offers the logs as a USB drive. It works while nothing else does, so it may look in more places than other services.
++type ponyfailsafe, domain, coredomain;
++type ponyfailsafe_exec, system_file_type, exec_type, file_type;
++init_daemon_domain(ponyfailsafe)
++
++allow ponyfailsafe self:global_capability_class_set { dac_override dac_read_search chown fowner fsetid kill sys_admin };
++allow ponyfailsafe { shell_exec toolbox_exec system_file logcat_exec }:file rx_file_perms;
++allow ponyfailsafe devpts:chr_file rw_file_perms;
++
++# The log: Android's, the kernel's, and that of the boot before
++read_logd(ponyfailsafe)
++allow ponyfailsafe self:global_capability2_class_set syslog;
++allow ponyfailsafe kernel:system { syslog_read syslog_console };
++allow ponyfailsafe kmsg_device:chr_file w_file_perms;
++r_dir_file(ponyfailsafe, pstorefs)
++allow ponyfailsafe pstorefs:dir { write remove_name };
++allow ponyfailsafe pstorefs:file unlink;
++r_dir_file(ponyfailsafe, domain)
++allow ponyfailsafe { proc_meminfo proc_uptime proc_stat proc_filesystems }:file r_file_perms;
++r_dir_file(ponyfailsafe, tombstone_data_file)
++r_dir_file(ponyfailsafe, anr_data_file)
++r_dir_file(ponyfailsafe, dropbox_data_file)
++r_dir_file(ponyfailsafe, system_data_file)
++allow ponyfailsafe packages_list_file:file r_file_perms;
++allow ponyfailsafe { fs_type dev_type }:filesystem getattr;
++allow ponyfailsafe file_type:filesystem getattr;
++allow ponyfailsafe { system_data_root_file bluetooth_data_file apex_data_file }:dir search;
++# Names and passwords it has to know to take them out of the logs
++r_dir_file(ponyfailsafe, wifi_data_file)
++r_dir_file(ponyfailsafe, bluetooth_data_file)
++r_dir_file(ponyfailsafe, apex_module_data_file)
++r_dir_file(ponyfailsafe, apex_wifi_data_file)
++
++# Where the logs go: the memory card, internal storage or /cache
++allow ponyfailsafe { cache_file media_rw_data_file }:dir create_dir_perms;
++allow ponyfailsafe { cache_file media_rw_data_file }:file create_file_perms;
++allow ponyfailsafe { block_device }:dir search;
++allow ponyfailsafe tmpfs:dir create_dir_perms;
++allow ponyfailsafe tmpfs:file create_file_perms;
++allow ponyfailsafe tmpfs:dir mounton;
++allow ponyfailsafe { vfat exfat }:filesystem { mount unmount };
++allow ponyfailsafe { vfat exfat }:dir create_dir_perms;
++allow ponyfailsafe { vfat exfat }:file create_file_perms;
++
++# Which services came up, stopping them, restart and power off
++# all properties but the serial number and those Android keeps to single services
++get_prop(ponyfailsafe, { property_type -vendor_internal_property_type -rebootescrow_hal_prop -serialno_prop -firstboot_prop -bootloader_boot_reason_prop -last_boot_reason_prop -netd_stable_secret_prop -init_svc_debug_prop -net_dns_prop -system_jvmti_agent_prop })
++set_prop(ponyfailsafe, ctl_stop_prop)
++set_prop(ponyfailsafe, powerctl_prop)
++binder_use(ponyfailsafe)
++allow ponyfailsafe servicemanager:service_manager list;
++allow ponyfailsafe proc_sysrq:file w_file_perms;
++
++# The screen and the keys
++allow ponyfailsafe graphics_device:dir search;
++allow ponyfailsafe graphics_device:chr_file rw_file_perms;
++r_dir_file(ponyfailsafe, input_device)
++allow ponyfailsafe input_device:chr_file r_file_perms;
++allow ponyfailsafe sysfs_leds:dir r_dir_perms;
++allow ponyfailsafe sysfs_leds:file rw_file_perms;
++allow ponyfailsafe sysfs_leds:lnk_file r_file_perms;
++
++# The drive
++allow ponyfailsafe configfs:dir create_dir_perms;
++allow ponyfailsafe configfs:file create_file_perms;
++allow ponyfailsafe configfs:lnk_file { create unlink getattr read };

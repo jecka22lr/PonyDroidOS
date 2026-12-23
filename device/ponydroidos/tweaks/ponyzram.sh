@@ -4,9 +4,8 @@
 #   persist.sys.ponydroidos.zram_size / zram_comp still work as overrides
 umask 077
 Z=/sys/block/zram0
-S=/data/system/users/0/settings_system.xml
 [ -e "$Z/disksize" ] || exit 0
-val() { sed -n "s/.*name=\"$1\" value=\"\([^\"]*\)\".*/\1/p" "$S" 2>/dev/null | head -1; }
+val() { v=$(settings get system "$1" 2>/dev/null); [ "$v" = null ] || echo "$v"; }   # K10z: asked, not read from the file
 mb=$(val pony_zram_mb); [ -z "$mb" ] && mb=$(getprop persist.sys.ponydroidos.zram_size); [ -z "$mb" ] && mb=1024
 case "$mb" in ''|*[!0-9]*) mb=1024 ;; esac
 [ "$mb" -lt 128 ] && mb=128
@@ -24,8 +23,7 @@ grep -qw "$want" "$Z/comp_algorithm" 2>/dev/null || want=$cur
 cur_bd=$(cat "$Z/backing_dev" 2>/dev/null); [ -z "$cur_bd" ] && cur_bd=none
 want_bd=none
 if [ "$wb" = "1" ] && [ -e "$Z/backing_dev" ]; then
-  F=/data/vendor/ponyswap/zram_wb
-  mkdir -p /data/vendor/ponyswap && chmod 700 /data/vendor/ponyswap 2>/dev/null
+  F=/data/ponyswap/zram_wb   # K10z: init makes the folder
   [ -s "$F" ] || fallocate -l 512M "$F" 2>/dev/null || dd if=/dev/zero of="$F" bs=1048576 count=512 2>/dev/null
   chmod 600 "$F" 2>/dev/null
   if [ "$cur_bd" != "none" ]; then want_bd=$cur_bd

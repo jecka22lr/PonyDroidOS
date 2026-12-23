@@ -1,0 +1,6 @@
+# K10z: PonyDroidOS
+persist.device_config.lmkd_native.psi_complete_stall_ms  u:object_r:pony_lmkd_prop:s0 exact string
+persist.device_config.lmkd_native.thrashing_limit        u:object_r:pony_lmkd_prop:s0 exact string
+ctl.restart$lmkd                 u:object_r:ctl_pony_prop:s0
+persist.vendor.kyf42.stickers       u:object_r:pony_vendor_prop:s0 exact string
+sys.pony.bootvibe                u:object_r:pony_bootvibe_prop:s0 exact string

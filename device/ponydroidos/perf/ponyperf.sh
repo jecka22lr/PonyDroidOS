@@ -8,7 +8,7 @@
 # Every run reads the current state from properties while holding a lock, so quick app switches or an
 # install finishing at the same moment cannot leave the CPU pinned at max with perf_on=0 (or the reverse).
 S=/data/system/users/0/settings_system.xml
-LOCK=/dev/ponyperf.lock
+LOCK=/dev/pony/perf.lock
 
 cleanup() { rmdir "$LOCK" 2>/dev/null; }
 acquire() {
@@ -85,7 +85,6 @@ case "$1" in
   boot)          lmk "" ""; apply ;;   # K6g: never start the day with patient lmkd left over
   install-start) [ "$(val pony_install_boost)" = "1" ] && setprop sys.ponydroidos.perf_install 1; apply ;;
   install-end)   setprop sys.ponydroidos.perf_install 0
-                 /system/bin/sh /system/etc/ponyappdefaults.sh   # K6b: first-launch defaults (NewPipe 480p...)
                  apply ;;
   *)             apply ;;
 esac

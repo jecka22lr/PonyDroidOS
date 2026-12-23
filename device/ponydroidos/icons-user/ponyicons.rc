@@ -2,7 +2,7 @@
 service ponyicons_import /system/bin/ponyicons.sh
     class late_start
     user root
-    group root
+    group root media_rw
     oneshot
     disabled
 
@@ -14,6 +14,10 @@ on post-fs-data
     mkdir /data/ponystock 0755 system system
     mkdir /cache/ponystock 0755 system system
     mkdir /data/ponyicons 0755 system system
+    # K10z: labels for folders made by older builds
+    restorecon_recursive /data/ponystock
+    restorecon_recursive /cache/ponystock
+    restorecon_recursive /data/ponyicons
 
 on property:sys.pony.icons.import=1
     start ponyicons_import
