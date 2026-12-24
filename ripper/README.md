@@ -1,6 +1,6 @@
 # KYF42 dump scripts
 
-Two Python scripts for the Kyocera KYF42. They need Python 3.8 or newer. Dumping the phone has only been tested on Linux so far, see [Windows](#windows) below.
+Two Python scripts for the Kyocera KYF42. They need Python 3.8 or newer. On Windows, read [Windows](#windows) below first.
 
 ## Download
 
@@ -15,11 +15,13 @@ On macOS and Linux, use `curl` instead of `curl.exe`. Run the commands below fro
 
 ## Firmware: kyf42_firmware.py
 
-Saves the phone's whole flash memory to one file and checks it. Reading the phone is done by [ky-edl](https://github.com/shuumaku/ky-edl), so download that first, with its `edl` folder, and install what it needs:
+Saves the phone's whole flash memory to one file and checks it. Reading the phone is done by [ky-edl](https://github.com/shuumaku/ky-edl), so download the whole repository first ([zip](https://github.com/shuumaku/ky-edl/archive/refs/heads/main.zip)), not just `ky-edl.py`, and install what it needs:
 
 ```
-python3 -m pip install pyusb usblib
+python3 -m pip install pyusb
 ```
+
+(ky-edl's readme also lists `usblib`. That isn't a pip package, it's a file inside ky-edl, so leave it out.)
 
 Then start the dump. If the scripts are in the same folder as `ky-edl.py`, you can leave out `--ky-edl`.
 
@@ -45,15 +47,22 @@ A dump contains your files, accounts and IMEI. Don't share it.
 To make the microSD file, type this in PowerShell, with your card's letter instead of `E:`. The name must be exactly `NOTPUSH`, without `.txt`.
 
 ```
-Set-Content -Encoding ascii -Path E:\NOTPUSH -Value DEVKEYDL
+[IO.File]::WriteAllText("E:\NOTPUSH", "DEVKEYDL`n")
 ```
 
-ky-edl was written with Linux in mind and we haven't tested it on Windows. It should need two more things:
+ky-edl was written with Linux in mind, but a tester has made a full dump with it on Windows. It needs `libusb-1.0.dll`, which these two commands install and add to the PATH. The second one only lasts until you close the PowerShell window:
 
-- `libusb-1.0.dll` from [libusb](https://libusb.info), in a folder that is on your PATH.
-- The WinUSB driver for the phone, installed with [Zadig](https://zadig.akeo.ie) while the LED is green. Pick `KYOCERA_Android` in the list, nothing else.
+```
+python3 -m pip install pyusb libusb-package
+$env:PATH += ";" + (python3 -c "import libusb_package; print(libusb_package.get_library_path().parent)")
+```
 
-If it keeps saying "Waiting for device", one of these is missing. Starting the computer from a Linux USB stick avoids both.
+If it keeps saying "Waiting for device" or "Device not found", look at the phone first:
+
+- **No green LED:** it isn't in EDL mode. Check the file on the card, and take the battery out before you try again.
+- **Green LED:** it needs the WinUSB driver. Open [Zadig](https://zadig.akeo.ie), choose Options > List All Devices, and pick the entry with USB ID `0482 0A7F`. Set the driver to WinUSB and install it. Don't touch `0482 0A74`, that is the phone's normal adb connection.
+
+Starting the computer from a Linux USB stick avoids the driver.
 
 ## Resources: kyf42_resources.py
 

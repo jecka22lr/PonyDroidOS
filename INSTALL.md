@@ -24,6 +24,8 @@ Follow the [dump guide](ripper/README.md), let it check the file, and keep a sec
 
 This erases the phone too.
 
+**Turn off the SIM lock first,** in the original software's settings. Do it before you install anything: PonyDroidOS keeps the phone's radio software, so a lock that is still on stays on.
+
 1. In the phone's settings, turn on developer options (press OK on the build number seven times) and switch on **OEM unlocking**.
 2. Put a text file named `FASTBOOT`, without an ending such as `.txt`, in the main folder of the microSD card. It contains one line:
 
@@ -31,7 +33,13 @@ This erases the phone too.
    DEVKEYDL
    ```
 
-   Remove the `NOTPUSH` file from the dump step, if it's still there.
+   Remove the `NOTPUSH` file from the dump step, if it's still there. On Windows, PowerShell can do both, with your card's letter instead of `E:`:
+
+   ```
+   Remove-Item E:\NOTPUSH
+   [IO.File]::WriteAllText("E:\FASTBOOT", "DEVKEYDL`n")
+   ```
+
 3. Turn the phone off. The card slot is under the battery: take the battery out, put the card in, put the battery back. Connect the cable and turn the phone on. The screen can stay blank. Check that the computer sees the phone:
 
    ```
@@ -44,9 +52,28 @@ This erases the phone too.
    fastboot oem unlock-go
    ```
 
+5. Check that it says `unlocked: yes`. If it doesn't, don't go on:
+
+   ```
+   fastboot getvar unlocked
+   ```
+
 From now on the phone shows a warning at every start. That is normal. If the phone restarts by itself, get back to fastboot with the card before you go on.
 
 **Never lock the bootloader again while PonyDroidOS is installed.** Nobody has tested it, and the phone might not start any more.
+
+If the phone keeps restarting into a "No command" screen after unlocking, go back to fastboot and run:
+
+```
+fastboot format userdata
+fastboot format cache
+fastboot erase misc
+```
+
+### If fastboot stays on "waiting for any device"
+
+- Check the card. The file has to be called exactly `FASTBOOT`, and `NOTPUSH` must be gone, otherwise the phone starts in EDL mode, which fastboot can't see.
+- On Windows, the phone may need [Google's USB driver](https://developer.android.com/studio/run/win-usb). In Device Manager, update the phone's driver by hand and pick Android Bootloader Interface.
 
 ## 3. Install
 
