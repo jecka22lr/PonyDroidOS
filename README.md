@@ -10,7 +10,7 @@
 
 PonyDroidOS R is a custom ROM for the Kyocera GRATINA KYF42, an au flip phone from Japan. It is based on crDroid (Android 11) and the system applications work entirely without the pointer.
 
-This is a work in development. Here be ponies, bugs, and possibly a couple annoyances. The first prerelease is for testers: see [Releases](https://github.com/jecka22lr/PonyDroidOS/releases).
+This is a work in development. Here be ponies, bugs, and possibly a couple annoyances. VoLTE works on the one carrier it has been tested with. Others are untested. Without it, calls need a 3G or 2G network. The first prerelease is for testers: see [Releases](https://github.com/jecka22lr/PonyDroidOS/releases).
 
 ## Themes
 
@@ -49,13 +49,10 @@ Outer Lab puts the small screen on the lid to use. With the lid closed, everythi
 
 ## Known issues
 
-- VoLTE works on the one carrier it has been tested with. Others are untested. Without it, calls need a 3G or 2G network.
 - VoWiFi (Wi-Fi calling) is an inconclusive WIP as of right now.
-- The phone only supports 4G bands 1, 3, 17 and 18. In Europe that means no band 20 or 28, so 4G can be weak indoors. This is a limit of the phone, not of the ROM.
 - SELinux is permissive and verified boot is off, so apps are less strictly separated than on a normal phone.
 - The internal storage isn't encrypted.
 - The phone shows a warning about the unlocked bootloader at every start.
-- There is no automatic brightness, because the phone has no light sensor.
 
 ## Installation
 
