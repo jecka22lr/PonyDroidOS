@@ -1,6 +1,6 @@
 # Installing PonyDroidOS R
 
-> **This is a prerelease for testers.** It has been used on one phone. Things will break. Don't install it on a phone you need for emergencies.
+> **This is a prerelease for testers.** It has been installed on two phones. Things will break. Don't install it on a phone you need for emergencies.
 
 Only for the **Kyocera GRATINA KYF42**. Not for the KYF31, KYF39, KYF43 or any other model.
 
@@ -13,6 +13,10 @@ Installing **erases everything on the phone**, and you do it at your own risk.
 - a USB cable that carries data
 - a microSD card formatted as FAT32, and a card reader
 - 8 GB of free space for the backup, 4 GB for the ROM
+
+**On Windows,** PowerShell only finds `fastboot` if its folder is on your PATH. If it says that `fastboot` is not recognized, write the full path instead, for example `C:\platform-tools\fastboot.exe devices`.
+
+Copy the commands from this page. Chat apps such as Discord can remove characters from them.
 
 ## 1. Make a full dump first
 
@@ -83,9 +87,17 @@ Unpack the ROM and open a terminal in its folder. Check that the download is com
 sha256sum -c SHA256SUMS
 ```
 
-(On Windows, `certutil -hashfile system.img SHA256` prints one checksum to compare.)
+On Windows, paste this in PowerShell instead. Every file has to say `OK`:
 
-With the phone in fastboot, run these one at a time and wait for each `OKAY`. If one fails, stop and ask.
+```
+foreach ($line in Get-Content SHA256SUMS) {
+  $h = $line.Substring(0, 64)
+  $f = $line.Substring(66).Trim()
+  if ((Get-FileHash $f).Hash -eq $h) { "$f OK" } else { "$f BAD" }
+}
+```
+
+With the phone in fastboot, run these one at a time and wait for each `OKAY`. `system` takes the longest. If one fails, stop, leave the phone in fastboot and ask. Don't start the phone with only some of them installed.
 
 ```
 fastboot flash boot boot.img
