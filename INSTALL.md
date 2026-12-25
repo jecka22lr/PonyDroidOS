@@ -87,6 +87,12 @@ Unpack the ROM and open a terminal in its folder. Check that the download is com
 sha256sum -c SHA256SUMS
 ```
 
+On macOS:
+
+```
+shasum -a 256 -c SHA256SUMS
+```
+
 On Windows, paste this in PowerShell instead. Every file has to say `OK`:
 
 ```
@@ -116,8 +122,10 @@ fastboot flash product product.img
 ```
 
 ```
-fastboot --disable-verity --disable-verification flash vbmeta vbmeta.img
+fastboot flash vbmeta vbmeta.img
 ```
+
+(Older versions of this guide added `--disable-verity --disable-verification` here. Leave them out: verification is already off in our `vbmeta.img`, and some versions of fastboot fail with `Failed to find AVB_MAGIC at offset: 0` when you use them.)
 
 ```
 fastboot flash splash splash.img
