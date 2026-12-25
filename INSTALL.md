@@ -1,6 +1,6 @@
 # Installing PonyDroidOS R
 
-> **This is a prerelease for testers.** It has been installed on two phones. Things will break. Don't install it on a phone you need for emergencies.
+> **This is a prerelease for testers.** It has been installed on three phones. Things will break. Don't install it on a phone you need for emergencies.
 
 Only for the **Kyocera GRATINA KYF42**. Not for the KYF31, KYF39, KYF43 or any other model.
 
@@ -135,6 +135,20 @@ This one erases your data. It is needed the first time, because the original sys
 
 ```
 fastboot -w
+```
+
+If it stops with `Sparse mode is only supported for android` and `Cannot generate image for userdata`, your `fastboot` can't format the phone. This happens with the one from Ubuntu's packages. Erase these instead, and PonyDroidOS formats them at the first start:
+
+```
+fastboot erase userdata
+```
+
+```
+fastboot erase cache
+```
+
+```
+fastboot erase misc
 ```
 
 Take the battery and the microSD card out, or delete the `FASTBOOT` file on it, otherwise the phone goes back to fastboot. Put the battery back and turn the phone on. (If the file is already gone, `fastboot reboot` does it too.)
