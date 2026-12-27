@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// PonyDroidOS: the voice recorder.
+android_app {
+    name: "PonyRecorder",
+    srcs: [":pony-tr", ":pony-look", "src/**/*.java"],
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.xml",
+    platform_apis: true,
+    certificate: "platform",
+    static_libs: ["pony-look-res"],
+    overrides: ["Recorder"],
+    optimize: {
+        proguard_flags: ["-keep class org.ponydroidos.look.LookApp"],
+    },
+}

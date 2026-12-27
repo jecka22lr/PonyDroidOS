@@ -2,6 +2,7 @@
 // Copyright (C) 2026 PonyDroidOS
 package org.ponydroidos.contacts;
 
+import org.ponydroidos.look.T9;
 import static org.ponydroidos.t.Tr.tr;
 import static org.ponydroidos.t.Tr.trn;
 
@@ -145,8 +146,8 @@ public class People extends Page {
             if (o instanceof String) { TextView t = (TextView) v; if (t == null) { t = new TextView(People.this); t.setTextSize(13); t.setTypeface(Typeface.DEFAULT_BOLD); t.setTextColor(k.accent); t.setPadding(dp(12), dp(8), dp(12), dp(2)); } t.setText((String) o); return t; }
             Row r;
             if (v == null) {
-                r = new Row(); r.v = new LinearLayout(People.this); r.v.setGravity(Gravity.CENTER_VERTICAL); r.v.setPadding(dp(10), dp(5), dp(10), dp(5)); r.v.setMinimumHeight(dp(48)); r.face = new ImageView(People.this); r.v.addView(r.face, new LinearLayout.LayoutParams(dp(36), dp(36)));
-                LinearLayout t = new LinearLayout(People.this); t.setOrientation(LinearLayout.VERTICAL); t.setPadding(dp(10), 0, 0, 0); r.name = new TextView(People.this); r.name.setTextSize(18); r.name.setTextColor(k.text); r.name.setSingleLine(); r.name.setEllipsize(TextUtils.TruncateAt.END); r.small = new TextView(People.this); r.small.setTextSize(13); r.small.setTextColor(k.soft()); r.small.setSingleLine();
+                r = new Row(); r.v = new LinearLayout(People.this); r.v.setGravity(Gravity.CENTER_VERTICAL); r.v.setPadding(dp(10), dp(5), dp(10), dp(5)); r.v.setMinimumHeight(dp(52)); r.face = new ImageView(People.this); r.v.addView(r.face, new LinearLayout.LayoutParams(dp(36), dp(36)));
+                LinearLayout t = new LinearLayout(People.this); t.setOrientation(LinearLayout.VERTICAL); t.setPadding(dp(10), 0, 0, 0); r.name = new TextView(People.this); r.name.setTextSize(17.5f); r.name.setTypeface(android.graphics.Typeface.DEFAULT_BOLD); r.name.setTextColor(k.text); r.name.setSingleLine(); r.name.setEllipsize(TextUtils.TruncateAt.END); r.small = new TextView(People.this); r.small.setTextSize(13); r.small.setTextColor(k.soft()); r.small.setSingleLine();
                 t.addView(r.name); t.addView(r.small); r.v.addView(t, new LinearLayout.LayoutParams(0, -2, 1)); r.v.setTag(r);
             } else r = (Row) v.getTag();
             String small = null;

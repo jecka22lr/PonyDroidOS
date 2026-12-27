@@ -30,7 +30,7 @@
     <string name="mute">No notifications from here</string>
     <string name="unmute">Notifications again</string>
     <string name="not_ours">Another app takes care of your messages.</string>
-    <string name="use_this">Use this app</string>
+    <string name="use_this">Use it</string>
     <string name="copy_code">Copy %1$s</string>
     <string name="channel_new">New messages</string>
     <string name="channel_failed">Messages that were not sent</string>

@@ -11,10 +11,6 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
 import android.media.AudioManager;
 import android.os.Bundle;
 import android.os.Handler;
@@ -41,7 +37,7 @@ import java.util.List;
 
 /** The ringing screen for alarms and timers, all by keys: OK stops, # (or the side and volume keys) snoozes. Shows over the lock
  *  screen. Turning the phone over only counts when it was switched on in Settings > Experimental, and only while this is up. */
-public class Ring extends Activity implements SensorEventListener {
+public class Ring extends Activity {
     public static final String EXTRA_TIMER = "timer";
 
     private boolean timer, handled;
@@ -87,7 +83,7 @@ public class Ring extends Activity implements SensorEventListener {
         l.setPadding(ui.dp(16), ui.dp(28), ui.dp(16), ui.dp(16));
         title = ui.text(20, ui.accent); title.setGravity(Gravity.CENTER); title.setMaxLines(2);
         l.addView(title, new LinearLayout.LayoutParams(-1, -2));
-        now = ui.text(64, ui.text); now.setGravity(Gravity.CENTER); now.setFontFeatureSettings("tnum"); now.setSingleLine();
+        now = ui.figures(76, ui.text); now.setGravity(Gravity.CENTER);
         l.addView(now, new LinearLayout.LayoutParams(-1, -2));
         info = ui.text(16, ui.dim); info.setGravity(Gravity.CENTER);
         l.addView(info, new LinearLayout.LayoutParams(-1, -2));
@@ -127,7 +123,6 @@ public class Ring extends Activity implements SensorEventListener {
             keys.set("OK", tr(R.string.stop), "#", tr(R.string.snooze_n, Prefs.getSnoozeLength()));
             if (act != Prefs.DO_NOTHING) keyRow(tr(R.string.side_volume), act == Prefs.DO_DISMISS ? tr(R.string.stop) : tr(R.string.snooze));
         }
-        if (Prefs.getFlipAction() != Prefs.DO_NOTHING) keyRow(tr(R.string.face_down), Prefs.getFlipAction() == Prefs.DO_DISMISS ? tr(R.string.stop) : tr(R.string.snooze));
         show();
     }
 
@@ -152,7 +147,7 @@ public class Ring extends Activity implements SensorEventListener {
         }
     }
 
-    /** On the screen: listen, and use the sensor only if turning the phone over is switched on. */
+    /** On the screen: listen. */
     @Override protected void onResume() {
         super.onResume();
         IntentFilter f = new IntentFilter(AlarmService.ALARM_DONE_ACTION);
@@ -160,12 +155,6 @@ public class Ring extends Activity implements SensorEventListener {
         registerReceiver(done, f);
         main.post(clock);
         pulse.run = true; pulse.invalidate();
-        if (Prefs.getFlipAction() != Prefs.DO_NOTHING) {
-            SensorManager sm = getSystemService(SensorManager.class);
-            Sensor s = sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
-            faceUp = false; samples = 0;
-            if (s != null) sm.registerListener(this, s, SensorManager.SENSOR_DELAY_NORMAL, 300 * 1000);
-        }
         if (!timer && instance != null) {
             AlarmInstance n = AlarmInstance.getInstance(getContentResolver(), instance.mId);
             if (n == null || n.mAlarmState != AlarmInstance.FIRED_STATE) finish();
@@ -177,7 +166,6 @@ public class Ring extends Activity implements SensorEventListener {
         unregisterReceiver(done);
         main.removeCallbacks(clock);
         pulse.run = false;
-        getSystemService(SensorManager.class).unregisterListener(this);
     }
 
     // ---- what the keys do
@@ -234,21 +222,6 @@ public class Ring extends Activity implements SensorEventListener {
 
     // ---- turning the phone over (opt in)
 
-    private boolean faceUp;
-    private int samples;
-    /** Turned from face up to face down. */
-    @Override public void onSensorChanged(SensorEvent ev) {
-        float z = ev.values[2], g = SensorManager.STANDARD_GRAVITY;
-        if (!faceUp) {
-            samples = z > 0.7f * g && z < 1.3f * g ? samples + 1 : 0;
-            if (samples >= 3) { faceUp = true; samples = 0; }
-        } else {
-            samples = z < -0.7f * g && z > -1.3f * g ? samples + 1 : 0;
-            if (samples >= 3) { getSystemService(SensorManager.class).unregisterListener(this); act(Prefs.getFlipAction()); }
-        }
-    }
-    /** Not needed. */
-    @Override public void onAccuracyChanged(Sensor s, int a) {}
 
     /** Slow rings of the accent colour behind the time. Drawn by hand: the ROM turns animations off. */
     private final class Pulse extends View {

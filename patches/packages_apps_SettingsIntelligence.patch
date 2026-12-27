@@ -221,10 +221,10 @@ index 20c0249b04b4d5213a034c7f82d6b81ea0a6b6bb..6a71372eb4b0de08a652c9d36a6025e0
 +    // PonyDroidOS: the search needs no provider any more
  }
 diff --git a/src/com/android/settings/intelligence/search/SearchActivity.java b/src/com/android/settings/intelligence/search/SearchActivity.java
-index 229c926a6a61b056f61817df1673cae477882099..e83919dacd8e0e9fa74d71fa3be458e05e26eed4 100644
+index 229c926a6a61b056f61817df1673cae477882099..0dcb29d65e33990e5a9ef538b3b608e4c2e1c053 100644
 --- a/src/com/android/settings/intelligence/search/SearchActivity.java
 +++ b/src/com/android/settings/intelligence/search/SearchActivity.java
-@@ -1,63 +1,328 @@
+@@ -1,63 +1,302 @@
  /*
 - * Copyright (C) 2017 The Android Open Source Project
 - *
@@ -260,12 +260,9 @@ index 229c926a6a61b056f61817df1673cae477882099..e83919dacd8e0e9fa74d71fa3be458e0
  import android.content.pm.PackageManager;
 +import android.content.pm.ServiceInfo;
 +import android.content.res.ColorStateList;
-+import android.content.res.TypedArray;
 +import android.database.Cursor;
-+import android.graphics.Canvas;
 +import android.graphics.drawable.ColorDrawable;
 +import android.graphics.drawable.Drawable;
-+import android.graphics.drawable.StateListDrawable;
 +import android.net.Uri;
  import android.os.Bundle;
 -import android.view.WindowManager;
@@ -302,9 +299,8 @@ index 229c926a6a61b056f61817df1673cae477882099..e83919dacd8e0e9fa74d71fa3be458e0
 +import com.android.settings.intelligence.search.indexing.IndexDatabaseHelper;
 +import com.android.settings.intelligence.search.indexing.IndexDatabaseHelper.IndexColumns;
 +import com.android.settings.intelligence.search.sitemap.SiteMapManager;
-+import com.android.settings.pony.PonyHome;
-+
-+import org.ponydroidos.look.Flip;
++import org.ponydroidos.look.KeyBar;
++import org.ponydroidos.look.PonyLook;
 +
 +import java.util.ArrayList;
 +import java.util.Arrays;
@@ -321,7 +317,7 @@ index 229c926a6a61b056f61817df1673cae477882099..e83919dacd8e0e9fa74d71fa3be458e0
 + */
 +public class SearchActivity extends Activity {
 +    private static final String TAG = "SettingsSearch", RECENT = "pony_recent", LIST = "list";
-+    private static final int FIELD = 1, MOST = 60, KEPT = 5;
++    private static final int DIM = 0xFFBEBEBE, FIELD = 1, MOST = 60, KEPT = 5;
 +    private static final long REFRESH = 10 * 60_000;
 +    /** Always first when they match, the same ones as in Android. */
 +    private static final Set<String> TOP = new HashSet<>(Arrays.asList("main_toggle_wifi", "main_toggle_bluetooth", "main_toggle_bluetooth_obsolete", "toggle_airplane", "tether_settings", "battery_saver", "toggle_nfc", "restrict_background", "data_usage_enable", "button_roaming_key"));
@@ -343,9 +339,8 @@ index 229c926a6a61b056f61817df1673cae477882099..e83919dacd8e0e9fa74d71fa3be458e0
 +    private final List<Entry> shown = new ArrayList<>();
 +    private final Rows rows = new Rows();
 +    private final Runnable refresh = () -> { index(); read(); };
-+    private EditText field; private ListView list; private TextView note; private View keys;
-+    private PonyHome.Look k;               // null = today's look
-+    private int fg, dim, accent, onFg, onDim; private float d; private boolean preparing;
++    private EditText field; private ListView list; private TextView note; private KeyBar keys;
++    private PonyLook k; private float d; private boolean preparing;
 +
 +    @Override protected void onCreate(Bundle b) {
 +        super.onCreate(b); d = getResources().getDisplayMetrics().density; build();
@@ -362,53 +357,42 @@ index 229c926a6a61b056f61817df1673cae477882099..e83919dacd8e0e9fa74d71fa3be458e0
 +        });
 +        if (SystemClock.elapsedRealtime() - sFresh > REFRESH) sWork.postDelayed(refresh, 1500);   // what is hidden or new since last time; the list is already usable
 +    }
-+
+ 
+-public class SearchActivity extends FragmentActivity {
 +    @Override protected void onDestroy() { super.onDestroy(); main.removeCallbacksAndMessages(null); sWork.removeCallbacks(refresh); }
-+
+ 
+-    @Override
+-    public void onCreate(Bundle savedInstanceState) {
+-        if (isAutomotive()) {
+-            // Automotive relies on a different theme. Apply before calling super so that
+-            // fragments are restored properly on configuration changes.
+-            setTheme(R.style.Theme_CarSettings);
 +    // ---- the page
 +
-+    /** A colour of the theme. */
-+    private int colour(int attr) { TypedArray a = obtainStyledAttributes(new int[]{attr}); int c = a.getColor(0, 0xFF808080); a.recycle(); return c; }
 +    /** Screen pixels for a size that is the same on every screen. */
 +    private int dp(float x) { return Math.round(x * d); }
-+    /** One colour, another one where the d-pad is. */
-+    private static ColorStateList two(int normal, int selected) { return new ColorStateList(new int[][]{{android.R.attr.state_selected}, {}}, new int[]{selected, normal}); }
 +
-+    /** Makes the page: the field, the results and, in the Flipped look, the keys. */
++    /** Makes the page: the field, the results and the keys. */
 +    private void build() {
-+        final int e = PonyHome.style(this); k = e == PonyHome.NONE ? null : new PonyHome.Look(this, e);
-+        accent = k != null ? k.accent : colour(android.R.attr.colorAccent);
-+        fg = k != null ? k.fg : colour(android.R.attr.textColorPrimary); dim = k != null ? k.dim : colour(android.R.attr.textColorSecondary);
-+        onFg = k != null ? k.onSelected() : fg; onDim = k != null && k.flip != null ? 0xFFFFFFFF : k != null && PonyHome.flat(e) ? onFg : dim;
-+        final int bar = k != null ? k.barText : fg;
-+
++        k = new PonyLook(this);
 +        LinearLayout root = new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL); root.setFitsSystemWindows(true);
-+        root.setBackground(k != null ? k.background() : new ColorDrawable(colour(android.R.attr.colorBackground)));
-+        getWindow().setStatusBarColor(k == null ? colour(android.R.attr.colorBackground) : k.flip != null ? k.bar : 0xFF000000);
-+        boolean light = k == null && (getResources().getConfiguration().uiMode & 0x30) != 0x20;
-+        root.setSystemUiVisibility(light ? View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR : 0);
++        root.setBackgroundColor(k.screen()); getWindow().setStatusBarColor(k.screen()); root.setSystemUiVisibility(0);
 +
 +        field = new EditText(this); field.setId(FIELD); field.setSingleLine(); field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_FILTER);
 +        field.setImeOptions(EditorInfo.IME_ACTION_SEARCH | EditorInfo.IME_FLAG_NO_EXTRACT_UI | EditorInfo.IME_FLAG_NO_FULLSCREEN);
-+        field.setHint(R.string.pony_search_hint); field.setTextColor(bar); field.setHintTextColor(bar & 0xFFFFFF | 0x99000000); field.setTextSize(18); field.setHighlightColor(accent & 0xFFFFFF | 0x66000000);
-+        field.setPadding(dp(14), 0, dp(12), 0); field.setGravity(Gravity.CENTER_VERTICAL); field.setDefaultFocusHighlightEnabled(false);
-+        field.setBackground(k != null ? k.barBackground(d) : null); if (k != null && k.flip != null) field.setTypeface(Flip.bold());
-+        Drawable lens = getDrawable(R.drawable.ic_search_24dp).mutate(); lens.setTint(bar); lens.setBounds(0, 0, dp(24), dp(24)); field.setCompoundDrawablesRelative(lens, null, null, null); field.setCompoundDrawablePadding(dp(12));
-+        root.addView(field, new LinearLayout.LayoutParams(-1, dp(Math.max(48, k != null ? k.barDp : 56))));
++        field.setHint(R.string.pony_search_hint); field.setTextColor(k.barText); field.setHintTextColor(k.barText & 0xFFFFFF | 0x99000000); field.setTextSize(18); field.setHighlightColor(k.accent & 0xFFFFFF | 0x66000000);
++        field.setPadding(dp(10), 0, dp(10), 0); field.setGravity(Gravity.CENTER_VERTICAL); field.setDefaultFocusHighlightEnabled(false); field.setBackground(k.titleBar());
++        Drawable lens = getDrawable(R.drawable.ic_search_24dp).mutate(); lens.setTint(k.barText); lens.setBounds(0, 0, dp(24), dp(24)); field.setCompoundDrawablesRelative(lens, null, null, null); field.setCompoundDrawablePadding(dp(10));
++        root.addView(field, new LinearLayout.LayoutParams(-1, dp(48)));
 +
-+        note = new TextView(this); note.setTextColor(k != null && k.flip != null ? k.flip.on : dim); note.setTextSize(16); note.setGravity(Gravity.CENTER); note.setPadding(dp(16), dp(32), dp(16), dp(16)); note.setVisibility(View.GONE);
++        note = new TextView(this); note.setTextColor(DIM); note.setTextSize(16); note.setGravity(Gravity.CENTER); note.setPadding(dp(16), dp(32), dp(16), dp(16)); note.setVisibility(View.GONE);
 +        root.addView(note, new LinearLayout.LayoutParams(-1, -2));
-+        list = new ListView(this); list.setId(2); list.setItemsCanFocus(false); list.setDefaultFocusHighlightEnabled(false); list.setSelector(new ColorDrawable(0)); list.setCacheColorHint(0);
-+        list.setDivider(k != null && k.line != 0 ? new ColorDrawable(k.line) : null); if (k != null && k.line != 0) list.setDividerHeight(Math.max(1, dp(.7f)));
-+        if (k != null && k.flip != null) { list.setPadding(0, dp(3), 0, dp(3)); list.setClipToPadding(false); }
++        list = new ListView(this); list.setId(2); list.setItemsCanFocus(false); list.setDefaultFocusHighlightEnabled(false); list.setSelector(k.selector());
++        list.setDivider(new ColorDrawable(0x26FFFFFF)); list.setDividerHeight(1);
 +        list.setAdapter(rows); list.setOnItemClickListener((p, v, at, id) -> open(at));
-+        list.setOnFocusChangeListener((v, f) -> { list.invalidateViews(); if (keys != null) keys.setVisibility(f ? View.VISIBLE : View.GONE); });
++        list.setOnFocusChangeListener((v, f) -> { list.invalidateViews(); keys.setVisibility(f ? View.VISIBLE : View.GONE); });
 +        root.addView(list, new LinearLayout.LayoutParams(-1, 0, 1));
-+        if (k != null && k.flip != null) {
-+            final String open = getString(R.string.pony_search_open);
-+            keys = new View(this) { @Override protected void onDraw(Canvas c) { k.flip.keys(c, getWidth(), 0, getHeight(), d / 1.4f, "OK", open); } };
-+            keys.setVisibility(View.GONE); root.addView(keys, new LinearLayout.LayoutParams(-1, dp(38)));
-+        }
++        keys = new KeyBar(this); keys.set("OK", getString(R.string.pony_search_open)); keys.setVisibility(View.GONE); root.addView(keys, new LinearLayout.LayoutParams(-1, -2));
 +        setContentView(root);
 +        field.addTextChangedListener(new TextWatcher() {
 +            @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
@@ -425,7 +409,18 @@ index 229c926a6a61b056f61817df1673cae477882099..e83919dacd8e0e9fa74d71fa3be458e0
 +        if (list.isFocused() && c >= KeyEvent.KEYCODE_0 && c <= KeyEvent.KEYCODE_9) {
 +            if (e.getAction() == KeyEvent.ACTION_UP) { field.requestFocus(); field.setSelection(field.length()); getSystemService(InputMethodManager.class).showSoftInput(field, 0); }
 +            return true;
-+        }
+         }
+-        super.onCreate(savedInstanceState);
+-        setContentView(R.layout.search_main);
+-
+-        FragmentManager fragmentManager = getSupportFragmentManager();
+-        Fragment fragment = fragmentManager.findFragmentById(R.id.main_content);
+-        if (fragment == null) {
+-            fragment = isAutomotive() ?
+-                    new CarSearchFragment() : new SearchFragment();
+-            fragmentManager.beginTransaction()
+-                    .add(R.id.main_content, fragment)
+-                    .commit();
 +        return super.dispatchKeyEvent(e);
 +    }
 +
@@ -437,22 +432,22 @@ index 229c926a6a61b056f61817df1673cae477882099..e83919dacd8e0e9fa74d71fa3be458e0
 +        @Override public View getView(int at, View old, ViewGroup parent) {
 +            LinearLayout l = (LinearLayout) old;
 +            if (l == null) {
-+                boolean flip = k != null && k.flip != null; l = new LinearLayout(SearchActivity.this); l.setOrientation(LinearLayout.VERTICAL); l.setGravity(Gravity.CENTER_VERTICAL); l.setMinimumHeight(dp(flip ? 58 : 54));
-+                l.setPadding(dp(flip ? 18 : 16), dp(8), dp(flip ? 18 : 16), dp(8));
-+                if (k != null) l.setBackground(k.selector());
-+                else { StateListDrawable s = new StateListDrawable(); for (int x : new int[]{android.R.attr.state_pressed, android.R.attr.state_selected}) s.addState(new int[]{x}, new ColorDrawable(accent & 0xFFFFFF | 0x4D000000)); l.setBackground(s); }
++                l = new LinearLayout(SearchActivity.this); l.setOrientation(LinearLayout.VERTICAL); l.setGravity(Gravity.CENTER_VERTICAL); l.setMinimumHeight(dp(54)); l.setPadding(dp(10), dp(8), dp(10), dp(8));
 +                TextView t = new TextView(SearchActivity.this), s = new TextView(SearchActivity.this);
-+                t.setTextSize(17); t.setMaxLines(2); t.setEllipsize(TextUtils.TruncateAt.END); t.setTextColor(two(fg, onFg)); if (flip) t.setTypeface(Flip.bold());
-+                s.setTextSize(13); s.setSingleLine(); s.setEllipsize(TextUtils.TruncateAt.START); s.setTextColor(two(dim, onDim)); l.addView(t); l.addView(s);
++                t.setTextSize(17); t.setMaxLines(2); t.setEllipsize(TextUtils.TruncateAt.END); t.setTextColor(k.screenText());
++                s.setTextSize(13); s.setSingleLine(); s.setEllipsize(TextUtils.TruncateAt.START); s.setTextColor(new ColorStateList(new int[][]{{android.R.attr.state_selected}, {}}, new int[]{k.screenText(), DIM})); l.addView(t); l.addView(s);
 +            }
 +            Entry e = shown.get(at); ((TextView) l.getChildAt(0)).setText(e.title); TextView s = (TextView) l.getChildAt(1); s.setText(e.path); s.setVisibility(e.path.isEmpty() ? View.GONE : View.VISIBLE);
 +            return l;
-+        }
-+    }
-+
-+    // ---- finding
+         }
+     }
  
--public class SearchActivity extends FragmentActivity {
+-    @Override
+-    public boolean onNavigateUp() {
+-        finish();
+-        return true;
++    // ---- finding
++
 +    /** Lower case, without accents and hyphens; in Japanese both kana are the same. */
 +    private static String plain(String s) { return (Locale.getDefault().equals(Locale.JAPAN) ? IndexData.normalizeJapaneseString(s) : IndexData.normalizeString(s)).toLowerCase(); }
 +
@@ -460,8 +455,10 @@ index 229c926a6a61b056f61817df1673cae477882099..e83919dacd8e0e9fa74d71fa3be458e0
 +    private static boolean begins(String text, String w) {
 +        for (int i = text.indexOf(w); i >= 0; i = text.indexOf(w, i + 1)) if (i == 0 || w.charAt(0) >= 0x0E00 || !Character.isLetterOrDigit(text.charAt(i - 1))) return true;
 +        return false;
-+    }
-+
+     }
+ 
+-    private boolean isAutomotive() {
+-        return getPackageManager().hasSystemFeature(PackageManager.FEATURE_AUTOMOTIVE);
 +    /** How well it matches, lower is better, -1 = not at all. */
 +    private static int rank(Entry e, String q, String[] words) {
 +        int r;
@@ -476,13 +473,7 @@ index 229c926a6a61b056f61817df1673cae477882099..e83919dacd8e0e9fa74d71fa3be458e0
 +        if (e.top) return 0;
 +        return r + (e.app ? 1 : 0) + (e.title.length() > 20 ? 1 : 0);
 +    }
- 
--    @Override
--    public void onCreate(Bundle savedInstanceState) {
--        if (isAutomotive()) {
--            // Automotive relies on a different theme. Apply before calling super so that
--            // fragments are restored properly on configuration changes.
--            setTheme(R.style.Theme_CarSettings);
++
 +    /** Shows what fits the text in the field; without any the last searches. */
 +    private void filter() {
 +        final String q = plain(field.getText().toString()).trim(); shown.clear(); String say = null;
@@ -495,18 +486,7 @@ index 229c926a6a61b056f61817df1673cae477882099..e83919dacd8e0e9fa74d71fa3be458e0
 +            shown.sort((a, b) -> a.rank != b.rank ? a.rank - b.rank : a.title.length() - b.title.length());
 +            if (shown.size() > MOST) shown.subList(MOST, shown.size()).clear();
 +            if (shown.isEmpty()) say = getString(R.string.search_no_results);
-         }
--        super.onCreate(savedInstanceState);
--        setContentView(R.layout.search_main);
--
--        FragmentManager fragmentManager = getSupportFragmentManager();
--        Fragment fragment = fragmentManager.findFragmentById(R.id.main_content);
--        if (fragment == null) {
--            fragment = isAutomotive() ?
--                    new CarSearchFragment() : new SearchFragment();
--            fragmentManager.beginTransaction()
--                    .add(R.id.main_content, fragment)
--                    .commit();
++        }
 +        if (sSettings == null && preparing) say = getString(R.string.pony_search_preparing);
 +        note.setText(say); note.setVisibility(say == null ? View.GONE : View.VISIBLE); rows.notifyDataSetChanged();
 +    }
@@ -522,7 +502,7 @@ index 229c926a6a61b056f61817df1673cae477882099..e83919dacd8e0e9fa74d71fa3be458e0
 +        if (typed.isEmpty()) {
 +            if (e.row == -1) { p.edit().clear().apply(); field.requestFocus(); filter(); } else { field.setText(e.title); field.setSelection(field.length()); list.requestFocus(); }
 +            return;
-         }
++        }
 +        List<String> r = recent(); r.remove(typed); r.add(0, typed); p.edit().putString(LIST, TextUtils.join("\n", r.subList(0, Math.min(KEPT, r.size())))).apply();
 +        Intent i = e.intent != null ? e.intent : stored(e.row);
 +        if (i == null) return;
@@ -537,22 +517,16 @@ index 229c926a6a61b056f61817df1673cae477882099..e83919dacd8e0e9fa74d71fa3be458e0
 +        try (Cursor c = IndexDatabaseHelper.getInstance(this).getReadableDatabase().query(IndexDatabaseHelper.Tables.TABLE_PREFS_INDEX, new String[]{IndexColumns.PAYLOAD}, "rowid = " + row, null, null, null, null)) {
 +            return c.moveToFirst() ? ResultPayloadUtils.unmarshall(c.getBlob(0), ResultPayload.CREATOR).getIntent() : null;
 +        } catch (RuntimeException e) { Log.w(TAG, "can't read a result", e); return null; }
-     }
- 
--    @Override
--    public boolean onNavigateUp() {
--        finish();
--        return true;
++    }
++
 +    /** Asks Settings and other apps what they have and writes it to the index. */
 +    private void index() {
 +        Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND);
 +        try { new DatabaseIndexingManager(getApplicationContext()).performIndexing(); sFresh = SystemClock.elapsedRealtime(); }
 +        catch (RuntimeException e) { Log.w(TAG, "can't refresh the index", e); }
 +        Process.setThreadPriority(Process.THREAD_PRIORITY_DEFAULT);
-     }
- 
--    private boolean isAutomotive() {
--        return getPackageManager().hasSystemFeature(PackageManager.FEATURE_AUTOMOTIVE);
++    }
++
 +    /** The way to a page: "Display > Font size". */
 +    private String path(SiteMapManager map, String cls, String screen) { return TextUtils.join(" > ", map.buildBreadCrumb(this, cls, screen)); }
 +    private static String text(String s) { return s == null ? "" : s; }

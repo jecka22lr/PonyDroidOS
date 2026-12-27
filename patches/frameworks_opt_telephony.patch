@@ -1,0 +1,93 @@
+diff --git a/src/java/com/android/internal/telephony/CellBroadcastServiceManager.java b/src/java/com/android/internal/telephony/CellBroadcastServiceManager.java
+index a991153e27350d8bcd6a1d2843c813a1b4b3d152..92ea3c6e123fe9c3282ea8e80fc04848f2c4965c 100644
+--- a/src/java/com/android/internal/telephony/CellBroadcastServiceManager.java
++++ b/src/java/com/android/internal/telephony/CellBroadcastServiceManager.java
+@@ -79,6 +79,7 @@ public class CellBroadcastServiceManager {
+      * @param m the message
+      */
+     public void sendGsmMessageToHandler(Message m) {
++        if (mModuleCellBroadcastHandler == null) return;   // PonyDroidOS: alerts are not in the ROM
+         m.what = EVENT_NEW_GSM_SMS_CB;
+         mModuleCellBroadcastHandler.sendMessage(m);
+     }
+@@ -88,6 +89,7 @@ public class CellBroadcastServiceManager {
+      * @param sms the SmsMessage to forward
+      */
+     public void sendCdmaMessageToHandler(SmsMessage sms) {
++        if (mModuleCellBroadcastHandler == null) return;   // PonyDroidOS: alerts are not in the ROM
+         Message m = Message.obtain();
+         m.what = EVENT_NEW_CDMA_SMS_CB;
+         m.obj = sms;
+@@ -99,6 +101,7 @@ public class CellBroadcastServiceManager {
+      * @param sms the SCP message
+      */
+     public void sendCdmaScpMessageToHandler(SmsMessage sms, RemoteCallback callback) {
++        if (mModuleCellBroadcastHandler == null) return;   // PonyDroidOS: alerts are not in the ROM
+         Message m = Message.obtain();
+         m.what = EVENT_NEW_CDMA_SCP_MESSAGE;
+         m.obj = Pair.create(sms, callback);
+diff --git a/src/java/com/android/internal/telephony/RIL.java b/src/java/com/android/internal/telephony/RIL.java
+index a6547cfd10dc572ff4542b739fa135e72ae55136..a8e1e3732c4378628013f79845e7b44ea3e8837d 100644
+--- a/src/java/com/android/internal/telephony/RIL.java
++++ b/src/java/com/android/internal/telephony/RIL.java
+@@ -157,7 +157,7 @@ public class RIL extends BaseCommands implements CommandsInterface {
+      * Wake lock timeout should be longer than the longest timeout in
+      * the vendor ril.
+      */
+-    private static final int DEFAULT_WAKE_LOCK_TIMEOUT_MS = 60000;
++    private static final int DEFAULT_WAKE_LOCK_TIMEOUT_MS = 10000;
+ 
+     // Wake lock default timeout associated with ack
+     private static final int DEFAULT_ACK_WAKE_LOCK_TIMEOUT_MS = 200;
+@@ -319,33 +319,16 @@ public class RIL extends BaseCommands implements CommandsInterface {
+ 
+             switch (msg.what) {
+                 case EVENT_WAKE_LOCK_TIMEOUT:
+-                    // Haven't heard back from the last request.  Assume we're
+-                    // not getting a response and  release the wake lock.
+-
+-                    // The timer of WAKE_LOCK_TIMEOUT is reset with each
+-                    // new send request. So when WAKE_LOCK_TIMEOUT occurs
+-                    // all requests in mRequestList already waited at
+-                    // least DEFAULT_WAKE_LOCK_TIMEOUT_MS but no response.
+-                    //
+-                    // Note: Keep mRequestList so that delayed response
+-                    // can still be handled when response finally comes.
+-
++                    // PonyDroidOS: each request has its own time. Before, every new request started the time of all of them
++                    // again, and one slow answer kept the phone awake for minutes. The answer still counts when it comes.
+                     synchronized (mRequestList) {
+-                        if (msg.arg1 == mWlSequenceNum && clearWakeLock(FOR_WAKELOCK)) {
+-                            if (mRadioBugDetector != null) {
+-                                mRadioBugDetector.processWakelockTimeout();
+-                            }
+-                            if (RILJ_LOGD) {
+-                                int count = mRequestList.size();
+-                                Rlog.d(RILJ_LOG_TAG, "WAKE_LOCK_TIMEOUT " +
+-                                        " mRequestList=" + count);
+-                                for (int i = 0; i < count; i++) {
+-                                    rr = mRequestList.valueAt(i);
+-                                    Rlog.d(RILJ_LOG_TAG, i + ": [" + rr.mSerial + "] "
+-                                            + requestToString(rr.mRequest));
+-                                }
+-                            }
+-                        }
++                        rr = mRequestList.get(msg.arg1);
++                    }
++                    if (rr != null) {
++                        Rlog.d(RILJ_LOG_TAG, rr.serialString() + " no answer yet, letting the phone sleep: "
++                                + requestToString(rr.mRequest));
++                        if (mRadioBugDetector != null) mRadioBugDetector.processWakelockTimeout();
++                        decrementWakeLock(rr);
+                     }
+                     break;
+ 
+@@ -5682,7 +5665,7 @@ public class RIL extends BaseCommands implements CommandsInterface {
+                                 rr.mRequest, rr.mSerial, mWakeLockCount);
+ 
+                         Message msg = mRilHandler.obtainMessage(EVENT_WAKE_LOCK_TIMEOUT);
+-                        msg.arg1 = mWlSequenceNum;
++                        msg.arg1 = rr.mSerial;
+                         mRilHandler.sendMessageDelayed(msg, mWakeLockTimeout);
+                     }
+                     break;

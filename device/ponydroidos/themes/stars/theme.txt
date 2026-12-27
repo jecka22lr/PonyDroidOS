@@ -1,0 +1,11 @@
+wall=bay
+name=Constellations
+light=0
+accent=8CB4F8
+sel=2A3C8C
+ink=FFFFFF
+inkOn=FFFFFF
+num=A8BCEC
+lock=FFFFFF
+bar=0A0E2C
+barText=FFFFFF

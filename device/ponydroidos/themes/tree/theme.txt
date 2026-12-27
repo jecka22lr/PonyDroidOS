@@ -1,0 +1,12 @@
+wall=bamboo
+name=Tree
+light=1
+accent=6E7A60
+sel=C9D2BC
+ink=4A4A46
+inkOn=2C3024
+num=7C8274
+lock=2C3024
+bar=E0E4D8
+barText=343A2A
+darkMarks=1

@@ -1,0 +1,12 @@
+wall=stream
+name=Blue Flowers
+light=1
+accent=2C7090
+sel=C4DCE8
+ink=182C3C
+inkOn=182C3C
+num=5C7C8E
+lock=FFFFFF
+bar=E6EFF4
+barText=182C3C
+darkMarks=1

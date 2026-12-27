@@ -138,24 +138,21 @@ vendor/etc/acdbdata/MTP/MTP_Hdmi_cal.acdb
 vendor/etc/acdbdata/MTP/MTP_Headset_cal.acdb
 vendor/etc/acdbdata/MTP/MTP_Speaker_cal.acdb
 vendor/etc/acdbdata/MTP/MTP_workspaceFile.qwsp
+vendor/lib/libacdb-fts.so
+vendor/lib/libacdbloader.so
+vendor/lib/libacdbrtac.so
+vendor/lib/libadiertac.so
+vendor/lib/libaudcal.so
 
 # Wi-Fi: KYF42 board calibration for pronto. Prima (built into our kernel) requests
 # wlan/prima/* through the firmware loader.
 vendor/etc/wifi/WCNSS_qcom_cfg.ini
 vendor/etc/wifi/WCNSS_qcom_wlan_nv.bin
 
-# Sensors: Kyocera micon hub. Whole 32-bit stack (a 64-bit service cannot load a 32-bit HAL).
-# Needs ro.hardware.sensors=msm8937_32go (set in device.mk).
-vendor/bin/hw/android.hardware.sensors@1.0-service
-vendor/etc/init/android.hardware.sensors@1.0-service.rc
-vendor/lib/hw/android.hardware.sensors@1.0-impl.so
-vendor/lib/hw/sensors.msm8937_32go.so
-vendor/lib/sensors.ssc.so
+# Client libraries of the sensor stack; the stack itself is left out, nothing here uses motion.
 vendor/lib/libsensor1.so
 vendor/lib/libsensor_reg.so
 vendor/lib/sensor_calibrate.so
-vendor/etc/sensors/hals.conf
-vendor/etc/sensors/sensor_def_kc.conf
 
 # Lights: Kyocera LED controllers (lp5569 / lv5216). 32-bit bridge.
 vendor/bin/hw/android.hardware.light@2.0-service-lazy
@@ -165,12 +162,6 @@ vendor/lib/hw/lights.msm8937.so
 vendor/lib/hw/kc_lights.default.so
 vendor/etc/init/init.kc.leds.rc
 
-
-# Outer display (128x36 OLED): Kyocera HAL, 32-bit bridge until our own service replaces it.
-vendor/bin/hw/vendor.kyocera.hardware.subdisplay@1.0-service
-vendor/etc/init/vendor.kyocera.hardware.subdisplay@1.0-service.rc
-vendor/lib/vendor.kyocera.hardware.subdisplay@1.0.so
-vendor/etc/kcconfig/kc_sublcd_config.xml
 
 # Thermal limits tuned by Kyocera for this chassis
 vendor/etc/thermal-engine.conf

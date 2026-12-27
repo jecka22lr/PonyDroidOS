@@ -20,7 +20,7 @@ public class Speed extends Page {
         @Override public Object getItem(int i) { return i; }
         @Override public long getItemId(int i) { return i; }
         /** Fills a row: the key and who is behind it. */
-        @Override public View getView(int i, View v, ViewGroup g) { TextView t = (TextView) v; if (t == null) { t = new TextView(Speed.this); t.setTextSize(17); t.setTextColor(k.text); t.setPadding(dp(16), dp(11), dp(12), dp(11)); t.setSingleLine(); } String n = i == 0 ? tr(R.string.voicemail) : who[i + 1]; t.setText((i + 1) + "   " + (n == null ? "–" : n)); return t; }
+        @Override public View getView(int i, View v, ViewGroup g) { TextView t = (TextView) v; if (t == null) { t = new TextView(Speed.this); t.setTextSize(17.5f); t.setTypeface(android.graphics.Typeface.DEFAULT_BOLD); t.setTextColor(k.text); t.setPadding(dp(16), dp(11), dp(12), dp(11)); t.setSingleLine(); } String n = i == 0 ? tr(R.string.voicemail) : who[i + 1]; t.setText((i + 1) + "   " + (n == null ? "–" : n)); return t; }
     };
     /** Shows the nine keys. Key 1 is always the voicemail. */
     @Override protected void onCreate(Bundle b) { super.onCreate(b); build(rows); title.setText(tr(R.string.speed)); sub.setText(tr(R.string.speed_sum)); sub.setVisibility(View.VISIBLE); key = b != null ? b.getInt("key") : getIntent().getIntExtra("key", 0); lv.requestFocus(); load(); keys(); if (b == null && key > 1) { lv.setSelection(key - 1); pick(); } }

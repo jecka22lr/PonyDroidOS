@@ -25,7 +25,6 @@ import android.media.audiofx.BassBoost;
 import android.media.audiofx.Equalizer;
 import android.media.session.MediaSession;
 import android.media.session.PlaybackState;
-import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.HandlerThread;
@@ -63,7 +62,9 @@ public class Player extends Service {
     /** The next song. */
     static void next(Context c) { ask(c, p -> p.skip(1, true)); }
     /** Back to the start of the song, or to the one before when it has only just begun. */
-    static void previous(Context c) { ask(c, p -> { if (position() > 4000) p.seek(0); else p.skip(-1, true); }); }
+    static void previous(Context c) { ask(c, p -> { if (position() > 1500) p.seek(0); else p.skip(-1, true); }); }
+    /** The song before this one. */
+    static void back(Context c) { ask(c, p -> p.skip(-1, true)); }
     /** Goes to a place in the song. */
     static void seekTo(Context c, long ms) { ask(c, p -> p.seek(ms)); }
     /** Goes to a song in the queue. */
@@ -84,13 +85,9 @@ public class Player extends Service {
     static void sound(Context c) { if (it != null) ask(c, Player::effects); }
     /** Lyrics were found meanwhile. */
     static void lyrics(Context c, Library.Song s, String w) { ask(c, p -> { if (s.equals(song)) p.lyrics(w); }); }
-    /** Stops everything. */
-    static void stop(Context c) { if (it != null) ask(c, Player::quit); }
     /** After a restart: the queue as it was, not playing. */
     static void restore(Context c) { if (it == null && queue.isEmpty() && Library.prefs(c).contains("q")) new Thread(() -> { try { read(c); tell(); } catch (RuntimeException e) { android.util.Log.w("PonyMusic", "restore", e); } }).start(); }
 
-    /** As restore, for a background thread that needs it now. */
-    static void recall(Context c) { if (it == null && queue.isEmpty() && Library.prefs(c).contains("q")) read(c); }
     /** Empties the queue. */
     static void empty(Context c) { ask(c, Player::clear); }
 
@@ -108,7 +105,7 @@ public class Player extends Service {
         thread = new HandlerThread("music", android.os.Process.THREAD_PRIORITY_AUDIO); thread.start(); h = new Handler(thread.getLooper()); audio = getSystemService(AudioManager.class); id = audio.generateAudioSessionId();
         session = new MediaSession(this, "PonyMusic"); session.setFlags(3); session.setSessionActivity(open()); session.setMediaButtonReceiver(PendingIntent.getForegroundService(this, 0, new Intent(Intent.ACTION_MEDIA_BUTTON, null, this, Player.class), 0));
         session.setCallback(new MediaSession.Callback() {
-            @Override public void onPlay() { resume(); } @Override public void onPause() { pause(false); } @Override public void onStop() { pause(false); } @Override public void onSkipToNext() { run(p -> p.skip(1, true)); } @Override public void onSkipToPrevious() { run(p -> { if (position() > 4000) p.seek(0); else p.skip(-1, true); }); } @Override public void onSeekTo(long ms) { seek(ms); }
+            @Override public void onPlay() { resume(); } @Override public void onPause() { pause(false); } @Override public void onStop() { pause(false); } @Override public void onSkipToNext() { run(p -> p.skip(1, true)); } @Override public void onSkipToPrevious() { run(p -> { if (position() > 1500) p.seek(0); else p.skip(-1, true); }); } @Override public void onSeekTo(long ms) { seek(ms); }
             @Override public void onSkipToQueueItem(long i) { run(p -> p.start((int) i, true, 0)); } @Override public void onFastForward() { seek(position() + 10000); } @Override public void onRewind() { seek(position() - 10000); }
         }, h);
         registerReceiver(unplugged, new IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY), null, h); h.post(this::effects); h.postDelayed(leave, 10 * 60000);
@@ -220,12 +217,12 @@ public class Player extends Service {
         if (s != null) { b.addAction(button(R.drawable.ic_prev, R.string.previous, "prev")).addAction(button(playing ? R.drawable.ic_pause : R.drawable.ic_play, playing ? R.string.pause : R.string.play, "toggle")).addAction(button(R.drawable.ic_next, R.string.next, "next")).setStyle(new Notification.MediaStyle().setMediaSession(session.getSessionToken()).setShowActionsInCompactView(0, 1, 2)); if (art != null) b.setLargeIcon(art); } return b.build();
     }
     /** Brings the notification up to date; paused, it can be swept away. */
-    private void show() { if (gone) return; if (playing) { startForeground(1, note(song)); front = true; } else { if (front) stopForeground(song == null); front = false; if (song != null) getSystemService(NotificationManager.class).notify(1, note(song)); } h.post(() -> { try { Widget.draw(this); } catch (RuntimeException e) { android.util.Log.w("PonyMusic", "widget", e); } }); }
+    private void show() { if (gone) return; if (playing) { startForeground(1, note(song)); front = true; } else { if (front) stopForeground(song == null); front = false; if (song != null) getSystemService(NotificationManager.class).notify(1, note(song)); } }
 
     // ---- remembering
 
     /** Stores the queue and the place in the song. At most 2000 songs, those around this one. */
-    private void save() { StringBuilder b = new StringBuilder(); List<Library.Song> q = queue; if (q.size() > 2000) { int f = Math.max(0, Math.min(index - 200, q.size() - 2000)); q = q.subList(f, f + 2000); b.setLength(0); } for (Library.Song s : q) if (s.id >= 0) b.append(b.length() == 0 ? "" : ",").append(s.id); Library.Song s = song; Library.prefs(this).edit().putString("q", b.toString()).putLong("at", s == null ? -1 : s.id).putLong("pos", position()).putInt("repeat", repeat).putBoolean("shuffle", shuffle).apply(); }
+    private void save() { StringBuilder b = new StringBuilder(); List<Library.Song> q = queue; if (q.size() > 2000) { int f = Math.max(0, Math.min(index - 200, q.size() - 2000)); q = q.subList(f, f + 2000); } for (Library.Song s : q) if (s.id >= 0) b.append(b.length() == 0 ? "" : ",").append(s.id); Library.Song s = song; Library.prefs(this).edit().putString("q", b.toString()).putLong("at", s == null ? -1 : s.id).putLong("pos", position()).putInt("repeat", repeat).putBoolean("shuffle", shuffle).apply(); }
     /** Reads the stored queue. */
     private static synchronized void read(Context c) {
         if (!queue.isEmpty()) return; SharedPreferences p = Library.prefs(c); java.util.Map<Long, Library.Song> m = new java.util.HashMap<>(); for (Library.Song s : Library.songs(c)) m.put(s.id, s); List<Library.Song> l = new ArrayList<>(); for (String x : p.getString("q", "").split(",")) if (!x.isEmpty()) { Library.Song s = m.get(Long.parseLong(x)); if (s != null) l.add(s); } if (l.isEmpty()) return;

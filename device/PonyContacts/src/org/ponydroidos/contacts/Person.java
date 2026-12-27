@@ -104,7 +104,7 @@ public class Person extends Page {
                 l.addView(t, new LinearLayout.LayoutParams(0, -2, 1)); return l;
             }
             LinearLayout l = (LinearLayout) v; TextView[] t;
-            if (l == null) { l = new LinearLayout(Person.this); l.setOrientation(LinearLayout.VERTICAL); l.setGravity(Gravity.CENTER_VERTICAL); l.setPadding(dp(14), dp(6), dp(14), dp(6)); l.setMinimumHeight(dp(50)); t = new TextView[]{line("", 18, k.text, 6), line("", 13, k.dim, 1)}; l.addView(t[0]); l.addView(t[1]); l.setTag(t); } else t = (TextView[]) l.getTag();
+            if (l == null) { l = new LinearLayout(Person.this); l.setOrientation(LinearLayout.VERTICAL); l.setGravity(Gravity.CENTER_VERTICAL); l.setPadding(dp(14), dp(6), dp(14), dp(6)); l.setMinimumHeight(dp(52)); t = new TextView[]{line("", 17, k.text, 6), line("", 13, k.dim, 1)}; l.addView(t[0]); l.addView(t[1]); l.setTag(t); } else t = (TextView[]) l.getTag();
             if (items.isEmpty()) { t[0].setText(tr(R.string.add_number)); t[1].setVisibility(View.GONE); return l; }
             Book.Item x = items.get(i - 1); boolean other = x.mime.startsWith("vnd.android.cursor.item/vnd."); String kind = other ? x.d[2] : Say.kind(Person.this, x); boolean usual = false; if (x.main) for (Book.Item y : items) usual |= y != x && y.mime.equals(x.mime);
             t[0].setText(other ? x.d[3] : x.mime.equals(Event.CONTENT_ITEM_TYPE) ? Say.shown(x.text()) : x.text()); t[1].setVisibility(TextUtils.isEmpty(kind) ? View.GONE : View.VISIBLE); t[1].setText(usual ? tr(R.string.usual, kind) : kind); return l;

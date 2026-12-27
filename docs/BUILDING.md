@@ -11,7 +11,7 @@ You need Linux, about 250 GB of disk, 16 GB of RAM or more, and a **full dump of
    python3 tools/get_stock_files.py kyf42_full.img
    ```
 
-5. Build **Pony Camera** and **Pony Pointer** from their own repositories (`./gradlew assembleRelease`). Save the unsigned APKs as `device/ponydroidos/apps/PonyCamera.apk` and `C9.apk`. Build the Recorder in `apps/PonyRecorder` and the keyboard in `apps/EquestrianT9` the same way and save them as `PonyRecorder.apk` and `EquestrianT9.apk`.
+5. Build **Pony Camera** from its own repository (`./gradlew assembleRelease`), checked out two folders below this one's root (such as `src/PonyCamera`): it takes the shared look from `device/PonyLook`. Save the unsigned APK as `device/ponydroidos/apps/PonyCamera.apk`. Build the keyboard in `apps/EquestrianT9` the same way and save it as `EquestrianT9.apk`.
 6. Copy `device/` to `~/crdroid/device/kyocera/kyf42`.
 7. Apply our changes to Android:
 
@@ -20,10 +20,17 @@ You need Linux, about 250 GB of disk, 16 GB of RAM or more, and a **full dump of
    ```
 
    If a project "doesn't fit", check out the commit listed for it in `patches/series.txt`.
-8. Build, on Ubuntu 20.04 or in a container of it:
+
+   LineageOS updated two projects for a newer Android core than crDroid 11 has. Take those changes back:
 
    ```
-   cd ~/crdroid && source build/envsetup.sh && breakfast kyf42 && KYF42_INLINE_KERNEL=true mka -j8 bootimage vendorimage systemimage productimage
+   git -C packages/services/Mms fetch --depth 12 github lineage-18.1 && git -C packages/services/Mms checkout 24c458e
+   git -C packages/providers/ContactsProvider fetch --depth 12 github lineage-18.1 && git -C packages/providers/ContactsProvider revert --no-commit b65cdb8
+   ```
+8. Build, on Ubuntu 20.04 or in a container of it. The kernel compiler needs a `python` that is Python 2 (`ln -s python2 /usr/bin/python`). With less than 16 GB of RAM, set `ALLOW_NINJA_ENV=true JDK_JAVA_OPTIONS=-Xmx5g`:
+
+   ```
+   cd ~/crdroid && source build/envsetup.sh && breakfast kyf42 && KYF42_INLINE_KERNEL=true mka -j8 bootimage vendorimage systemimage productimage vbmetaimage
    ```
 
-`PONY_PUBLIC` is on here: no Kyocera sounds, wallpapers or icons, no test tools. Don't switch it off, those files aren't in this repository.
+A folder `device/ponydroidos/private/` with the original pictures, marks and sounds of the phones is used only with `export PONY_OWN=true`. It is not in this repository, and a build made with it is for your own phone only: don't share those images.

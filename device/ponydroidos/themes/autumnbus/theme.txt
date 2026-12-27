@@ -1,0 +1,12 @@
+wall=train
+name=Autumn Bus
+light=1
+accent=D8481C
+sel=FFD870
+ink=5A2A10
+inkOn=5A2A10
+num=9A6A40
+lock=FFFFFF
+bar=FFE9C0
+barText=6A2C0C
+darkMarks=1

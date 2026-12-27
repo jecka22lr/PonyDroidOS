@@ -1,0 +1,11 @@
+wall=torii
+name=Red
+light=0
+accent=E85050
+sel=8E1010
+ink=FFFFFF
+inkOn=FFFFFF
+num=F0B0B0
+lock=FFE0E0
+bar=2A0404
+barText=FFFFFF

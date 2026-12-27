@@ -1,0 +1,3155 @@
+diff --git a/app/src/main/Android.bp b/app/src/main/Android.bp
+index 879e48d7078f0a85c7693ac2e78864d68d26bf27..56394a474a2a44365b6736259df8ed0481436949 100644
+--- a/app/src/main/Android.bp
++++ b/app/src/main/Android.bp
+@@ -19,7 +19,10 @@ android_app {
+ 
+     resource_dirs: ["res"],
+ 
+-    srcs: ["java/**/*.kt"],
++    srcs: [
++        "java/**/*.kt",
++        "java/**/*.java",
++    ],
+ 
+     product_specific: true,
+ 
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index 9a7fa22489ec2da75848a4d25461397841d32629..ae5493e7bf582493cf6f92b2a2df8ff7817b82bf 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -36,7 +36,8 @@
+         <activity
+             android:name="org.lineageos.jelly.MainActivity"
+             android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize"
+-            android:documentLaunchMode="always"
++            android:documentLaunchMode="intoExisting"
++            android:maxRecents="4"
+             android:hardwareAccelerated="true"
+             android:label="@string/app_name"
+             android:theme="@style/AppTheme.NoActionBar"
+@@ -45,6 +46,8 @@
+                 <action android:name="android.intent.action.MAIN" />
+ 
+                 <category android:name="android.intent.category.LAUNCHER" />
++                <category android:name="android.intent.category.APP_BROWSER" />
++                <category android:name="android.intent.category.DEFAULT" />
+             </intent-filter>
+             <intent-filter>
+                 <action android:name="android.intent.action.VIEW" />
+diff --git a/app/src/main/java/org/lineageos/jelly/MainActivity.kt b/app/src/main/java/org/lineageos/jelly/MainActivity.kt
+index 2902b0a6185c0ccf46f68a6324f2da11336988d8..687a5d9c3588d76aa8230da927e66f5ed72730ec 100644
+--- a/app/src/main/java/org/lineageos/jelly/MainActivity.kt
++++ b/app/src/main/java/org/lineageos/jelly/MainActivity.kt
+@@ -26,10 +26,7 @@ import android.content.pm.ShortcutManager
+ import android.content.res.ColorStateList
+ import android.graphics.Bitmap
+ import android.graphics.Color
+-import android.graphics.drawable.ColorDrawable
+-import android.graphics.drawable.Drawable
+ import android.graphics.drawable.Icon
+-import android.graphics.drawable.TransitionDrawable
+ import android.net.Uri
+ import android.net.http.HttpResponseCache
+ import android.os.*
+@@ -38,18 +35,14 @@ import android.print.PrintManager
+ import android.text.TextUtils
+ import android.util.Log
+ import android.view.*
+-import android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
+-import android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+ import android.view.inputmethod.EditorInfo
++import android.view.inputmethod.InputMethodManager
+ import android.webkit.CookieManager
+ import android.webkit.MimeTypeMap
+ import android.webkit.URLUtil
+ import android.webkit.WebChromeClient.CustomViewCallback
+ import android.widget.*
+ import android.widget.AdapterView.OnItemClickListener
+-import androidx.appcompat.app.AlertDialog
+-import androidx.appcompat.view.menu.MenuBuilder
+-import androidx.appcompat.view.menu.MenuPopupHelper
+ import androidx.appcompat.widget.PopupMenu
+ import androidx.appcompat.widget.Toolbar
+ import androidx.coordinatorlayout.widget.CoordinatorLayout
+@@ -57,7 +50,6 @@ import androidx.core.content.ContextCompat
+ import androidx.core.content.FileProvider
+ import androidx.preference.PreferenceManager
+ import com.google.android.material.appbar.AppBarLayout
+-import com.google.android.material.bottomsheet.BottomSheetDialog
+ import com.google.android.material.snackbar.Snackbar
+ import kotlinx.coroutines.CoroutineScope
+ import kotlinx.coroutines.Dispatchers
+@@ -67,6 +59,7 @@ import org.lineageos.jelly.favorite.FavoriteActivity
+ import org.lineageos.jelly.favorite.FavoriteProvider
+ import org.lineageos.jelly.history.HistoryActivity
+ import org.lineageos.jelly.suggestions.SuggestionsAdapter
++import org.lineageos.jelly.ui.Imode
+ import org.lineageos.jelly.ui.SearchBarController
+ import org.lineageos.jelly.ui.UrlBarController
+ import org.lineageos.jelly.utils.IntentUtils
+@@ -75,16 +68,31 @@ import org.lineageos.jelly.utils.TabUtils.openInNewTab
+ import org.lineageos.jelly.utils.UiUtils
+ import org.lineageos.jelly.webview.WebViewExt
+ import org.lineageos.jelly.webview.WebViewExtActivity
++import org.ponydroidos.look.KeyBar
++import org.ponydroidos.look.PonyList
++import org.ponydroidos.look.PonyLook
+ import java.io.File
+ import java.io.FileOutputStream
+ import java.io.IOException
+ 
+-class MainActivity : WebViewExtActivity(), SearchBarController.OnCancelListener,
+-        SharedPreferences.OnSharedPreferenceChangeListener {
++class MainActivity : WebViewExtActivity(), SearchBarController.OnCancelListener {
+     private lateinit var mCoordinator: CoordinatorLayout
+     private lateinit var mAppBar: AppBarLayout
+     private lateinit var mWebViewContainer: FrameLayout
+-    private lateinit var mWebView: WebViewExt
++    private lateinit var mUrlBar: UrlBarController
++    private var mWeb: WebViewExt? = null
++    /** The web engine is the slowest part, so it is made for the first page, not for the start page. */
++    private val mWebView: WebViewExt
++        get() = mWeb ?: WebViewExt(this).also {
++            mWeb = it
++            it.isFocusable = true
++            it.isFocusableInTouchMode = true
++            mWebViewContainer.addView(it, 0)
++            it.init(this, mUrlBar, mLoadingProgress, mIncognito)
++            if (mDesktop) it.isDesktopMode = true
++            cookies()
++        }
++    private var mDesktop = false
+     private val mUrlResolvedReceiver: BroadcastReceiver = object : BroadcastReceiver() {
+         override fun onReceive(context: Context, intent: Intent) {
+             if (!intent.hasExtra(Intent.EXTRA_INTENT) ||
+@@ -94,7 +102,7 @@ class MainActivity : WebViewExtActivity(), SearchBarController.OnCancelListener,
+             val resolvedIntent: Intent = intent.getParcelableExtra(Intent.EXTRA_INTENT)!!
+             if (TextUtils.equals(packageName, resolvedIntent.getPackage())) {
+                 val url: String = intent.getStringExtra(IntentUtils.EXTRA_URL)!!
+-                mWebView.loadUrl(url)
++                open(url)
+             } else {
+                 startActivity(resolvedIntent)
+             }
+@@ -103,9 +111,20 @@ class MainActivity : WebViewExtActivity(), SearchBarController.OnCancelListener,
+         }
+     }
+     private lateinit var mLoadingProgress: ProgressBar
+-    private lateinit var mSearchController: SearchBarController
++    private val mSearchController by lazy {
++        SearchBarController(mWebView,
++                findViewById(R.id.search_menu_edit),
++                findViewById(R.id.search_status),
++                findViewById(R.id.search_menu_prev),
++                findViewById(R.id.search_menu_next),
++                findViewById(R.id.search_menu_cancel),
++                this)
++    }
+     private lateinit var mToolbarSearchBar: RelativeLayout
+-    private var mLastActionBarDrawable: Drawable? = null
++    private lateinit var mKeys: KeyBar
++    private var mStart: PonyList? = null
++    private var mFromStart = false
++    private val mWorn by lazy { PonyLook.theme(this) }   // the theme this screen was built in
+     private var mThemeColor = 0
+     private var mWaitingDownloadUrl: String? = null
+     private var mUrlIcon: Bitmap? = null
+@@ -125,13 +144,15 @@ class MainActivity : WebViewExtActivity(), SearchBarController.OnCancelListener,
+         mWebViewContainer = findViewById(R.id.web_view_container)
+         mLoadingProgress = findViewById(R.id.load_progress)
+         mToolbarSearchBar = findViewById(R.id.toolbar_search_bar)
++        mKeys = findViewById(R.id.keys)
+         val autoCompleteTextView = findViewById<AutoCompleteTextView>(R.id.url_bar)
++        dress(autoCompleteTextView)
+         autoCompleteTextView.setAdapter(SuggestionsAdapter(this))
+         autoCompleteTextView.setOnEditorActionListener { _, actionId: Int, _ ->
+             if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                 UiUtils.hideKeyboard(autoCompleteTextView)
+-                mWebView.loadUrl(autoCompleteTextView.text.toString())
+                 autoCompleteTextView.clearFocus()
++                open(autoCompleteTextView.text.toString())
+                 return@setOnEditorActionListener true
+             }
+             false
+@@ -139,8 +160,8 @@ class MainActivity : WebViewExtActivity(), SearchBarController.OnCancelListener,
+         autoCompleteTextView.setOnKeyListener { _, keyCode: Int, _ ->
+             if (keyCode == KeyEvent.KEYCODE_ENTER) {
+                 UiUtils.hideKeyboard(autoCompleteTextView)
+-                mWebView.loadUrl(autoCompleteTextView.text.toString())
+                 autoCompleteTextView.clearFocus()
++                open(autoCompleteTextView.text.toString())
+                 return@setOnKeyListener true
+             }
+             false
+@@ -150,12 +171,11 @@ class MainActivity : WebViewExtActivity(), SearchBarController.OnCancelListener,
+             val url = searchString.toString()
+             UiUtils.hideKeyboard(autoCompleteTextView)
+             autoCompleteTextView.clearFocus()
+-            mWebView.loadUrl(url)
++            open(url)
+         }
+         val intent = intent
+         var url = intent.dataString
+         mIncognito = intent.getBooleanExtra(IntentUtils.EXTRA_INCOGNITO, false)
+-        var desktopMode = false
+ 
+         // Restore from previous instance
+         if (savedInstanceState != null) {
+@@ -163,7 +183,7 @@ class MainActivity : WebViewExtActivity(), SearchBarController.OnCancelListener,
+             if (url == null || url.isEmpty()) {
+                 url = savedInstanceState.getString(IntentUtils.EXTRA_URL, null)
+             }
+-            desktopMode = savedInstanceState.getBoolean(IntentUtils.EXTRA_DESKTOP_MODE, false)
++            mDesktop = savedInstanceState.getBoolean(IntentUtils.EXTRA_DESKTOP_MODE, false)
+             mThemeColor = savedInstanceState.getInt(STATE_KEY_THEME_COLOR, 0)
+         }
+         if (mIncognito) {
+@@ -173,57 +193,56 @@ class MainActivity : WebViewExtActivity(), SearchBarController.OnCancelListener,
+ 
+         // Make sure prefs are set before loading them
+         PreferenceManager.setDefaultValues(this, R.xml.settings, false)
+-        val preferenceManager = PreferenceManager.getDefaultSharedPreferences(this)
+-        preferenceManager.registerOnSharedPreferenceChangeListener(this)
+ 
+         val incognitoIcon = findViewById<ImageView>(R.id.incognito)
+         incognitoIcon.visibility = if (mIncognito) View.VISIBLE else View.GONE
+         setupMenu()
+-        val urlBarController = UrlBarController(autoCompleteTextView,
+-                findViewById(R.id.secure))
+-        mWebView = findViewById(R.id.web_view)
+-        mWebView.init(this, urlBarController, mLoadingProgress, mIncognito)
+-        mWebView.isDesktopMode = desktopMode
+-        mWebView.loadUrl(url ?: PrefsUtils.getHomePage(this))
+-        mSearchController = SearchBarController(mWebView,
+-                findViewById(R.id.search_menu_edit),
+-                findViewById(R.id.search_status),
+-                findViewById(R.id.search_menu_prev),
+-                findViewById(R.id.search_menu_next),
+-                findViewById(R.id.search_menu_cancel),
+-                this)
+-        setUiMode()
+-        try {
+-            val httpCacheDir = File(cacheDir, "suggestion_responses")
+-            val httpCacheSize = 1024 * 1024.toLong() // 1 MiB
+-            HttpResponseCache.install(httpCacheDir, httpCacheSize)
+-        } catch (e: IOException) {
+-            Log.i(TAG, "HTTP response cache installation failed:$e")
++        mUrlBar = UrlBarController(autoCompleteTextView, findViewById(R.id.secure))
++        when {
++            !url.isNullOrEmpty() -> open(url)
++            mIncognito -> open(PrefsUtils.getHomePage(this))
++            else -> showStart()
++        }
++        // behind the first picture: what the first page and the suggestions need
++        window.decorView.post {
++            Thread {
++                try {
++                    HttpResponseCache.install(File(cacheDir, "suggestion_responses"), 1024 * 1024L)
++                } catch (e: IOException) {
++                    Log.i(TAG, "HTTP response cache installation failed:$e")
++                }
++                CookieManager.getInstance()
++            }.start()
+         }
+     }
+ 
+     override fun onStart() {
+         super.onStart()
+         registerReceiver(mUrlResolvedReceiver, IntentFilter(IntentUtils.EVENT_URL_RESOLVED))
++        if (mWorn != PonyLook.theme(this)) recreate()
+     }
+ 
+     override fun onStop() {
+-        CookieManager.getInstance().flush()
++        if (mWeb != null) CookieManager.getInstance().flush()
+         unregisterReceiver(mUrlResolvedReceiver)
+-        HttpResponseCache.getInstalled().flush()
++        HttpResponseCache.getInstalled()?.flush()
++        val url = mWeb?.url
++        if (!mIncognito && url != null && url.startsWith("http")) {
++            getPreferences(MODE_PRIVATE).edit().putString(LAST, url).apply()
++        }
+         super.onStop()
+     }
+ 
+     public override fun onPause() {
+-        mWebView.onPause()
++        mWeb?.onPause()
+         super.onPause()
+     }
+ 
+     override fun onResume() {
+         super.onResume()
+-        mWebView.onResume()
+-        CookieManager.getInstance()
+-                .setAcceptCookie(!mWebView.isIncognito && PrefsUtils.getCookie(this))
++        mWeb?.onResume()
++        if (mStart != null) showStart()   // bookmarks may have changed
++        if (mWeb != null) cookies()
+         if (PrefsUtils.getLookLock(this)) {
+             window.setFlags(WindowManager.LayoutParams.FLAG_SECURE,
+                     WindowManager.LayoutParams.FLAG_SECURE)
+@@ -232,6 +251,8 @@ class MainActivity : WebViewExtActivity(), SearchBarController.OnCancelListener,
+         }
+     }
+ 
++    private fun cookies() = CookieManager.getInstance().setAcceptCookie(!mIncognito && PrefsUtils.getCookie(this))
++
+     override fun onBackPressed() {
+         when {
+             mSearchActive -> {
+@@ -240,9 +261,15 @@ class MainActivity : WebViewExtActivity(), SearchBarController.OnCancelListener,
+             mCustomView != null -> {
+                 onHideCustomView()
+             }
++            mStart != null -> {
++                super.onBackPressed()
++            }
+             mWebView.canGoBack() -> {
+                 mWebView.goBack()
+             }
++            mFromStart -> {
++                showStart()
++            }
+             else -> {
+                 super.onBackPressed()
+             }
+@@ -261,7 +288,7 @@ class MainActivity : WebViewExtActivity(), SearchBarController.OnCancelListener,
+             } else {
+                 if (shouldShowRequestPermissionRationale(
+                                 Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
+-                    AlertDialog.Builder(this)
++                    Imode.dialog(this)
+                             .setTitle(R.string.permission_error_title)
+                             .setMessage(R.string.permission_error_storage)
+                             .setCancelable(false)
+@@ -282,16 +309,16 @@ class MainActivity : WebViewExtActivity(), SearchBarController.OnCancelListener,
+         super.onSaveInstanceState(outState)
+ 
+         // Preserve webView status
+-        outState.putString(IntentUtils.EXTRA_URL, mWebView.url)
+-        outState.putBoolean(IntentUtils.EXTRA_INCOGNITO, mWebView.isIncognito)
+-        outState.putBoolean(IntentUtils.EXTRA_DESKTOP_MODE, mWebView.isDesktopMode)
++        outState.putString(IntentUtils.EXTRA_URL, mWeb?.url)
++        outState.putBoolean(IntentUtils.EXTRA_INCOGNITO, mIncognito)
++        outState.putBoolean(IntentUtils.EXTRA_DESKTOP_MODE, mWeb?.isDesktopMode ?: mDesktop)
+         outState.putInt(STATE_KEY_THEME_COLOR, mThemeColor)
+     }
+ 
+     private fun setupMenu() {
+         val menu = findViewById<ImageButton>(R.id.search_menu)
+         menu.setOnClickListener {
+-            val isDesktop = mWebView.isDesktopMode
++            val isDesktop = mWeb?.isDesktopMode ?: mDesktop
+             val wrapper = ContextThemeWrapper(this,
+                     R.style.AppTheme_PopupMenuOverlapAnchor)
+             val popupMenu = PopupMenu(wrapper, menu, Gravity.NO_GRAVITY,
+@@ -308,7 +335,7 @@ class MainActivity : WebViewExtActivity(), SearchBarController.OnCancelListener,
+             } else {
+                 R.drawable.ic_desktop
+             })
+-            popupMenu.setOnMenuItemClickListener { item: MenuItem ->
++            fun chosen(item: MenuItem) {
+                 when (item.itemId) {
+                     R.id.menu_new -> openInNewTab(this, null, false)
+                     R.id.menu_incognito -> openInNewTab(this, null, true)
+@@ -349,13 +376,9 @@ class MainActivity : WebViewExtActivity(), SearchBarController.OnCancelListener,
+                     }
+                     R.id.menu_settings -> startActivity(Intent(this, SettingsActivity::class.java))
+                 }
+-                true
+             }
+ 
+-            val helper = MenuPopupHelper(wrapper,
+-                    (popupMenu.menu as MenuBuilder), menu)
+-            helper.setForceShowIcon(true)
+-            helper.show()
++            Imode.menu(this, popupMenu.menu) { chosen(it) }
+         }
+     }
+ 
+@@ -427,7 +450,7 @@ class MainActivity : WebViewExtActivity(), SearchBarController.OnCancelListener,
+             return
+         }
+         mWaitingDownloadUrl = null
+-        AlertDialog.Builder(this)
++        Imode.dialog(this)
+                 .setTitle(R.string.download_title)
+                 .setMessage(getString(R.string.download_message, fileName))
+                 .setPositiveButton(getString(R.string.download_positive)
+@@ -460,35 +483,12 @@ class MainActivity : WebViewExtActivity(), SearchBarController.OnCancelListener,
+     }
+ 
+     override fun showSheetMenu(url: String, shouldAllowDownload: Boolean) {
+-        val sheet = BottomSheetDialog(this)
+-        val view = layoutInflater.inflate(R.layout.sheet_actions, LinearLayout(this))
+-        val tabLayout = view.findViewById<View>(R.id.sheet_new_tab)
+-        val shareLayout = view.findViewById<View>(R.id.sheet_share)
+-        val favouriteLayout = view.findViewById<View>(R.id.sheet_favourite)
+-        val downloadLayout = view.findViewById<View>(R.id.sheet_download)
+-        tabLayout.setOnClickListener {
+-            openInNewTab(this, url, mIncognito)
+-            sheet.dismiss()
+-        }
+-        shareLayout.setOnClickListener {
+-            shareUrl(url)
+-            sheet.dismiss()
+-        }
+-        favouriteLayout.setOnClickListener {
+-            uiScope.launch {
+-                setAsFavorite(url, url)
+-            }
+-            sheet.dismiss()
+-        }
+-        if (shouldAllowDownload) {
+-            downloadLayout.setOnClickListener {
+-                downloadFileAsk(url, null, null)
+-                sheet.dismiss()
+-            }
+-            downloadLayout.visibility = View.VISIBLE
+-        }
+-        sheet.setContentView(view)
+-        sheet.show()
++        val jobs = mutableListOf<Pair<Int, () -> Unit>>(
++                R.string.menu_in_new_tab to { openInNewTab(this, url, mIncognito) },
++                R.string.menu_share to { shareUrl(url) },
++                R.string.menu_fav_add to { uiScope.launch { setAsFavorite(url, url) }; Unit })
++        if (shouldAllowDownload) jobs.add(R.string.menu_download to { downloadFileAsk(url, null, null) })
++        Imode.dialog(this).setItems(jobs.map { getString(it.first) }.toTypedArray()) { _, i -> jobs[i].second() }.show()
+     }
+ 
+     private fun requestStoragePermission() {
+@@ -523,100 +523,110 @@ class MainActivity : WebViewExtActivity(), SearchBarController.OnCancelListener,
+         }
+     }
+ 
+-    @Suppress("DEPRECATION")
++    /** The bar keeps the theme's colours on every site. */
+     private fun applyThemeColor(color: Int) {
+-        var localColor = color
+-        val hasValidColor = localColor != Color.TRANSPARENT
+-        mThemeColor = localColor
+-        localColor = themeColorWithFallback
+-        val actionBar = supportActionBar
+-        if (actionBar != null) {
+-            val newDrawable = ColorDrawable(localColor)
+-            if (mLastActionBarDrawable != null) {
+-                val layers = arrayOf(mLastActionBarDrawable!!, newDrawable)
+-                val transition = TransitionDrawable(layers)
+-                transition.isCrossFadeEnabled = true
+-                transition.startTransition(200)
+-                actionBar.setBackgroundDrawable(transition)
+-            } else {
+-                actionBar.setBackgroundDrawable(newDrawable)
+-            }
+-            mLastActionBarDrawable = newDrawable
+-        }
+-        val progressColor = if (hasValidColor) {
+-            if (UiUtils.isColorLight(localColor)) Color.BLACK else Color.WHITE
+-        } else {
+-            ContextCompat.getColor(this, R.color.colorAccent)
+-        }
+-        mLoadingProgress.progressTintList = ColorStateList.valueOf(progressColor)
+-        mLoadingProgress.postInvalidate()
+-        val isReachMode = UiUtils.isReachModeEnabled(this)
+-        if (isReachMode) {
+-            window.navigationBarColor = localColor
+-        } else {
+-            window.statusBarColor = localColor
+-        }
+-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+-            window.insetsController?.let {
+-                if (UiUtils.isColorLight(localColor)) {
+-                    if (isReachMode) {
+-                        it.setSystemBarsAppearance(APPEARANCE_LIGHT_NAVIGATION_BARS,
+-                                APPEARANCE_LIGHT_NAVIGATION_BARS)
+-                    } else {
+-                        it.setSystemBarsAppearance(APPEARANCE_LIGHT_STATUS_BARS,
+-                                APPEARANCE_LIGHT_STATUS_BARS)
+-                    }
+-                } else {
+-                    if (isReachMode) {
+-                        it.setSystemBarsAppearance(0, APPEARANCE_LIGHT_NAVIGATION_BARS)
+-                    } else {
+-                        it.setSystemBarsAppearance(0, APPEARANCE_LIGHT_STATUS_BARS)
+-                    }
+-                }
++        mThemeColor = color
++        setTaskDescription(TaskDescription(mWebView.title, mUrlIcon, themeColorWithFallback or -0x1000000))
++    }
++
++    /** The title bar, the progress line and the key names in the theme's colours. */
++    private fun dress(url: TextView) {
++        val look = PonyLook(this)
++        mWorn
++        Imode.dress(this, findViewById(R.id.toolbar))
++        url.setTextColor(look.barText)
++        mLoadingProgress.progressTintList = ColorStateList.valueOf(look.accent)
++        mMark = listOf(look.picture("imode.webp"), look.picture("imode_on.webp"))
++        findViewById<ImageView>(R.id.imode).setImageBitmap(mMark[0])
++        mKeys.set("✱", getString(R.string.imode_menu))   // back and the pages are the guide's own
++        mKeys.pointer(mStart == null)
++    }
++
++    /** The i-mode mark blinks while a page loads, as it did. */
++    private var mMark: List<Bitmap?> = listOf(null, null)
++    private val mBlink = object : Runnable {
++        var on = false
++        override fun run() {
++            on = !on && mLoadingProgress.visibility == View.VISIBLE
++            findViewById<ImageView>(R.id.imode).setImageBitmap(mMark[if (on) 1 else 0])
++            if (mLoadingProgress.visibility == View.VISIBLE) mLoadingProgress.postDelayed(this, 450)
++        }
++    }
++    override fun onLoading() {
++        mLoadingProgress.removeCallbacks(mBlink)
++        mLoadingProgress.post(mBlink)
++    }
++
++    /** The first page: what the i-mode key opened, then the bookmarks. No site is loaded for it. */
++    private fun showStart() {
++        val rows = ArrayList<PonyList.Row>()
++        val last = getPreferences(MODE_PRIVATE).getString(LAST, null)
++        rows.add(Imode.row(this, "home", getString(R.string.imode_home)) { open(PrefsUtils.getHomePage(this)) })
++        rows.add(Imode.row(this, "mark", getString(R.string.menu_favorites)) { startActivity(Intent(this, FavoriteActivity::class.java)) })
++        rows.add(Imode.row(this, "url", getString(R.string.imode_go_long)) { address() })
++        rows.add(Imode.row(this, "clock", getString(R.string.menu_history)) { startActivity(Intent(this, HistoryActivity::class.java)) })
++        rows.add(Imode.row(this, "lock", getString(R.string.menu_incognito)) { openInNewTab(this, null, true) })
++        rows.add(Imode.row(this, "netset", getString(R.string.menu_settings)) { startActivity(Intent(this, SettingsActivity::class.java)) })
++        if (last != null) rows.add(Imode.row(this, "pages", getString(R.string.imode_last)) { open(last) })
++        contentResolver.query(FavoriteProvider.Columns.CONTENT_URI, null, null, null, null)?.use { c ->
++            val title = c.getColumnIndexOrThrow(FavoriteProvider.Columns.TITLE)
++            val url = c.getColumnIndexOrThrow(FavoriteProvider.Columns.URL)
++            while (c.moveToNext()) {
++                val to = c.getString(url)
++                rows.add(Imode.row(this, "imode", c.getString(title)) { open(to) })
+             }
+-        } else {
+-            var flags = window.decorView.systemUiVisibility
+-            flags = if (UiUtils.isColorLight(localColor)) {
+-                flags or if (isReachMode) {
+-                    View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+-                } else {
+-                    View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+-                }
+-            } else {
+-                flags and if (isReachMode) {
+-                    View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR.inv()
+-                } else {
+-                    View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR.inv()
+-                }
+-            }
+-            window.decorView.systemUiVisibility = flags
+         }
+-        setTaskDescription(TaskDescription(mWebView.title,
+-                mUrlIcon, localColor))
+-    }
+-
+-    @Suppress("DEPRECATION")
+-    private fun resetSystemUIColor() {
+-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+-            window.insetsController?.let {
+-                it.setSystemBarsAppearance(0, APPEARANCE_LIGHT_NAVIGATION_BARS)
+-                it.setSystemBarsAppearance(0, APPEARANCE_LIGHT_STATUS_BARS)
+-            }
+-        } else {
+-            var flags = window.decorView.systemUiVisibility
+-            flags = flags and View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR.inv()
+-            flags = flags and View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR.inv()
+-            window.decorView.systemUiVisibility = flags
+-        }
+-        window.statusBarColor = Color.BLACK
+-        window.navigationBarColor = Color.BLACK
++        val at = mStart?.selectedItemPosition ?: 0
++        hideStart()
++        mStart = PonyList(this, PonyLook(this), true).apply { set(rows) }
++        mWebViewContainer.addView(mStart)
++        mWeb?.visibility = View.INVISIBLE
++        mStart!!.setSelection(at)
++        mStart!!.requestFocus()
++        findViewById<TextView>(R.id.url_bar).apply {   // the name of this page, until an address is written there
++            text = ""; setHint(R.string.app_name); setHintTextColor(PonyLook(context).barText); typeface = android.graphics.Typeface.DEFAULT_BOLD; PonyLook(context).sign(this)
++        }
++        findViewById<View>(R.id.imode).visibility = View.GONE
++        mFromStart = true
++        mKeys.pointer(false)
++    }
++    private fun hideStart() {
++        mStart?.let { mWebViewContainer.removeView(it) }
++        mStart = null
++        mWeb?.visibility = View.VISIBLE
++        findViewById<View>(R.id.imode).visibility = View.VISIBLE
++        findViewById<TextView>(R.id.url_bar).setCompoundDrawablesRelative(null, null, null, null)
++        mKeys.pointer(true)
++    }
++    /** Every address goes through here, so the first page always makes room. */
++    private fun open(url: String) {
++        hideStart()
++        mWebView.loadUrl(url)
++        mWebView.requestFocus()
++    }
++    /** The line at the top, to type an address or words to search for. */
++    private fun address() {
++        val line = findViewById<EditText>(R.id.url_bar)
++        line.requestFocus()
++        getSystemService(InputMethodManager::class.java).showSoftInput(line, 0)
++    }
++
++    /** ✱ is the menu and # the address line, unless something is being typed. */
++    override fun dispatchKeyEvent(e: KeyEvent): Boolean {
++        val k = e.keyCode
++        val typing = currentFocus?.onCheckIsTextEditor() == true
++        if (k != KeyEvent.KEYCODE_MENU && (typing || k != KeyEvent.KEYCODE_STAR && k != KeyEvent.KEYCODE_POUND)) return super.dispatchKeyEvent(e)
++        if (e.action == KeyEvent.ACTION_DOWN && e.repeatCount == 0) {
++            if (k == KeyEvent.KEYCODE_POUND) address() else findViewById<View>(R.id.search_menu).performClick()
++        }
++        return true
+     }
+ 
+     private val themeColorWithFallback: Int
+         get() = if (mThemeColor != Color.TRANSPARENT) {
+             mThemeColor
+         } else ContextCompat.getColor(this,
+-                if (mWebView.isIncognito) R.color.colorIncognito else R.color.colorPrimary)
++                if (mIncognito) R.color.colorIncognito else R.color.colorPrimary)
+ 
+     override fun onShowCustomView(view: View?, callback: CustomViewCallback) {
+         if (mCustomView != null) {
+@@ -705,61 +715,11 @@ class MainActivity : WebViewExtActivity(), SearchBarController.OnCancelListener,
+         setImmersiveMode(hasFocus && mCustomView != null)
+     }
+ 
+-    override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences?, key: String?) {
+-        when (key) {
+-            "key_reach_mode" -> setUiMode()
+-        }
+-    }
+-
+-    private fun setUiMode() {
+-        // Now you don't see it
+-        mCoordinator.alpha = 0f
+-        // Magic happens
+-        changeUiMode(UiUtils.isReachModeEnabled(this))
+-        // Now you see it
+-        mCoordinator.alpha = 1f
+-    }
+-
+-    private fun changeUiMode(isReachMode: Boolean) {
+-        val appBarParams = mAppBar.layoutParams as CoordinatorLayout.LayoutParams
+-        val containerParams = mWebViewContainer.layoutParams as CoordinatorLayout.LayoutParams
+-        val progressParams = mLoadingProgress.layoutParams as RelativeLayout.LayoutParams
+-        val searchBarParams = mToolbarSearchBar.layoutParams as RelativeLayout.LayoutParams
+-        val margin = UiUtils.getDimenAttr(this, R.style.AppTheme,
+-                android.R.attr.actionBarSize).toInt()
+-        if (isReachMode) {
+-            appBarParams.gravity = Gravity.BOTTOM
+-            containerParams.setMargins(0, 0, 0, margin)
+-            progressParams.removeRule(RelativeLayout.ALIGN_PARENT_BOTTOM)
+-            progressParams.addRule(RelativeLayout.ALIGN_PARENT_TOP, RelativeLayout.TRUE)
+-            searchBarParams.removeRule(RelativeLayout.ABOVE)
+-            searchBarParams.addRule(RelativeLayout.BELOW, R.id.load_progress)
+-        } else {
+-            appBarParams.gravity = Gravity.TOP
+-            containerParams.setMargins(0, margin, 0, 0)
+-            progressParams.removeRule(RelativeLayout.ALIGN_PARENT_TOP)
+-            progressParams.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM, RelativeLayout.TRUE)
+-            searchBarParams.removeRule(RelativeLayout.BELOW)
+-            searchBarParams.addRule(RelativeLayout.ABOVE, R.id.load_progress)
+-        }
+-        mAppBar.layoutParams = appBarParams
+-        mAppBar.invalidate()
+-        mWebViewContainer.layoutParams = containerParams
+-        mWebViewContainer.invalidate()
+-        mLoadingProgress.layoutParams = progressParams
+-        mLoadingProgress.invalidate()
+-        mToolbarSearchBar.layoutParams = searchBarParams
+-        mToolbarSearchBar.invalidate()
+-        resetSystemUIColor()
+-        if (mThemeColor != 0) {
+-            applyThemeColor(mThemeColor)
+-        }
+-    }
+-
+     companion object {
+         private val TAG = MainActivity::class.java.simpleName
+         private const val PROVIDER = "org.lineageos.jelly.fileprovider"
+         private const val STATE_KEY_THEME_COLOR = "theme_color"
++        private const val LAST = "last_page"
+         private const val STORAGE_PERM_REQ = 423
+         private const val LOCATION_PERM_REQ = 424
+     }
+diff --git a/app/src/main/java/org/lineageos/jelly/SettingsActivity.kt b/app/src/main/java/org/lineageos/jelly/SettingsActivity.kt
+index cf36c6f9b4bf70cf1d0567c5ccd78f5c0a3d2781..4a5f3fdd62ca46a49380895f9d05eedc611478da 100644
+--- a/app/src/main/java/org/lineageos/jelly/SettingsActivity.kt
++++ b/app/src/main/java/org/lineageos/jelly/SettingsActivity.kt
+@@ -15,113 +15,90 @@
+  */
+ package org.lineageos.jelly
+ 
+-import android.content.DialogInterface
+ import android.os.Bundle
++import android.view.LayoutInflater
+ import android.webkit.CookieManager
+ import android.widget.EditText
+-import android.widget.LinearLayout
+ import android.widget.Toast
+-import androidx.appcompat.app.AlertDialog
+ import androidx.appcompat.app.AppCompatActivity
+-import androidx.appcompat.widget.Toolbar
+-import androidx.preference.ListPreference
+-import androidx.preference.Preference
+-import androidx.preference.PreferenceFragmentCompat
+ import androidx.preference.PreferenceManager
++import org.lineageos.jelly.ui.Imode
+ import org.lineageos.jelly.utils.PrefsUtils
++import org.ponydroidos.look.PonyList
+ 
+ class SettingsActivity : AppCompatActivity() {
++    private lateinit var list: PonyList
++    private val prefs by lazy { PreferenceManager.getDefaultSharedPreferences(this) }
++
+     override fun onCreate(savedInstanceState: Bundle?) {
+         super.onCreate(savedInstanceState)
+-        setContentView(R.layout.activity_settings)
+-        val toolbar = findViewById<Toolbar>(R.id.toolbar)
+-        setSupportActionBar(toolbar)
+-        toolbar.setNavigationIcon(R.drawable.ic_back)
+-        toolbar.setNavigationOnClickListener { finish() }
++        val page = Imode.page(this, getString(R.string.settings_title))
++        list = page.first
++        page.second.set("OK", getString(android.R.string.ok))
++        load()
+     }
+ 
+-    class MyPreferenceFragment : PreferenceFragmentCompat(), Preference.OnPreferenceChangeListener {
+-        override fun onCreatePreferences(savedInstance: Bundle?, rootKey: String?) {
+-            // Load the preferences from an XML resource
+-            setPreferencesFromResource(R.xml.settings, rootKey)
+-
+-            bindPreferenceSummaryToValue(findPreference("key_home_page"),
+-                    getString(R.string.default_home_page))
+-            if (resources.getBoolean(R.bool.is_tablet)) {
+-                preferenceScreen.removePreference(findPreference("key_reach_mode"))
+-            }
+-        }
++    private fun load() {
++        val at = list.selectedItemPosition
++        list.set(listOf(
++                choice(R.string.pref_search_engine, "key_search_engine", R.string.default_search_engine,
++                        R.array.pref_search_engine_entries, R.array.pref_search_engine_entryvalues),
++                choice(R.string.pref_suggestions_provider, "key_suggestion_provider", R.string.default_suggestion_provider,
++                        R.array.pref_suggestions_provider_entries, R.array.pref_suggestions_provider_entryvalues),
++                row(R.string.pref_start_page, null) { homePage() },
++                toggle(R.string.pref_screenshot_snap_title, "key_advanced_share", false),
++                toggle(R.string.pref_looklock_title, "key_looklock", false),
++                toggle(R.string.pref_js_title, "key_javascript", true),
++                toggle(R.string.pref_location_title, "key_location", true),
++                toggle(R.string.pref_do_not_track_title, "key_do_not_track", false),
++                toggle(R.string.pref_cookie_title, "key_cookie", true),
++                row(R.string.pref_cookie_clear, null) {
++                    CookieManager.getInstance().removeAllCookies(null)
++                    Toast.makeText(this, R.string.pref_cookie_clear_done, Toast.LENGTH_LONG).show()
++                }))
++        list.setSelection(maxOf(0, at))
++    }
+ 
+-        private fun bindPreferenceSummaryToValue(preference: Preference?, def: String) {
+-            preference?.onPreferenceChangeListener = this
++    private fun row(name: Int, value: CharSequence?, go: () -> Unit) =
++            PonyList.Row(getString(name), value, null, Runnable { go() })
+ 
+-            onPreferenceChange(preference,
+-                    PreferenceManager
+-                            .getDefaultSharedPreferences(preference?.context)
+-                            .getString(preference?.key, def))
++    private fun toggle(name: Int, key: String, def: Boolean): PonyList.Row {
++        val on = prefs.getBoolean(key, def)
++        return row(name, getString(if (on) R.string.pref_on else R.string.pref_off)) {
++            prefs.edit().putBoolean(key, !on).apply()
++            load()
+         }
++    }
+ 
+-        override fun onPreferenceChange(preference: Preference?, value: Any?): Boolean {
+-            val stringValue = value.toString()
+-
+-            if (preference is ListPreference) {
+-                val prefIndex = preference.findIndexOfValue(stringValue)
+-                if (prefIndex >= 0) {
+-                    preference.setSummary(preference.entries[prefIndex])
+-                }
+-            } else {
+-                preference?.summary = stringValue
+-            }
+-            return true
++    private fun choice(name: Int, key: String, def: Int, names: Int, values: Int): PonyList.Row {
++        val entries = resources.getStringArray(names)
++        val all = resources.getStringArray(values)
++        val at = all.indexOf(prefs.getString(key, getString(def)))
++        return row(name, entries.getOrNull(at)) {
++            Imode.dialog(this).setTitle(name).setSingleChoiceItems(entries, at) { d, i ->
++                prefs.edit().putString(key, all[i]).apply()
++                d.dismiss()
++                load()
++            }.show()
+         }
++    }
+ 
+-        override fun onPreferenceTreeClick(preference: Preference): Boolean {
+-            return when (preference.key) {
+-                "key_home_page" -> {
+-                    editHomePage(preference)
+-                    true
+-                }
+-                "key_cookie_clear" -> {
+-                    CookieManager.getInstance().removeAllCookies(null)
+-                    Toast.makeText(preference.context, getString(R.string.pref_cookie_clear_done),
+-                            Toast.LENGTH_LONG).show()
+-                    true
++    private fun homePage() {
++        val dialog = Imode.dialog(this)
++        val view = LayoutInflater.from(dialog.context).inflate(R.layout.dialog_homepage_edit, null)
++        val url = view.findViewById<EditText>(R.id.homepage_edit_url)
++        url.setText(PrefsUtils.getHomePage(this))
++        dialog
++                .setTitle(R.string.pref_start_page_dialog_title)
++                .setMessage(R.string.pref_start_page_dialog_message)
++                .setView(view)
++                .setPositiveButton(android.R.string.ok) { _, _ ->
++                    PrefsUtils.setHomePage(this, url.text.toString().ifEmpty { getString(R.string.default_home_page) })
+                 }
+-                else -> {
+-                    super.onPreferenceTreeClick(preference)
++                .setNeutralButton(R.string.pref_start_page_dialog_reset) { _, _ ->
++                    PrefsUtils.setHomePage(this, getString(R.string.default_home_page))
+                 }
+-            }
+-        }
+-
+-        private fun editHomePage(preference: Preference) {
+-            val builder = AlertDialog.Builder(preference.context)
+-            val alertDialog = builder.create()
+-            val inflater = alertDialog.layoutInflater
+-            val homepageView = inflater.inflate(R.layout.dialog_homepage_edit,
+-                    LinearLayout(preference.context))
+-            val editText = homepageView.findViewById<EditText>(R.id.homepage_edit_url)
+-            editText.setText(PrefsUtils.getHomePage(preference.context))
+-            builder.setTitle(R.string.pref_start_page_dialog_title)
+-                    .setMessage(R.string.pref_start_page_dialog_message)
+-                    .setView(homepageView)
+-                    .setPositiveButton(android.R.string.ok
+-                    ) { _: DialogInterface?, _: Int ->
+-                        val url = if (editText.text.toString().isEmpty()) {
+-                            getString(R.string.default_home_page)
+-                        } else {
+-                            editText.text.toString()
+-                        }
+-                        PrefsUtils.setHomePage(preference.context, url)
+-                        preference.summary = url
+-                    }
+-                    .setNeutralButton(R.string.pref_start_page_dialog_reset
+-                    ) { _: DialogInterface?, _: Int ->
+-                        val url = getString(R.string.default_home_page)
+-                        PrefsUtils.setHomePage(preference.context, url)
+-                        preference.summary = url
+-                    }
+-                    .setNegativeButton(android.R.string.cancel, null)
+-                    .show()
+-        }
++                .setNegativeButton(android.R.string.cancel, null)
++                .show()
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/app/src/main/java/org/lineageos/jelly/favorite/FavoriteActivity.kt b/app/src/main/java/org/lineageos/jelly/favorite/FavoriteActivity.kt
+index 31f145525dccc184200392fda84271185e420f4a..9177a0eadf719cd98bca43484021dc4cbe139de3 100644
+--- a/app/src/main/java/org/lineageos/jelly/favorite/FavoriteActivity.kt
++++ b/app/src/main/java/org/lineageos/jelly/favorite/FavoriteActivity.kt
+@@ -15,148 +15,40 @@
+  */
+ package org.lineageos.jelly.favorite
+ 
+-import android.content.ContentResolver
+-import android.content.ContentUris
+-import android.content.DialogInterface
+ import android.database.Cursor
+-import android.os.Bundle
+ import android.provider.BaseColumns
+-import android.text.Editable
+-import android.text.TextWatcher
+ import android.view.LayoutInflater
+-import android.view.View
+ import android.widget.EditText
+-import android.widget.LinearLayout
+-import androidx.appcompat.app.AlertDialog
+-import androidx.appcompat.app.AppCompatActivity
+-import androidx.appcompat.widget.Toolbar
+-import androidx.loader.app.LoaderManager
+-import androidx.loader.app.LoaderManager.LoaderCallbacks
+-import androidx.loader.content.CursorLoader
+-import androidx.loader.content.Loader
+-import androidx.recyclerview.widget.DefaultItemAnimator
+-import androidx.recyclerview.widget.GridLayoutManager
+-import androidx.recyclerview.widget.RecyclerView
+-import kotlinx.coroutines.CoroutineScope
+-import kotlinx.coroutines.Dispatchers
+-import kotlinx.coroutines.launch
+-import kotlinx.coroutines.withContext
++import org.lineageos.jelly.ui.Imode
+ import org.lineageos.jelly.R
+-import org.lineageos.jelly.utils.UiUtils
++import org.lineageos.jelly.ui.Saved
+ 
+-class FavoriteActivity : AppCompatActivity() {
+-    private val uiScope = CoroutineScope(Dispatchers.Main)
+-    private lateinit var mList: RecyclerView
+-    private lateinit var mEmptyView: View
+-    private lateinit var mAdapter: FavoriteAdapter
++class FavoriteActivity : Saved(FavoriteProvider.Columns.CONTENT_URI, BaseColumns._ID + " DESC", "mark") {
++    override val starName = R.string.favorite_edit_positive
++    override val none = R.string.favorite_empty
+ 
+-    override fun onCreate(savedInstance: Bundle?) {
+-        super.onCreate(savedInstance)
+-        setContentView(R.layout.activity_favorites)
+-        val toolbar = findViewById<Toolbar>(R.id.toolbar)
+-        setSupportActionBar(toolbar)
+-        toolbar.setNavigationIcon(R.drawable.ic_back)
+-        toolbar.setNavigationOnClickListener { finish() }
+-        mList = findViewById(R.id.favorite_list)
+-        mEmptyView = findViewById(R.id.favorite_empty_layout)
+-        mAdapter = FavoriteAdapter(this)
+-        val loader = LoaderManager.getInstance(this)
+-        loader.initLoader(0, null, object : LoaderCallbacks<Cursor> {
+-            override fun onCreateLoader(id: Int, args: Bundle?): Loader<Cursor> {
+-                return CursorLoader(this@FavoriteActivity, FavoriteProvider.Columns.CONTENT_URI,
+-                        null, null, null, BaseColumns._ID + " DESC")
+-            }
+-
+-            override fun onLoadFinished(loader: Loader<Cursor>, data: Cursor?) {
+-                mAdapter.swapCursor(data)
+-                if (data != null && data.count == 0) {
+-                    mList.visibility = View.GONE
+-                    mEmptyView.visibility = View.VISIBLE
+-                }
+-            }
+-
+-            override fun onLoaderReset(loader: Loader<Cursor>) {
+-                mAdapter.swapCursor(null)
+-            }
+-        })
+-        mList.layoutManager = GridLayoutManager(this, 2)
+-        mList.itemAnimator = DefaultItemAnimator()
+-        mList.adapter = mAdapter
+-        val listTop = mList.top
+-        mList.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+-            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+-                super.onScrolled(recyclerView, dx, dy)
+-                toolbar.elevation = if (recyclerView.getChildAt(0).top < listTop) {
+-                    UiUtils.dpToPx(resources, resources.getDimension(R.dimen.toolbar_elevation))
+-                } else {
+-                    0f
+-                }
+-            }
+-        })
++    override fun entry(c: Cursor): Entry {
++        val url = text(c, FavoriteProvider.Columns.URL)
++        return Entry(id(c), text(c, FavoriteProvider.Columns.TITLE).ifEmpty { url }, url, null)
+     }
+ 
+-    fun editItem(id: Long, title: String?, url: String) {
+-        val view = LayoutInflater.from(this)
+-                .inflate(R.layout.dialog_favorite_edit, LinearLayout(this))
+-        val titleEdit = view.findViewById<EditText>(R.id.favorite_edit_title)
+-        val urlEdit = view.findViewById<EditText>(R.id.favorite_edit_url)
+-        titleEdit.setText(title)
+-        urlEdit.setText(url)
+-        val error = getString(R.string.favorite_edit_error)
+-        urlEdit.addTextChangedListener(object : TextWatcher {
+-            override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {}
+-            override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
+-                if (!s.toString().contains("http")) {
+-                    urlEdit.error = error
+-                }
+-            }
+-
+-            override fun afterTextChanged(s: Editable) {
+-                if (!s.toString().contains("http")) {
+-                    urlEdit.error = error
+-                }
+-            }
+-        })
+-        AlertDialog.Builder(this)
++    /** ✱ changes the name or the address. */
++    override fun star(e: Entry) {
++        val dialog = Imode.dialog(this)
++        val view = LayoutInflater.from(dialog.context).inflate(R.layout.dialog_favorite_edit, null)
++        val title = view.findViewById<EditText>(R.id.favorite_edit_title).apply { setText(e.title) }
++        val url = view.findViewById<EditText>(R.id.favorite_edit_url).apply { setText(e.url) }
++        dialog
+                 .setTitle(R.string.favorite_edit_dialog_title)
+                 .setView(view)
+-                .setPositiveButton(R.string.favorite_edit_positive
+-                ) { dialog: DialogInterface, _: Int ->
+-                    val updatedUrl = urlEdit.text.toString()
+-                    val updatedTitle = titleEdit.text.toString()
+-                    if (url.isEmpty()) {
+-                        urlEdit.error = error
+-                        urlEdit.requestFocus()
++                .setPositiveButton(android.R.string.ok) { _, _ ->
++                    val to = url.text.toString().trim()
++                    if (to.isNotEmpty()) {
++                        FavoriteProvider.updateItem(contentResolver, e.id, title.text.toString(), to)
++                        load()
+                     }
+-                    uiScope.launch {
+-                        updateFavorite(contentResolver, id, updatedTitle,
+-                                updatedUrl)
+-                    }
+-                    dialog.dismiss()
+-                }
+-                .setNeutralButton(R.string.favorite_edit_delete
+-                ) { dialog: DialogInterface, _: Int ->
+-                    uiScope.launch {
+-                        deleteFavorite(contentResolver, id)
+-                    }
+-                    dialog.dismiss()
+                 }
+-                .setNegativeButton(android.R.string.cancel
+-                ) { dialog: DialogInterface, _: Int -> dialog.dismiss() }
++                .setNegativeButton(android.R.string.cancel, null)
+                 .show()
+     }
+-
+-    private suspend fun updateFavorite(contentResolver: ContentResolver, id: Long,
+-                                       title: String, url: String) {
+-        withContext(Dispatchers.Default) {
+-            FavoriteProvider.updateItem(contentResolver, id, title, url)
+-        }
+-    }
+-
+-    private suspend fun deleteFavorite(contentResolver: ContentResolver, id: Long) {
+-        withContext(Dispatchers.Default) {
+-            val uri = ContentUris.withAppendedId(FavoriteProvider.Columns.CONTENT_URI, id)
+-            contentResolver.delete(uri, null, null)
+-        }
+-    }
+-}
+\ No newline at end of file
++}
+diff --git a/app/src/main/java/org/lineageos/jelly/favorite/FavoriteAdapter.kt b/app/src/main/java/org/lineageos/jelly/favorite/FavoriteAdapter.kt
+deleted file mode 100644
+index f831be1761b866e747584efa1f6937950e42754e..0000000000000000000000000000000000000000
+--- a/app/src/main/java/org/lineageos/jelly/favorite/FavoriteAdapter.kt
++++ /dev/null
+@@ -1,72 +0,0 @@
+-/*
+- * Copyright (C) 2020 The LineageOS Project
+- *
+- * Licensed under the Apache License, Version 2.0 (the "License");
+- * you may not use this file except in compliance with the License.
+- * You may obtain a copy of the License at
+- *
+- *      http://www.apache.org/licenses/LICENSE-2.0
+- *
+- * Unless required by applicable law or agreed to in writing, software
+- * distributed under the License is distributed on an "AS IS" BASIS,
+- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+- * See the License for the specific language governing permissions and
+- * limitations under the License.
+- */
+-package org.lineageos.jelly.favorite
+-
+-import android.content.Context
+-import android.database.Cursor
+-import android.provider.BaseColumns
+-import android.view.LayoutInflater
+-import android.view.ViewGroup
+-import androidx.recyclerview.widget.RecyclerView
+-import org.lineageos.jelly.R
+-
+-class FavoriteAdapter(private val mContext: Context) : RecyclerView.Adapter<FavoriteHolder>() {
+-    private var mCursor: Cursor? = null
+-    private var mIdColumnIndex = 0
+-    private var mTitleColumnIndex = 0
+-    private var mUrlColumnIndex = 0
+-    private var mColorColumnIndex = 0
+-
+-    init {
+-        setHasStableIds(true)
+-    }
+-
+-    fun swapCursor(cursor: Cursor?) {
+-        if (cursor === mCursor) {
+-            return
+-        }
+-        mCursor?.close()
+-        mCursor = cursor
+-        mCursor?.let {
+-            mIdColumnIndex = it.getColumnIndexOrThrow(BaseColumns._ID)
+-            mTitleColumnIndex = it.getColumnIndexOrThrow(FavoriteProvider.Columns.TITLE)
+-            mUrlColumnIndex = it.getColumnIndexOrThrow(FavoriteProvider.Columns.URL)
+-            mColorColumnIndex = it.getColumnIndexOrThrow(FavoriteProvider.Columns.COLOR)
+-        }
+-        notifyDataSetChanged()
+-    }
+-
+-    override fun onCreateViewHolder(parent: ViewGroup, type: Int): FavoriteHolder {
+-        return FavoriteHolder(LayoutInflater.from(parent.context)
+-                .inflate(R.layout.item_favorite, parent, false))
+-    }
+-
+-    override fun onBindViewHolder(holder: FavoriteHolder, position: Int) {
+-        val cursor = mCursor ?: return
+-        val id = cursor.getLong(mIdColumnIndex)
+-        val title = cursor.getString(mTitleColumnIndex)
+-        val url = cursor.getString(mUrlColumnIndex)
+-        val color = cursor.getInt(mColorColumnIndex)
+-        holder.bind(mContext, id, title, url, color)
+-    }
+-
+-    override fun getItemCount() = mCursor?.count ?: 0
+-
+-    override fun getItemId(position: Int): Long {
+-        val cursor = mCursor ?: return -1
+-        return if (cursor.moveToPosition(position)) cursor.getLong(mIdColumnIndex) else -1
+-    }
+-}
+\ No newline at end of file
+diff --git a/app/src/main/java/org/lineageos/jelly/favorite/FavoriteHolder.kt b/app/src/main/java/org/lineageos/jelly/favorite/FavoriteHolder.kt
+deleted file mode 100644
+index a8b85dda190e4d7b887dfb318eba8a7f0ac2c5b5..0000000000000000000000000000000000000000
+--- a/app/src/main/java/org/lineageos/jelly/favorite/FavoriteHolder.kt
++++ /dev/null
+@@ -1,53 +0,0 @@
+-/*
+- * Copyright (C) 2020 The LineageOS Project
+- *
+- * Licensed under the Apache License, Version 2.0 (the "License");
+- * you may not use this file except in compliance with the License.
+- * You may obtain a copy of the License at
+- *
+- *      http://www.apache.org/licenses/LICENSE-2.0
+- *
+- * Unless required by applicable law or agreed to in writing, software
+- * distributed under the License is distributed on an "AS IS" BASIS,
+- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+- * See the License for the specific language governing permissions and
+- * limitations under the License.
+- */
+-package org.lineageos.jelly.favorite
+-
+-import android.content.Context
+-import android.content.Intent
+-import android.graphics.Color
+-import android.net.Uri
+-import android.view.View
+-import android.widget.TextView
+-import androidx.cardview.widget.CardView
+-import androidx.recyclerview.widget.RecyclerView
+-import org.lineageos.jelly.MainActivity
+-import org.lineageos.jelly.R
+-import org.lineageos.jelly.utils.UiUtils
+-
+-class FavoriteHolder(view: View) : RecyclerView.ViewHolder(view) {
+-    private val mCard: CardView = view.findViewById(R.id.row_favorite_card)
+-    private val mTitle: TextView = view.findViewById(R.id.row_favorite_title)
+-    fun bind(context: Context, id: Long, title: String?, url: String, color: Int) {
+-        val adjustedTitle = if (title.isNullOrEmpty()) {
+-            url.split("/").toTypedArray()[2]
+-        } else {
+-            title
+-        }
+-        mTitle.text = adjustedTitle
+-        mTitle.setTextColor(if (UiUtils.isColorLight(color)) Color.BLACK else Color.WHITE)
+-        mCard.setCardBackgroundColor(color)
+-        mCard.setOnClickListener {
+-            val intent = Intent(context, MainActivity::class.java)
+-            intent.data = Uri.parse(url)
+-            context.startActivity(intent)
+-        }
+-        mCard.setOnLongClickListener {
+-            (context as FavoriteActivity).editItem(id, adjustedTitle, url)
+-            true
+-        }
+-    }
+-
+-}
+\ No newline at end of file
+diff --git a/app/src/main/java/org/lineageos/jelly/history/HistoryActivity.kt b/app/src/main/java/org/lineageos/jelly/history/HistoryActivity.kt
+index d96734ca8fd7f9ee706ce15572bc3048779f0b01..973982ddc5a976bd42151eed1898c66732533295 100644
+--- a/app/src/main/java/org/lineageos/jelly/history/HistoryActivity.kt
++++ b/app/src/main/java/org/lineageos/jelly/history/HistoryActivity.kt
+@@ -15,144 +15,33 @@
+  */
+ package org.lineageos.jelly.history
+ 
+-import android.content.ContentResolver
+-import android.content.ContentValues
+-import android.content.DialogInterface
+ import android.database.Cursor
+-import android.os.Bundle
+-import android.os.Handler
+-import android.os.Looper
+-import android.view.Menu
+-import android.view.MenuItem
+-import android.view.View
+-import androidx.appcompat.app.AlertDialog
+-import androidx.appcompat.app.AppCompatActivity
+-import androidx.appcompat.widget.Toolbar
+-import androidx.loader.app.LoaderManager
+-import androidx.loader.content.CursorLoader
+-import androidx.loader.content.Loader
+-import androidx.recyclerview.widget.DefaultItemAnimator
+-import androidx.recyclerview.widget.ItemTouchHelper
+-import androidx.recyclerview.widget.LinearLayoutManager
+-import androidx.recyclerview.widget.RecyclerView
+-import androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+-import com.google.android.material.snackbar.Snackbar
+-import kotlinx.coroutines.CoroutineScope
+-import kotlinx.coroutines.Dispatchers
+-import kotlinx.coroutines.launch
+-import kotlinx.coroutines.withContext
++import android.text.format.DateUtils
++import org.lineageos.jelly.ui.Imode
+ import org.lineageos.jelly.R
+-import org.lineageos.jelly.history.HistoryCallBack.OnDeleteListener
+-import org.lineageos.jelly.utils.UiUtils
++import org.lineageos.jelly.ui.Saved
+ 
+-class HistoryActivity : AppCompatActivity() {
+-    private val uiScope = CoroutineScope(Dispatchers.Main)
+-    private lateinit var mEmptyView: View
+-    private lateinit var mAdapter: HistoryAdapter
+-    private val mAdapterDataObserver: AdapterDataObserver = object : AdapterDataObserver() {
+-        override fun onChanged() {
+-            updateHistoryView(mAdapter.itemCount == 0)
+-        }
+-    }
+-
+-    override fun onCreate(savedInstance: Bundle?) {
+-        super.onCreate(savedInstance)
+-        setContentView(R.layout.activity_history)
+-        val toolbar = findViewById<Toolbar>(R.id.toolbar)
+-        setSupportActionBar(toolbar)
+-        toolbar.setNavigationIcon(R.drawable.ic_back)
+-        toolbar.setNavigationOnClickListener { finish() }
+-        val list = findViewById<RecyclerView>(R.id.history_list)
+-        mEmptyView = findViewById(R.id.history_empty_layout)
+-        mAdapter = HistoryAdapter(this)
+-        val loader = LoaderManager.getInstance(this)
+-        loader.initLoader(0, null, object : LoaderManager.LoaderCallbacks<Cursor> {
+-            override fun onCreateLoader(id: Int, args: Bundle?): Loader<Cursor> {
+-                return CursorLoader(this@HistoryActivity, HistoryProvider.Columns.CONTENT_URI,
+-                        null, null, null, HistoryProvider.Columns.TIMESTAMP + " DESC")
+-            }
+-
+-            override fun onLoadFinished(loader: Loader<Cursor>, data: Cursor?) {
+-                mAdapter.swapCursor(data)
+-            }
+-
+-            override fun onLoaderReset(loader: Loader<Cursor>) {
+-                mAdapter.swapCursor(null)
+-            }
+-        })
+-        list.layoutManager = LinearLayoutManager(this)
+-        list.addItemDecoration(HistoryAnimationDecorator(this))
+-        list.itemAnimator = DefaultItemAnimator()
+-        list.adapter = mAdapter
+-        mAdapter.registerAdapterDataObserver(mAdapterDataObserver)
+-        val helper = ItemTouchHelper(HistoryCallBack(this, object : OnDeleteListener {
+-            override fun onItemDeleted(data: ContentValues?) {
+-                Snackbar.make(findViewById(R.id.coordinator_layout),
+-                        R.string.history_snackbar_item_deleted, Snackbar.LENGTH_LONG)
+-                        .setAction(R.string.history_snackbar_item_deleted_message) {
+-                            contentResolver.insert(HistoryProvider.Columns.CONTENT_URI, data)
+-                        }
+-                        .show()
+-            }
+-        }))
+-        helper.attachToRecyclerView(list)
+-        val listTop = list.top
+-        list.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+-            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+-                super.onScrolled(recyclerView, dx, dy)
+-                val elevate = recyclerView.getChildAt(0) != null &&
+-                        recyclerView.getChildAt(0).top < listTop
+-                toolbar.elevation = if (elevate) UiUtils.dpToPx(resources,
+-                        resources.getDimension(R.dimen.toolbar_elevation)) else 0f
+-            }
+-        })
+-    }
+-
+-    public override fun onDestroy() {
+-        mAdapter.unregisterAdapterDataObserver(mAdapterDataObserver)
+-        super.onDestroy()
+-    }
++class HistoryActivity : Saved(HistoryProvider.Columns.CONTENT_URI, HistoryProvider.Columns.TIMESTAMP + " DESC", "clock") {
++    override val starName = R.string.history_delete_positive
++    override val none = R.string.history_empty
+ 
+-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+-        menuInflater.inflate(R.menu.menu_history, menu)
+-        return true
++    override fun entry(c: Cursor): Entry {
++        val url = text(c, HistoryProvider.Columns.URL)
++        val when_ = c.getLong(c.getColumnIndexOrThrow(HistoryProvider.Columns.TIMESTAMP))
++        return Entry(id(c), text(c, HistoryProvider.Columns.TITLE).ifEmpty { url }, url,
++                DateUtils.getRelativeTimeSpanString(this, when_).toString())
+     }
+ 
+-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+-        if (item.itemId != R.id.menu_history_delete) {
+-            return super.onOptionsItemSelected(item)
+-        }
+-        AlertDialog.Builder(this)
++    /** ✱ empties the whole list. */
++    override fun star(e: Entry) {
++        Imode.dialog(this)
+                 .setTitle(R.string.history_delete_title)
+                 .setMessage(R.string.history_delete_message)
+-                .setPositiveButton(R.string.history_delete_positive) { _, _ -> deleteAll() }
+-                .setNegativeButton(android.R.string.cancel) { d: DialogInterface, _ -> d.dismiss() }
++                .setPositiveButton(R.string.history_delete_positive) { _, _ ->
++                    contentResolver.delete(HistoryProvider.Columns.CONTENT_URI, null, null)
++                    load()
++                }
++                .setNegativeButton(android.R.string.cancel, null)
+                 .show()
+-        return true
+-    }
+-
+-    private fun updateHistoryView(empty: Boolean) {
+-        mEmptyView.visibility = if (empty) View.VISIBLE else View.GONE
+-    }
+-
+-    private fun deleteAll() {
+-        val dialog = AlertDialog.Builder(this)
+-                .setTitle(R.string.history_delete_title)
+-                .setView(R.layout.history_deleting_dialog)
+-                .setCancelable(false)
+-                .create()
+-        dialog.show()
+-        uiScope.launch {
+-            deleteAllHistory(contentResolver, dialog)
+-        }
+-    }
+-
+-    private suspend fun deleteAllHistory(contentResolver: ContentResolver, dialog: AlertDialog) {
+-        withContext(Dispatchers.Default) {
+-            contentResolver.delete(HistoryProvider.Columns.CONTENT_URI, null, null)
+-            withContext(Dispatchers.Main) {
+-                Handler(Looper.getMainLooper()).postDelayed({ dialog.dismiss() }, 1000)
+-            }
+-        }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/app/src/main/java/org/lineageos/jelly/history/HistoryAdapter.kt b/app/src/main/java/org/lineageos/jelly/history/HistoryAdapter.kt
+deleted file mode 100644
+index a386cd88c82018cca0b85837514693eea881cfb8..0000000000000000000000000000000000000000
+--- a/app/src/main/java/org/lineageos/jelly/history/HistoryAdapter.kt
++++ /dev/null
+@@ -1,81 +0,0 @@
+-/*
+- * Copyright (C) 2020 The LineageOS Project
+- *
+- * Licensed under the Apache License, Version 2.0 (the "License");
+- * you may not use this file except in compliance with the License.
+- * You may obtain a copy of the License at
+- *
+- *      http://www.apache.org/licenses/LICENSE-2.0
+- *
+- * Unless required by applicable law or agreed to in writing, software
+- * distributed under the License is distributed on an "AS IS" BASIS,
+- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+- * See the License for the specific language governing permissions and
+- * limitations under the License.
+- */
+-package org.lineageos.jelly.history
+-
+-import android.content.Context
+-import android.database.Cursor
+-import android.provider.BaseColumns
+-import android.view.LayoutInflater
+-import android.view.ViewGroup
+-import androidx.recyclerview.widget.RecyclerView
+-import org.lineageos.jelly.R
+-import java.text.DateFormat
+-import java.text.SimpleDateFormat
+-import java.util.*
+-
+-class HistoryAdapter(private val mContext: Context) : RecyclerView.Adapter<HistoryHolder>() {
+-    private val mHistoryDateFormat: DateFormat
+-    private var mCursor: Cursor? = null
+-    private var mIdColumnIndex = 0
+-    private var mTitleColumnIndex = 0
+-    private var mUrlColumnIndex = 0
+-    private var mTimestampColumnIndex = 0
+-
+-    init {
+-        mHistoryDateFormat = SimpleDateFormat(mContext.getString(R.string.history_date_format),
+-                Locale.getDefault())
+-        setHasStableIds(true)
+-    }
+-
+-    fun swapCursor(cursor: Cursor?) {
+-        if (cursor === mCursor) {
+-            return
+-        }
+-        mCursor?.close()
+-        mCursor = cursor
+-        mCursor?.let {
+-            mIdColumnIndex = it.getColumnIndexOrThrow(BaseColumns._ID)
+-            mTitleColumnIndex = it.getColumnIndexOrThrow(HistoryProvider.Columns.TITLE)
+-            mUrlColumnIndex = it.getColumnIndexOrThrow(HistoryProvider.Columns.URL)
+-            mTimestampColumnIndex = it.getColumnIndexOrThrow(HistoryProvider.Columns.TIMESTAMP)
+-        }
+-        notifyDataSetChanged()
+-    }
+-
+-    override fun onCreateViewHolder(parent: ViewGroup, type: Int): HistoryHolder {
+-        return HistoryHolder(LayoutInflater.from(parent.context)
+-                .inflate(R.layout.item_history, parent, false))
+-    }
+-
+-    override fun onBindViewHolder(holder: HistoryHolder, position: Int) {
+-        val cursor = mCursor ?: return
+-        if (!cursor.moveToPosition(position)) {
+-            return
+-        }
+-        val timestamp = cursor.getLong(mTimestampColumnIndex)
+-        val summary = mHistoryDateFormat.format(Date(timestamp))
+-        val title = cursor.getString(mTitleColumnIndex)
+-        val url = cursor.getString(mUrlColumnIndex)
+-        holder.bind(mContext, title, url, summary, timestamp)
+-    }
+-
+-    override fun getItemCount() = mCursor?.count ?: 0
+-
+-    override fun getItemId(position: Int): Long {
+-        val cursor = mCursor ?: return -1
+-        return if (cursor.moveToPosition(position)) cursor.getLong(mIdColumnIndex) else -1
+-    }
+-}
+\ No newline at end of file
+diff --git a/app/src/main/java/org/lineageos/jelly/history/HistoryAnimationDecorator.kt b/app/src/main/java/org/lineageos/jelly/history/HistoryAnimationDecorator.kt
+deleted file mode 100644
+index ec20ef24d015de9a4ae2392c1c1e608d3246981e..0000000000000000000000000000000000000000
+--- a/app/src/main/java/org/lineageos/jelly/history/HistoryAnimationDecorator.kt
++++ /dev/null
+@@ -1,69 +0,0 @@
+-/*
+- * Copyright (C) 2020 The LineageOS Project
+- *
+- * Licensed under the Apache License, Version 2.0 (the "License");
+- * you may not use this file except in compliance with the License.
+- * You may obtain a copy of the License at
+- *
+- *      http://www.apache.org/licenses/LICENSE-2.0
+- *
+- * Unless required by applicable law or agreed to in writing, software
+- * distributed under the License is distributed on an "AS IS" BASIS,
+- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+- * See the License for the specific language governing permissions and
+- * limitations under the License.
+- */
+-package org.lineageos.jelly.history
+-
+-import android.content.Context
+-import android.graphics.Canvas
+-import android.graphics.drawable.ColorDrawable
+-import android.graphics.drawable.Drawable
+-import android.view.View
+-import androidx.core.content.ContextCompat
+-import androidx.recyclerview.widget.RecyclerView
+-import androidx.recyclerview.widget.RecyclerView.ItemDecoration
+-import org.lineageos.jelly.R
+-
+-internal class HistoryAnimationDecorator(context: Context?) : ItemDecoration() {
+-    private val mBackground: Drawable
+-
+-    init {
+-        mBackground = ColorDrawable(ContextCompat.getColor(context!!, R.color.colorDelete))
+-    }
+-
+-    override fun onDraw(c: Canvas, parent: RecyclerView, state: RecyclerView.State) {
+-        if (!parent.itemAnimator!!.isRunning) {
+-            super.onDraw(c, parent, state)
+-            return
+-        }
+-        var firstComingUp: View? = null
+-        var lastComingDown: View? = null
+-        val left = 0
+-        var top = 0
+-        val right = parent.width
+-        var bottom = 0
+-        val size = parent.layoutManager!!.childCount
+-        for (i in 0 until size) {
+-            val child = parent.layoutManager!!.getChildAt(i)
+-            if (child!!.translationY < 0) {
+-                lastComingDown = child
+-            } else if (child.translationY > 0 && firstComingUp == null) {
+-                firstComingUp = child
+-            }
+-        }
+-        if (firstComingUp != null && lastComingDown != null) {
+-            top = lastComingDown.bottom + lastComingDown.translationY.toInt()
+-            bottom = firstComingUp.top + firstComingUp.translationY.toInt()
+-        } else if (firstComingUp != null) {
+-            top = firstComingUp.top
+-            bottom = firstComingUp.top + firstComingUp.translationY.toInt()
+-        } else if (lastComingDown != null) {
+-            top = lastComingDown.bottom + lastComingDown.translationY.toInt()
+-            bottom = lastComingDown.bottom
+-        }
+-        mBackground.setBounds(left, top, right, bottom)
+-        mBackground.draw(c)
+-        super.onDraw(c, parent, state)
+-    }
+-}
+\ No newline at end of file
+diff --git a/app/src/main/java/org/lineageos/jelly/history/HistoryCallBack.kt b/app/src/main/java/org/lineageos/jelly/history/HistoryCallBack.kt
+deleted file mode 100644
+index d40b011257437533a33a02980cb746c4eff714fc..0000000000000000000000000000000000000000
+--- a/app/src/main/java/org/lineageos/jelly/history/HistoryCallBack.kt
++++ /dev/null
+@@ -1,93 +0,0 @@
+-/*
+- * Copyright (C) 2020 The LineageOS Project
+- *
+- * Licensed under the Apache License, Version 2.0 (the "License");
+- * you may not use this file except in compliance with the License.
+- * You may obtain a copy of the License at
+- *
+- *      http://www.apache.org/licenses/LICENSE-2.0
+- *
+- * Unless required by applicable law or agreed to in writing, software
+- * distributed under the License is distributed on an "AS IS" BASIS,
+- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+- * See the License for the specific language governing permissions and
+- * limitations under the License.
+- */
+-package org.lineageos.jelly.history
+-
+-import android.content.ContentResolver
+-import android.content.ContentUris
+-import android.content.ContentValues
+-import android.content.Context
+-import android.database.DatabaseUtils
+-import android.graphics.Canvas
+-import android.graphics.drawable.ColorDrawable
+-import android.graphics.drawable.Drawable
+-import androidx.core.content.ContextCompat
+-import androidx.recyclerview.widget.ItemTouchHelper
+-import androidx.recyclerview.widget.RecyclerView
+-import org.lineageos.jelly.R
+-
+-class HistoryCallBack(context: Context, deleteListener: OnDeleteListener?) :
+-        ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT) {
+-    private val mResolver: ContentResolver = context.contentResolver
+-    private val mBackground: Drawable
+-    private val mDelete: Drawable?
+-    private val mDeleteListener: OnDeleteListener?
+-    private val mMargin: Int
+-
+-    init {
+-        mBackground = ColorDrawable(ContextCompat.getColor(context, R.color.colorDelete))
+-        mDelete = ContextCompat.getDrawable(context, R.drawable.ic_delete_action)
+-        mMargin = context.resources.getDimension(R.dimen.delete_margin).toInt()
+-        mDeleteListener = deleteListener
+-    }
+-
+-    override fun onMove(recyclerView: RecyclerView,
+-                        viewHolder: RecyclerView.ViewHolder,
+-                        target: RecyclerView.ViewHolder): Boolean {
+-        return false
+-    }
+-
+-    override fun onSwiped(holder: RecyclerView.ViewHolder, swipeDir: Int) {
+-        val uri = ContentUris.withAppendedId(HistoryProvider.Columns.CONTENT_URI,
+-                holder.itemId)
+-        var values: ContentValues? = null
+-        val cursor = mResolver.query(uri, null, null, null, null)
+-        if (cursor != null) {
+-            if (cursor.moveToFirst()) {
+-                values = ContentValues()
+-                DatabaseUtils.cursorRowToContentValues(cursor, values)
+-            }
+-            cursor.close()
+-        }
+-        mResolver.delete(uri, null, null)
+-        if (values != null && mDeleteListener != null) {
+-            mDeleteListener.onItemDeleted(values)
+-        }
+-    }
+-
+-    override fun onChildDraw(c: Canvas, recyclerView: RecyclerView,
+-                             viewHolder: RecyclerView.ViewHolder,
+-                             dX: Float, dY: Float, actionState: Int, isCurrentlyActive: Boolean) {
+-        val view = viewHolder.itemView
+-        if (viewHolder.adapterPosition == -1) {
+-            return
+-        }
+-        mBackground.setBounds(view.right + dX.toInt(), view.top, view.right,
+-                view.bottom)
+-        mBackground.draw(c)
+-        val iconLeft = view.right - mMargin - mDelete!!.intrinsicWidth
+-        val iconTop = view.top +
+-                (view.bottom - view.top - mDelete.intrinsicHeight) / 2
+-        val iconRight = view.right - mMargin
+-        val iconBottom = iconTop + mDelete.intrinsicHeight
+-        mDelete.setBounds(iconLeft, iconTop, iconRight, iconBottom)
+-        mDelete.draw(c)
+-        super.onChildDraw(c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive)
+-    }
+-
+-    interface OnDeleteListener {
+-        fun onItemDeleted(data: ContentValues?)
+-    }
+-}
+\ No newline at end of file
+diff --git a/app/src/main/java/org/lineageos/jelly/history/HistoryHolder.kt b/app/src/main/java/org/lineageos/jelly/history/HistoryHolder.kt
+deleted file mode 100644
+index 1c9ef0e2620cf9376438c3136dbce13021fbdd6e..0000000000000000000000000000000000000000
+--- a/app/src/main/java/org/lineageos/jelly/history/HistoryHolder.kt
++++ /dev/null
+@@ -1,59 +0,0 @@
+-/*
+- * Copyright (C) 2020 The LineageOS Project
+- *
+- * Licensed under the Apache License, Version 2.0 (the "License");
+- * you may not use this file except in compliance with the License.
+- * You may obtain a copy of the License at
+- *
+- *      http://www.apache.org/licenses/LICENSE-2.0
+- *
+- * Unless required by applicable law or agreed to in writing, software
+- * distributed under the License is distributed on an "AS IS" BASIS,
+- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+- * See the License for the specific language governing permissions and
+- * limitations under the License.
+- */
+-package org.lineageos.jelly.history
+-
+-import android.content.Context
+-import android.content.Intent
+-import android.graphics.drawable.ColorDrawable
+-import android.net.Uri
+-import android.text.TextUtils
+-import android.view.View
+-import android.widget.LinearLayout
+-import android.widget.TextView
+-import androidx.core.content.ContextCompat
+-import androidx.recyclerview.widget.RecyclerView
+-import org.lineageos.jelly.MainActivity
+-import org.lineageos.jelly.R
+-import org.lineageos.jelly.utils.UiUtils
+-
+-class HistoryHolder(view: View) : RecyclerView.ViewHolder(view) {
+-    private val mRootLayout: LinearLayout = view.findViewById(R.id.row_history_layout)
+-    private val mTitle: TextView = view.findViewById(R.id.row_history_title)
+-    private val mSummary: TextView = view.findViewById(R.id.row_history_summary)
+-    fun bind(context: Context, title: String, url: String, summary: String?, timestamp: Long) {
+-        val historyTitle = if (TextUtils.isEmpty(title)) {
+-            url.split("/").toTypedArray()[2]
+-        } else {
+-            title
+-        }
+-        mTitle.text = historyTitle
+-        mSummary.text = summary
+-        mRootLayout.setOnClickListener {
+-            val intent = Intent(context, MainActivity::class.java)
+-            intent.data = Uri.parse(url)
+-            context.startActivity(intent)
+-        }
+-        val background = when (UiUtils.getPositionInTime(timestamp)) {
+-            0 -> R.color.history_last_hour
+-            1 -> R.color.history_today
+-            2 -> R.color.history_this_week
+-            3 -> R.color.history_this_month
+-            else -> R.color.history_earlier
+-        }
+-        mRootLayout.background = ColorDrawable(ContextCompat.getColor(context, background))
+-    }
+-
+-}
+\ No newline at end of file
+diff --git a/app/src/main/java/org/lineageos/jelly/ui/Imode.kt b/app/src/main/java/org/lineageos/jelly/ui/Imode.kt
+new file mode 100644
+index 0000000000000000000000000000000000000000..f000130b978ddade244c7949e7ffdcabfac5e24e
+--- /dev/null
++++ b/app/src/main/java/org/lineageos/jelly/ui/Imode.kt
+@@ -0,0 +1,93 @@
++/*
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ * Copyright (C) 2026 PonyDroidOS
++ */
++package org.lineageos.jelly.ui
++
++import android.app.Activity
++import android.app.AlertDialog
++import android.app.Dialog
++import android.content.Context
++import android.view.Gravity
++import android.view.KeyEvent
++import android.view.Menu
++import android.view.MenuItem
++import android.view.WindowManager
++import android.widget.LinearLayout
++import androidx.appcompat.widget.Toolbar
++import org.lineageos.jelly.R
++import org.ponydroidos.look.KeyBar
++import org.ponydroidos.look.PonyList
++import org.ponydroidos.look.PonyLook
++import java.util.function.Supplier
++
++/** What the browser shares with our other screens: the list, the menu, the title bar. */
++object Imode {
++    /** Rows for [PonyList]; without an action it is a heading. */
++    fun row(context: Context, art: String?, name: CharSequence, go: (() -> Unit)?) =
++            PonyList.Row(name, null, art?.let { a -> Supplier { PonyLook(context).picture("l_$a.webp") } }, go?.let { Runnable(it) })
++
++    private val ART = mapOf(R.id.menu_new to "url", R.id.menu_incognito to "lock",
++            R.id.menu_reload to "imode", R.id.menu_add_favorite to "mark", R.id.menu_share to "mail",
++            R.id.menu_search to "find", R.id.menu_favorite to "mark", R.id.menu_history to "clock",
++            R.id.menu_shortcut to "apps", R.id.menu_print to "prints", R.id.desktop_mode to "tv",
++            R.id.menu_settings to "netset")
++
++    /** A menu at the bottom of the screen, instead of Android's small one in the corner. */
++    fun menu(a: Activity, m: Menu, go: (MenuItem) -> Unit) {
++        val d = Dialog(a, android.R.style.Theme_DeviceDefault_NoActionBar)
++        val rows = (0 until m.size()).map { m.getItem(it) }.map { i ->
++            row(a, ART[i.itemId], i.title ?: "") { d.dismiss(); go(i) }
++        }
++        val list = PonyList(a, PonyLook(a), true)
++        list.set(rows)
++        d.setContentView(list)
++        d.window!!.apply {
++            setBackgroundDrawable(PonyLook(a).wash(a))
++            setGravity(Gravity.BOTTOM)
++            setLayout(-1, a.resources.displayMetrics.heightPixels * 3 / 4)
++            addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
++            setDimAmount(.5f)
++        }
++        d.setOnKeyListener { _, k, e ->
++            if (k != KeyEvent.KEYCODE_STAR && k != KeyEvent.KEYCODE_MENU) return@setOnKeyListener false
++            if (e.action == KeyEvent.ACTION_DOWN && e.repeatCount == 0) d.dismiss()   // the key that opened it opens nothing on its way up
++            true
++        }
++        d.show()
++        list.requestFocus()
++    }
++
++    /** A page: the title bar, a numbered list, the key names. */
++    fun page(a: Activity, title: CharSequence): Pair<PonyList, KeyBar> {
++        val k = PonyLook(a)
++        val list = PonyList(a, k, true)
++        val keys = KeyBar(a)
++        val all = LinearLayout(a).apply { orientation = LinearLayout.VERTICAL }
++        all.addView(k.heading(a, title))
++        all.addView(list, LinearLayout.LayoutParams(-1, 0, 1f))
++        all.addView(keys)
++        a.setContentView(all)
++        a.window.setBackgroundDrawable(k.wash(a))
++        a.window.statusBarColor = k.bg
++        a.window.decorView.systemUiVisibility = 0
++        list.requestFocus()
++        return list to keys
++    }
++
++    /** A dialog the ROM dresses in the theme; what goes inside must come from its own context. */
++    fun dialog(c: Context) = AlertDialog.Builder(c, if (PonyLook(c).light) android.R.style.Theme_DeviceDefault_Light_Dialog_Alert else android.R.style.Theme_DeviceDefault_Dialog_Alert)
++
++    /** The browser's own title bar, over a page. */
++    fun dress(a: Activity, bar: Toolbar) {
++        val k = PonyLook(a)
++        bar.background = k.titleBar()
++        bar.setTitleTextColor(k.barText)
++        bar.navigationIcon?.setTint(k.barText)
++        bar.overflowIcon?.setTint(k.barText)
++        bar.elevation = 0f
++        a.window.setBackgroundDrawable(k.wash(a))
++        a.window.statusBarColor = k.bg
++        a.window.decorView.systemUiVisibility = 0
++    }
++}
+diff --git a/app/src/main/java/org/lineageos/jelly/ui/Saved.kt b/app/src/main/java/org/lineageos/jelly/ui/Saved.kt
+new file mode 100644
+index 0000000000000000000000000000000000000000..98f7fc64475973df2c7b2dab9802c99c947b11e6
+--- /dev/null
++++ b/app/src/main/java/org/lineageos/jelly/ui/Saved.kt
+@@ -0,0 +1,74 @@
++/*
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ * Copyright (C) 2026 PonyDroidOS
++ */
++package org.lineageos.jelly.ui
++
++import android.content.ContentUris
++import android.content.Intent
++import android.database.Cursor
++import android.net.Uri
++import android.os.Bundle
++import android.provider.BaseColumns
++import android.view.KeyEvent
++import androidx.appcompat.app.AppCompatActivity
++import org.lineageos.jelly.MainActivity
++import org.ponydroidos.look.KeyBar
++import org.ponydroidos.look.PonyList
++
++/** Favorites and history: OK opens, # deletes, ✱ is the page's own job. */
++abstract class Saved(private val uri: Uri, private val order: String, private val art: String) : AppCompatActivity() {
++    private lateinit var list: PonyList
++    private lateinit var keys: KeyBar
++    private var at = emptyList<Entry>()
++
++    class Entry(val id: Long, val title: String, val url: String, val note: String?)
++
++    abstract fun entry(c: Cursor): Entry
++    abstract fun star(e: Entry)
++    abstract val starName: Int
++    abstract val none: Int
++
++    override fun onCreate(savedInstanceState: Bundle?) {
++        super.onCreate(savedInstanceState)
++        val page = Imode.page(this, title)
++        list = page.first
++        keys = page.second
++    }
++
++    override fun onResume() {
++        super.onResume()
++        load()
++    }
++
++    fun load() {
++        val where = list.selectedItemPosition
++        val found = ArrayList<Entry>()
++        contentResolver.query(uri, null, null, null, order)?.use { c -> while (c.moveToNext()) found.add(entry(c)) }
++        at = found
++        val rows = found.map { e ->
++            PonyList.Row(e.title, e.note, { org.ponydroidos.look.PonyLook(this).picture("l_$art.webp") }) {
++                startActivity(Intent(this, MainActivity::class.java).setData(Uri.parse(e.url)))
++            }
++        }
++        list.set(if (rows.isEmpty()) listOf(PonyList.Row(getString(none), null, null, null)) else rows)
++        list.setSelection(where.coerceIn(0, maxOf(0, found.size - 1)))
++        if (found.isEmpty()) keys.set() else keys.set("OK", getString(android.R.string.ok), "✱", getString(starName), "#", getString(org.lineageos.jelly.R.string.favorite_edit_delete))
++    }
++
++    override fun dispatchKeyEvent(e: KeyEvent): Boolean {
++        val k = e.keyCode
++        if (k != KeyEvent.KEYCODE_STAR && k != KeyEvent.KEYCODE_POUND) return super.dispatchKeyEvent(e)
++        val on = at.getOrNull(list.selectedItemPosition)
++        if (e.action == KeyEvent.ACTION_UP && !e.isCanceled && on != null) {
++            if (k == KeyEvent.KEYCODE_STAR) star(on) else {
++                contentResolver.delete(ContentUris.withAppendedId(uri, on.id), null, null)
++                load()
++            }
++        }
++        return true
++    }
++
++    protected fun text(c: Cursor, column: String): String = c.getString(c.getColumnIndexOrThrow(column)) ?: ""
++    protected fun id(c: Cursor) = c.getLong(c.getColumnIndexOrThrow(BaseColumns._ID))
++}
+diff --git a/app/src/main/java/org/lineageos/jelly/ui/UrlBarController.kt b/app/src/main/java/org/lineageos/jelly/ui/UrlBarController.kt
+index 10037dae70d605f151b9c2025f32c775ebda6693..bc825a0355f8529d48385dce3dc588ebf6ffac14 100644
+--- a/app/src/main/java/org/lineageos/jelly/ui/UrlBarController.kt
++++ b/app/src/main/java/org/lineageos/jelly/ui/UrlBarController.kt
+@@ -15,7 +15,6 @@
+  */
+ package org.lineageos.jelly.ui
+ 
+-import android.app.AlertDialog
+ import android.content.Context
+ import android.net.Uri
+ import android.net.http.SslCertificate
+@@ -24,7 +23,6 @@ import android.view.View
+ import android.view.View.OnFocusChangeListener
+ import android.widget.EditText
+ import android.widget.ImageView
+-import android.widget.LinearLayout
+ import android.widget.TextView
+ import org.lineageos.jelly.R
+ import java.text.DateFormat
+@@ -80,15 +78,15 @@ class UrlBarController(
+         mEditor.setTextKeepState(text ?: "")
+     }
+ 
+-    private val isSecure = mUrl != null && mUrl!!.startsWith("https")
++    private val isSecure get() = mUrl != null && mUrl!!.startsWith("https")
+ 
+     private fun updateSSLCertificateDialog(context: Context, certificate: SslCertificate?) {
+         if (certificate == null) return
+ 
+         // Show the dialog if you tap the lock icon and the cert is valid
+         mSecureIcon.setOnClickListener {
+-            val view = LayoutInflater.from(context)
+-                    .inflate(R.layout.dialog_ssl_certificate_info, LinearLayout(context))
++            val view = LayoutInflater.from(Imode.dialog(context).context)
++                    .inflate(R.layout.dialog_ssl_certificate_info, null)
+ 
+             // Get the text views
+             val domainView: TextView = view.findViewById(R.id.domain)
+@@ -128,7 +126,7 @@ class UrlBarController(
+                     DateFormat.getDateTimeInstance().format(endDate))
+ 
+             // Build and show the dialog
+-            AlertDialog.Builder(context)
++            Imode.dialog(context)
+                     .setTitle(R.string.ssl_cert_dialog_title)
+                     .setView(view)
+                     .setNegativeButton(R.string.ssl_cert_dialog_dismiss, null)
+diff --git a/app/src/main/java/org/lineageos/jelly/utils/UiUtils.kt b/app/src/main/java/org/lineageos/jelly/utils/UiUtils.kt
+index 1d18c9d14ad011847a9d29ea181875c706dab2c0..389498afb1ad5f0ce80a4393a8bf7af0f6711e65 100644
+--- a/app/src/main/java/org/lineageos/jelly/utils/UiUtils.kt
++++ b/app/src/main/java/org/lineageos/jelly/utils/UiUtils.kt
+@@ -26,7 +26,6 @@ import androidx.annotation.AttrRes
+ import androidx.annotation.StyleRes
+ import androidx.core.graphics.ColorUtils
+ import androidx.palette.graphics.Palette
+-import androidx.preference.PreferenceManager
+ import org.lineageos.jelly.R
+ 
+ object UiUtils {
+@@ -121,11 +120,6 @@ object UiUtils {
+         return context.resources.getBoolean(R.bool.is_tablet)
+     }
+ 
+-    fun isReachModeEnabled(context: Context?): Boolean {
+-        val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+-        return prefs.getBoolean("key_reach_mode", false)
+-    }
+-
+     fun getDimenAttr(context: Context, @StyleRes style: Int, @AttrRes dimen: Int): Float {
+         val args = intArrayOf(dimen)
+         val array = context.obtainStyledAttributes(style, args)
+diff --git a/app/src/main/java/org/lineageos/jelly/webview/ChromeClient.kt b/app/src/main/java/org/lineageos/jelly/webview/ChromeClient.kt
+index f789b16d1cdab6d780b6c9d3018d896aeb548ea8..4e870c7847fdb3c9fd691b52b55879dda64b8f54 100644
+--- a/app/src/main/java/org/lineageos/jelly/webview/ChromeClient.kt
++++ b/app/src/main/java/org/lineageos/jelly/webview/ChromeClient.kt
+@@ -36,6 +36,7 @@ internal class ChromeClient(
+         private val mProgressBar: ProgressBar) : WebChromeClient() {
+     override fun onProgressChanged(view: WebView, progress: Int) {
+         mProgressBar.visibility = if (progress == 100) View.INVISIBLE else View.VISIBLE
++        if (mProgressBar.progress == 0 && progress < 100) mActivity.onLoading()
+         mProgressBar.progress = if (progress == 100) 0 else progress
+         super.onProgressChanged(view, progress)
+     }
+diff --git a/app/src/main/java/org/lineageos/jelly/webview/WebClient.kt b/app/src/main/java/org/lineageos/jelly/webview/WebClient.kt
+index 3d5d8167511f1f49e8dddc17e443aa1cbdd956fa..4432d511ef36aa7bdb1cefc4756107024287d883 100644
+--- a/app/src/main/java/org/lineageos/jelly/webview/WebClient.kt
++++ b/app/src/main/java/org/lineageos/jelly/webview/WebClient.kt
+@@ -31,10 +31,9 @@ import android.webkit.WebResourceRequest
+ import android.webkit.WebView
+ import android.webkit.WebViewClient
+ import android.widget.EditText
+-import android.widget.LinearLayout
+ import android.widget.TextView
+-import androidx.appcompat.app.AlertDialog
+ import com.google.android.material.snackbar.Snackbar
++import org.lineageos.jelly.ui.Imode
+ import org.lineageos.jelly.R
+ import org.lineageos.jelly.ui.UrlBarController
+ import org.lineageos.jelly.utils.IntentUtils
+@@ -75,9 +74,8 @@ internal class WebClient(private val mUrlBarController: UrlBarController) : WebV
+     override fun onReceivedHttpAuthRequest(view: WebView,
+                                            handler: HttpAuthHandler, host: String, realm: String) {
+         val context = view.context
+-        val builder = AlertDialog.Builder(context)
+-        val layoutInflater = LayoutInflater.from(context)
+-        val dialogView = layoutInflater.inflate(R.layout.auth_dialog, LinearLayout(context))
++        val builder = Imode.dialog(context)
++        val dialogView = LayoutInflater.from(builder.context).inflate(R.layout.auth_dialog, null)
+         val username = dialogView.findViewById<EditText>(R.id.username)
+         val password = dialogView.findViewById<EditText>(R.id.password)
+         val authDetail = dialogView.findViewById<TextView>(R.id.auth_detail)
+diff --git a/app/src/main/java/org/lineageos/jelly/webview/WebViewExtActivity.kt b/app/src/main/java/org/lineageos/jelly/webview/WebViewExtActivity.kt
+index 6757e323ef7d7deb75b1d3407faf6df11d8e2a0b..4cae6ca5ce89ab85fa176df95f281f5b82f0ef6c 100644
+--- a/app/src/main/java/org/lineageos/jelly/webview/WebViewExtActivity.kt
++++ b/app/src/main/java/org/lineageos/jelly/webview/WebViewExtActivity.kt
+@@ -28,4 +28,5 @@ abstract class WebViewExtActivity : AppCompatActivity() {
+     abstract fun onFaviconLoaded(favicon: Bitmap?)
+     abstract fun onShowCustomView(view: View?, callback: CustomViewCallback)
+     abstract fun onHideCustomView()
++    abstract fun onLoading()
+ }
+\ No newline at end of file
+diff --git a/app/src/main/java/org/ponydroidos/look/KeyBar.java b/app/src/main/java/org/ponydroidos/look/KeyBar.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..055cae6e52407f29db51367714a92feded2c7d20
+--- /dev/null
++++ b/app/src/main/java/org/ponydroidos/look/KeyBar.java
+@@ -0,0 +1,53 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Copyright (C) 2026 PonyDroidOS
++package org.ponydroidos.look;
++
++import android.content.Context;
++import android.util.AttributeSet;
++import android.view.View;
++import android.view.ViewGroup;
++import android.view.WindowManager;
++
++/** What the keys do on this screen. It shows nothing itself: the names go to the system's key guide in the window's title (PonyKeys in the system reads them there). */
++public final class KeyBar extends View {
++    private CharSequence[] now = {}; private String pointer = "";
++    /** Made in code. */
++    public KeyBar(Context c) { this(c, null); }
++    /** From a layout. */
++    public KeyBar(Context c, AttributeSet a) { super(c, a); setVisibility(GONE); }
++    /** An empty view would take all the room there is. */
++    @Override protected void onMeasure(int w, int h) { setMeasuredDimension(0, 0); }
++
++    /** Key and job in turns: "OK", "Play", "#", "Stop". A null key has no job. The menu goes left and back goes right, as on Kyocera's phones. */
++    public void set(CharSequence... s) { now = s; tell(); }
++    /** Whether this screen wants the pointer; without it the system decides. */
++    public void pointer(boolean on) { pointer = on ? "1" : "0"; tell(); }
++    @Override protected void onAttachedToWindow() { super.onAttachedToWindow(); post(this::tell); }
++
++    private void tell() { tell(this, now, pointer); }
++    /** For a screen that is one single view. */
++    public static void name(View v, CharSequence... now) { v.post(() -> tell(v, now, "")); }
++    private static void tell(View v, CharSequence[] now, String pointer) {
++        View root = v.getRootView(); ViewGroup.LayoutParams l = root.getLayoutParams(); if (!v.isAttachedToWindow() || !(l instanceof WindowManager.LayoutParams)) return;
++        WindowManager.LayoutParams p = (WindowManager.LayoutParams) l; String was = p.getTitle().toString(), is = was.split("\t", 2)[0] + names(now, pointer); if (is.equals(was)) return;
++        p.setTitle(is); v.getContext().getSystemService(WindowManager.class).updateViewLayout(root, p);
++    }
++
++    /** "F1" to "F4" are the keys themselves: there the system does the job they have on the standby screen. Upper left, upper right, lower left, lower right, OK, pointer. */
++    private static String names(CharSequence[] now, String pointer) {
++        String[] at = new String[4]; String ok = "";
++        for (int pass = 0; pass < 2; pass++) for (int i = 0; i + 1 < now.length; i += 2) {
++            if (now[i] == null || now[i + 1] == null) continue; String key = now[i].toString(), job = now[i + 1].toString().replace('\t', ' ');
++            if (key.equals("OK")) { ok = job; continue; }
++            int c = code(key), to = key.equals("✱") || key.equals("▶") ? 0 : key.equals("CLR") ? 1 : key.matches("F[1-4]") ? key.charAt(1) - '1' : -1; if (c == 0 || (to < 0) != (pass == 1)) continue;
++            if (to < 0) for (int t : new int[]{1, 3, 0, 2}) if (to < 0 && at[t] == null) to = t;
++            at[to] = c + ":" + job;
++        }
++        StringBuilder b = new StringBuilder(); boolean pages = at[3] == null;   // ▲ and ▼ only as a pair
++        for (int i = 0; i < 4; i++) b.append('\t').append(at[i] != null ? at[i] : i == 1 || i > 1 && pages ? "" : "0:");
++        return b.append('\t').append(ok).append('\t').append(pointer).toString();
++    }
++    private static int code(String key) {
++        switch (key) { case "✱": return 17; case "#": return 18; case "CLR": return 4; case "◀": return 21; case "▶": return 22; case "▲": return 19; case "F1": case "F2": case "F3": case "F4": return 130 + key.charAt(1) - '0'; default: return key.length() == 1 && Character.isDigit(key.charAt(0)) ? 7 + key.charAt(0) - '0' : 0; }
++    }
++}
+diff --git a/app/src/main/java/org/ponydroidos/look/PonyList.java b/app/src/main/java/org/ponydroidos/look/PonyList.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..88301820c4794932a1c74233b7785e453ddc6ae1
+--- /dev/null
++++ b/app/src/main/java/org/ponydroidos/look/PonyList.java
+@@ -0,0 +1,127 @@
++/*
++ * Copyright (C) 2026 PonyDroidOS
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ */
++package org.ponydroidos.look;
++
++import android.content.Context;
++import android.graphics.Bitmap;
++import android.graphics.Canvas;
++import android.graphics.Paint;
++import android.graphics.Rect;
++import android.graphics.RectF;
++import android.graphics.Typeface;
++import android.text.TextPaint;
++import android.text.TextUtils;
++import android.view.KeyEvent;
++import android.view.View;
++import android.view.ViewGroup;
++import android.widget.BaseAdapter;
++import android.widget.ListView;
++
++import java.util.ArrayList;
++import java.util.List;
++import java.util.function.Supplier;
++
++/**
++ * Every list of ours, as on the SH-06A: a full row lights up, each has a boxed number that opens it, a picture, its name and what is set now.
++ * With numbers there are nine rows to a page. Rows draw themselves: one view each.
++ */
++public final class PonyList extends ListView {
++    /** One row. Without go it is the name of a section. */
++    public static final class Row {
++        final CharSequence name, value; final Runnable go; Supplier<Bitmap> from; Bitmap pic; boolean on, wide;
++        public Row(CharSequence name, CharSequence value, Supplier<Bitmap> picture, Runnable go) { this.name = name; this.value = value; from = picture; this.go = go; }
++        /** The one that is chosen now. */
++        public Row on(boolean on) { this.on = on; return this; }
++        /** The picture shows something, so it goes to the end of the row and larger. */
++        public Row wide() { wide = true; return this; }
++    }
++
++    public static final int PAGE = 9;
++    private final PonyLook k; private final boolean numbers; private final float d; private List<Row> rows = new ArrayList<>(); private final Rows adapter = new Rows(); private Runnable turned; private int down, page = -1;
++
++    public PonyList(Context c, PonyLook k, boolean numbers) {
++        super(c); this.k = k; this.numbers = numbers; d = k.d; setSelector(k.selector()); setDefaultFocusHighlightEnabled(false); setDivider(null); setVerticalScrollBarEnabled(!numbers); setAdapter(adapter);
++        setOnItemClickListener((p, v, at, id) -> rows.get(at).go.run());
++        setOnItemSelectedListener(new OnItemSelectedListener() {
++            @Override public void onItemSelected(android.widget.AdapterView<?> p, View v, int at, long id) { turn(at); }
++            @Override public void onNothingSelected(android.widget.AdapterView<?> p) { }
++        });
++    }
++
++    public void set(List<Row> l) {
++        if (numbers && l.size() > PAGE) { l = new ArrayList<>(l); while (l.size() % PAGE != 0) l.add(new Row(null, null, null, null)); }
++        rows = l; page = -1; adapter.notifyDataSetChanged(); if (turned != null) turned.run(); }
++    /** Called when another page is shown. */
++    public void turned(Runnable r) { turned = r; }
++    /** "1/2", or nothing when all fits on one page. */
++    public String page() { int n = (rows.size() + PAGE - 1) / PAGE; return n < 2 ? "" : Math.max(0, getSelectedItemPosition()) / PAGE + 1 + "/" + n; }
++
++    private void turn(int at) {
++        if (numbers) { if (at / PAGE != page && getHeight() > 0) { page = at / PAGE; setSelectionFromTop(at, at % PAGE * high()); if (turned != null) turned.run(); } }
++        else if (at == 1 && rows.get(0).go == null) setSelectionFromTop(1, dp(24));   // or the first section's name stays out of sight
++    }
++    /** A page fills the screen. */
++    private int high() { return numbers && getHeight() > 0 ? Math.max(dp(40), getHeight() / PAGE) : dp(46); }
++    @Override protected void onSizeChanged(int w, int h, int ow, int oh) { super.onSizeChanged(w, h, ow, oh); page = -1; post(() -> { adapter.notifyDataSetChanged(); turn(Math.max(0, getSelectedItemPosition())); }); }
++    private int dp(float x) { return Math.round(x * d); }
++
++    /** A number opens its row, on release and only when it was also pressed here. */
++    @Override public boolean dispatchKeyEvent(KeyEvent e) {
++        int c = e.getKeyCode(), n = c - KeyEvent.KEYCODE_1; if (!numbers || n < 0 || n >= PAGE) return super.dispatchKeyEvent(e);
++        if (e.getAction() == KeyEvent.ACTION_DOWN) { if (e.getRepeatCount() == 0) down = c; return true; }
++        int at = Math.max(0, getSelectedItemPosition()) / PAGE * PAGE + n;
++        if (down == c && at < rows.size() && rows.get(at).go != null) { setSelection(at); rows.get(at).go.run(); }
++        down = 0; return true;
++    }
++
++    private final class Rows extends BaseAdapter {
++        @Override public int getCount() { return rows.size(); }
++        @Override public Object getItem(int i) { return rows.get(i); }
++        @Override public long getItemId(int i) { return i; }
++        @Override public boolean areAllItemsEnabled() { return false; }
++        @Override public boolean isEnabled(int i) { return rows.get(i).go != null; }
++        @Override public View getView(int at, View old, ViewGroup p) { Line l = old == null ? new Line(getContext()) : (Line) old; l.show(rows.get(at), at); return l; }
++    }
++
++    private final class Line extends View {
++        private final TextPaint t = new TextPaint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG); private final RectF box = new RectF(); private final Rect from = new Rect(); private Row r; private int at;
++        Line(Context c) { super(c); }
++        void show(Row r, int at) { this.r = r; this.at = at; setContentDescription(TextUtils.isEmpty(r.value) ? r.name : r.name + ", " + r.value); requestLayout(); invalidate(); }
++        @Override protected void onMeasure(int w, int h) { setMeasuredDimension(MeasureSpec.getSize(w), r.go == null && r.name != null ? dp(24) : high()); }
++        @Override public void setSelected(boolean s) { super.setSelected(s); invalidate(); }
++
++        private void pen(float size, int colour, Paint.Align a) { t.setStyle(Paint.Style.FILL); t.setTypeface(Typeface.DEFAULT_BOLD); t.setTextSize(size * d); t.setColor(colour); t.setTextAlign(a); }
++        /** One line of text around the middle of the row; gives its width. */
++        private float text(Canvas c, CharSequence s, float x, float room) {
++            String o = TextUtils.ellipsize(s, t, Math.max(0, room), TextUtils.TruncateAt.END).toString(); c.drawText(o, x, (getHeight() - t.ascent() - t.descent()) / 2, t); return t.measureText(o);
++        }
++
++        @Override protected void onDraw(Canvas c) {
++            if (r.name == null) return;
++            int w = getWidth(), h = getHeight(); boolean lit = isSelected() && PonyList.this.isFocused(); float x = 8 * d, end = w - 10 * d;
++            if (r.go == null) { t.setStyle(Paint.Style.FILL); t.setColor(k.section()); c.drawRect(0, 0, w, h, t); pen(13, k.sectionText(), Paint.Align.LEFT); text(c, r.name, 11 * d, w - 22 * d); return; }
++            int ink = lit ? k.selectedText() : k.text;
++            if (!lit) { t.setStyle(Paint.Style.FILL); t.setColor(k.line()); c.drawRect(0, h - 1, w, h, t); }
++            if (numbers) {
++                box.set(x + d, h / 2f - 9.5f * d, x + 20 * d, h / 2f + 9.5f * d);
++                t.setStyle(r.on ? Paint.Style.FILL_AND_STROKE : Paint.Style.STROKE); t.setStrokeWidth(1.4f * d); t.setColor(r.on ? k.accent : ink); c.drawRoundRect(box, 3 * d, 3 * d, t); t.setStrokeWidth(0);
++                pen(14, r.on ? PonyLook.on(k.accent) : ink, Paint.Align.CENTER); text(c, String.valueOf(at % PAGE + 1), box.centerX(), w);
++                x += 29 * d;
++            }
++            if (r.pic == null && r.from != null) { r.pic = r.from.get(); r.from = null; }
++            if (r.pic != null) {
++                float pw = r.wide ? Math.min(76 * d, (h - 8 * d) * r.pic.getWidth() / r.pic.getHeight()) : 32 * d, ph = r.wide ? pw * r.pic.getHeight() / r.pic.getWidth() : pw, l = r.wide ? end - pw : x;
++                box.set(l, (h - ph) / 2, l + pw, (h + ph) / 2); from.set(0, 0, r.pic.getWidth(), r.pic.getHeight()); t.setAlpha(255); c.drawBitmap(r.pic, from, box, t);
++                if (r.wide) end -= pw + 8 * d; else x += 40 * d;
++            }
++            if (r.on) {   // the tick beside what is chosen
++                t.setStyle(Paint.Style.STROKE); t.setStrokeWidth(3 * d); t.setColor(lit ? ink : k.accent); float m = h / 2f; c.drawLine(end - 15 * d, m, end - 10 * d, m + 5 * d, t); c.drawLine(end - 10 * d, m + 5 * d, end - 1 * d, m - 6 * d, t); t.setStrokeWidth(0); end -= 21 * d;
++            }
++            pen(17.5f, ink, Paint.Align.LEFT); float need = t.measureText(r.name, 0, r.name.length());
++            if (!TextUtils.isEmpty(r.value)) { pen(14, lit ? ink : k.valueText(), Paint.Align.RIGHT); end -= text(c, r.value, end, Math.max((end - x) * .5f, end - x - need - 8 * d)) + 8 * d; }
++            pen(17.5f, ink, Paint.Align.LEFT); if (need > end - x) t.setTextSize(Math.max(13 * d, 17.5f * d * (end - x) / need)); text(c, r.name, x, end - x);
++        }
++    }
++}
+diff --git a/app/src/main/java/org/ponydroidos/look/PonyLook.java b/app/src/main/java/org/ponydroidos/look/PonyLook.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..3e97735852a9f303770ab747d7a0bca2bfb5e7c9
+--- /dev/null
++++ b/app/src/main/java/org/ponydroidos/look/PonyLook.java
+@@ -0,0 +1,282 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Copyright (C) 2026 PonyDroidOS
++package org.ponydroidos.look;
++
++import android.app.ActionBar;
++import android.app.Activity;
++import android.app.Application;
++import android.content.Context;
++import android.content.res.TypedArray;
++import android.graphics.Bitmap;
++import android.graphics.BitmapFactory;
++import android.graphics.Canvas;
++import android.graphics.Color;
++import android.graphics.ColorFilter;
++import android.graphics.Paint;
++import android.graphics.PixelFormat;
++import android.graphics.Rect;
++import android.graphics.drawable.ColorDrawable;
++import android.graphics.drawable.Drawable;
++import android.graphics.drawable.GradientDrawable;
++import android.graphics.drawable.StateListDrawable;
++import android.os.Bundle;
++import android.provider.Settings;
++
++import java.io.File;
++import java.util.Properties;
++
++/**
++ * The one look all our screens share: flat bars, plain rows, thin lines, as on the i-mode phones of 2009.
++ * A theme is a folder: theme.txt with its colours, and its pictures. It brings colours and pictures; shapes and behaviour never change.
++ * install() dresses every screen of an app; the sizes are in res/values/pony_look.xml.
++ */
++public final class PonyLook {
++    public static final String THEME = "pony_theme", COLOURS = "pony_colours";
++    /** Where themes are: the ones people brought themselves, then ours. */
++    public static final String[] PLACES = {"/data/ponythemes/", "/product/media/ponythemes/"};
++    public final int accent, text, dim, bg, barText, sel;
++    public final boolean light;
++    /** Corner size of small plates, 0 = square, 1 = round. */
++    public final float round = 0.15f;
++    final float d;
++    private final int bar;
++    private final Theme t; private final Properties own = new Properties();
++
++    /** The theme that is on. */
++    public PonyLook(Context c) { this(c, theme(c), Settings.System.getString(c.getContentResolver(), COLOURS)); }
++    /** Any other theme, to show it in a list. */
++    public PonyLook(Context c, String id) { this(c, id, null); }
++    /** With people's own colours in place of the theme's: "accent=2F7FD8,sel=BFE0FF,bar=E2ECF6", any of them. */
++    private PonyLook(Context c, String id, String colours) {
++        if (colours != null) for (String s : colours.split(",")) { String[] p = s.split("=", 2); if (p.length == 2) own.put(p[0], p[1]); }
++        d = c.getResources().getDisplayMetrics().density; t = Theme.of(id);
++        TypedArray a = c.obtainStyledAttributes(new int[]{android.R.attr.colorAccent}); int mark = colour("accent", a.getColor(0, 0xFF607D8B) | 0xFF000000); a.recycle();
++        light = t.light(); text = light ? 0xFF14181E : 0xFFFFFFFF; dim = light ? 0xFF59616E : 0xFFBEBEBE; bg = light ? 0xFFFFFFFF : 0xFF000000;
++        bar = colour("bar", light ? 0xFFE6EAF0 : 0xFF141619); barText = colour("barText", text); // people's own colours never hide the cursor or the text on it
++        accent = own.containsKey("accent") && Math.abs(Color.luminance(mark) - Color.luminance(bg)) < .35f ? mix(mark, text, .35f) : mark;
++        int row = colour("sel", mix(bg, accent, .5f)); sel = own.containsKey("sel") && on(row) != on(bg) ? mix(bg, row, .35f) : row;
++    }
++
++    /** The name of the theme that is on. */
++    public static String theme(Context c) { String s = Settings.System.getString(c.getContentResolver(), THEME); return s == null ? "" : s; }
++    /** Changes when a screen has to be made again: with the theme or people's own colours. */
++    public static String worn(Context c) { return theme(c) + "/" + Settings.System.getString(c.getContentResolver(), COLOURS); }
++    /** One of the theme's own colours, for what only one screen has. */
++    public int colour(String key, int none) {
++        if (own.containsKey(key)) return Theme.colour(own, key, none);
++        if (key.equals("barText") && own.containsKey("bar")) return on(bar);
++        if (key.equals("inkOn") && own.containsKey("sel")) return on(sel);
++        return Theme.colour(t.p, key, none);
++    }
++    /** A text of the theme, null when it has none. */
++    public String word(String key) { return t.p.getProperty(key); }
++    /** One of the theme's pictures, null when it has none. Never kept here: whoever shows it holds it. */
++    public Bitmap picture(String name) { return picture(name, null); }
++    public Bitmap picture(String name, BitmapFactory.Options o) {
++        if (t.dir == null || name == null) return null;
++        String art = word("art"), dir = art == null || name.equals("back.jpg") ? t.dir : PLACES[1] + art;   // "art": the theme it has its icons from
++        return BitmapFactory.decodeFile(dir + "/" + name, o);
++    }
++
++    /** The name of an app's picture in a theme, null for one we have none for. */
++    public static String art(String pkg, String cls) {
++        if (cls != null && (cls.contains("PonyGallery") || cls.endsWith("PonyAlbums"))) return "prints";
++        switch (pkg) {
++            case "org.ponydroidos.phone": return "phone";
++            case "org.ponydroidos.contacts": return "book";
++            case "org.ponydroidos.messages": return "mail";
++            case "org.lineageos.jelly": return "globe";
++            case "org.ponydroidos.camera": return "cam";
++            case "org.ponydroidos.music": return "music";
++            case "org.ponydroidos.calendar": return "cal";
++            case "org.ponydroidos.clock": return "clock";
++            case "org.ponydroidos.files": return "folder";
++            case "com.android.settings": return "gears";
++            case "org.ponydroidos.menu": return "tools";
++            case "org.ponydroidos.recorder": return "mic";
++            case "org.ponydroidos.calculator": return "calc";
++            case "org.ponydroidos.equestrian": return "t9";
++            case "org.ponydroidos.apps": return "down";
++            case "org.ponydroidos.setup": return "dress";
++            default: return null;
++        }
++    }
++    /** The same for any app: one we don't know gets the picture for what it does, so all of a list belongs together. */
++    public static String art(android.content.pm.ApplicationInfo a, String cls) {
++        String s = art(a.packageName, cls); if (s != null) return s;
++        switch (a.category) {
++            case android.content.pm.ApplicationInfo.CATEGORY_AUDIO: return "note";
++            case android.content.pm.ApplicationInfo.CATEGORY_VIDEO: return "tv";
++            case android.content.pm.ApplicationInfo.CATEGORY_IMAGE: return "prints";
++            case android.content.pm.ApplicationInfo.CATEGORY_SOCIAL: return "person";
++            case android.content.pm.ApplicationInfo.CATEGORY_NEWS: return "pages";
++            case android.content.pm.ApplicationInfo.CATEGORY_MAPS: return "pin";
++            case android.content.pm.ApplicationInfo.CATEGORY_PRODUCTIVITY: return "data";
++            default: return "apps";
++        }
++    }
++
++    /** A folder with theme.txt in it. */
++    private static final class Theme {
++        private static volatile Theme last;
++        final String id, dir; final Properties p = new Properties(); private final long when;
++        private Theme(String id, File f) {
++            this.id = id; dir = f == null ? null : f.getParent(); when = f == null ? 0 : f.lastModified();
++            if (f != null) try (java.io.Reader r = new java.io.FileReader(f)) { p.load(r); } catch (java.io.IOException | IllegalArgumentException e) { android.util.Log.w("PonyLook", id, e); }
++        }
++        static Theme of(String id) {
++            File f = null; if (id.matches("[a-z0-9_]+")) for (String s : PLACES) if (f == null && new File(s + id + "/theme.txt").canRead()) f = new File(s + id + "/theme.txt");
++            Theme t = last; if (t == null || !t.id.equals(id) || t.when != (f == null ? 0 : f.lastModified())) last = t = new Theme(id, f); return t;
++        }
++        boolean light() { return "1".equals(p.getProperty("light")); }
++        static int colour(Properties p, String k, int none) { try { return (int) Long.parseLong(p.getProperty(k, "-"), 16) | 0xFF000000; } catch (NumberFormatException e) { return none; } }
++    }
++
++    /** Behind every screen of ours: the theme's own picture, so faint that text stays clear. A sixteenth of the size, which also makes it soft. */
++    public Drawable wash(Context c) {
++        BitmapFactory.Options o = new BitmapFactory.Options(); o.inSampleSize = 16; o.inMutable = true; Bitmap b = picture("back.jpg", o); if (b == null) return new ColorDrawable(bg);
++        new Canvas(b).drawColor(bg & 0xFFFFFF | (light ? 0xD4 : 0xC0) << 24); return new android.graphics.drawable.BitmapDrawable(c.getResources(), b);
++    }
++
++    // ---- the bars
++
++    /** Behind a title or a row of tabs. */
++    public Drawable titleBar() { return new Bar(bar, accent, 2 * d, false); }
++    /** The title bar of a page. */
++    public android.widget.TextView heading(Context c, CharSequence s) {
++        android.widget.TextView t = new android.widget.TextView(c); t.setText(s); t.setTextSize(19); t.setTypeface(android.graphics.Typeface.DEFAULT_BOLD); t.setTextColor(barText); t.setSingleLine();
++        t.setBackground(titleBar()); t.setGravity(android.view.Gravity.CENTER_VERTICAL); t.setPadding(Math.round(11 * d), 0, Math.round(11 * d), 0); t.setHeight(Math.round(34 * d)); return sign(t);
++    }
++    /** Puts the app's picture before its title. */
++    public android.widget.TextView sign(android.widget.TextView t) {
++        Drawable p = sign(t.getContext()); t.setCompoundDrawablesRelative(p, null, null, null); t.setCompoundDrawablePadding(Math.round(7 * d)); return t;
++    }
++    private Drawable sign(Context c) {
++        String a = art(c.getPackageName(), c.getClass().getName()); Bitmap b = a == null ? null : picture("l_" + a + ".webp"); if (b == null) return null;
++        Drawable p = new android.graphics.drawable.BitmapDrawable(c.getResources(), b); p.setBounds(0, 0, Math.round(23 * d), Math.round(23 * d)); return p;
++    }
++    /** Around the number that opens a row. */
++    public Drawable number() { GradientDrawable g = new GradientDrawable(); g.setCornerRadius(3 * d); g.setStroke(Math.round(1.4f * d), text); return g; }
++    /** Behind large figures: a small display in the colour of the bars. */
++    public Drawable display() { GradientDrawable g = new GradientDrawable(); g.setColor(bar); g.setCornerRadius(8 * d); g.setStroke(Math.round(d), mix(bar, barText, .3f)); return g; }
++    /** Behind the key names at the bottom. */
++    public Drawable keyBar() { return new Bar(bar, mix(bar, barText, .25f), d, true); }
++    /** The text on keyBar(). */
++    public int keyText() { return barText; }
++    /** What marks the row the d-pad is on. */
++    public Drawable selected() { GradientDrawable g = new GradientDrawable(); g.setColor(sel); g.setCornerRadius(6 * d); g.setStroke(Math.round(2 * d), mix(accent, text, .35f)); return g; }
++    /** Text on selected(). */
++    public int selectedText() { return on(sel); }
++    /** Behind the name of a section, that name, and the small text at the end of a row. */
++    public int section() { return mix(bg, bar, light ? .35f : .8f); }
++    public int sectionText() { return own.containsKey("bar") ? on(section()) : mix(barText, section(), .1f); }
++    public int valueText() { return own.containsKey("bar") ? text : mix(barText, bg, .08f); }
++    /** For ListView.setSelector and as the background of rows that take the focus. */
++    public Drawable selector() {
++        StateListDrawable s = new StateListDrawable();
++        for (int st : new int[]{android.R.attr.state_pressed, android.R.attr.state_focused, android.R.attr.state_selected}) s.addState(new int[]{st}, selected());
++        s.addState(new int[0], new ColorDrawable(0));
++        return s;
++    }
++    /** The thin line between rows. */
++    public int line() { return mix(bg, text, .18f); }
++
++    // ---- surfaces: rows and cards, buttons, tiles, tabs, text fields
++
++    public static final int CARD = 0, BUTTON = 1, TILE = 2, TAB = 3, FIELD = 4;
++    /** Behind a whole screen that paints itself. */
++    public int screen() { return bg; }
++    /** Text straight on the background of a screen. */
++    public int screenText() { return text; }
++
++    private int fill(int what, boolean lit, boolean on) { return what == FIELD ? mix(bg, text, light ? 0 : .09f) : lit ? accent : on ? sel : mix(bg, text, light ? .06f : .13f); }
++    /** lit = switched on, on = the d-pad is on it. */
++    public Drawable plate(int what, boolean lit, boolean on) {
++        if (what == TAB && !lit) return new ColorDrawable(0);
++        GradientDrawable g = new GradientDrawable(); g.setColor(fill(what, lit, on)); g.setCornerRadius(what == TAB ? 0 : 5 * d);
++        if (what != TAB) g.setStroke(Math.round((on ? 2 : 1) * d), on ? lit ? text : accent : mix(bg, text, .3f));
++        return g;
++    }
++    /** The text or icon on a plate. */
++    public int onPlate(int what, boolean lit, boolean on) { return what == TAB && !lit ? barText : what == FIELD || !lit && !on ? text : on(fill(what, lit, on)); }
++    /** For the small second line of a list: dim, but as clear as the first one where the highlight is behind it. */
++    public android.content.res.ColorStateList soft() { return new android.content.res.ColorStateList(new int[][]{{android.R.attr.state_selected}, {}}, new int[]{text, dim}); }
++    /** The second line on a plate, still readable when it is highlighted. */
++    public int dimOnPlate(int what, boolean lit, boolean on) { return mix(onPlate(what, lit, on), what == TAB && !lit ? bar : fill(what, lit, on), on ? .12f : .32f); }
++    /** For a Button or EditText. */
++    public Drawable plates(int what) {
++        StateListDrawable s = new StateListDrawable();
++        for (int st : new int[]{android.R.attr.state_pressed, android.R.attr.state_focused}) s.addState(new int[]{st}, plate(what, false, true));
++        s.addState(new int[0], plate(what, false, false)); return s;
++    }
++    /** Text colours that go with plates(). */
++    public android.content.res.ColorStateList plateText(int what) {
++        return new android.content.res.ColorStateList(new int[][]{{android.R.attr.state_pressed}, {android.R.attr.state_focused}, {}}, new int[]{onPlate(what, false, true), onPlate(what, false, true), onPlate(what, false, false)});
++    }
++
++    /** Something between two colours; 0 is the first, 1 the second. */
++    public static int mix(int a, int b, float f) {
++        return Color.rgb(Math.round(Color.red(a) + (Color.red(b) - Color.red(a)) * f), Math.round(Color.green(a) + (Color.green(b) - Color.green(a)) * f), Math.round(Color.blue(a) + (Color.blue(b) - Color.blue(a)) * f));
++    }
++    /** Black or white, whichever reads better on c. */
++    public static int on(int c) { return Color.luminance(c) > .3f ? 0xFF000000 : 0xFFFFFFFF; }
++
++    /** One colour with a line along one edge. */
++    private static final class Bar extends Drawable {
++        private final Paint p = new Paint(); private final int fill, line; private final float h; private final boolean top;
++        Bar(int fill, int line, float h, boolean top) { this.fill = fill; this.line = line; this.h = h; this.top = top; }
++        @Override public void draw(Canvas c) {
++            Rect b = getBounds(); p.setColor(fill); c.drawRect(b, p); p.setColor(line);
++            if (top) c.drawRect(b.left, b.top, b.right, b.top + h, p); else c.drawRect(b.left, b.bottom - h, b.right, b.bottom, p);
++        }
++        @Override public void setAlpha(int a) { }
++        @Override public void setColorFilter(ColorFilter f) { }
++        @Override public int getOpacity() { return PixelFormat.OPAQUE; }
++    }
++
++    // ---- dressing the screens
++
++    /** Call once from Application.onCreate. */
++    public static void install(Application app) { app.registerActivityLifecycleCallbacks(new Dresser()); }
++
++    /** Dresses every screen of an app in the theme, and starts it again when the theme changed meanwhile. */
++    private static final class Dresser implements Application.ActivityLifecycleCallbacks {
++        private final java.util.WeakHashMap<Activity, String> worn = new java.util.WeakHashMap<>();
++
++        /** Before the screen is built, so everything it creates already has the colours. */
++        @Override public void onActivityPreCreated(Activity a, Bundle b) {
++            worn.put(a, worn(a));
++            TypedArray t = a.obtainStyledAttributes(new int[]{android.R.attr.windowIsFloating, android.R.attr.windowNoDisplay, android.R.attr.windowIsTranslucent, android.R.attr.windowNoTitle, android.R.attr.windowFullscreen});
++            boolean skip = t.getBoolean(0, false) || t.getBoolean(1, false) || t.getBoolean(2, false), bare = t.getBoolean(3, false), full = t.getBoolean(4, false); t.recycle();
++            if (skip) return;
++            boolean light = Theme.of(theme(a)).light();
++            a.getTheme().applyStyle(light ? bare ? android.R.style.Theme_DeviceDefault_Light_NoActionBar : android.R.style.Theme_DeviceDefault_Light_DarkActionBar : bare ? android.R.style.Theme_DeviceDefault_NoActionBar : android.R.style.Theme_DeviceDefault, true);
++            int s = a.getResources().getIdentifier(light ? "PonyLook.Light" : "PonyLook.Keitai", "style", a.getPackageName());
++            if (s != 0) a.getTheme().applyStyle(s, true);
++            a.getWindow().setBackgroundDrawable(new PonyLook(a).wash(a));
++            if (full) a.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_FULLSCREEN);   // the style above took it away
++        }
++        /** The title bar is there only after the screen was made. */
++        @Override public void onActivityPostCreated(Activity a, Bundle b) {
++            ActionBar bar = a.getActionBar(); if (bar == null) return;
++            PonyLook k = new PonyLook(a); bar.setBackgroundDrawable(k.titleBar()); bar.setElevation(0);
++            android.view.View v = a.findViewById(a.getResources().getIdentifier("action_bar", "id", "android"));
++            if (v instanceof android.widget.Toolbar) { android.widget.Toolbar t = (android.widget.Toolbar) v; t.setTitleTextColor(k.barText); t.setSubtitleTextColor(k.barText); if (t.getNavigationIcon() != null) t.getNavigationIcon().setTint(k.barText); if (t.getOverflowIcon() != null) t.getOverflowIcon().setTint(k.barText);
++                Drawable p = k.sign(a); if (p != null) { android.graphics.drawable.LayerDrawable l = new android.graphics.drawable.LayerDrawable(new Drawable[]{p}); int s = Math.round(23 * k.d); l.setLayerSize(0, s, s); l.setLayerInsetEnd(0, s / 4); t.setLogo(l); } }
++        }
++        /** The theme was changed in Settings while the app was open. */
++        @Override public void onActivityStarted(Activity a) { String w = worn.get(a); if (w != null && !w.equals(worn(a))) a.recreate(); }
++        /** Not needed. */
++        @Override public void onActivityCreated(Activity a, Bundle b) { }
++        /** Not needed. */
++        @Override public void onActivityResumed(Activity a) { }
++        /** Not needed. */
++        @Override public void onActivityPaused(Activity a) { }
++        /** Not needed. */
++        @Override public void onActivityStopped(Activity a) { }
++        /** Not needed. */
++        @Override public void onActivitySaveInstanceState(Activity a, Bundle b) { }
++        /** The screen is gone, so its theme needn't be remembered. */
++        @Override public void onActivityDestroyed(Activity a) { worn.remove(a); }
++    }
++}
+diff --git a/app/src/main/res/layout/activity_favorites.xml b/app/src/main/res/layout/activity_favorites.xml
+deleted file mode 100644
+index a36b27d570a676d1779fc25dcb969108c243f184..0000000000000000000000000000000000000000
+--- a/app/src/main/res/layout/activity_favorites.xml
++++ /dev/null
+@@ -1,57 +0,0 @@
+-<?xml version="1.0" encoding="utf-8"?>
+-<!-- Copyright (c) 2017 The LineageOS Project
+-
+-     Licensed under the Apache License, Version 2.0 (the "License");
+-     you may not use this file except in compliance with the License.
+-     You may obtain a copy of the License at
+-
+-         http://www.apache.org/licenses/LICENSE-2.0
+-
+-     Unless required by applicable law or agreed to in writing, software
+-     distributed under the License is distributed on an "AS IS" BASIS,
+-     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-     See the License for the specific language governing permissions and
+-     limitations under the License.
+--->
+-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+-    xmlns:tools="http://schemas.android.com/tools"
+-    android:id="@+id/coordinator_layout"
+-    android:layout_width="match_parent"
+-    android:layout_height="match_parent"
+-    android:fitsSystemWindows="true">
+-
+-    <androidx.appcompat.widget.Toolbar
+-        android:id="@+id/toolbar"
+-        android:layout_width="match_parent"
+-        android:layout_height="?attr/actionBarSize"
+-        android:background="?colorPrimary" />
+-
+-    <RelativeLayout
+-        android:layout_width="match_parent"
+-        android:layout_height="match_parent"
+-        android:paddingTop="?actionBarSize">
+-
+-        <androidx.recyclerview.widget.RecyclerView
+-            android:id="@+id/favorite_list"
+-            android:layout_width="match_parent"
+-            android:layout_height="match_parent"
+-            android:paddingEnd="12dp"
+-            android:paddingStart="12dp"
+-            android:scrollbars="vertical" />
+-
+-        <LinearLayout
+-            android:id="@+id/favorite_empty_layout"
+-            style="@style/AppTheme.EmptyLayout"
+-            tools:ignore="UseCompoundDrawables">
+-
+-            <ImageView
+-                style="@style/AppTheme.EmptyImage"
+-                android:src="@drawable/ic_favorite"
+-                android:tint="@color/empty_image" />
+-
+-            <TextView
+-                style="@style/AppTheme.EmptyText"
+-                android:text="@string/favorite_empty" />
+-        </LinearLayout>
+-    </RelativeLayout>
+-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+diff --git a/app/src/main/res/layout/activity_history.xml b/app/src/main/res/layout/activity_history.xml
+deleted file mode 100644
+index e652ea48d858185bf8b3ff14c87de4c35cc32ba8..0000000000000000000000000000000000000000
+--- a/app/src/main/res/layout/activity_history.xml
++++ /dev/null
+@@ -1,55 +0,0 @@
+-<?xml version="1.0" encoding="utf-8"?>
+-<!-- Copyright (c) 2017 The LineageOS Project
+-
+-     Licensed under the Apache License, Version 2.0 (the "License");
+-     you may not use this file except in compliance with the License.
+-     You may obtain a copy of the License at
+-
+-         http://www.apache.org/licenses/LICENSE-2.0
+-
+-     Unless required by applicable law or agreed to in writing, software
+-     distributed under the License is distributed on an "AS IS" BASIS,
+-     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-     See the License for the specific language governing permissions and
+-     limitations under the License.
+--->
+-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+-    xmlns:tools="http://schemas.android.com/tools"
+-    android:id="@+id/coordinator_layout"
+-    android:layout_width="match_parent"
+-    android:layout_height="match_parent"
+-    android:fitsSystemWindows="true">
+-
+-    <androidx.appcompat.widget.Toolbar
+-        android:id="@+id/toolbar"
+-        android:layout_width="match_parent"
+-        android:layout_height="?attr/actionBarSize"
+-        android:background="?colorPrimary" />
+-
+-    <RelativeLayout
+-        android:layout_width="match_parent"
+-        android:layout_height="match_parent"
+-        android:paddingTop="?actionBarSize">
+-
+-        <androidx.recyclerview.widget.RecyclerView
+-            android:id="@+id/history_list"
+-            android:layout_width="match_parent"
+-            android:layout_height="match_parent"
+-            android:scrollbars="vertical" />
+-
+-        <LinearLayout
+-            android:id="@+id/history_empty_layout"
+-            style="@style/AppTheme.EmptyLayout"
+-            tools:ignore="UseCompoundDrawables">
+-
+-            <ImageView
+-                style="@style/AppTheme.EmptyImage"
+-                android:src="@drawable/ic_history"
+-                android:tint="@color/empty_image" />
+-
+-            <TextView
+-                style="@style/AppTheme.EmptyText"
+-                android:text="@string/history_empty" />
+-        </LinearLayout>
+-    </RelativeLayout>
+-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+diff --git a/app/src/main/res/layout/activity_main.xml b/app/src/main/res/layout/activity_main.xml
+index 932e52a35ccceda20c564b90d2c6f818ece89ed4..267aed3cc58cf647be2b4c468f7599d874fc451c 100644
+--- a/app/src/main/res/layout/activity_main.xml
++++ b/app/src/main/res/layout/activity_main.xml
+@@ -45,7 +45,7 @@
+                     android:layout_alignParentBottom="true"
+                     android:max="100"
+                     android:paddingTop="2dp"
+-                    android:progress="54" />
++                    android:visibility="invisible" />
+ 
+                 <include
+                     android:id="@+id/toolbar_search_page"
+@@ -68,13 +68,11 @@
+     <FrameLayout
+         android:id="@+id/web_view_container"
+         android:layout_width="match_parent"
+-        android:layout_height="match_parent">
++        android:layout_height="match_parent"
++        android:layout_marginTop="34dp" />
+ 
+-        <org.lineageos.jelly.webview.WebViewExt
+-            android:id="@+id/web_view"
+-            android:layout_width="match_parent"
+-            android:focusable="true"
+-            android:focusableInTouchMode="true"
+-            android:layout_height="match_parent" />
+-    </FrameLayout>
++    <org.ponydroidos.look.KeyBar
++        android:id="@+id/keys"
++        android:layout_width="0dp"
++        android:layout_height="0dp" />
+ </androidx.coordinatorlayout.widget.CoordinatorLayout>
+diff --git a/app/src/main/res/layout/activity_settings.xml b/app/src/main/res/layout/activity_settings.xml
+deleted file mode 100644
+index 2a14f62e272c1aa7ae78cf98df27c8e7080c3749..0000000000000000000000000000000000000000
+--- a/app/src/main/res/layout/activity_settings.xml
++++ /dev/null
+@@ -1,33 +0,0 @@
+-<?xml version="1.0" encoding="utf-8"?>
+-<!-- Copyright (c) 2017 The LineageOS Project
+-
+-     Licensed under the Apache License, Version 2.0 (the "License");
+-     you may not use this file except in compliance with the License.
+-     You may obtain a copy of the License at
+-
+-         http://www.apache.org/licenses/LICENSE-2.0
+-
+-     Unless required by applicable law or agreed to in writing, software
+-     distributed under the License is distributed on an "AS IS" BASIS,
+-     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-     See the License for the specific language governing permissions and
+-     limitations under the License.
+--->
+-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+-    android:layout_width="match_parent"
+-    android:layout_height="match_parent"
+-    android:orientation="vertical">
+-
+-    <androidx.appcompat.widget.Toolbar
+-        android:id="@+id/toolbar"
+-        android:layout_width="match_parent"
+-        android:layout_height="?attr/actionBarSize"
+-        android:background="?colorPrimary" />
+-
+-    <fragment
+-        android:name="org.lineageos.jelly.SettingsActivity$MyPreferenceFragment"
+-        android:layout_width="match_parent"
+-        android:layout_height="wrap_content"
+-        android:layout_below="@+id/toolbar"
+-        android:tag="org.lineageos.jelly.SettingsActivity$MyPreferenceFragment" />
+-</RelativeLayout>
+diff --git a/app/src/main/res/layout/auth_dialog.xml b/app/src/main/res/layout/auth_dialog.xml
+index 58b79ae1ebfbbc1f50cc6f6d5654ac57f30fa403..1d7481a4c6e348db595287566d7fbe62d688c040 100644
+--- a/app/src/main/res/layout/auth_dialog.xml
++++ b/app/src/main/res/layout/auth_dialog.xml
+@@ -28,11 +28,6 @@
+         android:layout_height="wrap_content"
+         android:paddingBottom="8dp" />
+ 
+-    <com.google.android.material.textfield.TextInputLayout
+-        android:layout_width="match_parent"
+-        android:layout_height="wrap_content"
+-        android:paddingBottom="8dp">
+-
+         <EditText
+             android:id="@+id/username"
+             android:layout_width="match_parent"
+@@ -40,11 +35,6 @@
+             android:hint="@string/auth_dialog_username"
+             android:inputType="text"
+             android:maxLines="1" />
+-    </com.google.android.material.textfield.TextInputLayout>
+-
+-    <com.google.android.material.textfield.TextInputLayout
+-        android:layout_width="match_parent"
+-        android:layout_height="wrap_content">
+ 
+         <EditText
+             android:id="@+id/password"
+@@ -53,6 +43,5 @@
+             android:hint="@string/auth_dialog_password"
+             android:inputType="textPassword"
+             android:maxLines="1" />
+-    </com.google.android.material.textfield.TextInputLayout>
+ 
+ </LinearLayout>
+diff --git a/app/src/main/res/layout/dialog_favorite_edit.xml b/app/src/main/res/layout/dialog_favorite_edit.xml
+index 5e65c98be60060d0b2b2f0e5400aadcf7924e470..a7e68fd4670c8b8d5fe3faf2b5ca4c5c775e791c 100644
+--- a/app/src/main/res/layout/dialog_favorite_edit.xml
++++ b/app/src/main/res/layout/dialog_favorite_edit.xml
+@@ -14,7 +14,6 @@
+      limitations under the License.
+ -->
+ <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+-    xmlns:app="http://schemas.android.com/apk/res-auto"
+     android:layout_width="match_parent"
+     android:layout_height="match_parent"
+     android:orientation="vertical"
+@@ -23,22 +22,11 @@
+     android:paddingStart="24dp"
+     android:paddingTop="16dp">
+ 
+-    <com.google.android.material.textfield.TextInputLayout
+-        android:layout_width="match_parent"
+-        android:layout_height="wrap_content"
+-        android:paddingBottom="8dp">
+-
+         <EditText
+             android:id="@+id/favorite_edit_title"
+             android:layout_width="match_parent"
+             android:layout_height="wrap_content"
+             android:hint="@string/favorite_edit_title" />
+-    </com.google.android.material.textfield.TextInputLayout>
+-
+-    <com.google.android.material.textfield.TextInputLayout
+-        android:layout_width="match_parent"
+-        android:layout_height="wrap_content"
+-        app:errorTextAppearance="@string/favorite_edit_error">
+ 
+         <EditText
+             android:id="@+id/favorite_edit_url"
+@@ -46,6 +34,5 @@
+             android:layout_height="wrap_content"
+             android:hint="@string/favorite_edit_url"
+             android:inputType="textUri" />
+-    </com.google.android.material.textfield.TextInputLayout>
+ 
+ </LinearLayout>
+diff --git a/app/src/main/res/layout/dialog_homepage_edit.xml b/app/src/main/res/layout/dialog_homepage_edit.xml
+index 57277d580f80f0ee615117313ec6c895a5d6caa8..f232253d50ac673ba66e48297003b2587d8219df 100644
+--- a/app/src/main/res/layout/dialog_homepage_edit.xml
++++ b/app/src/main/res/layout/dialog_homepage_edit.xml
+@@ -17,8 +17,8 @@
+     android:layout_width="match_parent"
+     android:layout_height="match_parent"
+     android:orientation="vertical"
+-    android:paddingEnd="?dialogPreferredPadding"
+-    android:paddingStart="?dialogPreferredPadding">
++    android:paddingEnd="24dp"
++    android:paddingStart="24dp">
+ 
+     <EditText
+         android:id="@+id/homepage_edit_url"
+diff --git a/app/src/main/res/layout/dialog_ssl_certificate_info.xml b/app/src/main/res/layout/dialog_ssl_certificate_info.xml
+index 413a0c197fdadd84a4b93475a96551743adc2a63..42e0e3957a13b77c2a4fde2ee79fb9d8b669e2ae 100644
+--- a/app/src/main/res/layout/dialog_ssl_certificate_info.xml
++++ b/app/src/main/res/layout/dialog_ssl_certificate_info.xml
+@@ -32,14 +32,13 @@
+             android:layout_height="wrap_content"
+             android:layout_marginTop="8dp"
+             android:text="@string/ssl_cert_dialog_domain"
+-            android:textAllCaps="true"
+             android:textStyle="bold" />
+ 
+         <TextView
+             android:id="@+id/domain"
+             android:layout_width="wrap_content"
+             android:layout_height="wrap_content"
+-            android:textColor="@color/colorAccent" />
++            android:textColor="?android:attr/textColorPrimary" />
+ 
+         <!-- Issued To -->
+         <TextView
+@@ -47,7 +46,6 @@
+             android:layout_height="wrap_content"
+             android:layout_marginTop="16dp"
+             android:text="@string/ssl_cert_dialog_issued_to"
+-            android:textAllCaps="true"
+             android:textStyle="bold" />
+ 
+         <org.lineageos.jelly.ui.KeyValueView
+@@ -74,7 +72,6 @@
+             android:layout_height="wrap_content"
+             android:layout_marginTop="16dp"
+             android:text="@string/ssl_cert_dialog_issued_by"
+-            android:textAllCaps="true"
+             android:textStyle="bold" />
+ 
+         <org.lineageos.jelly.ui.KeyValueView
+@@ -101,7 +98,6 @@
+             android:layout_height="wrap_content"
+             android:layout_marginTop="16dp"
+             android:text="@string/ssl_cert_dialog_validity"
+-            android:textAllCaps="true"
+             android:textStyle="bold" />
+ 
+         <org.lineageos.jelly.ui.KeyValueView
+diff --git a/app/src/main/res/layout/history_deleting_dialog.xml b/app/src/main/res/layout/history_deleting_dialog.xml
+deleted file mode 100644
+index 0f40aaf9da8939706fd7a586c098237a03a6514b..0000000000000000000000000000000000000000
+--- a/app/src/main/res/layout/history_deleting_dialog.xml
++++ /dev/null
+@@ -1,33 +0,0 @@
+-<?xml version="1.0" encoding="utf-8"?>
+-<!-- Copyright (c) 2020 The LineageOS Project
+-
+-     Licensed under the Apache License, Version 2.0 (the "License");
+-     you may not use this file except in compliance with the License.
+-     You may obtain a copy of the License at
+-
+-         http://www.apache.org/licenses/LICENSE-2.0
+-
+-     Unless required by applicable law or agreed to in writing, software
+-     distributed under the License is distributed on an "AS IS" BASIS,
+-     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-     See the License for the specific language governing permissions and
+-     limitations under the License.
+--->
+-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+-    android:layout_width="match_parent"
+-    android:layout_height="wrap_content"
+-    android:orientation="horizontal"
+-    android:padding="20dp">
+-
+-    <ProgressBar
+-        android:layout_width="0dp"
+-        android:layout_height="wrap_content"
+-        android:layout_weight="1" />
+-
+-    <TextView
+-        android:layout_width="0dp"
+-        android:layout_height="match_parent"
+-        android:layout_weight="4"
+-        android:gravity="center"
+-        android:text="@string/history_deleting_message" />
+-</LinearLayout>
+\ No newline at end of file
+diff --git a/app/src/main/res/layout/item_favorite.xml b/app/src/main/res/layout/item_favorite.xml
+deleted file mode 100644
+index e9489e22f5c085a01c3d258dff95ca1b9facc6e7..0000000000000000000000000000000000000000
+--- a/app/src/main/res/layout/item_favorite.xml
++++ /dev/null
+@@ -1,38 +0,0 @@
+-<?xml version="1.0" encoding="utf-8"?>
+-<!-- Copyright (c) 2017 The LineageOS Project
+-
+-     Licensed under the Apache License, Version 2.0 (the "License");
+-     you may not use this file except in compliance with the License.
+-     You may obtain a copy of the License at
+-
+-         http://www.apache.org/licenses/LICENSE-2.0
+-
+-     Unless required by applicable law or agreed to in writing, software
+-     distributed under the License is distributed on an "AS IS" BASIS,
+-     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-     See the License for the specific language governing permissions and
+-     limitations under the License.
+--->
+-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+-    xmlns:app="http://schemas.android.com/apk/res-auto"
+-    android:id="@+id/row_favorite_card"
+-    android:layout_width="match_parent"
+-    android:layout_height="wrap_content"
+-    android:layout_margin="4dp"
+-    android:foreground="?selectableItemBackground"
+-    android:orientation="vertical"
+-    app:contentPadding="8dp">
+-
+-    <TextView
+-        android:id="@+id/row_favorite_title"
+-        android:layout_width="match_parent"
+-        android:layout_height="wrap_content"
+-        android:layout_gravity="center"
+-        android:ellipsize="end"
+-        android:maxLines="2"
+-        android:paddingBottom="12dp"
+-        android:paddingTop="12dp"
+-        android:textAlignment="center"
+-        android:textSize="18sp" />
+-
+-</androidx.cardview.widget.CardView>
+diff --git a/app/src/main/res/layout/item_history.xml b/app/src/main/res/layout/item_history.xml
+deleted file mode 100644
+index 9275fda771a79fef5637bb1b246cf5d3ae1db03c..0000000000000000000000000000000000000000
+--- a/app/src/main/res/layout/item_history.xml
++++ /dev/null
+@@ -1,40 +0,0 @@
+-<?xml version="1.0" encoding="utf-8"?>
+-<!-- Copyright (c) 2017 The LineageOS Project
+-
+-     Licensed under the Apache License, Version 2.0 (the "License");
+-     you may not use this file except in compliance with the License.
+-     You may obtain a copy of the License at
+-
+-         http://www.apache.org/licenses/LICENSE-2.0
+-
+-     Unless required by applicable law or agreed to in writing, software
+-     distributed under the License is distributed on an "AS IS" BASIS,
+-     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-     See the License for the specific language governing permissions and
+-     limitations under the License.
+--->
+-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+-    android:id="@+id/row_history_layout"
+-    android:layout_width="match_parent"
+-    android:layout_height="wrap_content"
+-    android:foreground="?selectableItemBackground"
+-    android:gravity="center_vertical"
+-    android:minHeight="60dp"
+-    android:orientation="vertical"
+-    android:paddingEnd="16dp"
+-    android:paddingStart="16dp">
+-
+-    <TextView
+-        android:id="@+id/row_history_title"
+-        style="@android:style/TextAppearance.Medium"
+-        android:layout_width="match_parent"
+-        android:layout_height="wrap_content"
+-        android:ellipsize="marquee"
+-        android:singleLine="true" />
+-
+-    <TextView
+-        android:id="@+id/row_history_summary"
+-        android:layout_width="match_parent"
+-        android:layout_height="wrap_content" />
+-
+-</LinearLayout>
+diff --git a/app/src/main/res/layout/key_value_view.xml b/app/src/main/res/layout/key_value_view.xml
+index 6a8ba624730c486e841a965b4f368f911f630b48..6e0c948892b8738c2b6d7639dbe34276f71167df 100644
+--- a/app/src/main/res/layout/key_value_view.xml
++++ b/app/src/main/res/layout/key_value_view.xml
+@@ -27,6 +27,6 @@
+         android:id="@+id/value"
+         android:layout_width="wrap_content"
+         android:layout_height="wrap_content"
+-        android:textColor="@color/colorAccent" />
++        android:textColor="?android:attr/textColorPrimary" />
+ 
+ </LinearLayout>
+\ No newline at end of file
+diff --git a/app/src/main/res/layout/search_bar.xml b/app/src/main/res/layout/search_bar.xml
+index e42621f226b5097d70a6ff200c9fffeb80ba5f56..0cd42a1bce3b63a82fa2b5f7ecd724bee61f0350 100644
+--- a/app/src/main/res/layout/search_bar.xml
++++ b/app/src/main/res/layout/search_bar.xml
+@@ -18,10 +18,8 @@
+     xmlns:tools="http://schemas.android.com/tools"
+     android:layout_width="match_parent"
+     android:layout_height="?attr/actionBarSize"
+-    android:paddingBottom="4dp"
+-    android:paddingEnd="16dp"
+-    android:paddingStart="16dp"
+-    android:paddingTop="4dp">
++    android:paddingEnd="6dp"
++    android:paddingStart="6dp">
+ 
+     <!-- Dummy view to catch focus -->
+     <View
+@@ -35,19 +33,26 @@
+         android:layout_width="match_parent"
+         android:layout_height="match_parent"
+         android:layout_margin="2dp"
+-        app:cardBackgroundColor="@color/card_background"
+-        app:cardElevation="2dp"
++        app:cardBackgroundColor="@android:color/transparent"
++        app:cardElevation="0dp"
+         app:contentPadding="2dp">
+ 
+         <RelativeLayout
+             android:layout_width="match_parent"
+             android:layout_height="match_parent">
+ 
++            <ImageView
++                android:id="@+id/imode"
++                android:layout_width="30dp"
++                android:layout_height="match_parent"
++                android:layout_alignParentStart="true"
++                android:contentDescription="@null" />
++
+             <ImageView
+                 android:id="@+id/incognito"
+                 android:layout_width="wrap_content"
+                 android:layout_height="match_parent"
+-                android:layout_alignParentStart="true"
++                android:layout_toEndOf="@id/imode"
+                 android:adjustViewBounds="true"
+                 android:scaleType="center"
+                 android:src="@drawable/ic_incognito" />
+@@ -95,7 +100,8 @@
+                 android:adjustViewBounds="true"
+                 android:background="?selectableItemBackgroundBorderless"
+                 android:padding="8dp"
+-                android:src="@drawable/ic_menu" />
++                android:src="@drawable/ic_menu"
++                android:visibility="gone" />
+         </RelativeLayout>
+     </androidx.cardview.widget.CardView>
+ </RelativeLayout>
+diff --git a/app/src/main/res/layout/sheet_actions.xml b/app/src/main/res/layout/sheet_actions.xml
+deleted file mode 100644
+index 86db7574d36a2893b37eeffe3295fe197112302e..0000000000000000000000000000000000000000
+--- a/app/src/main/res/layout/sheet_actions.xml
++++ /dev/null
+@@ -1,76 +0,0 @@
+-<?xml version="1.0" encoding="utf-8"?>
+-<!-- Copyright (c) 2017 The LineageOS Project
+-
+-     Licensed under the Apache License, Version 2.0 (the "License");
+-     you may not use this file except in compliance with the License.
+-     You may obtain a copy of the License at
+-
+-         http://www.apache.org/licenses/LICENSE-2.0
+-
+-     Unless required by applicable law or agreed to in writing, software
+-     distributed under the License is distributed on an "AS IS" BASIS,
+-     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-     See the License for the specific language governing permissions and
+-     limitations under the License.
+--->
+-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+-    xmlns:tools="http://schemas.android.com/tools"
+-    android:layout_width="match_parent"
+-    android:layout_height="wrap_content"
+-    android:minHeight="180dp"
+-    android:orientation="vertical"
+-    tools:ignore="UseCompoundDrawables">
+-
+-    <LinearLayout
+-        android:id="@+id/sheet_new_tab"
+-        style="@style/AppTheme.BottomSheetLayout">
+-
+-        <ImageView
+-            style="@style/AppTheme.BottomSheetIcon"
+-            android:src="@drawable/ic_new_tab" />
+-
+-        <TextView
+-            style="@style/AppTheme.BottomSheetText"
+-            android:text="@string/menu_in_new_tab" />
+-    </LinearLayout>
+-
+-    <LinearLayout
+-        android:id="@+id/sheet_share"
+-        style="@style/AppTheme.BottomSheetLayout">
+-
+-        <ImageView
+-            style="@style/AppTheme.BottomSheetIcon"
+-            android:src="@drawable/ic_share" />
+-
+-        <TextView
+-            style="@style/AppTheme.BottomSheetText"
+-            android:text="@string/menu_share" />
+-    </LinearLayout>
+-
+-    <LinearLayout
+-        android:id="@+id/sheet_favourite"
+-        style="@style/AppTheme.BottomSheetLayout">
+-
+-        <ImageView
+-            style="@style/AppTheme.BottomSheetIcon"
+-            android:src="@drawable/ic_favorite_add" />
+-
+-        <TextView
+-            style="@style/AppTheme.BottomSheetText"
+-            android:text="@string/menu_fav_add" />
+-    </LinearLayout>
+-
+-    <LinearLayout
+-        android:id="@+id/sheet_download"
+-        style="@style/AppTheme.BottomSheetLayout"
+-        android:visibility="gone">
+-
+-        <ImageView
+-            style="@style/AppTheme.BottomSheetIcon"
+-            android:src="@drawable/ic_download" />
+-
+-        <TextView
+-            style="@style/AppTheme.BottomSheetText"
+-            android:text="@string/menu_download" />
+-    </LinearLayout>
+-</LinearLayout>
+diff --git a/app/src/main/res/menu/menu_history.xml b/app/src/main/res/menu/menu_history.xml
+deleted file mode 100644
+index 890681c581420f85017a6ea2de05e4a19c75e78d..0000000000000000000000000000000000000000
+--- a/app/src/main/res/menu/menu_history.xml
++++ /dev/null
+@@ -1,24 +0,0 @@
+-<?xml version="1.0" encoding="utf-8"?>
+-<!-- Copyright (c) 2017 The LineageOS Project
+-
+-     Licensed under the Apache License, Version 2.0 (the "License");
+-     you may not use this file except in compliance with the License.
+-     You may obtain a copy of the License at
+-
+-         http://www.apache.org/licenses/LICENSE-2.0
+-
+-     Unless required by applicable law or agreed to in writing, software
+-     distributed under the License is distributed on an "AS IS" BASIS,
+-     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-     See the License for the specific language governing permissions and
+-     limitations under the License.
+--->
+-<menu xmlns:android="http://schemas.android.com/apk/res/android"
+-    xmlns:app="http://schemas.android.com/apk/res-auto">
+-
+-    <item
+-        android:id="@+id/menu_history_delete"
+-        android:icon="@drawable/ic_delete"
+-        android:title="@string/history_delete_title"
+-        app:showAsAction="ifRoom" />
+-</menu>
+diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
+index 2f4d6f34ded160a2aa17213bbeaf2f8f313779e7..3a21cf579903567095c7c3f5d2fcc0b2f350b3c2 100644
+--- a/app/src/main/res/values/strings.xml
++++ b/app/src/main/res/values/strings.xml
+@@ -198,4 +198,12 @@
+     <string name="ssl_cert_dialog_issued_on">Issued On</string>
+     <string name="ssl_cert_dialog_expires_on">Expires On</string>
+     <string name="ssl_cert_dialog_dismiss">Dismiss</string>
++
++    <!-- PonyDroidOS: the first page and the key names -->
++    <string name="imode_home">Home page</string>
++    <string name="imode_go_long">Address or search</string>
++    <string name="imode_last">Last page</string>
++    <string name="imode_menu">Menu</string>
++    <string name="pref_on">On</string>
++    <string name="pref_off">Off</string>
+ </resources>
+diff --git a/app/src/main/res/values/styles.xml b/app/src/main/res/values/styles.xml
+index 3aa06a15187042a345a522ea442fd9a65e4bc0cb..3f993fd16f86741a1a6068c993ac8642671ef239 100644
+--- a/app/src/main/res/values/styles.xml
++++ b/app/src/main/res/values/styles.xml
+@@ -19,7 +19,10 @@
+         <item name="colorPrimary">@color/colorPrimary</item>
+         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+         <item name="colorAccent">@color/colorAccent</item>
+-        <item name="android:windowLightStatusBar">@bool/is_theme_light</item>
++        <item name="android:windowLightStatusBar">false</item>
++        <item name="android:statusBarColor">@android:color/transparent</item>
++        <item name="actionBarSize">34dp</item>
++        <item name="android:actionBarSize">34dp</item>
+     </style>
+ 
+     <style name="AppTheme.NoActionBar">
+diff --git a/app/src/main/res/xml/settings.xml b/app/src/main/res/xml/settings.xml
+index 93f691397b5efbdccd07dede7771d0e5472329e0..0c6ed3bef968cac2bd51223b1ae369907b40f51f 100644
+--- a/app/src/main/res/xml/settings.xml
++++ b/app/src/main/res/xml/settings.xml
+@@ -41,11 +41,6 @@
+         android:summary="@string/pref_screenshot_snap_summary"
+         android:title="@string/pref_screenshot_snap_title" />
+ 
+-    <SwitchPreference
+-        android:defaultValue="0"
+-        android:key="key_reach_mode"
+-        android:summary="@string/pref_reach_mode_summary"
+-        android:title="@string/pref_reach_mode_title" />
+ 
+     <PreferenceCategory
+         android:key="category_security"

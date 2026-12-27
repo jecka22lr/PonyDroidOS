@@ -6,8 +6,6 @@ import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Typeface;
 
-import java.util.Collections;
-import java.util.Locale;
 
 /** PonyDroidOS K5e-K5g: charging, unplug and call-ended screens, plus screen-change transitions. */
 final class PonyScenes {
@@ -59,12 +57,6 @@ final class PonyScenes {
             float base = inner * k;
             float wave = 1.3f + (charging || mode == 1 ? 0.4f : 0f);
             float ph = ms / 1000f * 1.4f;   // K5f: shared clock, so the plug-in fill flows straight into the live screen; K7a: a bit livelier
-            // K7a: the accelerometer tips the liquid toward the low side and a shake makes it slosh
-            PonyFaces.fluidAt = System.currentTimeMillis();
-            float sl = PonyFaces.slosh;
-            PonyFaces.slosh = sl * 0.95f;
-            float shift = k > 0 ? PonyFaces.lean * (ltr ? 10f : -10f) : 0f;
-            float sw = wave * (1f + sl * 5f);
 
             // text mask
             Scenes.text(p, Lib.bold(tf), 16);
@@ -77,8 +69,8 @@ final class PonyScenes {
 
             for (int y = 0; y < H; y++) {
                 // K5f: long, slow swells instead of a spiky edge
-                float e = base + shift + (float) Math.sin(y * 0.16 + ph * 2.2) * sw + (float) Math.sin(y * 0.07 - ph * 1.3) * sw * 0.5f
-                        + (float) Math.sin(y * 0.31 + ph * 3.7) * sw * 0.2f;
+                float e = base + (float) Math.sin(y * 0.16 + ph * 2.2) * wave + (float) Math.sin(y * 0.07 - ph * 1.3) * wave * 0.5f
+                        + (float) Math.sin(y * 0.31 + ph * 3.7) * wave * 0.2f;
                 for (int x = 0; x < W; x++) {
                     boolean on = false;
                     boolean inside = x > x0 + 1 && x < x1 - 1 && y > y0 + 1 && y < y1 - 1;
@@ -134,33 +126,6 @@ final class PonyScenes {
         }
     }
 
-    /** Any scene for a fixed time (custom text, image or GIF for plug / call-ended events). */
-    static final class Timed extends Scenes.Scene {
-        final Scenes.Scene in; final long ms; long start = -1;
-        String tag = "";   // K5g: "plug" for plug-in / unplug content
-        /** Shows another scene, but only for a while. */
-        Timed(Scenes.Scene in, long ms) { this.in = in; this.ms = ms; style = in.style; }
-        @Override String name() { return in.name(); }
-        /** Draws that scene until the time is up. */
-        @Override void draw(Canvas c, Paint p, long now) {
-            if (start < 0) start = now;
-            if (now - start > ms) { finished = true; return; }
-            in.render(c, p, now);
-        }
-    }
-
-    /** Custom content for an event: text, or an image / GIF file. Null when the file can't be used. */
-    static Scenes.Scene custom(String textOrPath, Typeface tf, float size, long ms) {
-        String v = textOrPath == null ? "" : textOrPath.trim();
-        Scenes.Scene s;
-        String low = v.toLowerCase(Locale.ROOT);
-        if (low.equals("androin") || low.equals("androin fast")) s = new Androin(low.endsWith("fast") ? 400 : 3000, true);
-        else if (low.startsWith("/") && low.endsWith(".gif")) s = new Scenes.Blinker(Collections.singletonList(v), 1, false, 0);
-        else if (low.startsWith("/")) s = new Scenes.ImageCard(v);
-        else s = new Scenes.Text(v.isEmpty() ? "Hi!" : v, tf, size);
-        return new Timed(s, ms);
-    }
-
     /** "androin": the spinning glowing Android robot. periodMs = one full turn (3000 normal, 400 = spiiiin). */
     static final class Androin extends Scenes.Scene {
         final long periodMs; final boolean rays;
@@ -185,47 +150,7 @@ final class PonyScenes {
 
     /** K5g: a plug-in or unplug animation (these interrupt each other). */
     static boolean isPlug(Scenes.Scene s) {
-        return (s instanceof PonyWater.Water && ((PonyWater.Water) s).mode != 0) /* K7b */ || (s instanceof Fluid && ((Fluid) s).mode != 0) || (s instanceof Timed && "plug".equals(((Timed) s).tag));
+        return (s instanceof PonyWater.Water && ((PonyWater.Water) s).mode != 0) /* K7b */ || (s instanceof Fluid && ((Fluid) s).mode != 0);
     }
 
-    // ------------------------------------------------------------------ screen-change transitions
-
-    static final String[] TRANSITIONS = {"None", "Slide left", "Slide right", "Slide up", "Slide down", "Fade",
-            "Flash", "Wipe", "Split", "Zoom", "Dissolve", "Checkerboard"};
-
-    /** Draws the change from prev to cur at progress k (0..1) into c. */
-    static void transition(int mode, Bitmap prev, Bitmap cur, float k, Canvas c, int[] a, int[] b) {
-        c.drawColor(Color.BLACK);
-        Paint p = new Paint();
-        switch (mode) {
-            case 1: c.drawBitmap(prev, -k * W, 0, null); c.drawBitmap(cur, W - k * W, 0, null); return;
-            case 2: c.drawBitmap(prev, k * W, 0, null); c.drawBitmap(cur, -W + k * W, 0, null); return;
-            case 3: c.drawBitmap(prev, 0, -k * H, null); c.drawBitmap(cur, 0, H - k * H, null); return;
-            case 4: c.drawBitmap(prev, 0, k * H, null); c.drawBitmap(cur, 0, -H + k * H, null); return;
-            case 5: p.setAlpha(Math.round((1 - k) * 255)); c.drawBitmap(prev, 0, 0, p);
-                    p.setAlpha(Math.round(k * 255)); c.drawBitmap(cur, 0, 0, p); return;
-            case 6: c.drawBitmap(cur, 0, 0, null);
-                    if (k < 0.6f) { p.setColor(Color.WHITE); p.setAlpha(Math.round((1 - k / 0.6f) * 255)); c.drawRect(0, 0, W, H, p); }
-                    return;
-            case 7: c.drawBitmap(prev, 0, 0, null); c.save(); c.clipRect(0, 0, k * W, H); c.drawColor(Color.BLACK);
-                    c.drawBitmap(cur, 0, 0, null); c.restore(); return;
-            case 8: c.drawBitmap(prev, 0, 0, null); c.save(); c.clipRect(W / 2f - k * W / 2f, 0, W / 2f + k * W / 2f, H);
-                    c.drawColor(Color.BLACK); c.drawBitmap(cur, 0, 0, null); c.restore(); return;
-            case 9: c.drawBitmap(prev, 0, 0, null); c.save(); c.scale(Math.max(0.01f, k), Math.max(0.01f, k), W / 2f, H / 2f);
-                    c.drawColor(Color.BLACK); c.drawBitmap(cur, 0, 0, null); c.restore(); return;
-            case 10: case 11: {
-                prev.getPixels(a, 0, W, 0, 0, W, H);
-                cur.getPixels(b, 0, W, 0, 0, W, H);
-                for (int y = 0; y < H; y++) for (int x = 0; x < W; x++) {
-                    float th = mode == 10 ? (((x * 7 + y * 13) * 2654435761L >>> 8) & 255) / 255f
-                            : ((((x >> 3) + (y >> 3)) & 1) == 0 ? 0.25f : 0.75f) + (BAYER4[(y & 3) * 4 + (x & 3)] - 8) / 64f;
-                    if (k > th) a[y * W + x] = b[y * W + x];
-                }
-                Bitmap out = Bitmap.createBitmap(a, W, H, Bitmap.Config.ARGB_8888);
-                c.drawBitmap(out, 0, 0, null);
-                return;
-            }
-            default: c.drawBitmap(cur, 0, 0, null);
-        }
-    }
 }

@@ -41,8 +41,8 @@ android {
     }
     // PonyDroidOS: the look our own apps share (Kisekae themes, key bar)
     sourceSets.getByName("main") {
-        java.srcDir("../../../look/core")
-        res.srcDir("../../../look/res")
+        java.srcDir("../../../device/PonyLook/core")
+        res.srcDir("../../../device/PonyLook/res")
     }
     buildFeatures {
         buildConfig = true

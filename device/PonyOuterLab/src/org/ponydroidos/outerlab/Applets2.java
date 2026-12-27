@@ -30,7 +30,7 @@ import java.util.Locale;
 final class Applets2 {
     static final int W = Scenes.W, H = Scenes.H;
     /** The small font. */
-    static Typeface small() { return Lib.font("Silkscreen.ttf"); }
+    static Typeface small() { return Lib.SMALL; }
 
     // ================================================================ Recorder
     /** Voice recorder. Tap = pause / resume, hold = stop and save (to Recordings). Privacy mode: RECORDING once,
@@ -163,7 +163,7 @@ final class Applets2 {
             if (paused || (ms / 500) % 2 == 0) c.drawCircle(7, 7, 5, p);
             Scenes.text(p, small(), 10);
             c.drawText(paused ? "PAUSE" : "REC", 15, 11, p);
-            Scenes.text(p, Lib.font("DSEG7-Classic.ttf"), 14);
+            Scenes.text(p, Lib.DIGITS, 14);
             String tm = String.format(Locale.ROOT, "%02d:%02d", t / 60000, t / 1000 % 60);
             c.drawText(tm, W - p.measureText(tm) - 2, 15, p);
             int amp = 0;
@@ -299,7 +299,7 @@ final class Applets2 {
             }
             int code = sp.getInt("wx_code", 0);
             icon(c, p, code, 2, 4);
-            Scenes.text(p, Lib.font("DSEG7-Classic.ttf"), 16);
+            Scenes.text(p, Lib.DIGITS, 16);
             String t = Math.round(sp.getFloat("wx_t", 0)) + "";
             c.drawText(t, 30, 20, p);
             float tw = p.measureText(t);
@@ -400,16 +400,16 @@ final class Applets2 {
                     if (on) {
                         c.drawColor(android.graphics.Color.WHITE);
                         if (android.os.SystemClock.uptimeMillis() < hintUntil) {
-                            Scenes.text(p, Lib.font("Silkscreen.ttf"), 8);
+                            Scenes.text(p, Lib.SMALL, 8);
                             p.setColor(android.graphics.Color.BLACK);
                             c.drawText("TAP: OFF", (Scenes.W - p.measureText("TAP: OFF")) / 2f, 22, p);
                         }
                         return;
                     }
-                    Scenes.text(p, Lib.font("Silkscreen.ttf"), 10);
+                    Scenes.text(p, Lib.SMALL, 10);
                     String t = on ? "TORCH ON" : "TORCH OFF";
                     c.drawText(t, (Scenes.W - p.measureText(t)) / 2f, 16, p);
-                    Scenes.text(p, Lib.font("Silkscreen.ttf"), 8);
+                    Scenes.text(p, Lib.SMALL, 8);
                     String h = "TAP: " + (on ? "OFF" : "ON");
                     c.drawText(h, (Scenes.W - p.measureText(h)) / 2f, 30, p);
                 }
@@ -442,7 +442,7 @@ final class Applets2 {
             svc.cameraLaunch(video);
             return new Scenes.Scene() {
                 @Override void draw(android.graphics.Canvas c, android.graphics.Paint p, long ms) {
-                    Scenes.text(p, Lib.font("Silkscreen.ttf"), 10);
+                    Scenes.text(p, Lib.SMALL, 10);
                     String t = "OPENING CAMERA" + "...".substring(0, (int) (ms / 300 % 4));
                     c.drawText(t, (Scenes.W - p.measureText("OPENING CAMERA...")) / 2f, 22, p);
                 }

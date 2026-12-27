@@ -8,8 +8,6 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
-import android.net.Uri;
-import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.TextUtils;
@@ -29,23 +27,20 @@ import org.ponydroidos.look.PonyLook;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 /** A screen with a title, a list and the key bar. */
 abstract class Page extends Activity {
     PonyLook k; float d; TextView title, sub, empty; ListView lv; KeyBar bar; LinearLayout all; final Handler main = new Handler(Looper.getMainLooper());
-    final ExecutorService io = Executors.newSingleThreadExecutor();
 
     /** What our lists look like: title, list, key names at the bottom. */
     void build(BaseAdapter rows) {
         requestWindowFeature(android.view.Window.FEATURE_NO_TITLE); k = new PonyLook(this); d = getResources().getDisplayMetrics().density;
         LinearLayout l = all = new LinearLayout(this); l.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout head = new LinearLayout(this); head.setOrientation(LinearLayout.VERTICAL); head.setBackground(k.titleBar()); head.setPadding(dp(12), dp(6), dp(12), dp(7)); head.setMinimumHeight(dp(46)); head.setGravity(Gravity.CENTER_VERTICAL);
-        title = new TextView(this); title.setTextSize(18); title.setTextColor(k.barText); title.setSingleLine(); title.setEllipsize(TextUtils.TruncateAt.END); head.addView(title);
+        LinearLayout head = new LinearLayout(this); head.setOrientation(LinearLayout.VERTICAL); head.setBackground(k.titleBar()); head.setPadding(dp(11), dp(3), dp(11), dp(4)); head.setMinimumHeight(dp(34)); head.setGravity(Gravity.CENTER_VERTICAL);
+        title = new TextView(this); title.setTextSize(19); title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD); title.setTextColor(k.barText); title.setSingleLine(); title.setEllipsize(TextUtils.TruncateAt.END); head.addView(title);
         sub = new TextView(this); sub.setTextSize(13); sub.setTextColor(k.barText); sub.setAlpha(.75f); sub.setSingleLine(); sub.setEllipsize(TextUtils.TruncateAt.END); sub.setVisibility(View.GONE); head.addView(sub);
         l.addView(head, new LinearLayout.LayoutParams(-1, -2)); FrameLayout f = new FrameLayout(this);
-        lv = new ListView(this); lv.setAdapter(rows); lv.setSelector(k.selector()); lv.setDrawSelectorOnTop(false); lv.setDivider(null); lv.setDefaultFocusHighlightEnabled(false);
+        lv = new ListView(this); lv.setAdapter(rows); lv.setSelector(k.selector()); lv.setDrawSelectorOnTop(false); lv.setDivider(new android.graphics.drawable.ColorDrawable(k.line())); lv.setDividerHeight(1); lv.setDefaultFocusHighlightEnabled(false);
         lv.setOnItemClickListener((p, v, i, id) -> open(i));
         lv.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             /** The highlight moved: the key names may change. */
@@ -66,15 +61,9 @@ abstract class Page extends Activity {
 
     /** Screen pixels for a size that is the same on every screen. */
     int dp(float x) { return Math.round(x * d); }
-    /** Does something away from the screen. */
-    void bg(Runnable r) { if (!io.isShutdown()) io.execute(r); }
     void ui(Runnable r) { main.post(() -> { if (!isDestroyed()) r.run(); }); }
     /** A message. */
     void toast(String s) { Toast.makeText(this, s, Toast.LENGTH_LONG).show(); }
-    /** The text in the middle of an empty list. */
-    void say(String s) { empty.setText(s); empty.setVisibility(s.isEmpty() ? View.GONE : View.VISIBLE); }
-    /** Stops what is still running in the background. */
-    @Override protected void onDestroy() { io.shutdown(); super.onDestroy(); }
 
     /** All keys come by here first. They count when let go, so holding one can mean something else. */
     @Override public boolean dispatchKeyEvent(KeyEvent e) {

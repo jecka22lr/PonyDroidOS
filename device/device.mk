@@ -9,14 +9,29 @@
 
 # Overlays
 # K9y: in the product image: the rounds flash system + product only
-# K10h: public build switch. PONY_PUBLIC=true leaves out the test tools, Kyocera's files and the Handshake clip
-PONY_PUBLIC ?= true
-ifeq ($(PONY_PUBLIC),true)
-PRODUCT_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay-public
-else
-PRODUCT_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay-private   # K10o: Kyocera's art, never in public builds
+# The phone makers' own pictures and sounds (private/, not in the repository) only go in when this is true: never for a build you give away.
+PONY_OWN ?= false
+
+# Android's sounds made louder for the small speaker (ponydroidos/sounds/loud.sh). First in the list wins, so they come before Android's own.
+PRODUCT_COPY_FILES += $(call find-copy-subdir-files,*.ogg,$(LOCAL_PATH)/ponydroidos/sounds/loud,$(TARGET_COPY_OUT_PRODUCT)/media/audio)
+
+# docomo phones' own sounds and Kyocera's for the lid, only when they are on this computer (not in the repository). First in the list wins.
+PONY_PRIVATE_SOUNDS := $(if $(filter true,$(PONY_OWN)),device/kyocera/kyf42/ponydroidos/private/sounds,none)
+ifneq ($(wildcard $(PONY_PRIVATE_SOUNDS)/tick.ogg),)
+PRODUCT_COPY_FILES += \
+    $(PONY_PRIVATE_SOUNDS)/lid_open.kyocera:$(TARGET_COPY_OUT_SYSTEM)/media/audio/ui/kc_lid_open.mp3 \
+    $(PONY_PRIVATE_SOUNDS)/lid_close.kyocera:$(TARGET_COPY_OUT_SYSTEM)/media/audio/ui/kc_lid_close.mp3 \
+    $(PONY_PRIVATE_SOUNDS)/tick.ogg:$(TARGET_COPY_OUT_SYSTEM)/media/audio/ui/kc_tick.ogg \
+    $(PONY_PRIVATE_SOUNDS)/tick.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/Effect_Tick.ogg
+# Kyocera's own ringtones, from this phone
+PRODUCT_COPY_FILES += $(call find-copy-subdir-files,*.mp3,$(PONY_PRIVATE_SOUNDS),$(TARGET_COPY_OUT_PRODUCT)/media/audio)
 endif
+# the lid's sounds, ours (sounds/lid.py)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/ponydroidos/sounds/lid_open.mp3:$(TARGET_COPY_OUT_SYSTEM)/media/audio/ui/kc_lid_open.mp3 \
+    $(LOCAL_PATH)/ponydroidos/sounds/lid_close.mp3:$(TARGET_COPY_OUT_SYSTEM)/media/audio/ui/kc_lid_close.mp3
 PRODUCT_PACKAGE_OVERLAYS += \
+    $(LOCAL_PATH)/overlay-public \
     $(LOCAL_PATH)/overlay \
     $(LOCAL_PATH)/overlay-lineage
 
@@ -24,6 +39,13 @@ PRODUCT_ENFORCE_RRO_TARGETS := *
 
 # Properties
 -include $(LOCAL_PATH)/properties.mk
+
+# statsd is linked against it; it used to come with incidentd, which is not in the ROM
+PRODUCT_PACKAGES += libincident
+
+# Of Android's 220 sounds the ones that fit a keitai
+PONY_KEEP_SOUNDS := Atria.ogg Ring_Classic_02.ogg Ring_Digital_02.ogg Ring_Synth_02.ogg Ring_Synth_04.ogg InsertCoin.ogg Highscore.ogg CrazyDream.ogg \
+    Ariel.ogg Chime.ogg Pong.ogg Doink.ogg F1_New_SMS.ogg pixiedust.ogg Osmium.ogg Timer.ogg Alarm_Beep_01.ogg Alarm_Buzzer.ogg Alarm_Classic.ogg %.mp3
 
 # Screen density
 PRODUCT_AAPT_CONFIG := normal
@@ -61,9 +83,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/audio/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml \
     $(LOCAL_PATH)/audio/audio_ext_spkr.conf:$(TARGET_COPY_OUT_VENDOR)/etc/audio_ext_spkr.conf \
-    $(LOCAL_PATH)/audio/audio_output_policy.conf:$(TARGET_COPY_OUT_VENDOR)/etc/audio_output_policy.conf \
-    $(LOCAL_PATH)/audio/sound_trigger_mixer_paths.xml:$(TARGET_COPY_OUT_VENDOR)/etc/sound_trigger_mixer_paths.xml \
-    $(LOCAL_PATH)/audio/sound_trigger_platform_info.xml:$(TARGET_COPY_OUT_VENDOR)/etc/sound_trigger_platform_info.xml
+    $(LOCAL_PATH)/audio/audio_output_policy.conf:$(TARGET_COPY_OUT_VENDOR)/etc/audio_output_policy.conf
 
 # Camera (K8v: PonyDroidOS Camera + Gallery instead of Snap)
 PRODUCT_PACKAGES += \
@@ -140,15 +160,6 @@ PRODUCT_PACKAGES += \
     ims-ext-common \
     ims_ext_common.xml
 
-# IPA Manager
-PRODUCT_PACKAGES += \
-    ipacm \
-    IPACM_cfg.xml
-
-# IRQ balance
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/msm_irqbalance.conf:$(TARGET_COPY_OUT_VENDOR)/etc/msm_irqbalance.conf
-
 # IRSC
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/sec_config:$(TARGET_COPY_OUT_VENDOR)/etc/sec_config
@@ -185,12 +196,8 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.camera.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.xml \
     frameworks/native/data/etc/android.hardware.bluetooth.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth.xml \
     frameworks/native/data/etc/android.hardware.bluetooth_le.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth_le.xml \
-    frameworks/native/data/etc/android.hardware.camera.front.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.front.xml \
     frameworks/native/data/etc/android.hardware.location.gps.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.location.gps.xml \
     frameworks/native/data/etc/android.hardware.opengles.aep.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.opengles.aep.xml \
-    frameworks/native/data/etc/android.hardware.sensor.accelerometer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.accelerometer.xml \
-    frameworks/native/data/etc/android.hardware.sensor.light.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.light.xml \
-    frameworks/native/data/etc/android.hardware.sensor.proximity.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.proximity.xml \
     frameworks/native/data/etc/android.hardware.telephony.gsm.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.gsm.xml \
     frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml \
     frameworks/native/data/etc/android.hardware.usb.accessory.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.accessory.xml \
@@ -251,7 +258,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     fstab.qcom \
     init.msm.usb.configfs.rc \
-    init.oem.rc \
     init.qcom.rc \
     init.recovery.qcom.rc \
     init.target.rc \
@@ -273,9 +279,6 @@ PRODUCT_PACKAGES += \
 # Seccomp policy
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/seccomp/mediacodec-seccomp.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediacodec.policy
-
-# Sensors: Kyocera's complete 32-bit stack (service + impl + HAL) comes from
-# the stock vendor as a bridge, see proprietary-files.txt
 
 # Shims
 PRODUCT_PACKAGES += \
@@ -352,15 +355,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.lmk.critical=0 \
     ro.lmk.use_minfree_levels=false
 
-# zram for swap (kernel has CONFIG_ZRAM)
-PRODUCT_PROPERTY_OVERRIDES += \
-    ro.zram.mark_idle_delay_mins=60 \
-    ro.zram.first_wb_delay_mins=1440
-
-# Kyocera sensor hub HAL module name
-PRODUCT_PROPERTY_OVERRIDES += \
-    ro.hardware.sensors=msm8937_32go
-
 # Camera: 32-bit provider for Kyocera's 32-bit camera HAL
 PRODUCT_PACKAGES += \
     android.hardware.camera.provider@2.4-impl:32 \
@@ -372,7 +366,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_CHARACTERISTICS := nosdcard
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/keylayout/gpio-keys.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/gpio-keys.kl \
-    $(LOCAL_PATH)/keylayout/matrix-keypad.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/matrix-keypad.kl \
+    $(LOCAL_PATH)/keylayout/matrix_keypad.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/matrix_keypad.kl \
     $(LOCAL_PATH)/keylayout/qpnp_pon.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/qpnp_pon.kl
 
 # KYF42 init (Wi-Fi, keypad pointer, outer display, Kyocera nodes)
@@ -396,13 +390,6 @@ DONT_UNCOMPRESS_PRIV_APPS_DEXS := true
 TARGET_FACE_UNLOCK_SUPPORTED := false
 PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
 
-# Bring-up: pre-authorize the build host's adb key (userdebug only)
-# K10h: never in a public build, it would let that computer into every phone
-ifneq ($(if $(filter true,$(PONY_PUBLIC)),,$(wildcard device/kyocera/kyf42/adb_keys)),)
-PRODUCT_ADB_KEYS := device/kyocera/kyf42/adb_keys
-endif
-
-
 # Kyocera's own rmt_storage/tftp_server (32-bit) and their vendor libs
 PRODUCT_COPY_FILES += \
     device/kyocera/kyf42/prebuilt/rmt/bin/rmt_storage:$(TARGET_COPY_OUT_VENDOR)/bin/rmt_storage \
@@ -412,7 +399,7 @@ PRODUCT_COPY_FILES += \
     device/kyocera/kyf42/prebuilt/rmt/lib/libmdmdetect.so:$(TARGET_COPY_OUT_VENDOR)/lib/libmdmdetect.so \
     device/kyocera/kyf42/prebuilt/rmt/lib/libqsocket.so:$(TARGET_COPY_OUT_VENDOR)/lib/libqsocket.so \
     device/kyocera/kyf42/prebuilt/rmt/lib/libqrtr.so:$(TARGET_COPY_OUT_VENDOR)/lib/libqrtr.so \
-    device/kyocera/kyf42/prebuilt/rmt/lib/libqmi_encdec.so:$(TARGET_COPY_OUT_VENDOR)/lib/libqmi_encdec.so \
+    device/kyocera/kyf42/prebuilt/rmt/lib/libqmi_encdec.so:$(TARGET_COPY_OUT_VENDOR)/lib/libqmi_encdec.so
 
 
 # Kyocera's stock keymaster 4 / gatekeeper / qseecomd (32-bit) and their libs
@@ -429,7 +416,7 @@ PRODUCT_COPY_FILES += \
     device/kyocera/kyf42/prebuilt/km/lib/libqtikeymaster4.so:$(TARGET_COPY_OUT_VENDOR)/lib/libqtikeymaster4.so \
     device/kyocera/kyf42/prebuilt/km/lib/libkeymasterdeviceutils.so:$(TARGET_COPY_OUT_VENDOR)/lib/libkeymasterdeviceutils.so \
     device/kyocera/kyf42/prebuilt/km/lib/libdiag.so:$(TARGET_COPY_OUT_VENDOR)/lib/libdiag.so \
-    device/kyocera/kyf42/prebuilt/km/lib/libkeymasterutils.so:$(TARGET_COPY_OUT_VENDOR)/lib/libkeymasterutils.so \
+    device/kyocera/kyf42/prebuilt/km/lib/libkeymasterutils.so:$(TARGET_COPY_OUT_VENDOR)/lib/libkeymasterutils.so
 
 
 # qseecomd's dlopen'd listener libs
@@ -445,7 +432,7 @@ PRODUCT_COPY_FILES += \
     device/kyocera/kyf42/prebuilt/km/lib/libStDrvInt.so:$(TARGET_COPY_OUT_VENDOR)/lib/libStDrvInt.so \
     device/kyocera/kyf42/prebuilt/km/lib/libsecureui_svcsock.so:$(TARGET_COPY_OUT_VENDOR)/lib/libsecureui_svcsock.so \
     device/kyocera/kyf42/prebuilt/km/lib/vendor.display.config@1.0.so:$(TARGET_COPY_OUT_VENDOR)/lib/vendor.display.config@1.0.so \
-    device/kyocera/kyf42/prebuilt/km/lib/vendor.qti.hardware.tui_comm@1.0.so:$(TARGET_COPY_OUT_VENDOR)/lib/vendor.qti.hardware.tui_comm@1.0.so \
+    device/kyocera/kyf42/prebuilt/km/lib/vendor.qti.hardware.tui_comm@1.0.so:$(TARGET_COPY_OUT_VENDOR)/lib/vendor.qti.hardware.tui_comm@1.0.so
 
 
 # base_system.mk forces zygote32; override from vendor/build.prop (loaded later)
@@ -457,11 +444,8 @@ PRODUCT_PROPERTY_OVERRIDES += ro.surface_flinger.supports_background_blur=0 pers
 # stock sets this; lets the EGL loader find the Adreno driver directly
 PRODUCT_PROPERTY_OVERRIDES += ro.hardware.egl=adreno
 
-# Bring-up: no Rescue Party resets during crash loops
+# No Rescue Party: it would wipe the phone after a crash loop, ponyfailsafe shows the logs instead
 PRODUCT_PROPERTY_OVERRIDES += persist.sys.disable_rescue=true
-
-# kyf42 keypad: center key as DPAD_CENTER
-PRODUCT_COPY_FILES += device/kyocera/kyf42/keylayout/matrix_keypad.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/matrix_keypad.kl
 
 # kyf42: Android 9+ rild reads vendor.rild.libpath (old rild.libpath is ignored)
 PRODUCT_PROPERTY_OVERRIDES += \
@@ -476,29 +460,18 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     vendor.audio.feature.multi_voice_session.enable=true
 
-# K11g: a new phone starts in the Flipped theme: its font and highlight. The accent is on by default in
-# OverlayManagerServiceImpl, pony_theme in SettingsProvider, the rest is Kisekae's Looks.firstLook()
-PRODUCT_PRODUCT_PROPERTIES += \
-    persist.sys.pony.font=droid \
-    persist.sys.ponydroidos.focus_color=FFD21F
+# The highlight of a new phone, before a theme has set its own: the selection colour of SH-06A
+PRODUCT_PRODUCT_PROPERTIES += persist.sys.ponydroidos.focus_color=FFCD28
 
-# Stock Kyocera assets: sounds, wallpapers, stickers
-ifneq ($(PONY_PUBLIC),true)
-$(call inherit-product, device/kyocera/kyf42/kyf42-sounds.mk)
-$(call inherit-product, device/kyocera/kyf42/kyf42-stickers.mk)
-endif
-$(call inherit-product, device/kyocera/kyf42/kyf42-appicons.mk)   # K8k: app icon packs
 # K8l: Pony Checkup
 PRODUCT_PACKAGES += PonyCheckup
 PRODUCT_PACKAGES += PonyUpdate   # K9d: System updates
 PRODUCT_PACKAGES += PonyCalculator   # K10o: replaces ExactCalculator
 PRODUCT_PACKAGES += PonyClock PonyCalendar PonyRecorder   # K10q: replace DeskClock, Etar and Recorder
 PRODUCT_PACKAGES += PonyFiles PonyReader   # K10t: Files replaces DocumentsUI, Reader shows documents
+PRODUCT_PACKAGES += PonyMenu   # the home screen: twelve cells and Tools
 PRODUCT_PACKAGES += PonyContacts   # K10u: replaces Contacts
 PRODUCT_PACKAGES += PonyMessages PonyPhone PonyMusic   # K10v: replace Messaging, the Dialer except its call screen, and Music
-PRODUCT_PACKAGES += PonyLauncherKitKat PonyLauncherDonut   # K9f: era launchers
-PRODUCT_PACKAGES += PonyLauncherGingerbread PonyLauncherICS PonyLauncherLollipop PonyLauncherNougat   # K9h: the other era homes
-PRODUCT_PACKAGES += PonyWidgets   # K9j: our widgets
 # K9k: init plays the shutdown animation
 # K9o: the boot animation may set the media volume for its sound
 PRODUCT_COPY_FILES += device/kyocera/kyf42/ponydroidos/permissions/ponydroid-bootanim-perms.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/ponydroid-bootanim-perms.xml
@@ -509,32 +482,20 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     device/kyocera/kyf42/ponydroidos/defaults/ponydefaults.sh:$(TARGET_COPY_OUT_SYSTEM)/bin/ponydefaults.sh \
     device/kyocera/kyf42/ponydroidos/defaults/ponydefaults.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/ponydefaults.rc
-ifeq ($(PONY_PUBLIC),true)
-PRODUCT_PACKAGES += PonyWallpapersPublic
 PRODUCT_PRODUCT_PROPERTIES += \
-    ro.config.ringtone=Atria.ogg \
-    ro.config.notification_sound=Ariel.ogg \
-    ro.config.alarm_alert=Osmium.ogg
+    ro.config.ringtone=$(if $(wildcard $(PONY_PRIVATE_SOUNDS)/ringtones),02_rt.mp3,Atria.ogg) \
+    ro.config.notification_sound=$(if $(wildcard $(PONY_PRIVATE_SOUNDS)/notifications),03_nt.mp3,Ariel.ogg) \
+    ro.config.alarm_alert=$(if $(wildcard $(PONY_PRIVATE_SOUNDS)/alarms),01_al_alarm01.mp3,Osmium.ogg)
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/pointers-public/skins.txt:$(TARGET_COPY_OUT_SYSTEM)/media/ponydroidos/pointers/skins.txt \
-    frameworks/base/data/sounds/effects/ogg/Effect_Tick.ogg:$(TARGET_COPY_OUT_SYSTEM)/media/audio/ui/kc_tick.ogg \
-    frameworks/base/data/sounds/effects/ogg/Unlock.ogg:$(TARGET_COPY_OUT_SYSTEM)/media/audio/ui/kc_unlock.ogg
-else
-PRODUCT_PACKAGES += KYF42Wallpapers PonyGpsTest
-PRODUCT_PRODUCT_PROPERTIES += \
-    ro.config.ringtone=02_rt.mp3 \
-    ro.config.notification_sound=03_nt.mp3 \
-    ro.config.alarm_alert=01_al_alarm01.mp3
+    frameworks/base/data/sounds/effects/ogg/Effect_Tick.ogg:$(TARGET_COPY_OUT_SYSTEM)/media/audio/ui/kc_tick.ogg
+# Pony Camera gets its permissions from this file
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/ponydroidos/sounds/kyocera_shutter.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/pony/kyocera_shutter.ogg \
-    $(LOCAL_PATH)/ponydroidos/sounds/kyocera_shutter_loud.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/pony/kyocera_shutter_loud.ogg
-endif
-# in public builds too: Pony Camera and the widgets get their permissions from this file
-PRODUCT_COPY_FILES += \
-    device/kyocera/kyf42/PonyGpsTest/ponydroid-default-permissions.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/ponydroid-default-permissions.xml
+    device/kyocera/kyf42/ponydroidos/permissions/ponydroid-default-permissions.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/ponydroid-default-permissions.xml
 
 # PonyDroidOS boot animations
-$(call inherit-product, device/kyocera/kyf42/kyf42-bootanims.mk)   # K10h: honours PONY_PUBLIC
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/bootanimations/ponydroid.zip:$(TARGET_COPY_OUT_PRODUCT)/media/bootanimations/ponydroid.zip \
+    $(LOCAL_PATH)/bootanimations/ponydroid-shutdown.zip:$(TARGET_COPY_OUT_PRODUCT)/media/bootanimations/ponydroid-shutdown.zip
 
 # PonyDroidOS outer screen / side LED / side key
 PRODUCT_PACKAGES += PonyOuterLab
@@ -542,14 +503,9 @@ PRODUCT_COPY_FILES += \
     device/kyocera/kyf42/outer/kyf42-outer-perms.sh:$(TARGET_COPY_OUT_SYSTEM)/bin/kyf42-outer-perms.sh \
     device/kyocera/kyf42/outer/kyf42-outer-perms.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/kyf42-outer-perms.rc
 
-# PonyDroidOS round 4a: removals + first-boot defaults
-PRODUCT_PACKAGES += PonyDroidOSRemove
-PRODUCT_COPY_FILES += \
-    device/kyocera/kyf42/ponydroidos/ponydroidos-firstboot.sh:$(TARGET_COPY_OUT_SYSTEM)/bin/ponydroidos-firstboot.sh \
-    device/kyocera/kyf42/ponydroidos/ponydroidos-firstboot.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/ponydroidos-firstboot.rc
+# PonyDroidOS round 4a: removals
 
-# PonyDroidOS round 4e: preloaded C9 (fork) and TT9
-PRODUCT_PACKAGES += PonyC9 EquestrianT9   # K10r: our keyboard
+PRODUCT_PACKAGES += EquestrianT9   # K10r: our keyboard. The pointer is part of the system (PonyKeys)
 
 # PonyDroidOS round 7: GPS daemon folders
 PRODUCT_COPY_FILES += \
@@ -558,30 +514,26 @@ PRODUCT_COPY_FILES += \
 # PonyDroidOS round 9: always-on light HAL (replaces the lazy one by name)
 PRODUCT_PACKAGES += android.hardware.light@2.0-service.pony
 
+# The two modem messages for the SIM lock (docs/SIM-LOCK.md)
+PRODUCT_PACKAGES += ponysim
+
 # PonyDroidOS round 9: memory tuning
 PRODUCT_COPY_FILES += $(LOCAL_PATH)/ponydroidos/ram/ponydroidos-ram.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/ponydroidos-ram.rc
 
-# PonyDroidOS round 9: fully compile the apps that never stop running
-PRODUCT_DEXPREOPT_SPEED_APPS += SystemUI Launcher3QuickStep TeleService Settings PonyOuterLab PonyC9 PonyPhone PonyMessages
+# PonyDroidOS: fully compile what is opened all day, so it starts at once
+PRODUCT_DEXPREOPT_SPEED_APPS += SystemUI TeleService Settings Jelly PonyOuterLab PonyPhone PonyMessages PonyMenu PonyContacts PonyMusic PonyCalendar PonyClock PonyFiles PonySetup PonyTweaks EquestrianT9
 PRODUCT_PROPERTY_OVERRIDES += dalvik.vm.madvise-random=true
 
 # PonyDroidOS round 11
-ifneq ($(PONY_PUBLIC),true)
-PRODUCT_PACKAGES += ponyuevent
-endif
 PRODUCT_PACKAGES += ponyfailsafe   # K10g: failsafe mode
-# K10g: pointer skins for Pony Pointer
-PRODUCT_COPY_FILES += $(foreach f,$(filter-out $(if $(filter true,$(PONY_PUBLIC)),%/kyocera.png %/kyocera_hand.png %/kyocera_web.png %/kyocera_web_hand.png %/skins.txt),$(wildcard device/kyocera/kyf42/ponydroidos/pointers/*)),$(f):$(TARGET_COPY_OUT_SYSTEM)/media/ponydroidos/pointers/$(notdir $(f)))
 # lmkd runs on PSI now; per-app memory cgroups only cost slab and per-CPU counters
 PRODUCT_PROPERTY_OVERRIDES += ro.config.per_app_memcg=false
+# 1500 mAh: Android goes into deep standby after half the usual time
+PRODUCT_PROPERTY_OVERRIDES += ro.config.small_battery=true
 
 # PonyDroidOS round 12: thermals
 PRODUCT_COPY_FILES += $(LOCAL_PATH)/ponydroidos/thermal/ponydroidos-thermal.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/ponydroidos-thermal.rc
 
-# K9y: the boot log on the outer screen
-PRODUCT_PACKAGES += ponyouterlog
-# K10b: vendor daemons for missing hardware, stopped
-PRODUCT_COPY_FILES += device/kyocera/kyf42/ponydroidos/init/ponydroidos-prune.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/ponydroidos-prune.rc
 # K10b: hardware this phone lacks
 PRODUCT_COPY_FILES += device/kyocera/kyf42/ponydroidos/permissions/ponydroidos-nohw.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/ponydroidos-nohw.xml
 # PonyDroidOS K1: Tweaks app + boot-time apply
@@ -589,20 +541,7 @@ PRODUCT_PACKAGES += PonyTweaks
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/ponydroidos/tweaks/ponydroidos-tweaks.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/ponydroidos-tweaks.rc \
     $(LOCAL_PATH)/ponydroidos/tweaks/ponyzram.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/ponyzram.sh
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/ponydroidos/tweaks/ponyouterboot.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/ponyouterboot.rc \
-    $(LOCAL_PATH)/ponydroidos/tweaks/ponyouterboot.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/ponyouterboot.sh   # K9g: outer handshake
 
-# PonyDroidOS K2: Kyocera sounds (lid, charger, unlock, tick)
-ifneq ($(PONY_PUBLIC),true)
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/ponydroidos/sounds/kc_lid_open.mp3:$(TARGET_COPY_OUT_SYSTEM)/media/audio/ui/kc_lid_open.mp3 \
-    $(LOCAL_PATH)/ponydroidos/sounds/kc_lid_close.mp3:$(TARGET_COPY_OUT_SYSTEM)/media/audio/ui/kc_lid_close.mp3 \
-    $(LOCAL_PATH)/ponydroidos/sounds/kc_charge_on.mp3:$(TARGET_COPY_OUT_SYSTEM)/media/audio/ui/kc_charge_on.mp3 \
-    $(LOCAL_PATH)/ponydroidos/sounds/kc_charge_off.mp3:$(TARGET_COPY_OUT_SYSTEM)/media/audio/ui/kc_charge_off.mp3 \
-    $(LOCAL_PATH)/ponydroidos/sounds/kc_unlock.ogg:$(TARGET_COPY_OUT_SYSTEM)/media/audio/ui/kc_unlock.ogg \
-    $(LOCAL_PATH)/ponydroidos/sounds/kc_tick.ogg:$(TARGET_COPY_OUT_SYSTEM)/media/audio/ui/kc_tick.ogg
-endif
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/ponydroidos/sounds/screenshot.ogg:$(TARGET_COPY_OUT_SYSTEM)/media/audio/ui/pony_screenshot.ogg
 
@@ -669,192 +608,46 @@ PRODUCT_COPY_FILES += \
 # K11h-care: off until it is switched on in Tweaks. Without a value the driver takes -1 for on and stops at 85 %
 PRODUCT_PROPERTY_OVERRIDES += persist.vendor.batt_care.mode=0
 
-# PonyDroidOS K6h: sensors daemon
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/ponydroidos/sensors/sensors.qti:$(TARGET_COPY_OUT_VENDOR)/bin/sensors.qti \
-    $(LOCAL_PATH)/ponydroidos/sensors/ponydroidos-sensors.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/ponydroidos-sensors.rc
-
-# PonyDroidOS K6i: sensors switch file
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/ponydroidos/sensors/ponydroidos-sensors-enable.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/ponydroidos-sensors-enable.rc
-
-# PonyDroidOS K6k: sensor HAL starts after the sensors daemon
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/ponydroidos/sensors/android.hardware.sensors@1.0-service-pony.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.sensors@1.0-service-pony.rc
-
 # PonyDroidOS K7a: outer screen fonts (SIL Open Font License)
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/ponydroidos/fonts/DSEG14-Classic.ttf:$(TARGET_COPY_OUT_PRODUCT)/fonts/DSEG14-Classic.ttf \
     $(LOCAL_PATH)/ponydroidos/fonts/DSEG7-Classic.ttf:$(TARGET_COPY_OUT_PRODUCT)/fonts/DSEG7-Classic.ttf \
-    $(LOCAL_PATH)/ponydroidos/fonts/PonyGothic16.ttf:$(TARGET_COPY_OUT_PRODUCT)/fonts/PonyGothic16.ttf \
-    $(LOCAL_PATH)/ponydroidos/fonts/Doto.ttf:$(TARGET_COPY_OUT_PRODUCT)/fonts/Doto.ttf \
-    $(LOCAL_PATH)/ponydroidos/fonts/Silkscreen.ttf:$(TARGET_COPY_OUT_PRODUCT)/fonts/Silkscreen.ttf \
-    $(LOCAL_PATH)/ponydroidos/fonts/VT323.ttf:$(TARGET_COPY_OUT_PRODUCT)/fonts/VT323.ttf
+    $(LOCAL_PATH)/ponydroidos/fonts/Silkscreen.ttf:$(TARGET_COPY_OUT_PRODUCT)/fonts/Silkscreen.ttf
 
 # PonyDroidOS K7h: full clocks while booting
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/ponydroidos/init/ponydroidos-bootboost.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/ponydroidos-bootboost.rc
 
-# PonyDroidOS K7i: optional PonyMincho system font, Kisekae
-PRODUCT_PACKAGES += PonySetup
+# Themes and wallpapers in Settings
+PRODUCT_PACKAGES += PonySetup PonyParts
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/ponydroidos/fonts/PonyMincho-Regular.ttf:$(TARGET_COPY_OUT_SYSTEM)/fonts/PonyMincho-Regular.ttf \
-    $(LOCAL_PATH)/ponydroidos/fonts/PonyMincho-Bold.ttf:$(TARGET_COPY_OUT_SYSTEM)/fonts/PonyMincho-Bold.ttf \
-    $(LOCAL_PATH)/ponydroidos/fonts/ipam.ttf:$(TARGET_COPY_OUT_SYSTEM)/fonts/ipam.ttf \
-    $(LOCAL_PATH)/ponydroidos/fonts/IPA_Font_License.txt:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-licenses/IPA_Font_License.txt \
-    $(LOCAL_PATH)/ponydroidos/fonts/fonts-pony.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-pony.xml \
-    $(LOCAL_PATH)/ponydroidos/permissions/privapp-permissions-ponysetup.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-ponysetup.xml \
-    $(LOCAL_PATH)/ponydroidos/init/ponydroidos-fonts.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/ponydroidos-fonts.rc
+    $(LOCAL_PATH)/ponydroidos/permissions/privapp-permissions-ponysetup.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-ponysetup.xml
 
-# PonyDroidOS K8a: PonyPixel for the outer screen (SIL Open Font License, our own design)
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/ponydroidos/fonts/PonyPixel.ttf:$(TARGET_COPY_OUT_PRODUCT)/fonts/PonyPixel.ttf
-
-# PonyDroidOS K8b: status bar icon packs (Kisekae), PonyPixel in /system/fonts
-PRODUCT_PACKAGES += \
-    PonyIconsGarakei2005Android \
-    PonyIconsGarakei2005SystemUI \
-    PonyIconsGarakei2010Android \
-    PonyIconsGarakei2010SystemUI
-ifneq ($(PONY_PUBLIC),true)
-PRODUCT_PACKAGES += PonyIconsKyf42Android PonyIconsKyf42SystemUI
+# The themes: colours (themes/<id>/theme.txt) and accents (themes/make.py) are ours. Their pictures, battery and signal marks among them, are the
+# phone makers' own, only for a build on a computer that has them (private/, not in the repository); without them the apps show their own icons.
+PONY_THEMES := off:Off sh06a:Sh06a drape:Drape nightmap:Nightmap realmaterial:Realmaterial gold:Gold f04b:F04b earth:Earth red:Red white:White tree:Tree lightlines:Lightlines monyolith:Monyolith miyabi:Miyabi jewels:Jewels autumnbus:Autumnbus dandelion:Dandelion cherry:Cherry savanna:Savanna drip:Drip blocks:Blocks squares:Squares docomodake:Docomodake nightsky:Nightsky fish:Fish explorer:Explorer choco:Choco pumpkin:Pumpkin macaron:Macaron parade:Parade robots:Robots moon:Moon stars:Stars butterfly:Butterfly lotus:Lotus hibiscus:Hibiscus steel:Steel forest:Forest paris:Paris berry:Berry breakfast:Breakfast honey:Honey peony:Peony hannya:Hannya crown:Crown blueflower:Blueflower
+PONY_PRIVATE := $(if $(filter true,$(PONY_OWN)),device/kyocera/kyf42/ponydroidos/private,none)
+PRODUCT_PACKAGES += $(foreach t,$(PONY_THEMES),PonyAccent$(lastword $(subst :, ,$(t))))
+PRODUCT_COPY_FILES += $(foreach t,$(PONY_THEMES),$(LOCAL_PATH)/ponydroidos/themes/$(firstword $(subst :, ,$(t)))/theme.txt:$(TARGET_COPY_OUT_PRODUCT)/media/ponythemes/$(firstword $(subst :, ,$(t)))/theme.txt)
+ifneq ($(wildcard $(PONY_PRIVATE)/themes/sh06a/back.jpg),)
+PRODUCT_COPY_FILES += $(foreach f,$(wildcard $(PONY_PRIVATE)/themes/*/*),$(f):$(TARGET_COPY_OUT_PRODUCT)/media/ponythemes/$(patsubst $(PONY_PRIVATE)/themes/%,%,$(f)))
+# the makers' own wallpapers, named after their theme
+PRODUCT_COPY_FILES += $(foreach f,$(wildcard $(PONY_PRIVATE)/wallpapers/*.jpg),$(f):$(TARGET_COPY_OUT_PRODUCT)/media/wallpapers/pony/$(notdir $(f)))
 endif
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/ponydroidos/fonts/PonyPixel.ttf:$(TARGET_COPY_OUT_SYSTEM)/fonts/PonyPixel.ttf
 
-# PonyDroidOS K8c: Pony accent palette
-PRODUCT_PACKAGES += \
-    PonyAccentCherry \
-    PonyAccentCoral \
-    PonyAccentCrimson \
-    PonyAccentGraphite \
-    PonyAccentInk \
-    PonyAccentPonyred \
-    PonyAccentRose \
-    PonyAccentWine
+# Photos of Japan in the 2000s, free to share (wallpapers/CREDITS.md)
+PRODUCT_COPY_FILES += $(foreach f,$(wildcard $(LOCAL_PATH)/ponydroidos/wallpapers/*.jpg) $(LOCAL_PATH)/ponydroidos/wallpapers/names.txt $(LOCAL_PATH)/ponydroidos/wallpapers/CREDITS.md,$(f):$(TARGET_COPY_OUT_PRODUCT)/media/wallpapers/pony/$(notdir $(f)))
 
-# PonyDroidOS K8f: classic Android (AOSP, Apache 2.0): status bar packs, accents, fonts, wallpapers
-PRODUCT_PACKAGES += \
-    PonyAccentFlipyellow \
-    PonyAccentGborange \
-    PonyAccentGoogleblue \
-    PonyAccentHoloblue \
-    PonyAccentLpteal \
-    PonyAccentYoupurple \
-    PonyIconsAndroid10Android \
-    PonyIconsAndroid10SystemUI \
-    PonyIconsAndroid13Android \
-    PonyIconsAndroid13SystemUI \
-    PonyIconsAndroid16Android \
-    PonyIconsAndroid16SystemUI \
-    PonyIconsAndroid16bAndroid \
-    PonyIconsAndroid16bSystemUI \
-    PonyIconsAndroid22Android \
-    PonyIconsAndroid22SystemUI \
-    PonyIconsAndroid23Android \
-    PonyIconsAndroid23SystemUI \
-    PonyIconsAndroid32Android \
-    PonyIconsAndroid32SystemUI \
-    PonyIconsAndroid40Android \
-    PonyIconsAndroid40SystemUI \
-    PonyIconsAndroid44Android \
-    PonyIconsAndroid44SystemUI \
-    PonyIconsAndroid51Android \
-    PonyIconsAndroid51SystemUI \
-    PonyIconsAndroid71Android \
-    PonyIconsAndroid71SystemUI \
-    PonyIconsAndroid90Android \
-    PonyIconsAndroid90SystemUI
-# K9z: buttons, switches and dialogs of each Android version
-PRODUCT_PACKAGES += \
-    PonyControlsA22 \
-    PonyControlsA22c \
-    PonyControlsA23 \
-    PonyControlsA23c \
-    PonyControlsA40 \
-    PonyControlsA44 \
-    PonyControlsA51
+# Fonts: M PLUS Rounded 1c (SIL Open Font License) for all text, the rest for the clocks
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/ponydroidos/fonts/DroidSans.ttf:$(TARGET_COPY_OUT_SYSTEM)/fonts/DroidSans.ttf \
-    $(LOCAL_PATH)/ponydroidos/fonts/DroidSans-Bold.ttf:$(TARGET_COPY_OUT_SYSTEM)/fonts/DroidSans-Bold.ttf \
-    $(LOCAL_PATH)/ponydroidos/fonts/Roboto2011-Regular.ttf:$(TARGET_COPY_OUT_SYSTEM)/fonts/Roboto2011-Regular.ttf \
-    $(LOCAL_PATH)/ponydroidos/fonts/Roboto2011-Bold.ttf:$(TARGET_COPY_OUT_SYSTEM)/fonts/Roboto2011-Bold.ttf \
-    $(LOCAL_PATH)/ponydroidos/fonts/fonts-droid.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-droid.xml \
-    $(LOCAL_PATH)/ponydroidos/fonts/fonts-roboto2011.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-roboto2011.xml \
-    $(LOCAL_PATH)/ponydroidos/wallpapers/NOTICE.txt:$(TARGET_COPY_OUT_PRODUCT)/media/wallpapers/pony/NOTICE.txt \
-    $(LOCAL_PATH)/ponydroidos/wallpapers/android-12.png:$(TARGET_COPY_OUT_PRODUCT)/media/wallpapers/pony/android-12.png \
-    $(LOCAL_PATH)/ponydroidos/wallpapers/android-1x.jpg:$(TARGET_COPY_OUT_PRODUCT)/media/wallpapers/pony/android-1x.jpg \
-    $(LOCAL_PATH)/ponydroidos/wallpapers/android-3x.jpg:$(TARGET_COPY_OUT_PRODUCT)/media/wallpapers/pony/android-3x.jpg \
-    $(LOCAL_PATH)/ponydroidos/wallpapers/android-40.jpg:$(TARGET_COPY_OUT_PRODUCT)/media/wallpapers/pony/android-40.jpg \
-    $(LOCAL_PATH)/ponydroidos/wallpapers/android-44.jpg:$(TARGET_COPY_OUT_PRODUCT)/media/wallpapers/pony/android-44.jpg \
-    $(LOCAL_PATH)/ponydroidos/wallpapers/android-7.png:$(TARGET_COPY_OUT_PRODUCT)/media/wallpapers/pony/android-7.png
+    $(LOCAL_PATH)/ponydroidos/fonts/MPLUSRounded1c-Medium.ttf:$(TARGET_COPY_OUT_SYSTEM)/fonts/MPLUSRounded1c-Medium.ttf \
+    $(LOCAL_PATH)/ponydroidos/fonts/MPLUSRounded1c-Bold.ttf:$(TARGET_COPY_OUT_SYSTEM)/fonts/MPLUSRounded1c-Bold.ttf \
+    $(LOCAL_PATH)/ponydroidos/fonts/OFL-MPLUS.txt:$(TARGET_COPY_OUT_SYSTEM)/fonts/OFL-MPLUS.txt
 
-# PonyDroidOS K8g: crDroid fonts as system fonts, AOSP sounds for the sound sets
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/ponydroidos/fonts/pony-fonts.list:$(TARGET_COPY_OUT_SYSTEM)/etc/pony-fonts.list \
-    $(LOCAL_PATH)/ponydroidos/fonts/fonts-cr-accuratist.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-cr-accuratist.xml \
-    $(LOCAL_PATH)/ponydroidos/fonts/fonts-cr-aclonica.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-cr-aclonica.xml \
-    $(LOCAL_PATH)/ponydroidos/fonts/fonts-cr-amarante.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-cr-amarante.xml \
-    $(LOCAL_PATH)/ponydroidos/fonts/fonts-cr-bariol.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-cr-bariol.xml \
-    $(LOCAL_PATH)/ponydroidos/fonts/fonts-cr-cagliostro.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-cr-cagliostro.xml \
-    $(LOCAL_PATH)/ponydroidos/fonts/fonts-cr-cocon.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-cr-cocon.xml \
-    $(LOCAL_PATH)/ponydroidos/fonts/fonts-cr-comfortaa.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-cr-comfortaa.xml \
-    $(LOCAL_PATH)/ponydroidos/fonts/fonts-cr-comicsans.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-cr-comicsans.xml \
-    $(LOCAL_PATH)/ponydroidos/fonts/fonts-cr-coolstory.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-cr-coolstory.xml \
-    $(LOCAL_PATH)/ponydroidos/fonts/fonts-cr-exotwo.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-cr-exotwo.xml \
-    $(LOCAL_PATH)/ponydroidos/fonts/fonts-cr-fifa2018.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-cr-fifa2018.xml \
-    $(LOCAL_PATH)/ponydroidos/fonts/fonts-cr-googlesans.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-cr-googlesans.xml \
-    $(LOCAL_PATH)/ponydroidos/fonts/fonts-cr-grandhotel.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-cr-grandhotel.xml \
-    $(LOCAL_PATH)/ponydroidos/fonts/fonts-cr-lgsmartgothic.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-cr-lgsmartgothic.xml \
-    $(LOCAL_PATH)/ponydroidos/fonts/fonts-cr-linotte.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-cr-linotte.xml \
-    $(LOCAL_PATH)/ponydroidos/fonts/fonts-cr-nokiapure.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-cr-nokiapure.xml \
-    $(LOCAL_PATH)/ponydroidos/fonts/fonts-cr-nunito.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-cr-nunito.xml \
-    $(LOCAL_PATH)/ponydroidos/fonts/fonts-cr-oneplusslate.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-cr-oneplusslate.xml \
-    $(LOCAL_PATH)/ponydroidos/fonts/fonts-cr-oswald.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-cr-oswald.xml \
-    $(LOCAL_PATH)/ponydroidos/fonts/fonts-cr-quando.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-cr-quando.xml \
-    $(LOCAL_PATH)/ponydroidos/fonts/fonts-cr-redressed.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-cr-redressed.xml \
-    $(LOCAL_PATH)/ponydroidos/fonts/fonts-cr-reemkufi.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-cr-reemkufi.xml \
-    $(LOCAL_PATH)/ponydroidos/fonts/fonts-cr-robotocondensed.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-cr-robotocondensed.xml \
-    $(LOCAL_PATH)/ponydroidos/fonts/fonts-cr-rosemary.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-cr-rosemary.xml \
-    $(LOCAL_PATH)/ponydroidos/fonts/fonts-cr-samsungone.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-cr-samsungone.xml \
-    $(LOCAL_PATH)/ponydroidos/fonts/fonts-cr-sonysketch.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-cr-sonysketch.xml \
-    $(LOCAL_PATH)/ponydroidos/fonts/fonts-cr-storopia.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-cr-storopia.xml \
-    $(LOCAL_PATH)/ponydroidos/fonts/fonts-cr-surfer.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-cr-surfer.xml \
-    $(LOCAL_PATH)/ponydroidos/fonts/fonts-cr-ubuntu.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/fonts-cr-ubuntu.xml \
-    $(LOCAL_PATH)/ponydroidos/sounds/aosp/Alarm_Classic.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/alarms/Alarm_Classic.ogg \
-    $(LOCAL_PATH)/ponydroidos/sounds/aosp/Cesium.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/alarms/Cesium.ogg \
-    $(LOCAL_PATH)/ponydroidos/sounds/aosp/Tejat.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/notifications/Tejat.ogg
+# Emoji: our own smileys, the rest Noto's (SIL Open Font License) as pixel art; made by fonts/emoji.py
+PRODUCT_COPY_FILES += $(LOCAL_PATH)/ponydroidos/fonts/PonyEmoji.ttf:$(TARGET_COPY_OUT_SYSTEM)/fonts/PonyEmoji.ttf
 
-# PonyDroidOS K8h: status bar sizes, system sound sets
-PRODUCT_PACKAGES += \
-    PonySbSizeStandardModernAndroid \
-    PonySbSizeStandardModernSystemUI \
-    PonySbSizeStandardClassicAndroid \
-    PonySbSizeStandardClassicSystemUI \
-    PonySbSizeLargeModernAndroid \
-    PonySbSizeLargeModernSystemUI \
-    PonySbSizeLargeClassicAndroid \
-    PonySbSizeLargeClassicSystemUI \
-    PonySbSizeLargerModernAndroid \
-    PonySbSizeLargerModernSystemUI \
-    PonySbSizeLargerClassicAndroid \
-    PonySbSizeLargerClassicSystemUI \
-    PonySbSizeHugeModernAndroid \
-    PonySbSizeHugeModernSystemUI \
-    PonySbSizeHugeClassicAndroid \
-    PonySbSizeHugeClassicSystemUI
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/ponydroidos/sounds/ui/classic/Dock.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/pony/classic/Dock.ogg \
-    $(LOCAL_PATH)/ponydroidos/sounds/ui/classic/Lock.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/pony/classic/Lock.ogg \
-    $(LOCAL_PATH)/ponydroidos/sounds/ui/classic/LowBattery.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/pony/classic/LowBattery.ogg \
-    $(LOCAL_PATH)/ponydroidos/sounds/ui/classic/Undock.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/pony/classic/Undock.ogg \
-    $(LOCAL_PATH)/ponydroidos/sounds/ui/classic/Unlock.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/pony/classic/Unlock.ogg \
-    $(LOCAL_PATH)/ponydroidos/sounds/ui/lollipop/Dock.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/pony/lollipop/Dock.ogg \
-    $(LOCAL_PATH)/ponydroidos/sounds/ui/lollipop/Lock.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/pony/lollipop/Lock.ogg \
-    $(LOCAL_PATH)/ponydroidos/sounds/ui/lollipop/LowBattery.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/pony/lollipop/LowBattery.ogg \
-    $(LOCAL_PATH)/ponydroidos/sounds/ui/lollipop/Undock.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/pony/lollipop/Undock.ogg \
-    $(LOCAL_PATH)/ponydroidos/sounds/ui/lollipop/Unlock.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/pony/lollipop/Unlock.ogg \
-    $(LOCAL_PATH)/ponydroidos/sounds/ui/lollipop/WirelessChargingStarted.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/pony/lollipop/WirelessChargingStarted.ogg
+# The status bar height our screens are made for
+PRODUCT_PACKAGES += PonySbSizeStandardModernAndroid PonySbSizeStandardModernSystemUI
 
 # K10a: Wi-Fi scans less while not connected
 PRODUCT_PACKAGES += PonyWifiOverlay

@@ -1,4 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) 2026 PonyDroidOS -->
 <resources>
-    <string name="app_name">Kisekae</string>
+    <string name="app_name">Themes</string>
+    <string name="themes">Themes</string>
+    <string name="wallpaper">Wallpaper</string>
+    <string name="clock">Lock screen clock</string>
+    <string name="plain">Plain</string>
+    <string name="theme_folder">Your own themes</string>
+    <string name="switching_off">Themes are off. OK again brings the last one back.</string>
+    <string name="own_font">Your own font</string>
+    <string name="custom">Advanced customisation</string>
+    <string name="face">Your own clock face</string>
+    <string name="colour">Colour</string>
+    <string name="size">Size</string>
+    <string name="small">Small</string>
+    <string name="normal">Normal</string>
+    <string name="large">Large</string>
+    <string name="place">Place</string>
+    <string name="bottom">Bottom</string>
+    <string name="middle">Middle</string>
+    <string name="top">Top</string>
+    <string name="date">Date and day</string>
+    <string name="words">Your own words above it</string>
+    <string name="font">Your own font</string>
+    <string name="font_hint">A TTF or OTF file, for the clocks of both screens</string>
+    <string name="not_a_font">This file isn\'t a font.</string>
+    <string name="colours">Your own colours</string>
+    <string name="accent">Marks and frames</string>
+    <string name="sel">Selected row</string>
+    <string name="bars">Bars and displays</string>
+    <string name="theme_own">As the theme has it</string>
+    <string name="own_code">Own code…</string>
+    <string name="code_hint">Six signs, such as FF8800</string>
+    <string name="undo">Everything as the theme has it</string>
+    <string name="outer">Outer screen</string>
+    <string name="own_photo">Your own photo</string>
+    <string name="putting_on">Putting on %1$s…</string>
+    <string name="could_not">That didn\'t work. Nothing was changed.</string>
+    <string name="not_a_theme">This file isn\'t a theme for this phone.</string>
+    <string-array name="colour_names"><item>White</item><item>Black</item><item>Red</item><item>Orange</item><item>Yellow</item><item>Green</item><item>Blue</item><item>Purple</item><item>Pink</item></string-array>
 </resources>

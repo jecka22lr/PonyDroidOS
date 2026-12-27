@@ -12,7 +12,7 @@ import android.widget.TextView;
 import org.ponydroidos.look.KeyBar;
 import org.ponydroidos.look.PonyLook;
 
-/** Small helpers for the screens, all coloured by the theme: Kisekae's accent marks the focus, never a fixed colour. */
+/** Small helpers for the screens, all coloured by the theme: its accent marks the focus, never a fixed colour. */
 final class Ui {
     final Context c;
     final int accent, text, dim, bg;
@@ -43,6 +43,15 @@ final class Ui {
         return t;
     }
 
+    /** The same for a time, in the figures of a display. */
+    TextView figures(float sp, int color) { TextView t = new org.ponydroidos.look.PonyDigits(c); t.setTextSize(sp); t.setTextColor(color); return t; }
+    /** A large time on a display of its own. */
+    TextView display(LinearLayout l, float sp) {
+        TextView t = figures(sp, look.barText); t.setGravity(android.view.Gravity.CENTER); t.setBackground(look.display()); t.setPadding(dp(10), dp(12), dp(10), dp(12));
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2); p.setMargins(dp(10), dp(10), dp(10), dp(4)); l.addView(t, p); return t;
+    }
+    /** The name on a row, as in every list of ours. */
+    TextView name() { TextView t = text(17, text); t.setTextSize(17.5f); t.setTypeface(android.graphics.Typeface.DEFAULT_BOLD); return t; }
     /** A key and what it does, for keys(). */
     static String[] key(String key, String what) { return new String[]{key, what}; }
     /** The bar with the key names. */
@@ -61,8 +70,8 @@ final class Ui {
         r.setPadding(dp(16), dp(9), dp(16), dp(9));
         r.setFocusable(true); r.setClickable(true); r.setBackground(focus());
         r.setDefaultFocusHighlightEnabled(false);
-        TextView t = text(16, text); t.setText(title); r.addView(t);
-        TextView s = text(14, dim); s.setSingleLine(); s.setEllipsize(android.text.TextUtils.TruncateAt.END); r.addView(s);
+        TextView t = name(); t.setText(title); r.addView(t);
+        TextView s = text(13, dim); s.setSingleLine(); s.setEllipsize(android.text.TextUtils.TruncateAt.END); r.addView(s);
         return r;
     }
     /** Changes the small text of a row. */

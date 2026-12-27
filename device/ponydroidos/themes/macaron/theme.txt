@@ -1,0 +1,12 @@
+wall=sakura
+name=Macaron
+light=1
+accent=D0506C
+sel=FFC8D2
+ink=5A2430
+inkOn=5A2430
+num=A8687A
+lock=FFFFFF
+bar=FFE6EA
+barText=5A2430
+darkMarks=1

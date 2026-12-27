@@ -1,0 +1,11 @@
+wall=garden
+name=Miyabi
+light=0
+accent=C8C078
+sel=4E4C1E
+ink=F0ECC4
+inkOn=FFFFFF
+num=A8A470
+lock=F4F0CC
+bar=14160C
+barText=F0ECC4

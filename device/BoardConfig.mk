@@ -64,7 +64,6 @@ TARGET_ENABLE_MEDIADRM_64 := true
 TARGET_HW_DISK_ENCRYPTION := true
 
 # GPS
-LOC_HIDL_VERSION := 4.0
 
 # GPU
 TARGET_DISABLE_POSTRENDER_CLEANUP := true
@@ -74,7 +73,6 @@ TARGET_USES_ION := true
 OVERRIDE_RS_DRIVER := libRSDriver_adreno.so
 
 # HIDL
-DEVICE_FRAMEWORK_MANIFEST_FILE := $(DEVICE_PATH)/framework_manifest.xml
 DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/manifest.xml
 DEVICE_MATRIX_FILE   := $(DEVICE_PATH)/compatibility_matrix.xml
 TARGET_FS_CONFIG_GEN += $(DEVICE_PATH)/config.fs
@@ -100,15 +98,13 @@ BOARD_MKBOOTIMG_ARGS := \
 BOARD_KERNEL_CMDLINE := mem=1G console=ttyMSM0,115200,n8 androidboot.console=ttyMSM0 androidboot.hardware=qcom
 BOARD_KERNEL_CMDLINE += androidboot.memcg=true user_debug=30 msm_rtb.filter=0x237 ehci-hcd.park=3
 BOARD_KERNEL_CMDLINE += androidboot.bootdevice=7824900.sdhci lpm_levels.sleep_disabled=1
-BOARD_KERNEL_CMDLINE += earlycon=msm_hsl_uart,0x78B0000 androidboot.usbconfigfs=true
+BOARD_KERNEL_CMDLINE += androidboot.usbconfigfs=true
 BOARD_KERNEL_CMDLINE += cgroup.memory=nokmem,nosocket loop.max_part=7
 
 # Kernel: our arm64 port of Kyocera's 4.9.227 source (patches 0001-0004).
 # Prebuilt for first bring-up; switch to the inline build once the tree boots.
 ifeq ($(KYF42_INLINE_KERNEL),true)
-TARGET_KERNEL_ARCH := arm64
 TARGET_KERNEL_SOURCE := kernel/kyocera/kyf42
-TARGET_KERNEL_CONFIG := kyf42_defconfig
 TARGET_KERNEL_VERSION := 4.9
 else
 TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/Image.gz-dtb
@@ -196,7 +192,6 @@ BOARD_AVB_RECOVERY_ROLLBACK_INDEX_LOCATION := 1
 # Kernel source + config are always declared: LineageOS generates the kernel
 # headers for the HALs from them, even while the kernel image itself is prebuilt.
 TARGET_KERNEL_ARCH := arm64
-TARGET_KERNEL_SOURCE := kernel/kyocera/kyf42
 TARGET_KERNEL_CONFIG := kyf42_defconfig
 
 # Audio: match moto msm8937-common (minus sound trigger)
@@ -216,7 +211,6 @@ AUDIO_FEATURE_ENABLED_WMA_OFFLOAD := true
 
 # System partition is 1000 MB; full dexpreopt of every app overflows it.
 # PonyDroidOS round 9: preopt system apps too
-# WITH_DEXPREOPT_BOOT_IMG_AND_SYSTEM_SERVER_ONLY := true
 DONT_DEXPREOPT_PREBUILTS := true
 
 
@@ -228,11 +222,6 @@ BOARD_SYSTEMIMAGE_SQUASHFS_COMPRESSOR_OPT := -Xhc
 # Bring-up: if init dies, warm-reboot into recovery so pstore keeps the log
 BOARD_KERNEL_CMDLINE += androidboot.init_fatal_reboot_target=recovery
 BOARD_KERNEL_CMDLINE += rootfstype=squashfs
-ifeq ($(PONY_PUBLIC),true)   # K10o: no boot log on the cache partition in public builds
-BOARD_KERNEL_CMDLINE += log_buf_len=1M
-else
-BOARD_KERNEL_CMDLINE += kyf42_bootlog=1 printk.devkmsg=on log_buf_len=1M
-endif
 # K10g: kernel log kept across a crash, in the part of Kyocera's reserved memory its own logger leaves alone
 BOARD_KERNEL_CMDLINE += ramoops.mem_address=0xbff00000 ramoops.mem_size=0x80000 ramoops.record_size=0x20000
 BOARD_KERNEL_CMDLINE += ramoops.console_size=0x40000 ramoops.pmsg_size=0x10000 ramoops.ecc=1

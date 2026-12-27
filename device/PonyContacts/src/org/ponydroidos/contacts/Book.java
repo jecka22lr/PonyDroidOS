@@ -2,12 +2,12 @@
 // Copyright (C) 2026 PonyDroidOS
 package org.ponydroidos.contacts;
 
+import org.ponydroidos.look.T9;
 import static org.ponydroidos.t.Tr.tr;
 
 import android.accounts.Account;
 import android.accounts.AccountManager;
 import android.content.ContentProviderOperation;
-import android.content.ContentProviderOperation.Builder;
 import android.content.ContentResolver;
 import android.content.ContentUris;
 import android.content.ContentValues;
@@ -17,9 +17,7 @@ import android.content.SharedPreferences;
 import android.content.SyncAdapterType;
 import android.database.Cursor;
 import android.graphics.Bitmap;
-import android.graphics.Canvas;
 import android.graphics.ImageDecoder;
-import android.graphics.Paint;
 import android.graphics.Rect;
 import android.net.Uri;
 import android.os.RemoteException;
@@ -181,13 +179,8 @@ final class Book {
     }
     /** The contact's picture or first letter in the shape of the theme. */
     static Bitmap face(PonyLook k, Bitmap pic, String name, int size) {
-        Bitmap b = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888); Canvas c = new Canvas(b); Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG); p.setColor(k.accent); float r = size * (k.round > .34f ? .5f : k.round * .5f);
-        c.drawRoundRect(0, 0, size, size, r, r, p);
-        if (pic != null) { p.setXfermode(new android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.SRC_IN)); c.drawBitmap(pic, null, new Rect(0, 0, size, size), p); return b; }
-        String s = ""; for (int i = 0; i < name.length(); i += Character.charCount(name.codePointAt(i))) if (Character.isLetter(name.codePointAt(i))) { s = new String(Character.toChars(Character.toUpperCase(name.codePointAt(i)))); break; }
-        p.setColor(PonyLook.on(k.accent)); p.setTextAlign(Paint.Align.CENTER); p.setTextSize(size * .55f); p.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-        if (s.isEmpty()) { c.drawCircle(size / 2f, size * .38f, size * .17f, p); c.drawRoundRect(size * .22f, size * .62f, size * .78f, size * 1.1f, size * .25f, size * .25f, p); } else c.drawText(s, size / 2f, size / 2f - (p.ascent() + p.descent()) / 2, p);
-        return b;
+        String s = ""; for (int i = 0; i < name.length(); i += Character.charCount(name.codePointAt(i))) if (Character.isLetter(name.codePointAt(i))) { s = new String(Character.toChars(name.codePointAt(i))); break; }
+        return org.ponydroidos.look.Face.draw(k, pic, s, size);
     }
     /** A picture no bigger than needed. */
     static Bitmap pic(Context c, String uri, int size) {

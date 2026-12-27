@@ -1,0 +1,11 @@
+wall=road
+name=Explorer
+light=0
+accent=FFD800
+sel=6A5A00
+ink=FFFFFF
+inkOn=FFFFFF
+num=FFD800
+lock=FFFFFF
+bar=0A0A0A
+barText=FFFFFF

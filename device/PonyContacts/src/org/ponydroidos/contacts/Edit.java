@@ -24,7 +24,6 @@ import android.provider.ContactsContract.Data;
 import android.provider.ContactsContract.Intents.Insert;
 import android.provider.MediaStore;
 import android.text.InputType;
-import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
@@ -67,7 +66,7 @@ public class Edit extends Activity {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b); requestWindowFeature(android.view.Window.FEATURE_NO_TITLE); k = new PonyLook(this); d = getResources().getDisplayMetrics().density;
         LinearLayout l = new LinearLayout(this); l.setOrientation(LinearLayout.VERTICAL);
-        title = new TextView(this); title.setBackground(k.titleBar()); title.setTextColor(k.barText); title.setTextSize(18); title.setGravity(Gravity.CENTER_VERTICAL); title.setPadding(dp(12), dp(6), dp(12), dp(7)); title.setMinimumHeight(dp(46)); l.addView(title, new LinearLayout.LayoutParams(-1, -2));
+        title = k.heading(this, ""); l.addView(title);
         scroll = new ScrollView(this); form = new LinearLayout(this); form.setOrientation(LinearLayout.VERTICAL); form.setPadding(0, 0, 0, dp(10)); scroll.addView(form); l.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1)); bar = new KeyBar(this); l.addView(bar, new LinearLayout.LayoutParams(-1, -2)); setContentView(l);
         if (checkSelfPermission(android.Manifest.permission.WRITE_CONTACTS) != 0) { toast(R.string.needs_permission); finish(); return; }
         Uri u = getIntent().getData(); boolean edit = Intent.ACTION_EDIT.equals(getIntent().getAction()) && u != null; title.setText(tr(edit ? R.string.edit : R.string.new_contact)); bar.set();
@@ -102,8 +101,8 @@ public class Edit extends Activity {
         if (og != null) company(og);
         for (String m : MORE) for (Book.Item i : had) if (m.equals(i.mime) && (!m.equals(Event.CONTENT_ITEM_TYPE) || i.type() == Event.TYPE_BIRTHDAY)) entry(i, m);
         extras(getIntent().getExtras());
-        LinearLayout more = row(); TextView w = words(tr(R.string.add_field), 17, k.accent); more.addView(w); more.setOnClickListener(v -> more()); add = more; form.addView(more);
-        LinearLayout s = row(); TextView y = words(tr(R.string.save), 18, k.accent); y.setTypeface(android.graphics.Typeface.DEFAULT_BOLD); y.setGravity(Gravity.CENTER); s.addView(y, new LinearLayout.LayoutParams(-1, -2)); s.setOnClickListener(v -> save()); form.addView(s);
+        LinearLayout more = row(); more.addView(words(tr(R.string.add_field), 17, k.text)); more.setOnClickListener(v -> more()); add = more; form.addView(more);
+        LinearLayout s = row(); s.addView(words(tr(R.string.save), 17, k.text)); s.setOnClickListener(v -> save()); form.addView(s);
         ready = true; Field go = fields.get(lastFirst ? 1 : 0); if (raw >= 0 && getIntent().hasExtra(Insert.PHONE)) go = fields.get(0); go.text.requestFocus(); getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE | WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
     }
     private static final String[] MORE = {StructuredPostal.CONTENT_ITEM_TYPE, Event.CONTENT_ITEM_TYPE, Website.CONTENT_ITEM_TYPE, Nickname.CONTENT_ITEM_TYPE, Note.CONTENT_ITEM_TYPE};
@@ -114,7 +113,7 @@ public class Edit extends Activity {
     /** A row that can be highlighted. */
     private LinearLayout row() {
         LinearLayout l = new LinearLayout(this); l.setOrientation(LinearLayout.VERTICAL); l.setFocusable(true); l.setClickable(true); l.setBackground(k.selector()); l.setDefaultFocusHighlightEnabled(false); l.setPadding(dp(14), dp(7), dp(14), dp(7));
-        l.setOnFocusChangeListener((v, f) -> { if (f) bar.set("✱", tr(R.string.menu), "OK", tr(R.string.choose)); }); return l;
+        l.setOnFocusChangeListener((v, f) -> { if (f) bar.set("✱", tr(R.string.menu), "OK", tr(R.string.choose), "#", tr(R.string.save)); }); return l;
     }
     /** One column of an entry, not on the screen yet. with = another column of the same entry. */
     private Field part(Field with, Book.Item i, String mime, int column, int type) {
@@ -136,7 +135,7 @@ public class Edit extends Activity {
         }
         f.text.setInputType(c); if ((c & InputType.TYPE_TEXT_FLAG_MULTI_LINE) == 0 || (c & InputType.TYPE_MASK_CLASS) != InputType.TYPE_CLASS_TEXT) { f.text.setSingleLine(); f.text.setImeOptions(EditorInfo.IME_ACTION_NEXT); } else f.text.setMaxLines(5);
         f.text.setOnFocusChangeListener((v, on) -> { if (on) bar.set(); });
-        if (!types(f).isEmpty()) { f.kind = t; t.setTextSize(14); t.setTextColor(k.accent); t.setFocusable(true); t.setClickable(true); t.setBackground(k.selector()); t.setDefaultFocusHighlightEnabled(false); t.setPadding(dp(14), dp(5), dp(14), dp(5)); t.setOnClickListener(v -> kind(f)); t.setOnFocusChangeListener((v, on) -> { if (on) bar.set("✱", tr(R.string.menu), "OK", tr(R.string.change)); }); kindText(f); }
+        if (!types(f).isEmpty()) { f.kind = t; t.setTextSize(14); t.setTextColor(k.text); t.setFocusable(true); t.setClickable(true); t.setBackground(k.selector()); t.setDefaultFocusHighlightEnabled(false); t.setPadding(dp(14), dp(5), dp(14), dp(5)); t.setOnClickListener(v -> kind(f)); t.setOnFocusChangeListener((v, on) -> { if (on) bar.set("✱", tr(R.string.menu), "OK", tr(R.string.change), "#", tr(R.string.save)); }); kindText(f); }
         form.addView(t, at); LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2); p.setMargins(dp(10), 0, dp(10), 0); form.addView(f.text, at + 1, p);
     }
     /** A field for an entry; without one it is empty and of the usual kind. */
@@ -270,9 +269,10 @@ public class Edit extends Activity {
         });
     }
 
-    /** The star key opens the menu, but inside a text field it belongs to the keyboard. */
+    /** The star key opens the menu and # saves, but inside a text field it belongs to the keyboard. */
     @Override public boolean dispatchKeyEvent(KeyEvent e) {
         if (e.getKeyCode() == KeyEvent.KEYCODE_STAR && !(getCurrentFocus() instanceof EditText)) { if (e.getAction() == KeyEvent.ACTION_UP && !e.isCanceled() && ready) new AlertDialog.Builder(this).setTitle(title.getText()).setItems(new String[]{tr(R.string.save), tr(R.string.add_field), tr(R.string.discard)}, (x, i) -> { if (i == 0) save(); else if (i == 1) more(); else finish(); }).show(); return true; }
+        if (e.getKeyCode() == KeyEvent.KEYCODE_POUND && !(getCurrentFocus() instanceof EditText)) { if (e.getAction() == KeyEvent.ACTION_UP && !e.isCanceled()) save(); return true; }
         return super.dispatchKeyEvent(e);
     }
     /** Back asks first when something was changed. */

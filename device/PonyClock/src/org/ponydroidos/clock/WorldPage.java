@@ -39,9 +39,7 @@ final class WorldPage extends Page {
     @Override View build() {
         LinearLayout l = new LinearLayout(a);
         l.setOrientation(LinearLayout.VERTICAL);
-        here = ui.text(48, ui.text);
-        here.setGravity(Gravity.CENTER); here.setPadding(0, ui.dp(10), 0, 0); here.setFontFeatureSettings("tnum");
-        l.addView(here, new LinearLayout.LayoutParams(-1, -2));
+        here = ui.display(l, 54);
         date = ui.text(14, ui.dim);
         date.setGravity(Gravity.CENTER); date.setPadding(0, 0, 0, ui.dp(8));
         l.addView(date, new LinearLayout.LayoutParams(-1, -2));
@@ -149,7 +147,7 @@ final class WorldPage extends Page {
         /** Fills a row. */
         @Override public View getView(int p, View v, ViewGroup parent) {
             if (p == zones.size()) {
-                TextView t = v instanceof TextView ? (TextView) v : ui.text(16, ui.text);
+                TextView t = v instanceof TextView ? (TextView) v : ui.name();
                 t.setText("+  " + tr(R.string.add_city));
                 t.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(12));
                 return t;
@@ -172,11 +170,11 @@ final class WorldPage extends Page {
             r.setPadding(ui.dp(16), ui.dp(8), ui.dp(16), ui.dp(8));
             LinearLayout left = new LinearLayout(a);
             left.setOrientation(LinearLayout.VERTICAL);
-            TextView name = ui.text(17, ui.text); name.setSingleLine(); name.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            TextView name = ui.name(); name.setSingleLine(); name.setEllipsize(android.text.TextUtils.TruncateAt.END);
             left.addView(name);
             left.addView(ui.text(13, ui.dim));
             r.addView(left, new LinearLayout.LayoutParams(0, -2, 1));
-            TextView t = ui.text(26, ui.text); t.setFontFeatureSettings("tnum");
+            TextView t = ui.figures(28, ui.text);
             r.addView(t);
             return r;
         }

@@ -1,0 +1,12 @@
+wall=maples
+name=Halloween
+light=1
+accent=D85A00
+sel=FFC04A
+ink=4A1E00
+inkOn=4A1E00
+num=A05A10
+lock=FFFFFF
+bar=FFE2A8
+barText=4A1E00
+darkMarks=1

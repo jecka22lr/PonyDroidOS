@@ -6,19 +6,16 @@ All our apps read their texts from Android resource files, so a new language nee
 
 | Part | English file |
 | --- | --- |
-| Our apps: Kisekae (`PonySetup`), Tweaks, Outer Lab, Pony Checkup, System updates, Pony Widgets, Clock, Calendar, Calculator | `device/<app folder>/res/values/texts.xml` |
-| Themes of the Pony Conky widget | `device/PonyWidgets/res/values/conky.xml` |
+| Our apps: Themes (`PonySetup`), Tweaks, Outer Lab, Pony Checkup, System updates, Clock, Calendar, Calculator | `device/<app folder>/res/values/texts.xml` |
 | Files, Reader, Phone, Contacts, Messages, Music, Vibration, Stores and extras | `device/<app folder>/res/values/strings.xml` |
-| The old home screens, six of them | `device/PonyLaunchers/<home>/res/values/pony_texts.xml` |
 | The screen that comes when the phone can't start | `device/ponydroidos/failsafe/res/values/strings.xml` |
 | What we add to Android itself: lock screen, quick settings, Settings and others | `texts/<part>/res/values/strings.xml` |
-| Pony Pointer (own repository) | `app/src/main/res/values/texts.xml` |
 | Pony Camera (own repository) | `app/src/main/res/values/pony_texts.xml` |
 
 Not in here:
 
 - **Texts drawn on the outer screen.** Its pixel fonts have Latin letters only. They stay English until there are fonts for more scripts.
-- **Texts Android, Open Camera, Audio Recorder, Traditional T9 and the old home screens already bring.** Those have their own translations.
+- **Texts Android, Open Camera, Traditional T9 already bring.** Those have their own translations.
 - **Names:** apps, fonts, brands.
 
 ## For translators
@@ -46,7 +43,7 @@ This needs a public repository first. The licence is done (GPL 3.0). Weblate the
 | File format | Android String Resource |
 
 3. Repeat for the other apps, sharing the first one's repository (`weblate://ponydroidos/kisekae`). The "Component discovery" add-on can do it in one go. Patterns: `device/(?P<component>Pony[^/]*)/res/values-(?P<language>[^/]*)/texts\.xml`, the same with `strings\.xml`, and `texts/(?P<component>[^/]*)/res/values-(?P<language>[^/]*)/strings\.xml`. The base file is the same path with `values`.
-4. Pony Pointer and Pony Camera are components of the same project with their own repositories.
+4. Pony Camera is a component of the same project with its own repository.
 5. Turn on "Suggest" review: machine text must not be saved as finished by itself.
 6. Commits have to follow our rules. Commit message: `chore(i18n): update {{ language_name }} translation`, and switch on the add-on that adds a sign-off line.
 

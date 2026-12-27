@@ -95,18 +95,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.vendor.display.cabl=0 \
     vendor.display.enable_default_color_mode=1
 
-# Fingerprint
-PRODUCT_PROPERTY_OVERRIDES += \
-    persist.qfp=false
-
-# Fm
-PRODUCT_PROPERTY_OVERRIDES += \
-    ro.fm.transmitter=false \
-    ro.vendor.fm.use_audio_session=true
-
-# FRP
-PRODUCT_PROPERTY_OVERRIDES += \
-
 # GPU
 PRODUCT_PROPERTY_OVERRIDES += \
     debug.egl.hw=0 \
@@ -156,14 +144,13 @@ PRODUCT_ODM_PROPERTIES += \
     ro.vendor.qti.va_odm.support=1
 
 # RIL
-# K10o: these logs show phone numbers, so public builds have them off
-PONY_NO_IMS_LOGS := $(if $(filter true,$(PONY_PUBLIC)),1,0)
+# K10o: these logs show phone numbers
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.vendor.ims.dropset_feature=0 \
-    persist.vendor.ims.disableADBLogs=$(PONY_NO_IMS_LOGS) \
-    persist.vendor.ims.disableDebugDataPathLogs=$(PONY_NO_IMS_LOGS) \
-    persist.vendor.ims.disableDebugLogs=$(PONY_NO_IMS_LOGS) \
-    persist.vendor.ims.disableIMSLogs=$(PONY_NO_IMS_LOGS) \
+    persist.vendor.ims.disableADBLogs=1 \
+    persist.vendor.ims.disableDebugDataPathLogs=1 \
+    persist.vendor.ims.disableDebugLogs=1 \
+    persist.vendor.ims.disableIMSLogs=1 \
     persist.vendor.ims.disableQXDMLogs=1 \
     persist.vendor.ims.vt.enableadb=0 \
     persist.vendor.radio.0x9e_not_callname=1 \
@@ -187,7 +174,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
     persist.vendor.radio.qcril_uim_vcc_feature=1 \
     persist.vendor.radio.relay_oprt_change=1 \
     persist.vendor.radio.sw_mbn_update=1 \
-    rild.libpath=/vendor/lib64/libril-qc-qmi-1.so \
     ro.build.vendorprefix=/vendor \
     ro.telephony.iwlan_operation_mode=legacy
 
@@ -218,17 +204,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.vendor.qti.sys.fw.trim_empty_percent=100 \
     ro.vendor.qti.sys.fw.trim_cache_percent=100 \
     ro.vendor.qti.sys.fw.trim_enable_memory=2147483648
-
-# USB
-PRODUCT_PROPERTY_OVERRIDES += \
-    ro.usb.bpt=2ec1 \
-    ro.usb.bpt_adb=2ec5 \
-    ro.usb.bpteth=2ec3 \
-    ro.usb.bpteth_adb=2ec6 \
-    ro.usb.mtp=2e82 \
-    ro.usb.mtp_adb=2e76 \
-    ro.usb.ptp=2e83 \
-    ro.usb.ptp_adb=2e84
 
 # Wi-Fi
 PRODUCT_PROPERTY_OVERRIDES += \

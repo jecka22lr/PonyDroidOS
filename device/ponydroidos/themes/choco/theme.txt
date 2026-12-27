@@ -1,0 +1,11 @@
+wall=temple
+name=Chocolate
+light=0
+accent=E8A070
+sel=6A2A22
+ink=FFF4EA
+inkOn=FFFFFF
+num=E8B8A0
+lock=FFFFFF
+bar=3A1612
+barText=FFF4EA

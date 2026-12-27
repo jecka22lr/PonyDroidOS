@@ -1,0 +1,12 @@
+wall=tram
+name=Robots
+light=1
+accent=7A6654
+sel=D8CABC
+ink=3A3028
+inkOn=3A3028
+num=857565
+lock=FFFFFF
+bar=EAE4DC
+barText=3A3028
+darkMarks=1

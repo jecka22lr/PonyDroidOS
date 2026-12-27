@@ -9,6 +9,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Device
 $(call inherit-product, device/kyocera/kyf42/device.mk)
 
+TARGET_DISABLE_BLUR := true
 # Common Lineage/crDroid stuff
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
@@ -28,3 +29,6 @@ PRODUCT_GMS_CLIENTID_BASE := android-kyocera
 PRODUCT_BUILD_PROP_OVERRIDES += \
     TARGET_DEVICE=KYF42 \
     PRODUCT_NAME=KYF42_jp_kdi
+
+# Languages: each one more costs about 2 MB. Set last, so it replaces Android's list of ninety
+PRODUCT_LOCALES := en_US en_GB ja_JP

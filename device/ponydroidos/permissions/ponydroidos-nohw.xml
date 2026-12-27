@@ -9,4 +9,12 @@
     <unavailable-feature name="android.hardware.camera.front" />
     <unavailable-feature name="android.software.nfc.beam" />
     <unavailable-feature name="android.sofware.nfc.beam" />
+    <!-- lean: without these Android doesn't start the services behind them -->
+    <unavailable-feature name="android.software.print" />
+    <unavailable-feature name="android.software.backup" />
+    <unavailable-feature name="android.software.managed_users" />
+    <!-- the page of the backup service, which isn't there -->
+    <component-override package="com.android.settings">
+        <component class=".backup.UserBackupSettingsActivity" enabled="false" />
+    </component-override>
 </permissions>

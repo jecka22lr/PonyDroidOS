@@ -2,6 +2,7 @@
 // Copyright (C) 2026 PonyDroidOS
 package org.ponydroidos.messages;
 
+import org.ponydroidos.look.T9;
 import static org.ponydroidos.t.Tr.tr;
 
 import android.content.Intent;
@@ -69,7 +70,7 @@ public class To extends Page {
         @Override public long getItemId(int i) { return i; }
         /** Fills a row, with a tick when picked. */
         @Override public View getView(int i, View v, ViewGroup g) {
-            LinearLayout l = (LinearLayout) v; if (l == null) { l = new LinearLayout(To.this); l.setGravity(Gravity.CENTER_VERTICAL); l.setPadding(dp(10), dp(5), dp(10), dp(5)); l.setMinimumHeight(dp(50)); l.addView(new ImageView(To.this), new LinearLayout.LayoutParams(dp(36), dp(36))); LinearLayout t = new LinearLayout(To.this); t.setOrientation(LinearLayout.VERTICAL); t.setPadding(dp(10), 0, 0, 0); for (int n = 0; n < 2; n++) { TextView x = new TextView(To.this); x.setTextSize(n == 0 ? 17 : 13); x.setTextColor(n == 0 ? k.text : k.dim); x.setSingleLine(); x.setEllipsize(TextUtils.TruncateAt.END); t.addView(x); } l.addView(t, new LinearLayout.LayoutParams(0, -2, 1)); }
+            LinearLayout l = (LinearLayout) v; if (l == null) { l = new LinearLayout(To.this); l.setGravity(Gravity.CENTER_VERTICAL); l.setPadding(dp(10), dp(5), dp(10), dp(5)); l.setMinimumHeight(dp(52)); l.addView(new ImageView(To.this), new LinearLayout.LayoutParams(dp(36), dp(36))); LinearLayout t = new LinearLayout(To.this); t.setOrientation(LinearLayout.VERTICAL); t.setPadding(dp(10), 0, 0, 0); for (int n = 0; n < 2; n++) { TextView x = new TextView(To.this); x.setTextSize(n == 0 ? 17.5f : 13); if (n == 0) x.setTypeface(android.graphics.Typeface.DEFAULT_BOLD); x.setTextColor(n == 0 ? k.text : k.dim); x.setSingleLine(); x.setEllipsize(TextUtils.TruncateAt.END); t.addView(x); } l.addView(t, new LinearLayout.LayoutParams(0, -2, 1)); }
             LinearLayout t = (LinearLayout) l.getChildAt(1); TextView a = (TextView) t.getChildAt(0), b = (TextView) t.getChildAt(1); Object o = items.get(i);
             if (o instanceof String) { a.setText(tr(R.string.send_to, o)); b.setVisibility(View.GONE); ((ImageView) l.getChildAt(0)).setImageBitmap(face("", null, null)); }
             else { One x = (One) o; a.setText((to.contains(x) ? "✓ " : "") + x.name); b.setVisibility(View.VISIBLE); b.setText(x.number + " · " + x.kind); ((ImageView) l.getChildAt(0)).setImageBitmap(face(x.name, x.pic, rows::notifyDataSetChanged)); } return l;

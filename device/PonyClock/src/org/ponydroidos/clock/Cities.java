@@ -53,7 +53,7 @@ public class Cities extends Activity {
         lv.setOnItemClickListener((p, v, pos, id) -> pick(pos));
         l.addView(lv, new LinearLayout.LayoutParams(-1, 0, 1));
         org.ponydroidos.look.KeyBar bar = ui.keyBar();
-        ui.keys(bar, ui.key("CLR", tr(R.string.back)), ui.key("OK", tr(R.string.add)), ui.key("2-9", tr(R.string.spell)));
+        ui.keys(bar, ui.key("CLR", tr(R.string.back)), ui.key("OK", tr(R.string.add)), null);
         l.addView(bar);
         setContentView(l);
         long now = System.currentTimeMillis();
@@ -157,7 +157,7 @@ public class Cities extends Activity {
                 r = new LinearLayout(Cities.this);
                 r.setOrientation(LinearLayout.VERTICAL);
                 r.setPadding(ui.dp(16), ui.dp(7), ui.dp(16), ui.dp(7));
-                TextView n = ui.text(16, ui.text); n.setSingleLine(); r.addView(n);
+                TextView n = ui.name(); n.setSingleLine(); r.addView(n);
                 TextView s = ui.text(13, ui.dim); s.setSingleLine(); r.addView(s);
             }
             City c = shown.get(p);

@@ -1,0 +1,11 @@
+wall=yokohama
+name=Drip
+light=0
+accent=FF8A28
+sel=3A22B8
+ink=FFFFFF
+inkOn=FFFFFF
+num=FF8AC4
+lock=FFFFFF
+bar=0C0818
+barText=FFFFFF

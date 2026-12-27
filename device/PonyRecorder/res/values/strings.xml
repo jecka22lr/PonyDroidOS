@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Recorder</string>
+    <string name="none">No recordings yet.\nPress # to record.</string>
+    <string name="recording">Recording</string>
+    <string name="cannot">The microphone could not be started</string>
+    <string name="new_short">Record</string>
+    <string name="save">Save</string>
+    <string name="play">Play</string>
+    <string name="stop">Stop</string>
+    <string name="menu">Menu</string>
+    <string name="send">Send</string>
+    <string name="rename">Rename</string>
+    <string name="delete">Delete</string>
+    <string name="delete_q">Delete %s?</string>
+</resources>

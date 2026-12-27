@@ -1,0 +1,14 @@
+name=Off
+by=No pictures, nothing that moves
+art=white
+still=1
+light=1
+accent=3D5A80
+sel=C7D5E6
+ink=20262E
+inkOn=0B1A2C
+num=6B7683
+lock=FFFFFF
+bar=D9DEE4
+barText=1D2630
+darkMarks=1

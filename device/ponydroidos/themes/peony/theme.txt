@@ -1,0 +1,12 @@
+wall=himeji
+name=Ink Peony
+light=1
+accent=D83020
+sel=F4C8BC
+ink=201C1A
+inkOn=201C1A
+num=807870
+lock=FFFFFF
+bar=ECE8E0
+barText=201C1A
+darkMarks=1

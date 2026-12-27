@@ -19,7 +19,8 @@
 
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <integer name="config_buttonBrightnessSettingDefault">0</integer>
-    <!-- PonyDroidOS K7e: no significant-motion sensor here; doze uses the ADSP tilt detector (type 22),
-         or it never gets past light idle -->
-    <integer name="config_autoPowerModeAnyMotionSensor">22</integer>
+    <!-- No motion sensor runs (Qualcomm's daemon for it was awake all day): deep standby goes by the time alone, or it would
+         never get past light idle. That also lets the phone sleep deeply in a pocket. -->
+    <bool name="config_autoPowerModeUseMotionSensor">false</bool>
+    <bool name="config_supportAutoRotation">false</bool>
 </resources>

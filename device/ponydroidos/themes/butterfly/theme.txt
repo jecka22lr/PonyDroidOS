@@ -1,0 +1,11 @@
+wall=nightsakura
+name=Night Butterfly
+light=0
+accent=40D0C8
+sel=143C70
+ink=FFFFFF
+inkOn=FFFFFF
+num=8CD8E0
+lock=FFFFFF
+bar=060A18
+barText=FFFFFF

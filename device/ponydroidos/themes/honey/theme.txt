@@ -1,0 +1,12 @@
+wall=sunset
+name=Honeycomb
+light=1
+accent=C87800
+sel=FFE27A
+ink=4A2A00
+inkOn=4A2A00
+num=9A6410
+lock=FFFFFF
+bar=FFECB0
+barText=4A2A00
+darkMarks=1

@@ -11,7 +11,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.database.ContentObserver;
-import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -28,7 +27,7 @@ import org.ponydroidos.clock.engine.Prefs;
 import java.util.ArrayList;
 import java.util.List;
 
-/** The clock: four tabs on one light screen. Left and right change the tab, holding 1 to 4 jumps to one, * opens the menu. */
+/** The clock: four pages under one title. Left and right turn the page, holding 1 to 4 jumps to one, * opens the menu. */
 public class Clock extends Activity {
     public static final String EXTRA_TAB = "tab", EXTRA_ALARM_ID = "alarm_id", ACTION_CHANGED = "org.ponydroidos.clock.CHANGED";
     public static final int TAB_ALARMS = 0, TAB_TIMER = 1, TAB_STOPWATCH = 2, TAB_WORLD = 3;
@@ -37,7 +36,8 @@ public class Clock extends Activity {
 
     Ui ui;
     private Page[] pages;
-    private TextView[] tabs;
+    private TextView title, count;
+    private String[] names;
     private FrameLayout body;
     org.ponydroidos.look.KeyBar keyBar;
     private int tab = -1;
@@ -68,14 +68,11 @@ public class Clock extends Activity {
         LinearLayout l = new LinearLayout(this);
         l.setOrientation(LinearLayout.VERTICAL);
         LinearLayout bar = new LinearLayout(this);
-        String[] names = {tr(R.string.tab_alarms), tr(R.string.tab_timer), tr(R.string.tab_stopwatch), tr(R.string.tab_world)};
-        tabs = new TextView[names.length];
-        for (int i = 0; i < names.length; i++) {
-            TextView t = ui.text(14, ui.look.barText);
-            t.setText(names[i]); t.setGravity(Gravity.CENTER); t.setSingleLine(); t.setPadding(0, ui.dp(10), 0, ui.dp(8));
-            bar.addView(t, new LinearLayout.LayoutParams(0, -2, 1));
-            tabs[i] = t;
-        }
+        names = new String[]{tr(R.string.tab_alarms), tr(R.string.tab_timer), tr(R.string.tab_stopwatch), tr(R.string.tab_world)};
+        title = ui.text(19, ui.look.barText); title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD); title.setSingleLine(); ui.look.sign(title);
+        count = ui.text(13, ui.look.barText); count.setAlpha(.75f);
+        bar.setGravity(Gravity.CENTER_VERTICAL); bar.setPadding(ui.dp(11), ui.dp(3), ui.dp(11), ui.dp(4)); bar.setMinimumHeight(ui.dp(34));
+        bar.addView(title, new LinearLayout.LayoutParams(0, -2, 1)); bar.addView(count);
         bar.setBackground(ui.look.titleBar());
         l.addView(bar, new LinearLayout.LayoutParams(-1, -2));
         body = new FrameLayout(this);
@@ -109,19 +106,7 @@ public class Clock extends Activity {
         if (t == tab) { pages[t].focus(); return; }
         if (tab >= 0) pages[tab].root.setVisibility(View.GONE);
         tab = t;
-        for (int i = 0; i < tabs.length; i++) {
-            boolean on = i == t;
-            tabs[i].setTextColor(ui.look.barText); tabs[i].setAlpha(on ? 1 : .65f);
-            tabs[i].setTypeface(null, on ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
-            GradientDrawable g = new GradientDrawable();
-            g.setColor(ui.accent);
-            if (on) {
-                android.graphics.drawable.LayerDrawable u = new android.graphics.drawable.LayerDrawable(new android.graphics.drawable.Drawable[]{g});
-                u.setLayerHeight(0, ui.dp(3)); u.setLayerGravity(0, Gravity.BOTTOM | Gravity.FILL_HORIZONTAL);
-                u.setLayerInsetLeft(0, ui.dp(10)); u.setLayerInsetRight(0, ui.dp(10));
-                tabs[i].setBackground(u);
-            } else tabs[i].setBackground(null);
-        }
+        title.setText(names[t]); count.setText("\u25c0 " + (t + 1) + "/" + names.length + " \u25b6");
         Page p = pages[t];
         p.root.setVisibility(View.VISIBLE);
         p.reload(); p.shown(); p.focus(); p.keys();

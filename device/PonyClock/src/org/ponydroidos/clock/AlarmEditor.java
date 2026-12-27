@@ -83,7 +83,7 @@ public class AlarmEditor extends Activity {
         timeRow.setGravity(Gravity.CENTER);
         timeRow.setPadding(0, ui.dp(10), 0, ui.dp(10));
         timeRow.setFocusable(true); timeRow.setClickable(true); timeRow.setBackground(ui.focus()); timeRow.setDefaultFocusHighlightEnabled(false);
-        time = ui.text(56, ui.text); timeRow.addView(time);
+        time = ui.figures(60, ui.text); timeRow.addView(time);
         ampm = ui.text(20, ui.text); ampm.setPadding(ui.dp(6), 0, 0, 0); timeRow.addView(ampm);
         timeRow.setOnClickListener(v -> { typed = ""; time(); Toast.makeText(this, tr(R.string.type_time), Toast.LENGTH_SHORT).show(); });
         rows.addView(timeRow, new LinearLayout.LayoutParams(-1, -2));
@@ -186,8 +186,8 @@ public class AlarmEditor extends Activity {
     /** Says at the bottom what the keys do on this row. */
     private void keys() {
         View f = getCurrentFocus();
-        String[] mid = f == timeRow ? ui.key("0-9", tr(R.string.type_time_short)) : ui.key("OK", tr(R.string.change));
-        String[] right = f == timeRow ? (h24() ? ui.key("◀▶", tr(R.string.minute_steps)) : ui.key("#", "AM/PM")) : null;
+        String[] mid = f == timeRow ? null : ui.key("OK", tr(R.string.change));
+        String[] right = f == timeRow && !h24() ? ui.key("#", "AM/PM") : null;
         ui.keys(keyBar, ui.key("CLR", tr(R.string.save)), mid, right);
     }
 

@@ -1,9 +1,0 @@
-service kyf42_stickers /system/bin/kyf42-stickers.sh
-    class late_start
-    user root
-    group root media_rw sdcard_rw everybody
-    oneshot
-    disabled
-
-on property:sys.boot_completed=1
-    start kyf42_stickers

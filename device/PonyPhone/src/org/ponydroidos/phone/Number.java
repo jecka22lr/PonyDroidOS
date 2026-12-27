@@ -42,7 +42,7 @@ public class Number extends Page {
         @Override public long getItemId(int i) { return i; }
         /** Fills a row: when, and how long. */
         @Override public View getView(int i, View v, ViewGroup g) {
-            LinearLayout l = (LinearLayout) v; if (l == null) { l = new LinearLayout(Number.this); l.setOrientation(LinearLayout.VERTICAL); l.setPadding(dp(14), dp(6), dp(12), dp(6)); for (int n = 0; n < 2; n++) { TextView t = new TextView(Number.this); t.setTextSize(n == 0 ? 16 : 13); t.setTextColor(n == 0 ? android.content.res.ColorStateList.valueOf(k.text) : k.soft()); l.addView(t); } }
+            LinearLayout l = (LinearLayout) v; if (l == null) { l = new LinearLayout(Number.this); l.setOrientation(LinearLayout.VERTICAL); l.setPadding(dp(14), dp(6), dp(12), dp(6)); for (int n = 0; n < 2; n++) { TextView t = new TextView(Number.this); t.setTextSize(n == 0 ? 17.5f : 13); if (n == 0) t.setTypeface(android.graphics.Typeface.DEFAULT_BOLD); t.setTextColor(n == 0 ? android.content.res.ColorStateList.valueOf(k.text) : k.soft()); l.addView(t); } }
             Calls.Call c = items.get(i); ((TextView) l.getChildAt(0)).setText(DateUtils.formatDateTime(Number.this, c.date, DateUtils.FORMAT_SHOW_WEEKDAY | DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_ABBREV_ALL | DateUtils.FORMAT_SHOW_TIME));
             ((TextView) l.getChildAt(1)).setText(Main.mark(c.type) + "  " + Main.kind(c.type) + (c.length > 0 ? " · " + DateUtils.formatElapsedTime(c.length) : c.type == CallLog.Calls.OUTGOING_TYPE ? " · " + tr(R.string.no_answer) : "")); return l;
         }

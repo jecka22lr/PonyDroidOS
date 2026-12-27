@@ -24,8 +24,7 @@ final class Bar extends View {
 	Emojis emojis;
 	private final EquestrianT9 ime;
 	private final PonyLook look;
-	/** cap = the glossy key of the Flipped theme, null with the others. */
-	private final Drawable back, picked, cap;
+	private final Drawable back, picked;
 	private final TextPaint words = new TextPaint(Paint.ANTI_ALIAS_FLAG), small = new TextPaint(Paint.ANTI_ALIAS_FLAG);
 	private final Paint plate = new Paint(Paint.ANTI_ALIAS_FLAG);
 	private final float d;
@@ -47,8 +46,7 @@ final class Bar extends View {
 		small.setTypeface(Typeface.DEFAULT);
 		row = Math.round(words.getFontSpacing() + 12 * d);
 		cell = Math.round(Math.max(small.getFontSpacing() + 14 * d, 34 * d));
-		back = look.keyBar(); picked = look.plate(PonyLook.TILE, true, true);
-		cap = look.flip == null ? null : new org.ponydroidos.look.Flip.Plate(look.flip, org.ponydroidos.look.Flip.CAP, false, 6 * d / 1.4f, d / 1.4f, 3 * d / 1.4f);
+		back = look.keyBar(); picked = look.selected();
 	}
 	/** Changes when the bar has to be made anew. Accent and dark mode are the system's business: it asks for a new one itself. */
 	static String look(EquestrianT9 c) { return android.provider.Settings.System.getString(c.getContentResolver(), PonyLook.THEME) + c.settings.getTextSize(); }
@@ -92,13 +90,16 @@ final class Bar extends View {
 		if (scroll > a) scroll = a; else if (scroll < b - w) scroll = b - w;
 		scroll = Math.max(0, Math.min(scroll, at[n] - w));
 		float base = row / 2f - (words.ascent() + words.descent()) / 2 + d;
+		// as in i-mode's conversion list: plain cells with a thin line between them, the picked one filled
+		plate.setStyle(Paint.Style.FILL); plate.setColor(look.screen()); c.drawRect(0, d, w, row, plate); plate.setColor(look.line());
 		for (int i = 0; i < n; i++) {
 			float x = at[i] - scroll, wide = at[i + 1] - at[i];
 			if (x > w || x + wide < 0) continue;
 			if (rtl) x = w - x - wide;
 			boolean on = i == s.selected;
-			if (on) { picked.setBounds(Math.round(x + d), Math.round(5 * d), Math.round(x + wide - d), Math.round(row - 3 * d)); picked.draw(c); }
-			words.setColor(on ? look.onPlate(PonyLook.TILE, true, true) : look.keyText());
+			if (on) { picked.setBounds(Math.round(x), Math.round(d), Math.round(x + wide), row); picked.draw(c); }
+			else c.drawRect(x + wide - d, 5 * d, x + wide, row - 4 * d, plate);
+			words.setColor(on ? look.selectedText() : look.screenText());
 			c.drawText(s.visible.get(i), x + (wide - words.measureText(s.visible.get(i))) / 2, base, words);
 		}
 	}
@@ -128,13 +129,10 @@ final class Bar extends View {
 	private float key(Canvas c, String s, float x, float mid, float h, float max) {
 		small.setTypeface(Typeface.DEFAULT_BOLD);
 		s = TextUtils.ellipsize(s, small, max, TextUtils.TruncateAt.END).toString();
-		float t = small.measureText(s), wide = Math.max(h, t + 12 * d), r = h / 2 * look.round;
-		if (cap != null) { cap.setBounds(Math.round(x), Math.round(mid - h / 2), Math.round(x + wide), Math.round(mid + h / 2)); cap.draw(c); small.setColor(look.flip.on); }
-		else {
-			plate.setColor(look.accent);
-			c.drawRoundRect(x, mid - h / 2, x + wide, mid + h / 2, r, r, plate);
-			small.setColor(PonyLook.on(look.accent));
-		}
+		float t = small.measureText(s), wide = Math.max(h, t + 12 * d);
+		plate.setColor(look.keyText()); plate.setStyle(Paint.Style.STROKE); plate.setStrokeWidth(1.4f * d);
+		c.drawRoundRect(x + d, mid - h / 2 + d, x + wide - d, mid + h / 2 - d, 3 * d, 3 * d, plate); plate.setStyle(Paint.Style.FILL);
+		small.setColor(look.keyText());
 		c.drawText(s, x + (wide - t) / 2, mid - (small.ascent() + small.descent()) / 2, small);
 		small.setTypeface(Typeface.DEFAULT);
 		return wide;

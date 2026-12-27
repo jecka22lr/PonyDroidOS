@@ -2,6 +2,7 @@
 // Copyright (C) 2026 PonyDroidOS
 package org.ponydroidos.contacts;
 
+import org.ponydroidos.look.T9;
 import static org.ponydroidos.t.Tr.tr;
 import static org.ponydroidos.t.Tr.trn;
 

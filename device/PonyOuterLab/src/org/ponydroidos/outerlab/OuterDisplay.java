@@ -26,10 +26,6 @@ final class OuterDisplay {
     long mSkipped;
     private final int[] mPixels = new int[W * H];
     volatile boolean flip180;
-    volatile boolean invert;
-    volatile int threshold = 110;
-    volatile boolean dither;
-    private static final int[] BAYER = {0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5};
     private long mFrames, mFpsStart;
     volatile float fps;
     String lastError = "";
@@ -93,11 +89,10 @@ final class OuterDisplay {
         return false;
     }
 
-    /** Stealth mode: panel and side LED dark until switched off again (calls optionally still shown). */
-    static volatile boolean stealth, stealthCalls, callUp;
-    static volatile boolean stealthNotifs, notifUp;   // PonyDroidOS K5c: stealth can let notifications through
+    /** Stealth mode: the panel is dark until this is switched off again. */
+    static volatile boolean stealth;
     /** Whether stealth keeps the screen dark right now. */
-    static boolean hidden() { return stealth && !(stealthCalls && callUp) && !(stealthNotifs && notifUp); }
+    static boolean hidden() { return stealth; }
 
     private volatile boolean mPowered = true;
 
@@ -105,6 +100,9 @@ final class OuterDisplay {
     void power(boolean on) {
         writeSys(SYS + "blank", on ? "0" : "4");
     }
+
+    /** Told when the panel goes on, so the drawing thread can sleep while it is off. */
+    Runnable onPower;
 
     /** Panel off = blank and stop pushing. Panel on = reopen, the same path as Start (unblank alone doesn't wake it). */
     synchronized void setPower(boolean on) {
@@ -114,6 +112,7 @@ final class OuterDisplay {
             close();
             open();
             java.util.Arrays.fill(mLastFrame, (byte) 1);
+            if (onPower != null) onPower.run();
         } else {
             power(false);
         }
@@ -128,17 +127,13 @@ final class OuterDisplay {
         if (!mPowered) return true;
         if (mFb == null && !open()) return false;
         b.getPixels(mPixels, 0, W, 0, 0, W, H);
-        int t = threshold;
         for (int i = 0; i < W * H; i++) {
             int src = flip180 ? (W * H - 1 - i) : i;
             int p = mPixels[src];
             int a = (p >>> 24);
             int r = (p >> 16) & 0xff, g = (p >> 8) & 0xff, bl = p & 0xff;
             int lum = ((r * 77 + g * 150 + bl * 29) >> 8) * a / 255;
-            boolean on = dither
-                    ? lum * 16 > BAYER[((i / W) & 3) * 4 + ((i % W) & 3)] * 255 + 128
-                    : lum >= t;
-            if (invert) on = !on;
+            boolean on = lum >= 110;
             byte v = on ? (byte) 0xff : 0;
             mFrame[i * 2] = v;
             mFrame[i * 2 + 1] = v;

@@ -58,8 +58,8 @@ public class Reader extends Activity {
     /** Builds the screen, then copies and reads the file away from it. */
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b); requestWindowFeature(android.view.Window.FEATURE_NO_TITLE); k = new PonyLook(this); d = getResources().getDisplayMetrics().density; sp = getSharedPreferences("reader", 0); size = sp.getFloat("size", 16);
-        LinearLayout l = new LinearLayout(this); l.setOrientation(LinearLayout.VERTICAL); LinearLayout head = new LinearLayout(this); head.setGravity(Gravity.CENTER_VERTICAL); head.setBackground(k.titleBar()); head.setPadding(dp(12), dp(6), dp(12), dp(7)); head.setMinimumHeight(dp(40));
-        title = new TextView(this); title.setTextSize(17); title.setTextColor(k.barText); title.setSingleLine(); title.setEllipsize(TextUtils.TruncateAt.MIDDLE); head.addView(title, new LinearLayout.LayoutParams(0, -2, 1)); where = new TextView(this); where.setTextSize(14); where.setTextColor(k.barText); where.setPadding(dp(8), 0, 0, 0); head.addView(where);
+        LinearLayout l = new LinearLayout(this); l.setOrientation(LinearLayout.VERTICAL); LinearLayout head = new LinearLayout(this); head.setGravity(Gravity.CENTER_VERTICAL); head.setBackground(k.titleBar()); head.setPadding(dp(11), dp(3), dp(11), dp(4)); head.setMinimumHeight(dp(34));
+        title = new TextView(this); title.setTextSize(19); title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD); title.setTextColor(k.barText); title.setSingleLine(); title.setEllipsize(TextUtils.TruncateAt.MIDDLE); head.addView(title, new LinearLayout.LayoutParams(0, -2, 1)); where = new TextView(this); where.setTextSize(14); where.setTextColor(k.barText); where.setPadding(dp(8), 0, 0, 0); head.addView(where);
         l.addView(head, new LinearLayout.LayoutParams(-1, -2)); body = new FrameLayout(this); l.addView(body, new LinearLayout.LayoutParams(-1, 0, 1)); note = new TextView(this); note.setTextSize(16); note.setTextColor(k.dim); note.setGravity(Gravity.CENTER); note.setPadding(dp(20), 0, dp(20), 0); note.setText(tr(R.string.loading)); body.addView(note, new FrameLayout.LayoutParams(-1, -1));
         bar = new KeyBar(this); bar.setVisibility(View.GONE); l.addView(bar, new LinearLayout.LayoutParams(-1, -2)); setContentView(l);
         Uri u = getIntent().getData(); if (u == null) u = getIntent().getParcelableExtra(Intent.EXTRA_STREAM); if (u == null || !"content".equals(u.getScheme())) { note.setText(tr(R.string.cant)); return; }
@@ -103,7 +103,7 @@ public class Reader extends Activity {
     /** How far down we are, in percent. */
     private void at() { if (lv == null || all.isEmpty()) return; int n = lv.getLastVisiblePosition(); where.setText(done && !lv.canScrollList(1) ? "100 %" : Math.max(0, lv.getFirstVisiblePosition()) * 100 / Math.max(1, all.size()) + (done ? " %" : " %…")); }
     /** Says at the bottom what the keys do. */
-    private void keys() { bar.setVisibility(View.VISIBLE); bar.set("✱", tr(R.string.menu), "1 3", tr(R.string.size), "#", tr(pdf != null ? R.string.page : R.string.find)); }
+    private void keys() { bar.set("✱", tr(R.string.menu), "#", tr(pdf != null ? R.string.page : R.string.find)); }
     /** A short message. */
     private void toast(String s) { Toast.makeText(this, s, Toast.LENGTH_SHORT).show(); }
 
@@ -218,7 +218,7 @@ public class Reader extends Activity {
         @Override protected void onMeasure(int w, int h) { setMeasuredDimension(MeasureSpec.getSize(w), Math.round(p.getTextSize() * 1.7f)); }
         /** Draws the cells; the row number stays in place while the rest moves sideways. */
         @Override protected void onDraw(Canvas c) {
-            c.drawColor(hl); float u = letter(), h = getHeight(), y = h / 2 - (p.ascent() + p.descent()) / 2, first = columns(0) * u, x = first - side; c.save(); c.clipRect(first, 0, getWidth(), h);
+            p.setColor(hl); c.drawRect(0, 0, getWidth(), getHeight(), p); float u = letter(), h = getHeight(), y = h / 2 - (p.ascent() + p.descent()) / 2, first = columns(0) * u, x = first - side; c.save(); c.clipRect(first, 0, getWidth(), h);
             for (int i = 1; i < b.cells.length && x < getWidth(); i++) { float w = columns(i) * u; if (x + w > first) { p.setColor(k.text); c.drawText(TextUtils.ellipsize(b.cells[i], p, w - u, TextUtils.TruncateAt.END).toString(), x + u / 2, y, p); p.setColor(k.dim & 0xFFFFFF | 0x50000000); c.drawRect(x, 0, x + 1, h, p); } x += w; }
             c.restore(); p.setColor(k.dim); c.drawText(b.cells[0].toString(), u / 2, y, p); p.setColor(k.dim & 0xFFFFFF | 0x50000000); c.drawRect(0, h - 1, getWidth(), h, p);
         }

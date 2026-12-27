@@ -1,0 +1,12 @@
+wall=shinjuku
+name=Steel
+light=1
+accent=4A6A7C
+sel=C2D4DC
+ink=1C2830
+inkOn=1C2830
+num=566872
+lock=FFFFFF
+bar=DCE6EA
+barText=1C2830
+darkMarks=1

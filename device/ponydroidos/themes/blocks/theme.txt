@@ -1,0 +1,11 @@
+wall=bamboodark
+name=Blocks
+light=0
+accent=00B8C4
+sel=E0006C
+ink=FFFFFF
+inkOn=FFFFFF
+num=F0E850
+lock=FFFFFF
+bar=101010
+barText=FFFFFF

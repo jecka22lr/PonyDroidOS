@@ -37,6 +37,8 @@ final class Library {
         Uri uri() { return uri != null ? uri : ContentUris.withAppendedId(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, id); }
         /** The address of its cover. */
         Uri art() { return ContentUris.withAppendedId(MediaStore.Audio.Albums.EXTERNAL_CONTENT_URI, albumId); }
+        /** Without an album of its own. Android then takes the folder's name, so songs that don't belong together would share one cover. */
+        boolean loose() { return track == 0 && album.equals(new File(folder()).getName()); }
         /** The folder it is in. */
         String folder() { int i = path.lastIndexOf('/'); return i < 0 ? "" : path.substring(0, i); }
         /** The same song, also after the list was read again. */
@@ -79,7 +81,12 @@ final class Library {
     private static void order(List<Song> l, int by) { if (by == ALBUM) l.sort((a, b) -> a.track != b.track ? Integer.compare(a.track, b.track) : a.path.compareTo(b.path)); else if (by == FOLDER) l.sort((a, b) -> a.path.compareToIgnoreCase(b.path)); else l.sort((a, b) -> { int x = a.album.compareToIgnoreCase(b.album); return x != 0 ? x : Integer.compare(a.track, b.track); }); }
 
     /** The cover, no bigger than needed. */
-    static Bitmap art(Context c, Song s, int side) { if (s.id < 0) return null; try { return c.getContentResolver().loadThumbnail(s.art(), new Size(side, side), null); } catch (IOException | RuntimeException e) { try { return c.getContentResolver().loadThumbnail(s.uri(), new Size(side, side), null); } catch (IOException | RuntimeException f) { return null; } } }
+    static Bitmap art(Context c, Song s, int side) { if (s.id < 0) return inside(c, s.uri(), side); try { if (s.loose()) return c.getContentResolver().loadThumbnail(s.uri(), new Size(side, side), null); return c.getContentResolver().loadThumbnail(s.art(), new Size(side, side), null); } catch (IOException | RuntimeException e) { if (s.loose()) return null; try { return c.getContentResolver().loadThumbnail(s.uri(), new Size(side, side), null); } catch (IOException | RuntimeException f) { return null; } } }
+
+    /** The cover inside a file that another app handed over, which Android's scanner doesn't know. */
+    private static Bitmap inside(Context c, Uri u, int side) {
+        android.media.MediaMetadataRetriever r = new android.media.MediaMetadataRetriever(); try { r.setDataSource(c, u); byte[] b = r.getEmbeddedPicture(); if (b == null) return null; android.graphics.BitmapFactory.Options o = new android.graphics.BitmapFactory.Options(); o.inJustDecodeBounds = true; android.graphics.BitmapFactory.decodeByteArray(b, 0, b.length, o); o.inSampleSize = Math.max(1, Math.min(o.outWidth, o.outHeight) / side); o.inJustDecodeBounds = false; return android.graphics.BitmapFactory.decodeByteArray(b, 0, b.length, o); } catch (RuntimeException e) { return null; } finally { r.release(); }
+    }
 
     // ---- what we remember. By path: Android's own numbers change when a card is read anew
 

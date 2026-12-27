@@ -37,10 +37,7 @@ final class TimerPage extends Page {
     @Override View build() {
         LinearLayout l = new LinearLayout(a);
         l.setOrientation(LinearLayout.VERTICAL);
-        big = ui.text(52, ui.text);
-        big.setGravity(Gravity.CENTER); big.setSingleLine(); big.setPadding(0, ui.dp(8), 0, 0);
-        big.setFontFeatureSettings("tnum");
-        l.addView(big, new LinearLayout.LayoutParams(-1, -2));
+        big = ui.display(l, 50);
         sub = ui.text(14, ui.dim);
         sub.setGravity(Gravity.CENTER); sub.setSingleLine(); sub.setPadding(0, 0, 0, ui.dp(8));
         l.addView(sub, new LinearLayout.LayoutParams(-1, -2));
@@ -90,7 +87,7 @@ final class TimerPage extends Page {
     /** The typed digits as text. */
     private String entryText() {
         String e = ("000000" + entry).substring(entry.length());
-        return e.substring(0, 2) + "h " + e.substring(2, 4) + "m " + e.substring(4) + "s";
+        return e.substring(0, 2) + ":" + e.substring(2, 4) + ":" + e.substring(4);
     }
 
     /** Shows the highlighted timer big, or what is being typed. */
@@ -98,11 +95,11 @@ final class TimerPage extends Page {
         Timers.Timer t = selected();
         if (t == null) {
             big.setText(entryText());
-            big.setTextColor(entry.isEmpty() ? ui.dim : ui.accent);
+            big.setAlpha(entry.isEmpty() ? .6f : 1);
             sub.setText(tr(R.string.type_timer));
         } else {
             big.setText(Timers.format(t.left()));
-            big.setTextColor(t.state == Timers.EXPIRED ? ui.accent : t.state == Timers.RUNNING ? ui.text : ui.dim);
+            big.setAlpha(t.state == Timers.EXPIRED || t.state == Timers.RUNNING ? 1 : .6f);
             String st = t.state == Timers.RUNNING ? tr(R.string.running) : t.state == Timers.PAUSED ? tr(R.string.paused)
                     : t.state == Timers.EXPIRED ? tr(R.string.times_up) : tr(R.string.ready);
             sub.setText((t.label.isEmpty() ? "" : t.label + "  ·  ") + st + "  ·  " + Timers.format(t.length));
@@ -168,7 +165,7 @@ final class TimerPage extends Page {
     @Override void keys() {
         Timers.Timer t = selected();
         if (t == null) {
-            ui.keys(a.keyBar, ui.key("✱", tr(R.string.menu)), entry.isEmpty() ? ui.key("0-9", tr(R.string.type_time_short)) : ui.key("OK", tr(R.string.start)),
+            ui.keys(a.keyBar, ui.key("✱", tr(R.string.menu)), entry.isEmpty() ? null : ui.key("OK", tr(R.string.start)),
                     entry.isEmpty() ? null : ui.key("CLR", tr(R.string.delete_digit)));
             return;
         }
@@ -214,7 +211,7 @@ final class TimerPage extends Page {
         /** Fills a row. */
         @Override public View getView(int p, View v, ViewGroup parent) {
             if (p == list.size()) {
-                TextView t = v instanceof TextView ? (TextView) v : ui.text(16, ui.text);
+                TextView t = v instanceof TextView ? (TextView) v : ui.name();
                 t.setText("+  " + tr(R.string.new_timer));
                 t.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(12));
                 return t;
@@ -228,7 +225,7 @@ final class TimerPage extends Page {
             LinearLayout r = new LinearLayout(a);
             r.setGravity(Gravity.CENTER_VERTICAL);
             r.setPadding(ui.dp(16), ui.dp(10), ui.dp(16), ui.dp(10));
-            TextView time = ui.text(22, ui.text); time.setFontFeatureSettings("tnum");
+            TextView time = ui.figures(26, ui.text);
             r.addView(time, new LinearLayout.LayoutParams(-2, -2));
             TextView info = ui.text(14, ui.dim); info.setSingleLine(); info.setEllipsize(android.text.TextUtils.TruncateAt.END);
             info.setGravity(Gravity.END);

@@ -2,11 +2,11 @@ package org.ponydroidos.outerlab;
 
 import android.content.SharedPreferences;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Typeface;
 
 import java.text.SimpleDateFormat;
-import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 
@@ -18,272 +18,153 @@ final class PonyFaces {
 
     /** Charge time left in ms (-1 unknown), kept up to date by OuterService. */
     static volatile long fullMs = -1;
-    /** Accelerometer: lean -1..1 (sideways), slosh 0..1 (shake energy). Only fed while a fluid is on screen. */
-    static volatile float lean, slosh;
-    /** K7c: a seconds hand on every analog face (Outer Lab switch). */
-    static volatile boolean secondsHand;
-    /** When a fluid was last drawn (System.currentTimeMillis), so the sensor can stop when nothing shows it. */
-    static volatile long fluidAt;
 
     // ------------------------------------------------------------------ clock faces
 
-    static final String[] FACES = {"Classic", "Seven segment", "Fourteen segment", "Dot matrix", "Terminal",
-            "Pixel", "Gothic", "Seconds bar", "Binary", "Full screen", "Analog", "Analog only", "Tape", "Rectangular",
-            // K7d
-            "Split-flap", "Half and half", "Big seconds", "Odometer", "Words", "Roman", "Tally", "Day progress",
-            "Sun path", "Moon phase", "Pong", "Code rain", "Walker", "Typewriter", "Garakei status bar", "Hacker",
-            "Week strip", "Matrix", "Garakei standby", "Garakei counters", "Ghost LCD", "Pager", "Kaomoji",
-            "Pocket pet", "Boot screen", "Invaders", "Heartbeat", "Radar", "Countdown", "Equalizer", "Warp",
-            "Tilt cube"};   // K8r: Tilt cube
-    static final String[] FACE_FONTS = {null, "DSEG7-Classic.ttf", "DSEG14-Classic.ttf", "Doto.ttf", "VT323.ttf",
-            "Silkscreen.ttf", "PonyGothic16.ttf", null, null, null, null, null, null, null,
-            "Silkscreen.ttf", "Silkscreen.ttf", "DSEG7-Classic.ttf", "Silkscreen.ttf", "Silkscreen.ttf", "VT323.ttf", null, "VT323.ttf", "Silkscreen.ttf", "VT323.ttf", "Silkscreen.ttf", "VT323.ttf", "Silkscreen.ttf", "VT323.ttf", "DSEG7-Classic.ttf", "VT323.ttf", "DSEG7-Classic.ttf", "VT323.ttf", "DSEG7-Classic.ttf", "DSEG7-Classic.ttf", "DSEG7-Classic.ttf", null, "VT323.ttf", "Silkscreen.ttf", null, "Silkscreen.ttf", "VT323.ttf", "VT323.ttf", "VT323.ttf", null, "VT323.ttf", "DSEG7-Classic.ttf"};   // K7d, K8r
-    /** The fonts we ship, shown first in the font gallery. */
-    static final String[] BUNDLED = {"DSEG7-Classic.ttf", "DSEG14-Classic.ttf", "Doto.ttf", "VT323.ttf",
-            "Silkscreen.ttf", "PonyGothic16.ttf", "PonyPixel.ttf"};   // K8a
+    /** The five outer clocks of the Sharp SH-06A (docs/SH-06A-REFERENCES.md): sideways with marks, sideways time only, small with the date,
+     *  and the two upright ones. */
+    static final String[] FACES = {"Large", "Extra large", "With date", "Upright", "Upright, large", "Your own"};
 
-    /** Face 0 is the classic clock in the user's font; the rest bring their own font unless ownFont is off. */
-    static Scenes.Scene face(int f, Typeface userTf, boolean ownFont) {
-        if (f <= 0 || f >= FACES.length) return new Scenes.Clock(userTf);
-        return new Face(f, FACE_FONTS[f] == null || !ownFont ? userTf : Lib.font(FACE_FONTS[f]));
+    /** The clock with this number. */
+    static Scenes.Scene face(SharedPreferences p, int f) { return f == 5 ? new Own(p.getString("own_words", "")) : new Face(f < 0 || f >= FACES.length ? 0 : f); }
+
+    /** The clock that was chosen. The old key "clock_face" counted other faces, so it is not read any more. */
+    static Scenes.Scene face(SharedPreferences p) { return face(p, p.getInt("clock", 0)); }
+
+    /** People's own: their words over the time, in their font when they brought one (Settings > Advanced customisation). */
+    private static final class Own extends Scenes.Scene {
+        final String words; final Typeface font; final SimpleDateFormat hm = new SimpleDateFormat("HH:mm", Locale.US), md = new SimpleDateFormat("EEE M/d", Locale.getDefault());
+        Own(String words) {
+            this.words = words; Typeface f = Lib.DIGITS;
+            java.io.File mine = new java.io.File("/data/ponythemes/clock.ttf"); if (mine.exists()) try { f = Typeface.createFromFile(mine); } catch (RuntimeException e) { android.util.Log.w("PonyFaces", "own font", e); } font = f;
+        }
+        @Override boolean still() { return true; }
+        @Override String name() { return FACES[5]; }
+        @Override void draw(Canvas c, Paint p, long ms) {
+            Date now = new Date(); String t = hm.format(now), s = words.isEmpty() ? md.format(now) : words;
+            Scenes.text(p, Typeface.DEFAULT_BOLD, 10); c.drawText(android.text.TextUtils.ellipsize(s, new android.text.TextPaint(p), W - 2, android.text.TextUtils.TruncateAt.END).toString(), 1, 10, p);
+            Scenes.text(p, font, 23); float w = p.measureText(t); if (w > W - 2) p.setTextSize(23 * (W - 2) / w); c.drawText(t, (W - p.measureText(t)) / 2, H - 1, p);
+        }
     }
 
-    /** One watch face. The newer ones are in Faces2. */
-    static final class Face extends Scenes.Scene {
-        final int f; final Typeface tf;
-        final SimpleDateFormat hm = new SimpleDateFormat("HH:mm", Locale.getDefault());
-        final SimpleDateFormat date = new SimpleDateFormat("EEE d MMM", Locale.getDefault());
-        final SimpleDateFormat dayEn = new SimpleDateFormat("EEE", Locale.ENGLISH);
-        static final String JP = "日月火水木金土";
-        Face(int f, Typeface tf) { this.f = f; this.tf = tf; }
-        final Faces2 k2 = new Faces2();   // K7d
-        private SharedPreferences mPrefs;
-        /** The settings, when the service runs. */
-        private SharedPreferences prefs() {
-            if (mPrefs == null) { OuterService s = OuterService.instance; if (s != null) mPrefs = Lib.prefs(s); }
-            return mPrefs;
-        }
-        @Override boolean still() { return !Faces2.animated(f); }
-        @Override int fps() { return Faces2.fps(f); }   // K7e
+    /** One of the five. */
+    private static final class Face extends Scenes.Scene {
+        final int f;
+        final SimpleDateFormat hm = new SimpleDateFormat("HHmm", Locale.US), md = new SimpleDateFormat("M/d", Locale.US), day = new SimpleDateFormat("EEE", Locale.US);
+        Face(int f) { this.f = f; }
+        @Override boolean still() { return true; }
         @Override String name() { return FACES[f]; }
-
-        /** Point at fraction f (0 = 12 o'clock, clockwise) round the inside of the case: evenly spaced indices. */
-        private static void perim(float f, float l, float t, float r, float b, float[] out) {
-            float w = r - l, h = b - t, s = ((f % 1f) + 1f) % 1f * 2 * (w + h), cx = (l + r) / 2f;
-            if (s <= w / 2) { out[0] = cx + s; out[1] = t; return; } s -= w / 2;
-            if (s <= h) { out[0] = r; out[1] = t + s; return; } s -= h;
-            if (s <= w) { out[0] = r - s; out[1] = b; return; } s -= w;
-            if (s <= h) { out[0] = l; out[1] = b - s; return; } s -= h;
-            out[0] = l + s; out[1] = t;
-        }
-
-        private final float[] pt = new float[2];
-
-        /** K7c: a rectangular watch filling the panel: indices round the case, long hands, a date window at 3. */
-        private void rectWatch(Canvas c, Paint p, Calendar cal) {
-            p.reset(); p.setColor(0xffffffff); p.setAntiAlias(false);
-            final float cx = W / 2f, cy = H / 2f, l = 3, t = 3, r = W - 4, b = H - 4;
-            p.setStyle(Paint.Style.STROKE);
-            c.drawRoundRect(0.5f, 0.5f, W - 1.5f, H - 1.5f, 6, 6, p);
-            p.setStyle(Paint.Style.FILL);
-            float wx0 = W - 22, wx1 = W - 7, wy0 = cy - 6, wy1 = cy + 6;   // date window at 3 o'clock
-            for (int m = 0; m < 60; m++) {
-                perim(m / 60f, l, t, r, b, pt);
-                float x1 = pt[0], y1 = pt[1];
-                if (x1 >= wx0 - 2 && y1 >= wy0 - 2 && y1 <= wy1 + 2) continue;
-                if (m % 5 == 0) {
-                    float len = m % 15 == 0 ? 6 : 4;
-                    p.setStrokeWidth(m % 15 == 0 ? 2 : 1);
-                    if (y1 <= t || y1 >= b) c.drawLine(x1, y1, x1, y1 + (y1 <= t ? len : -len), p);
-                    else c.drawLine(x1, y1, x1 + (x1 >= r ? -len : len), y1, p);
-                } else c.drawPoint(x1, y1, p);
-            }
-            p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(1);
-            c.drawRect(wx0, wy0, wx1, wy1, p);
-            p.setStyle(Paint.Style.FILL);
-            Scenes.text(p, Lib.bold(tf), 10);
-            String d = String.valueOf(cal.get(Calendar.DAY_OF_MONTH));
-            c.drawText(d, (wx0 + wx1) / 2f - p.measureText(d) / 2f, Scenes.baseline(p, wy0, wy1 + 1), p);
-            p.reset(); p.setColor(0xffffffff); p.setAntiAlias(false);
-            float h = cal.get(Calendar.HOUR) + cal.get(Calendar.MINUTE) / 60f, mi = cal.get(Calendar.MINUTE) + cal.get(Calendar.SECOND) / 60f;
-            hand(c, p, h / 12f, 0.55f, 3, 0, cx, cy, l, t, r, b);
-            hand(c, p, mi / 60f, 0.85f, 2, 0, cx, cy, l, t, r, b);
-            if (secondsHand) hand(c, p, cal.get(Calendar.SECOND) / 60f, 0.95f, 1, 5, cx, cy, l, t, r, b);
-            c.drawCircle(cx, cy, 2, p);
-        }
-
-        private void hand(Canvas c, Paint p, float f, float frac, int width, float back,
-                          float cx, float cy, float l, float t, float r, float b) {
-            perim(f, l, t, r, b, pt);
-            float vx = pt[0] - cx, vy = pt[1] - cy, len = (float) Math.sqrt(vx * vx + vy * vy);
-            p.setStrokeWidth(width);
-            c.drawLine(cx - vx / len * back, cy - vy / len * back, cx + vx * frac, cy + vy * frac, p);
-        }
-
-        /** A round dial: 12 ticks, hour and minute hands, optional second hand. */
-        private void dial(Canvas c, Paint p, Calendar cal, float cx, float cy, float r, boolean seconds) {
-            p.reset(); p.setColor(0xffffffff); p.setAntiAlias(false);
-            p.setStyle(Paint.Style.STROKE);
-            c.drawCircle(cx, cy, r, p);
-            p.setStyle(Paint.Style.FILL);
-            for (int i = 0; i < 12; i++) {
-                double a = Math.PI * 2 * i / 12;
-                float in = i % 3 == 0 ? r - 4 : r - 2;
-                c.drawLine(cx + (float) Math.sin(a) * in, cy - (float) Math.cos(a) * in,
-                        cx + (float) Math.sin(a) * (r - 1), cy - (float) Math.cos(a) * (r - 1), p);
-            }
-            float h = cal.get(Calendar.HOUR) + cal.get(Calendar.MINUTE) / 60f, m = cal.get(Calendar.MINUTE) + cal.get(Calendar.SECOND) / 60f;
-            double ha = Math.PI * 2 * h / 12, ma = Math.PI * 2 * m / 60;
-            p.setStrokeWidth(2);
-            c.drawLine(cx, cy, cx + (float) Math.sin(ha) * r * 0.5f, cy - (float) Math.cos(ha) * r * 0.5f, p);
-            p.setStrokeWidth(1);
-            c.drawLine(cx, cy, cx + (float) Math.sin(ma) * r * 0.85f, cy - (float) Math.cos(ma) * r * 0.85f, p);
-            if (seconds) {
-                double sa = Math.PI * 2 * cal.get(Calendar.SECOND) / 60;
-                c.drawLine(cx - (float) Math.sin(sa) * 3, cy + (float) Math.cos(sa) * 3,
-                        cx + (float) Math.sin(sa) * (r - 2), cy - (float) Math.cos(sa) * (r - 2), p);
-            }
-            c.drawRect(cx - 1, cy - 1, cx + 1, cy + 1, p);
-        }
-        /** Draws the face. */
         @Override void draw(Canvas c, Paint p, long ms) {
             Date now = new Date();
-            Calendar cal = Calendar.getInstance();
-            boolean colon = cal.get(Calendar.SECOND) % 2 == 0;
             String t = hm.format(now);
-            if (f == 2) { k2.fourteen(c, p, cal, tf); return; }   // K7d fixes
-            if (f == 8) { k2.binary(c, p, cal); return; }
-            if (f >= Faces2.FIRST) { k2.draw(f, c, p, cal, ms, tf, prefs()); return; }
+            p.reset(); p.setColor(Color.WHITE); p.setAntiAlias(false);
             switch (f) {
-                case 1: {   // seven segment: big digits, blinking colon, seconds small
-                    Scenes.text(p, tf, 24);
-                    String s = colon ? t : t.replace(':', ' ');
-                    float w = p.measureText(s);
-                    float x = (W - 22 - w) / 2f;
-                    c.drawText(s, x, 30, p);
-                    Scenes.text(p, tf, 11);
-                    c.drawText(String.format(Locale.US, "%02d", cal.get(Calendar.SECOND)), x + w + 3, 30, p);
+                case 0: Marks.row(c, p, W, true); line(c, p, t, 3, 14, 26, 20, 6, 3, 3); return;
+                case 1: line(c, p, t, 1, 7, 28, 22, 6, 3, 2); return;
+                case 2:
+                    Marks.row(c, p, W, true); line(c, p, t, 42, 17, 18, 14, 4, 2, 2);
+                    Scenes.text(p, Lib.SMALL, 8);
+                    c.drawText(md.format(now), 2, 23, p); c.drawText(day.format(now).toUpperCase(Locale.US), 2, 32, p);
                     return;
-                }
-                case 2: {   // fourteen segment: time + day name in the same display font
-                    Scenes.text(p, tf, 20);
-                    String s = (colon ? t : t.replace(':', ' '));
-                    c.drawText(s, 2, 26, p);
-                    Scenes.text(p, tf, 11);
-                    String d = dayEn.format(now).toUpperCase(Locale.ENGLISH);
-                    c.drawText(d, W - p.measureText(d) - 2, 26, p);
-                    return;
-                }
-                case 4: {   // terminal: prompt, time, blinking block cursor, date below
-                    Scenes.text(p, tf, 22);
-                    String s = "> " + t;
-                    c.drawText(s, 1, 18, p);
-                    if (colon) c.drawRect(3 + p.measureText(s), 5, 3 + p.measureText(s) + 7, 18, p);
-                    Scenes.text(p, tf, 14);
-                    c.drawText(date.format(now).toLowerCase(Locale.getDefault()), 1, 34, p);
-                    return;
-                }
-                case 6: {   // gothic: time + Japanese weekday, garakei style
-                    Scenes.text(p, tf, 22);
-                    c.drawText(t, 2, 26, p);
-                    Scenes.text(p, tf, 14);
-                    String d = "(" + JP.charAt(cal.get(Calendar.DAY_OF_WEEK) - 1) + ")";
-                    c.drawText(d, W - p.measureText(d) - 2, 26, p);
-                    return;
-                }
-                case 7: {   // seconds bar: classic time, a bar filling over the minute
-                    Scenes.text(p, Lib.bold(tf), 22);
-                    c.drawText(t, (W - p.measureText(t)) / 2f, 24, p);
-                    float k = cal.get(Calendar.SECOND) / 59f;
-                    p.setStyle(Paint.Style.STROKE);
-                    c.drawRect(4, 29, W - 5, 34, p);
-                    p.setStyle(Paint.Style.FILL);
-                    c.drawRect(6, 31, 6 + (W - 12) * k, 33, p);
-                    return;
-                }
-                case 8: {   // binary: hours, minutes, seconds as columns of dots (BCD), labelled
-                    int[] v = {cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE), cal.get(Calendar.SECOND)};
-                    p.reset(); p.setColor(0xffffffff); p.setAntiAlias(false);
-                    int col = 0;
-                    for (int i = 0; i < 3; i++) {
-                        int[] digits = {v[i] / 10, v[i] % 10};
-                        for (int d : digits) {
-                            float cx = 14 + col * 19 + i * 6;
-                            for (int bit = 0; bit < 4; bit++) {
-                                float cy = 29 - bit * 7;
-                                if ((d >> bit & 1) != 0) c.drawCircle(cx, cy, 3, p);
-                                else c.drawPoint(cx, cy, p);
-                            }
-                            col++;
-                        }
-                    }
-                    return;
-                }
-                case 9: {   // full screen: just the time, as big as the panel allows
-                    Scenes.text(p, Lib.bold(tf), 40);
-                    android.graphics.Rect b = new android.graphics.Rect();
-                    p.getTextBounds(t, 0, t.length(), b);
-                    float k = Math.min((W - 2) / (float) Math.max(1, b.width()), (H - 2) / (float) Math.max(1, b.height()));
-                    p.setTextSize(40 * k);
-                    p.getTextBounds(t, 0, t.length(), b);
-                    c.drawText(t, (W - b.width()) / 2f - b.left, (H - b.height()) / 2f - b.top, p);
-                    return;
-                }
-                case 10: {   // analog dial left, time and date right
-                    dial(c, p, cal, 18, 18, 16.5f, secondsHand);
-                    Scenes.text(p, Lib.bold(tf), 18);
-                    c.drawText(t, 40 + (W - 40 - p.measureText(t)) / 2f, 18, p);
-                    Scenes.text(p, tf, 10);
-                    String d = date.format(now);
-                    c.drawText(d, 40 + (W - 40 - p.measureText(d)) / 2f, 32, p);
-                    return;
-                }
-                case 11: {   // analog only: one dial in the middle, the day either side
-                    dial(c, p, cal, W / 2f, 18, 16.5f, secondsHand);
-                    Scenes.text(p, tf, 10);
-                    String d = dayEn.format(now).toUpperCase(Locale.ENGLISH), n = String.valueOf(cal.get(Calendar.DAY_OF_MONTH));
-                    c.drawText(d, (W / 2f - 18 - p.measureText(d)) / 2f, 22, p);
-                    c.drawText(n, W / 2f + 18 + (W / 2f - 18 - p.measureText(n)) / 2f, 22, p);
-                    return;
-                }
-                case 13: rectWatch(c, p, cal); return;   // K7c
-                case 12: {   // tape: a ruler of hours slides under a fixed marker in the middle
-                    float now24 = cal.get(Calendar.HOUR_OF_DAY) + cal.get(Calendar.MINUTE) / 60f + cal.get(Calendar.SECOND) / 3600f;
-                    float pxPerHour = 64;
-                    Scenes.text(p, tf, 11);
-                    for (int hh = (int) now24 - 2; hh <= (int) now24 + 3; hh++) {
-                        for (int q = 0; q < 4; q++) {
-                            float x = W / 2f + (hh + q / 4f - now24) * pxPerHour;
-                            if (x < 0 || x >= W) continue;
-                            c.drawLine(x, q == 0 ? 20 : 25, x, 30, p);
-                            if (q == 0) {
-                                String lab = String.format(Locale.US, "%02d", ((hh % 24) + 24) % 24);
-                                c.drawText(lab, x - p.measureText(lab) / 2f, 17, p);
-                            }
-                        }
-                    }
-                    c.drawLine(0, 30, W, 30, p);
-                    android.graphics.Path tri = new android.graphics.Path();
-                    tri.moveTo(W / 2f - 4, H); tri.lineTo(W / 2f + 4, H); tri.lineTo(W / 2f, 31); tri.close();
-                    c.drawPath(tri, p);
-                    c.drawLine(W / 2f, 0, W / 2f, 4, p);
-                    return;
-                }
-                default: {   // 3 dot matrix, 5 pixel: big time, date under
-                    Scenes.text(p, tf, f == 5 ? 18 : 24);
-                    c.drawText(t, (W - p.measureText(t)) / 2f, f == 5 ? 20 : 22, p);
-                    Scenes.text(p, tf, f == 5 ? 8 : 10);
-                    String d = date.format(now);
-                    if (f == 5) d = d.toUpperCase(Locale.getDefault());
-                    c.drawText(d, (W - p.measureText(d)) / 2f, 34, p);
-                }
+                default:
+                    c.save(); c.translate(W, 0); c.rotate(90);
+                    if (f == 3) Marks.row(c, p, H, false);
+                    int h = f == 3 ? 40 : 52, y = f == 3 ? 22 : 8;
+                    for (int i = 0; i < 4; i++) digit(c, p, t.charAt(i) - '0', 1 + i % 2 * 18, y + i / 2 * (h + 8), 16, h, 5, 4);
+                    c.restore();
             }
+        }
+    }
+
+    /** Hours, colon, minutes; gap is the space between them. */
+    static void line(Canvas c, Paint p, String hhmm, int x, int y, int w, int h, int v, int b, int gap) {
+        for (int i = 0; i < 4; i++) {
+            digit(c, p, hhmm.charAt(i) - '0', x, y, w, h, v, b);
+            x += w + gap;
+            if (i != 1) continue;
+            c.drawRect(x, y + 1, x + v, y + 1 + 2 * b, p); c.drawRect(x, y + h - 1 - 2 * b, x + v, y + h - 1, p);
+            x += v + gap;
+        }
+    }
+
+    /** Which strokes a digit has (a top, b c right, d bottom, e f left, g middle), and which of its corners lack a dot: T U V W outer
+     *  ones (top left, top right, bottom left, bottom right), p q the right end of the middle stroke (above, below), r s the left end.
+     *  0, 1, 2, 3 and 5 are as on the phone; the others follow the same rules. */
+    private static final String[] STROKES = {"abcdefTUVW", "", "abgedUqr", "abgcdUW", "fgbc", "afgcdpW", "afgedcTVWp", "abcU", "abcdefgTUVW", "abcdfgTUWs"};
+
+    /** One digit of the SH-06A's outer clock, w x h dots, uprights v thick and bars b thick. The phone's own size is 18 x 14, 4 and 2. */
+    static void digit(Canvas c, Paint p, int d, int x, int y, int w, int h, int v, int b) {
+        int r = x + w, u = y + h, m = y + (h - b) / 2 - 1, n = m + b;
+        if (d == 1) { x += w / 9; c.drawRect(x, y, x + 2 * v, y + b, p); c.drawRect(x + v, y, x + 2 * v, u, p); return; }
+        for (char s : STROKES[d].toCharArray()) {
+            p.setColor(s >= 'a' && s <= 'g' ? Color.WHITE : Color.BLACK);
+            switch (s) {
+                case 'a': c.drawRect(x, y, r, y + b, p); break;
+                case 'b': c.drawRect(r - v, y, r, n, p); break;
+                case 'c': c.drawRect(r - v, m, r, u, p); break;
+                case 'd': c.drawRect(x, u - b, r, u, p); break;
+                case 'e': c.drawRect(x, m, x + v, u, p); break;
+                case 'f': c.drawRect(x, y, x + v, n, p); break;
+                case 'g': c.drawRect(x, m, r, n, p); break;
+                case 'T': c.drawRect(x, y, x + 1, y + 1, p); break;
+                case 'U': c.drawRect(r - 1, y, r, y + 1, p); break;
+                case 'V': c.drawRect(x, u - 1, x + 1, u, p); break;
+                case 'W': c.drawRect(r - 1, u - 1, r, u, p); break;
+                case 'p': c.drawRect(r - 1, m, r, m + 1, p); break;
+                case 'q': c.drawRect(r - 1, n - 1, r, n, p); break;
+                case 'r': c.drawRect(x, m, x + 1, m + 1, p); break;
+                default: c.drawRect(x, n - 1, x + 1, n, p);
+            }
+        }
+        p.setColor(Color.WHITE);
+    }
+
+    /** The row of marks over the clock. */
+    static final class Marks {
+        private static final String[] ANTENNA = {"xxxxxxx", "x..x..x", ".x.x.x.", "..xxx..", "...x...", "...x...", "...x...", "...x...", "...x..."},
+                MAIL = {"xxxxxxxxxxx", "xx.......xx", "x.xx...xx.x", "x...xxx...x", "x.........x", "x.........x", "xxxxxxxxxxx"},
+                MISSED = {"x...x......", ".x.x..x....", "..x..xx....", "...xxxxxxxx", "..xx.....xx", "..xx.....xx"},
+                SILENT = {"....x....x.", "...xx...x..", "xxxxx..x...", "xxxxx.x....", "xxxxxx.....", "...xx......", "..x.x......", ".x........."};
+        private static long readAt = -1;
+        private static int signal, unread, missed;
+        private static boolean silent;
+
+        /** Reads what the marks show, at most every 5 s. */
+        private static void read() {
+            long now = android.os.SystemClock.elapsedRealtime();
+            OuterService s = OuterService.instance;
+            if (s == null || readAt >= 0 && now - readAt < 5000) return;
+            readAt = now;
+            int[] k = OuterNotifListener.counts(); unread = k[0]; missed = k[1];
+            try {
+                android.telephony.SignalStrength ss = s.getSystemService(android.telephony.TelephonyManager.class).getSignalStrength();
+                signal = ss == null ? 0 : ss.getLevel();
+                silent = s.getSystemService(android.media.AudioManager.class).getRingerMode() != android.media.AudioManager.RINGER_MODE_NORMAL;
+            } catch (RuntimeException e) { signal = 0; }
+        }
+
+        /** Signal at the left, battery at the right and, where there is room, mail, missed calls and silent between them. */
+        static void row(Canvas c, Paint p, int width, boolean all) {
+            read();
+            dots(c, p, ANTENNA, 1, 1);
+            for (int i = 0; i < 3; i++) if (signal > i) c.drawRect(9 + i * 3, 7 - i * 3, 11 + i * 3, 10, p);   // three bars, as on the phone; Android has four levels
+            int x = width - 17, cells = PonyScenes.level < 0 ? 3 : (PonyScenes.level + 19) / 20;
+            c.drawRect(x, 3, x + 2, 7, p); c.drawRect(x + 2, 1, x + 16, 2, p); c.drawRect(x + 2, 8, x + 16, 9, p); c.drawRect(x + 2, 1, x + 3, 9, p); c.drawRect(x + 15, 1, x + 16, 9, p);
+            for (int i = 0; i < cells; i++) c.drawRect(x + 13 - i * 2, 3, x + 14 - i * 2, 7, p);
+            if (!all) return;
+            x = 28;
+            if (unread > 0) { dots(c, p, MAIL, x, 2); x += 16; }
+            if (missed > 0) { dots(c, p, MISSED, x, 2); x += 16; }
+            if (silent) dots(c, p, SILENT, x, 1);
+        }
+
+        private static void dots(Canvas c, Paint p, String[] rows, int x, int y) {
+            for (int j = 0; j < rows.length; j++) for (int i = 0; i < rows[j].length(); i++) if (rows[j].charAt(i) == 'x') c.drawRect(x + i, y + j, x + i + 1, y + j + 1, p);
         }
     }
 
     // ------------------------------------------------------------------ charging info screens
 
-    static final String[] CHG_ITEMS = {"Percentage", "Voltage", "Current", "Time to full", "Clock"};
     static final int I_PCT = 1, I_VOLT = 2, I_CUR = 4, I_TTF = 8, I_CLOCK = 16;
 
     /** Maximal: everything. Minimal: only the items in mask. */
@@ -347,19 +228,14 @@ final class PonyFaces {
     static Scenes.Scene liveCharge(SharedPreferences p, int m, Typeface tf) {
         switch (m) {
             case 1: return new ChargeInfo(true, 0, tf);
-            case 2: return new ChargeInfo(false, p.getInt("chg_min_items", I_PCT | I_CLOCK), tf);
+            case 2: return new ChargeInfo(false, I_PCT | I_CLOCK, tf);
             case 3: return new PonyScenes.Androin(3000, true);
             case 5: return new PonyScenes.Androin(400, true);
-            case 4: {
-                Scenes.Scene s = PonyScenes.custom(p.getString("chg_live_custom", "Charging!"), tf, p.getInt("size", 14),
-                        Long.MAX_VALUE / 4);
-                return s;
-            }
             case 6:
-                return new PonyScenes.Fluid(0, 0, p.getInt("chg_dir", 0) == 0, p.getBoolean("chg_outline", true),
-                        p.getBoolean("chg_fade", false), tf);
+                return new PonyScenes.Fluid(0, 0, true, true,
+                        false, tf);
             default:
-                return new PonyWater.Water(0, 0, p.getInt("chg_dir", 0) == 0, p.getBoolean("chg_outline", true), tf);
+                return new PonyWater.Water(0, 0, true, true, tf);
         }
     }
 }

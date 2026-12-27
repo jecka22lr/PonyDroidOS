@@ -9,7 +9,6 @@ import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
-import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.ContactsContract.CommonDataKinds.Phone;
@@ -42,11 +41,11 @@ abstract class Page extends Activity {
     void build(BaseAdapter rows) {
         requestWindowFeature(android.view.Window.FEATURE_NO_TITLE); k = new PonyLook(this); d = getResources().getDisplayMetrics().density;
         LinearLayout l = new LinearLayout(this); l.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout head = new LinearLayout(this); head.setOrientation(LinearLayout.VERTICAL); head.setBackground(k.titleBar()); head.setPadding(dp(12), dp(6), dp(12), dp(7)); head.setMinimumHeight(dp(46)); head.setGravity(Gravity.CENTER_VERTICAL);
-        title = new TextView(this); title.setTextSize(18); title.setTextColor(k.barText); title.setSingleLine(); title.setEllipsize(TextUtils.TruncateAt.END); head.addView(title);
+        LinearLayout head = new LinearLayout(this); head.setOrientation(LinearLayout.VERTICAL); head.setBackground(k.titleBar()); head.setPadding(dp(11), dp(3), dp(11), dp(4)); head.setMinimumHeight(dp(34)); head.setGravity(Gravity.CENTER_VERTICAL);
+        title = new TextView(this); title.setTextSize(19); title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD); title.setTextColor(k.barText); title.setSingleLine(); title.setEllipsize(TextUtils.TruncateAt.END); head.addView(k.sign(title));
         sub = new TextView(this); sub.setTextSize(13); sub.setTextColor(k.barText); sub.setAlpha(.75f); sub.setSingleLine(); sub.setEllipsize(TextUtils.TruncateAt.END); sub.setVisibility(View.GONE); head.addView(sub);
         l.addView(head, new LinearLayout.LayoutParams(-1, -2)); FrameLayout f = new FrameLayout(this);
-        lv = new ListView(this); lv.setAdapter(rows); lv.setSelector(k.selector()); lv.setDrawSelectorOnTop(false); lv.setDivider(null); lv.setDefaultFocusHighlightEnabled(false);
+        lv = new ListView(this); lv.setAdapter(rows); lv.setSelector(k.selector()); lv.setDrawSelectorOnTop(false); lv.setDivider(new android.graphics.drawable.ColorDrawable(k.line())); lv.setDividerHeight(1); lv.setDefaultFocusHighlightEnabled(false);
         lv.setOnItemClickListener((p, v, i, id) -> open(i));
         lv.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             /** The highlight moved: the key names may change. */

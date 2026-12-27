@@ -34,12 +34,6 @@
         <activity android:name=".Now" android:exported="false" android:launchMode="singleTop" android:screenOrientation="portrait" />
         <activity android:name=".Eq" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".Settings" android:exported="false" android:screenOrientation="portrait" android:theme="@android:style/Theme.DeviceDefault.Settings" />
-        <receiver android:name=".Widget" android:exported="true">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget" />
-        </receiver>
         <service android:name=".Player" android:exported="false" android:foregroundServiceType="mediaPlayback" />
     </application>
 </manifest>

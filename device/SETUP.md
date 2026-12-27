@@ -29,9 +29,12 @@ TheMuppets' Motorola repo covers every Motorola device, so only check out
 the msm8937-common folder:
 
     cd ~/crdroid/vendor
-    git clone --depth 1 --filter=blob:none --sparse -b lineage-18.1 \
+    git clone --depth 1 --filter=blob:none --no-checkout -b lineage-18.1 \
         https://github.com/TheMuppets/proprietary_vendor_motorola motorola
-    cd motorola && git sparse-checkout set msm8937-common
+    cd motorola && git config core.sparseCheckout true
+    echo '/msm8937-common/' > .git/info/sparse-checkout && git checkout
+
+(`git clone --sparse` doesn't work with the git 2.25 of Ubuntu 20.04.)
 
 ## 4. Kyocera blobs from your own dump
 
@@ -40,8 +43,7 @@ mount them read-only, then from ~/crdroid:
 
     ./device/kyocera/kyf42/extract-files.sh ~/kyf42-stock
 
-proprietary-files.txt is still a seed list. Send the listing of the stock
-vendor image so it can be completed (camera, sensors, outer display, audio).
+proprietary-files.txt lists every file that is taken.
 
 ## 5. Build
 
@@ -49,18 +51,11 @@ Follow docs/BUILDING.md. In short, from the ROM source root:
 
     source build/envsetup.sh
     breakfast kyf42
-    KYF42_INLINE_KERNEL=true mka -j8 systemimage productimage bootimage
+    KYF42_INLINE_KERNEL=true mka -j8 bootimage vendorimage systemimage productimage vbmetaimage
 
 ## Flashing (later, once it builds)
 
-From fastboot (SD card FASTBOOT trick):
-
-    fastboot flash boot boot.img
-    fastboot flash system system.img
-    fastboot flash vendor vendor.img
-    fastboot flash product product.img
-    fastboot --disable-verity --disable-verification flash vbmeta vbmeta.img
-    fastboot -w        # format data: stock data is encrypted differently
+See [INSTALL.md](../INSTALL.md). Updating keeps the data, only the first installation needs `fastboot -w`.
 
 Keep kyf42_full.img: ky-edl can put the whole phone back.
 

@@ -2,6 +2,7 @@
 // Copyright (C) 2026 PonyDroidOS
 package org.ponydroidos.phone;
 
+import org.ponydroidos.look.T9;
 import static org.ponydroidos.t.Tr.tr;
 import static org.ponydroidos.t.Tr.trn;
 
@@ -37,7 +38,7 @@ import java.util.List;
 public class Main extends Page {
     /** A person to be found by typing: name, number and the keys that spell the name. */
     static final class One { String name, kana, number, digits, pic, kind; }
-    private List<Calls.Run> runs = new ArrayList<>(); private List<One> people = new ArrayList<>(); private List<Object> items = new ArrayList<>(); private final StringBuilder typed = new StringBuilder(); private final Rows rows = new Rows();
+    private List<Calls.Run> runs = new ArrayList<>(); private List<One> people = new ArrayList<>(); private List<Object> items = new ArrayList<>(); private TextView number; private final StringBuilder typed = new StringBuilder(); private final Rows rows = new Rows();
     private boolean missed, adding, front, held, loaded; private volatile int turn; private final Runnable again = this::load, names = this::people;
     private final ContentObserver log = new ContentObserver(main) { @Override public void onChange(boolean s) { main.removeCallbacks(again); main.postDelayed(again, 300); } }, book = new ContentObserver(main) { @Override public void onChange(boolean s) { Calls.forgetNames(); main.removeCallbacks(names); main.postDelayed(names, 800); main.removeCallbacks(again); main.postDelayed(again, 900); } };
 
@@ -91,7 +92,9 @@ public class Main extends Page {
 
     /** The title: the typed number, or which list this is. */
     private void head() {
-        boolean n = typed.length() > 0; String s = typed.toString(); title.setText(n ? android.text.BidiFormatter.getInstance().unicodeWrap(s, android.text.TextDirectionHeuristics.LTR) : tr(adding ? R.string.add_call : missed ? R.string.missed_calls : R.string.app_name)); title.setTextSize(!n ? 18 : s.length() < 14 ? 28 : s.length() < 18 ? 23 : 18); title.setEllipsize(n ? TextUtils.TruncateAt.START : TextUtils.TruncateAt.END); title.setGravity(n ? Gravity.CENTER_HORIZONTAL : Gravity.START);
+        boolean n = typed.length() > 0; title.setText(tr(adding ? R.string.add_call : missed ? R.string.missed_calls : R.string.app_name));
+        if (number == null) { number = new org.ponydroidos.look.PonyDigits(this); number.setTextSize(40); number.setTextColor(k.barText); number.setGravity(Gravity.CENTER); number.setBackground(k.display()); number.setPadding(dp(8), dp(10), dp(8), dp(10)); LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2); p.setMargins(dp(8), dp(8), dp(8), dp(6)); all.addView(number, 1, p); }
+        number.setText(typed); number.setVisibility(n ? View.VISIBLE : View.GONE);
     }
     /** Puts together what is shown: the calls, or the typed number with everyone it fits. */
     private void show(boolean top) {
@@ -120,12 +123,12 @@ public class Main extends Page {
         @Override public long getItemId(int i) { return i; }
         /** Fills a row. */
         @Override public View getView(int i, View v, ViewGroup g) {
-            LinearLayout l = (LinearLayout) v; if (l == null) { l = new LinearLayout(Main.this); l.setGravity(Gravity.CENTER_VERTICAL); l.setPadding(dp(10), dp(5), dp(10), dp(5)); l.setMinimumHeight(dp(52)); l.addView(new ImageView(Main.this), new LinearLayout.LayoutParams(dp(36), dp(36))); LinearLayout t = new LinearLayout(Main.this); t.setOrientation(LinearLayout.VERTICAL); t.setPadding(dp(10), 0, 0, 0); for (int n = 0; n < 2; n++) { TextView x = new TextView(Main.this); x.setTextSize(n == 0 ? 17 : 13); x.setSingleLine(); x.setEllipsize(TextUtils.TruncateAt.END); x.setTextColor(n == 0 ? android.content.res.ColorStateList.valueOf(k.text) : k.soft()); t.addView(x); } l.addView(t, new LinearLayout.LayoutParams(0, -2, 1)); }
-            LinearLayout t = (LinearLayout) l.getChildAt(1); TextView a = (TextView) t.getChildAt(0), b = (TextView) t.getChildAt(1); ImageView f = (ImageView) l.getChildAt(0); Object o = items.get(i); b.setVisibility(View.VISIBLE); a.setTypeface(null, Typeface.NORMAL);
+            LinearLayout l = (LinearLayout) v; if (l == null) { l = new LinearLayout(Main.this); l.setGravity(Gravity.CENTER_VERTICAL); l.setPadding(dp(10), dp(5), dp(10), dp(5)); l.setMinimumHeight(dp(52)); l.addView(new ImageView(Main.this), new LinearLayout.LayoutParams(dp(36), dp(36))); LinearLayout t = new LinearLayout(Main.this); t.setOrientation(LinearLayout.VERTICAL); t.setPadding(dp(10), 0, 0, 0); for (int n = 0; n < 2; n++) { TextView x = new TextView(Main.this); x.setTextSize(n == 0 ? 17.5f : 13); if (n == 0) x.setTypeface(android.graphics.Typeface.DEFAULT_BOLD); x.setSingleLine(); x.setEllipsize(TextUtils.TruncateAt.END); x.setTextColor(n == 0 ? android.content.res.ColorStateList.valueOf(k.text) : k.soft()); t.addView(x); } l.addView(t, new LinearLayout.LayoutParams(0, -2, 1)); }
+            LinearLayout t = (LinearLayout) l.getChildAt(1); TextView a = (TextView) t.getChildAt(0), b = (TextView) t.getChildAt(1); ImageView f = (ImageView) l.getChildAt(0); Object o = items.get(i); b.setVisibility(View.VISIBLE); a.setTypeface(Typeface.DEFAULT_BOLD);
             if (o instanceof String) { a.setText(tr(R.string.call_this, Calls.nice((String) o))); b.setVisibility(View.GONE); f.setImageBitmap(face("", null, null)); }
             else if (o instanceof One) { One x = (One) o; a.setText(x.name); b.setText(Calls.nice(x.number) + " · " + x.kind); f.setImageBitmap(face(x.name, x.pic, rows::notifyDataSetChanged)); }
             else {
-                Calls.Run r = (Calls.Run) o; Calls.Call c = r.last(); a.setText(r.who.shown() + (r.calls.size() > 1 ? " (" + r.calls.size() + ")" : "")); if (r.missed() && c.fresh) a.setTypeface(null, Typeface.BOLD); String m = mark(c.type); SpannableString s = new SpannableString(m + "  " + when(c.date) + (r.who.name == null && !TextUtils.isEmpty(c.place) ? " · " + c.place : ""));
+                Calls.Run r = (Calls.Run) o; Calls.Call c = r.last(); a.setText(r.who.shown() + (r.calls.size() > 1 ? " (" + r.calls.size() + ")" : "")); String m = mark(c.type); SpannableString s = new SpannableString(m + "  " + when(c.date) + (r.who.name == null && !TextUtils.isEmpty(c.place) ? " · " + c.place : ""));
                 if (c.type == CallLog.Calls.MISSED_TYPE) s.setSpan(new ForegroundColorSpan(0xFFE53935), 0, m.length(), 0); b.setText(s); f.setImageBitmap(face(r.who.name == null ? "" : r.who.name, r.who.pic, rows::notifyDataSetChanged));
             } return l;
         }

@@ -67,7 +67,6 @@ public final class Prefs {
     /** What the other keys do while it rings. */
     public static int getKeyAction() { return num(KEYS, "1"); }
     /** Off by default: it needs the accelerometer, which only runs while the alarm screen is up. */
-    public static int getFlipAction() { return num(FLIP, "0"); }
     /** Whether timers vibrate. */
     public static boolean getTimerVibrate() { return sSp.getBoolean(TIMER_VIBRATE, false); }
 
@@ -107,7 +106,7 @@ public final class Prefs {
     /** Notifications are gone after an update of the app. */
     public static void updateAllNotifications() { Timers.changed(sApp); Stopwatch.refresh(sApp); }
 
-    /** The theme's accent colour, also for notifications, so they follow Kisekae. */
+    /** The theme's accent colour, also for notifications, so they follow it. */
     public static int accent(Context c) {
         TypedArray a = new ContextThemeWrapper(c, android.R.style.Theme_DeviceDefault_DayNight).obtainStyledAttributes(new int[]{android.R.attr.colorAccent});
         int r = a.getColor(0, 0xFF607D8B); a.recycle(); return r;

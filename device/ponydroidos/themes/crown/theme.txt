@@ -1,0 +1,11 @@
+wall=yokohama
+name=Crown
+light=0
+accent=D0D4DC
+sel=505660
+ink=FFFFFF
+inkOn=FFFFFF
+num=C0C4CC
+lock=FFFFFF
+bar=0A0A0C
+barText=FFFFFF

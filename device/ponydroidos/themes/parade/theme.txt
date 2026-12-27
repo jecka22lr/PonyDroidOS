@@ -1,0 +1,12 @@
+wall=snowgate
+name=Snow Parade
+light=1
+accent=9A5A30
+sel=E8CFA8
+ink=4A2C1C
+inkOn=4A2C1C
+num=8A6A50
+lock=FFFFFF
+bar=EEE6DA
+barText=4A2C1C
+darkMarks=1

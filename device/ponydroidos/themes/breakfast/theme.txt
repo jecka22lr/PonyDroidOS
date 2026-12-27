@@ -1,0 +1,12 @@
+wall=garden
+name=Breakfast
+light=1
+accent=B06A20
+sel=F4D49C
+ink=4A2E14
+inkOn=4A2E14
+num=94703E
+lock=FFFFFF
+bar=F8EEDA
+barText=4A2E14
+darkMarks=1

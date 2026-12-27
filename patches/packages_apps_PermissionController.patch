@@ -1,3 +1,104 @@
+diff --git a/res/values/styles.xml b/res/values/styles.xml
+index c1c8e2d2f8a0b84d7d13fbdb9150d910f710105f..beb31584c5a25380e3507b3274f067ad6733b100 100644
+--- a/res/values/styles.xml
++++ b/res/values/styles.xml
+@@ -43,24 +43,26 @@
+         <item name="android:layout_width">match_parent</item>
+         <item name="android:layout_height">wrap_content</item>
+         <item name="android:orientation">vertical</item>
+-        <item name="android:paddingTop">18dp</item>
+-        <item name="android:paddingBottom">24dp</item>
+-        <item name="android:paddingLeft">24dp</item>
+-        <item name="android:paddingRight">24dp</item>
+     </style>
+ 
+     <style name="PermissionGrantDescription">
+         <item name="android:layout_width">match_parent</item>
+         <item name="android:layout_height">wrap_content</item>
+-        <item name="android:orientation">vertical</item>
+-        <item name="android:gravity">center</item>
++        <item name="android:orientation">horizontal</item>
++        <item name="android:gravity">center_vertical</item>
++        <item name="android:background">@*android:color/pony_bar</item>
++        <item name="android:minHeight">34dp</item>
++        <item name="android:paddingStart">11dp</item>
++        <item name="android:paddingEnd">11dp</item>
++        <item name="android:paddingTop">3dp</item>
++        <item name="android:paddingBottom">4dp</item>
+     </style>
+ 
+     <style name="PermissionGrantTitleIcon">
+-        <item name="android:layout_width">24dp</item>
+-        <item name="android:layout_height">24dp</item>
+-        <item name="android:layout_marginBottom">12dp</item>
+-        <item name="android:tint">?android:attr/colorAccent</item>
++        <item name="android:layout_width">20dp</item>
++        <item name="android:layout_height">20dp</item>
++        <item name="android:layout_marginEnd">8dp</item>
++        <item name="android:tint">@*android:color/pony_bar_text</item>
+         <item name="android:scaleType">fitCenter</item>
+     </style>
+ 
+@@ -68,15 +70,20 @@
+            parent="@android:style/TextAppearance.DeviceDefault.WindowTitle">
+         <item name="android:layout_width">match_parent</item>
+         <item name="android:layout_height">wrap_content</item>
+-        <item name="android:gravity">center</item>
++        <item name="android:textSize">16sp</item>
++        <item name="android:textStyle">bold</item>
++        <item name="android:textColor">@*android:color/pony_bar_text</item>
+     </style>
+ 
+     <style name="PermissionGrantDetailMessage"
+            parent="@android:style/TextAppearance.DeviceDefault">
+         <item name="android:layout_width">match_parent</item>
+         <item name="android:layout_height">wrap_content</item>
+-        <item name="android:layout_marginTop">18dp</item>
+-        <item name="android:textSize">16sp</item>
++        <item name="android:paddingStart">11dp</item>
++        <item name="android:paddingEnd">11dp</item>
++        <item name="android:paddingTop">8dp</item>
++        <item name="android:paddingBottom">8dp</item>
++        <item name="android:textSize">14sp</item>
+     </style>
+ 
+     <style name="PermissionGrantButtonList">
+@@ -95,9 +102,15 @@
+     <style name="PermissionGrantButton"
+            parent="@android:style/Widget.DeviceDefault.Button.Borderless.Colored">
+         <item name="android:layout_width">match_parent</item>
+-        <item name="android:layout_height">56dp</item>
+-        <item name="android:paddingLeft">8dp</item>
+-        <item name="android:paddingRight">8dp</item>
++        <item name="android:layout_height">wrap_content</item>
++        <item name="android:minHeight">46dp</item>
++        <item name="android:paddingStart">11dp</item>
++        <item name="android:paddingEnd">11dp</item>
++        <item name="android:gravity">start|center_vertical</item>
++        <item name="android:textAllCaps">false</item>
++        <item name="android:textSize">17.5sp</item>
++        <item name="android:textStyle">bold</item>
++        <item name="android:textColor">?android:attr/textColorPrimary</item>
+         <item name="android:background">?android:attr/selectableItemBackground</item>
+     </style>
+ 
+diff --git a/res/values/themes.xml b/res/values/themes.xml
+index 2a70fde210095a2c8ef522e8842a3ee0850c8607..7976a6f39f323de4a76d68a781f09c108adf5dff 100644
+--- a/res/values/themes.xml
++++ b/res/values/themes.xml
+@@ -25,10 +25,8 @@
+ 
+     <style name="TextAppearance.CategoryTitle"
+            parent="@android:style/TextAppearance.DeviceDefault.Medium">
+-        <item name="android:textAllCaps">true</item>
+-        <item name="android:textSize">11sp</item>
+-        <!-- 0.8 Spacing, 0.8/11 = 0.072727273 -->
+-        <item name="android:letterSpacing">0.072727273</item>
++        <item name="android:textSize">14sp</item>
++        <item name="android:textStyle">bold</item>
+     </style>
+ 
+     <style name="ReviewPermissions"
 diff --git a/src/com/android/permissioncontroller/permission/ui/handheld/GrantPermissionsViewHandlerImpl.java b/src/com/android/permissioncontroller/permission/ui/handheld/GrantPermissionsViewHandlerImpl.java
 index 04a5f439a49ec042c31846a5f320e7cccbfc2890..3b02231ea04233777c95a92a54a4817f94a7987e 100644
 --- a/src/com/android/permissioncontroller/permission/ui/handheld/GrantPermissionsViewHandlerImpl.java
@@ -13,3 +114,38 @@ index 04a5f439a49ec042c31846a5f320e7cccbfc2890..3b02231ea04233777c95a92a54a4817f
  
          mMessageView = mRootView.findViewById(R.id.permission_message);
          mDetailMessageView = mRootView.findViewById(R.id.detail_message);
+diff --git a/src/com/android/permissioncontroller/permission/utils/Utils.java b/src/com/android/permissioncontroller/permission/utils/Utils.java
+index 89131b5ea90f01a94ed11f51bd5418d8f7aed323..cf4213c3ef79a2f38f8819f79bd61261012af427 100644
+--- a/src/com/android/permissioncontroller/permission/utils/Utils.java
++++ b/src/com/android/permissioncontroller/permission/utils/Utils.java
+@@ -700,6 +700,7 @@ public final class Utils {
+     }
+ 
+     public static Drawable applyTint(Context context, Drawable icon, int attr) {
++        if (icon instanceof android.graphics.drawable.BitmapDrawable) return icon;   // PonyDroidOS: a picture of the theme
+         Theme theme = context.getTheme();
+         TypedValue typedValue = new TypedValue();
+         theme.resolveAttribute(attr, typedValue, true);
+@@ -825,21 +826,7 @@ public final class Utils {
+      * @param context the context for checking whether there is an activity handling the action
+      */
+     public static void prepareSearchMenuItem(@NonNull Menu menu, @NonNull Context context) {
+-        Intent intent = new Intent(Settings.ACTION_APP_SEARCH_SETTINGS);
+-        if (context.getPackageManager().resolveActivity(intent, 0) == null) {
+-            return;
+-        }
+-        MenuItem searchItem = menu.add(Menu.NONE, Menu.NONE, Menu.NONE, R.string.search_menu);
+-        searchItem.setIcon(R.drawable.ic_search_24dp);
+-        searchItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+-        searchItem.setOnMenuItemClickListener(item -> {
+-            try {
+-                context.startActivity(intent);
+-            } catch (ActivityNotFoundException e) {
+-                Log.e(LOG_TAG, "Cannot start activity to search settings", e);
+-            }
+-            return true;
+-        });
++        // PonyDroidOS: the first page of Settings has the search, the title needs the room
+     }
+ 
+     /**

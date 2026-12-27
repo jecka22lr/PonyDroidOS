@@ -4,7 +4,6 @@ package org.ponydroidos.messages;
 
 import android.app.IntentService;
 import android.content.Intent;
-import android.net.Uri;
 
 /** "Can't talk now": the answer to a call that comes from the call screen. */
 public class Quick extends IntentService {

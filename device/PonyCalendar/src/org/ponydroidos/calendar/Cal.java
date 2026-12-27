@@ -82,8 +82,6 @@ final class Cal {
     static int primary(Context c) { return attr(c, android.R.attr.textColorPrimary, 0xFF888888); }
     /** The colour of small text. */
     static int secondary(Context c) { return attr(c, android.R.attr.textColorSecondary, 0xFF888888); }
-    /** The colour behind everything. */
-    static int background(Context c) { return attr(c, android.R.attr.colorBackground, 0xFF000000); }
     /** Black or white, whichever reads better on this colour. */
     static int on(int color) {
         double l = 0.2126 * Color.red(color) + 0.7152 * Color.green(color) + 0.0722 * Color.blue(color);
@@ -190,16 +188,6 @@ final class Cal {
         return l;
     }
 
-    /** The calendar new events go to: the one picked last time, else the first that can be written, else a new phone calendar. */
-    static long defaultCalendar(Context c) {
-        long want = prefs(c).getLong("default_cal", -1);
-        ArrayList<CalInfo> l = calendars(c, true);
-        for (CalInfo i : l) if (i.id == want) return want;
-        for (CalInfo i : l) if (i.shown) return i.id;
-        if (!l.isEmpty()) return l.get(0).id;
-        return addLocal(c, tr(R.string.phone_calendar), accent(c));
-    }
-
     /** Android only lets an account itself make and delete calendars; this says that we are the phone's own account. */
     static Uri asSync(Uri u, String account) {
         return u.buildUpon().appendQueryParameter(CalendarContract.CALLER_IS_SYNCADAPTER, "true")
@@ -234,7 +222,6 @@ final class Cal {
     /** Deletes a calendar on this phone with all that is in it. */
     static void deleteLocal(Context c, CalInfo i) {
         c.getContentResolver().delete(asSync(ContentUris.withAppendedId(Calendars.CONTENT_URI, i.id), i.account), null, null);
-        Upcoming.refresh(c);
     }
     /** How many appointments are in a calendar, to say so before it is deleted. */
     static int eventCount(Context c, long cal) {

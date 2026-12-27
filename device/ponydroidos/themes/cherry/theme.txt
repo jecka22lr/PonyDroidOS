@@ -1,0 +1,12 @@
+wall=kyoto
+name=Cherry
+light=1
+accent=D05A84
+sel=FFCFDD
+ink=6A2A40
+inkOn=6A2A40
+num=A06A7C
+lock=FFFFFF
+bar=FBE2EA
+barText=6A2038
+darkMarks=1

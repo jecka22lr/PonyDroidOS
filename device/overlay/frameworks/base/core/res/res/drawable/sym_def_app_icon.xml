@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later. PonyDroidOS: an app without a picture -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="48dp" android:height="48dp" android:viewportWidth="12" android:viewportHeight="12">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M1,1h10v10h-10z" />
+    <path android:fillColor="#FF3C3C3E" android:pathData="M1,1h10v10h-10z M2,2v8h8v-8z M3,3h2.5v2.5h-2.5z M6.5,3h2.5v2.5h-2.5z M3,6.5h2.5v2.5h-2.5z M6.5,6.5h2.5v2.5h-2.5z" />
+</vector>

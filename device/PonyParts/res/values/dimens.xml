@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="config_dialogCornerRadius">2dp</dimen>
+    <dimen name="config_buttonCornerRadius">2dp</dimen>
+    <dimen name="config_progressBarCornerRadius">0dp</dimen>
+    <color name="background_floating_material_dark">#FF000000</color>
+    <color name="background_floating_device_default_dark">#FF000000</color>
+</resources>

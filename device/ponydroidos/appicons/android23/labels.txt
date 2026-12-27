@@ -1,2 +1,0 @@
-# Android 2.3 Gingerbread app names (AOSP)
-org.ponydroidos.recorder=Sound Recorder

@@ -1,0 +1,6 @@
+runtime_resource_overlay {
+    name: "PonyAccentButterfly",
+    certificate: "platform",
+    sdk_version: "current",
+    product_specific: true,
+}

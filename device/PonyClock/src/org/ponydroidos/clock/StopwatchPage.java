@@ -32,9 +32,7 @@ final class StopwatchPage extends Page {
     @Override View build() {
         LinearLayout l = new LinearLayout(a);
         l.setOrientation(LinearLayout.VERTICAL);
-        big = ui.text(48, ui.text);
-        big.setGravity(Gravity.CENTER); big.setSingleLine(); big.setPadding(0, ui.dp(14), 0, 0); big.setFontFeatureSettings("tnum");
-        l.addView(big, new LinearLayout.LayoutParams(-1, -2));
+        big = ui.display(l, 50);
         sub = ui.text(14, ui.dim);
         sub.setGravity(Gravity.CENTER); sub.setPadding(0, 0, 0, ui.dp(10));
         l.addView(sub, new LinearLayout.LayoutParams(-1, -2));
@@ -57,7 +55,7 @@ final class StopwatchPage extends Page {
     private void show() {
         int st = Stopwatch.state();
         big.setText(Stopwatch.format(Stopwatch.total(), true));
-        big.setTextColor(st == Stopwatch.RUNNING ? ui.text : st == Stopwatch.PAUSED ? ui.accent : ui.dim);
+        big.setAlpha(st == Stopwatch.RUNNING ? 1 : .6f);
         sub.setText(st == Stopwatch.RUNNING ? (laps.isEmpty() ? tr(R.string.running) : tr(R.string.lap_n, laps.size() + 1) + "  ·  "
                 + Stopwatch.format(Stopwatch.total() - laps.get(laps.size() - 1), true)) : st == Stopwatch.PAUSED ? tr(R.string.paused) : "");
     }

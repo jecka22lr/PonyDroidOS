@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- PonyDroidOS: default accent (red velvet), still changeable in Settings -->
+<!-- PonyDroidOS: the accent of the first theme (SH-06A), until a theme is put on -->
 <resources>
-    <color name="accent_device_default_light">#B3263A</color>
-    <color name="accent_device_default_dark">#B3263A</color>
+    <color name="accent_device_default_light">#2F6FD0</color>
+    <color name="accent_device_default_dark">#2F6FD0</color>
+    <!-- pages stand on plain black or white, as our own -->
+    <color name="primary_dark_device_default_settings">#000000</color>
+    <color name="primary_dark_device_default_settings_light">#FFFFFF</color>
+    <color name="background_device_default_light">#FFFFFF</color>
 </resources>

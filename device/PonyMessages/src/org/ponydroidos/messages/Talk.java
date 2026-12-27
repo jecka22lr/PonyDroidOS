@@ -2,8 +2,8 @@
 // Copyright (C) 2026 PonyDroidOS
 package org.ponydroidos.messages;
 
+import org.ponydroidos.look.T9;
 import static org.ponydroidos.t.Tr.tr;
-import static org.ponydroidos.t.Tr.trn;
 
 import android.app.AlertDialog;
 import android.content.ClipData;

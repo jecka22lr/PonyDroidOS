@@ -26,15 +26,13 @@ allow ponyasks self:process { getsched setsched };
 # A small folder in memory for locks
 type pony_tmp_file, file_type;
 allow pony_tmp_file tmpfs:filesystem associate;
-# Icons, names and Kyocera files the user brought along: Kisekae writes them, apps and the boot animation read them
+# Icons, names and Kyocera files the user brought along: Themes writes them, apps and the boot animation read them
 type pony_data_file, file_type, data_file_type, core_data_file_type;
 allow system_app pony_data_file:dir create_dir_perms;
 allow system_app pony_data_file:file create_file_perms;
 r_dir_file({ appdomain -isolated_app }, pony_data_file)
 r_dir_file(system_server, pony_data_file)
 r_dir_file(zygote, pony_data_file)
-r_dir_file(bootanim, pony_data_file)
-allow bootanim cache_file:dir search;
 allow { system_app system_server } cache_file:dir search;
 allow init pony_data_file:dir { create_dir_perms relabelto };
 allow init pony_data_file:file { getattr relabelto };
@@ -48,22 +46,6 @@ set_prop(ponydefaults, logd_prop)
 get_prop(ponydefaults, logd_prop)
 control_logd(ponydefaults)
 allow ponydefaults logcat_exec:file rx_file_perms;
-
-# Loads the user's icons into the icon store, copies the stickers into Pictures
-type ponyfiles, domain, coredomain, ponyscript, ponyasks;
-type ponyfiles_exec, system_file_type, exec_type, file_type;
-init_daemon_domain(ponyfiles)
-allow ponyfiles self:global_capability_class_set { chown fowner fsetid };
-allow ponyfiles pony_data_file:dir create_dir_perms;
-allow ponyfiles pony_data_file:file create_file_perms;
-allow ponyfiles pony_data_file:lnk_file { getattr read unlink };
-allow ponyfiles media_rw_data_file:dir create_dir_perms;
-allow ponyfiles media_rw_data_file:file create_file_perms;
-allow ponyfiles { storage_file mnt_user_file fuse sdcardfs }:dir create_dir_perms;
-allow ponyfiles { fuse sdcardfs }:file create_file_perms;
-allow ponyfiles { storage_file mnt_user_file }:lnk_file r_file_perms;
-set_prop(ponyfiles, system_prop)
-set_prop(ponyfiles, pony_vendor_prop)
 
 # Performance mode and the end of the boot boost
 type ponyperf, domain, coredomain, ponyscript, ponyasks;
@@ -96,11 +78,6 @@ allow ponyouter graphics_device:dir search;
 allow ponyouter graphics_device:chr_file { rw_file_perms setattr };
 allow ponyouter input_device:dir r_dir_perms;
 allow ponyouter input_device:chr_file { getattr setattr };
-r_dir_file(ponyouter, system_app)
-read_logd(ponyouter)
-allow ponyouter kmsg_device:chr_file r_file_perms;
-allow ponyouter self:global_capability2_class_set syslog;
-allow ponyouter kernel:system syslog_read;
 
 # The bug report the user asks for in Tweaks
 type ponybugreport, domain, coredomain, ponyscript, ponyasks;
@@ -132,10 +109,6 @@ set_prop(ponybugreport, system_prop)
 # Properties of ours that need their own label
 system_internal_prop(pony_lmkd_prop)
 system_internal_prop(ctl_pony_prop)
-system_internal_prop(pony_vendor_prop)
-system_internal_prop(pony_bootvibe_prop)
-# The boot animation asks init to vibrate: writing to the motor itself is forbidden for it
-set_prop(bootanim, pony_bootvibe_prop)
 
 # This phone's own switches: the outer screen, the side light, names of the keys and sensors, and the side key itself
 type sysfs_pony, fs_type, sysfs_type;

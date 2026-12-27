@@ -59,7 +59,7 @@ final class Emojis {
 		d = c.getResources().getDisplayMetrics().density;
 		cell = c.getResources().getDisplayMetrics().widthPixels / COLUMNS;
 		tabs = Math.round(36 * d);
-		picked = look.plate(PonyLook.TILE, true, true);
+		picked = look.selected();
 		Context app = c.getApplicationContext();
 		SupremeExecutor.submit(() -> {
 			List<List<Emoji>> all = load(app);

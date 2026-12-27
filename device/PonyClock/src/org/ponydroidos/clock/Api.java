@@ -22,7 +22,6 @@ import org.ponydroidos.clock.engine.Timers;
 import org.ponydroidos.clock.engine.Weekdays;
 
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.List;
 
 /** Android's alarm clock requests from other apps (SET_ALARM, SHOW_ALARMS, SET_TIMER and the rest), the same rules as

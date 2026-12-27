@@ -6,7 +6,7 @@ Copyright (C) 2026 Jecka and the PonyDroidOS contributors.
 
 | Part | License |
 | --- | --- |
-| Our apps: Kisekae, Tweaks, Outer Lab, Pony Checkup, System updates, Pony Widgets, GPS Test, the failsafe screen | GPL 3.0 or later |
+| Our apps: Themes, Tweaks, Outer Lab, Pony Checkup, System updates, the failsafe screen | GPL 3.0 or later |
 | Our scripts and tools, the ripper, the garakei icons and our other drawings | GPL 3.0 or later |
 | Our changes to Android, crDroid, the old home screens and the device tree (`patches/`, `device/`) | GPL 3.0 or later; the original code stays Apache 2.0 |
 | Kernel changes (own repository, see `patches/KERNEL.md`) | GPL 2.0, like the kernel |

@@ -1,0 +1,29 @@
+fuji	Mount Fuji	Lake Shoji, 2006
+sakura	Castle and cherry blossom	Inuyama, 2005
+twilight	Harbour at twilight	Kobe, 2008
+maples	Red maples	Daigo-ji, Kyoto, 2005
+sunset	Sunset over the marsh	Shunkunitai, Hokkaido, 2008
+bay	City lights	Kobe, 2008
+bamboo	Bamboo forest	Hokoku-ji, Kamakura, 2008
+bamboodark	Bamboo forest in shade	Kyoto, 2007
+gate	Garden path	Japanese garden, 2007
+garden	Dry landscape garden	Adachi Museum, Shimane, 2008
+temple	Temple eaves	Sagami-dera, 2007
+torii	Red gates	Fushimi Inari, Kyoto, 2004
+snowgate	Gate in the snow	Togakushi, Nagano, 2005
+himeji	White castle	Himeji, 2008
+teahouse	Tea house in autumn	Wakayama, 2008
+kurobe	Snowy mountains	Lake Kurobe, 2008
+towada	Quiet lake	Lake Towada, 2008
+kamikochi	Marsh and mountains	Kamikochi, 2003
+stream	Forest stream	Nibetsu, Akita, 2005
+road	Summer avenue	Karuizawa, 2005
+nightsakura	Night cherry blossom	Kyoto, 2007
+train	Night train	Moonlight Echigo, 2005
+tram	Tram in the snow	Toyama, 2005
+fujisea	Fuji across the sea	Sagami Bay, 2005
+yokohama	Orange evening	Minato Mirai, Yokohama, 2007
+baybridge	Bay Bridge at sunset	Yokohama, 2009
+shinjuku	Evening in the city	Shinjuku, Tokyo, 2007
+tower	Tokyo Tower	Tokyo, 2006
+kyoto	Houses at dusk	Kyoto, 2008

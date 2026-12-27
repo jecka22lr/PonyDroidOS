@@ -6,12 +6,9 @@ import static org.ponydroidos.t.Tr.tr;
 
 import android.app.AlarmManager;
 import android.app.role.RoleManager;
-import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.content.pm.PackageManager;
-import android.content.res.Configuration;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.location.LocationManager;
@@ -35,7 +32,6 @@ import android.widget.TextView;
 
 import com.android.internal.app.LocalePicker;
 
-import org.ponydroidos.look.Flip;
 
 import java.text.Normalizer;
 import java.util.ArrayList;
@@ -70,17 +66,15 @@ public class Start extends Page {
     @Override protected void onResume() { super.onResume(); fill(); main.postDelayed(tick, 2000); }
     @Override protected void onPause() { super.onPause(); main.removeCallbacks(tick); }
 
-    /** What holds from the beginning. Kisekae's own welcome is not needed any more, its themes are a page here. */
+    /** What holds from the beginning. */
     private void first() {
-        quietly(() -> Settings.Global.putInt(getContentResolver(), "pony_setup_done", 1));
-        quietly(() -> getPackageManager().setComponentEnabledSetting(new ComponentName("org.ponydroidos.setup", "org.ponydroidos.setup.FirstRun"), PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP));
         quietly(this::home);
     }
     /** Android has several home screens here and none is the default on a new phone, so it would ask. Themes may change it later. */
     private void home() {
         RoleManager r = getSystemService(RoleManager.class);         // K11h-home: until the end the setup itself (or Android's empty screen) holds this, that doesn't count
         for (String now : r.getRoleHolders(RoleManager.ROLE_HOME)) if (!now.equals("org.lineageos.setupwizard") && !now.equals("org.ponydroidos.setup") && !now.equals("com.android.settings")) return;
-        r.addRoleHolderAsUser(RoleManager.ROLE_HOME, "com.android.launcher3", 0, android.os.Process.myUserHandle(), getMainExecutor(), ok -> Log.i(TAG, "home screen set: " + ok));
+        r.addRoleHolderAsUser(RoleManager.ROLE_HOME, "org.ponydroidos.menu", 0, android.os.Process.myUserHandle(), getMainExecutor(), ok -> Log.i(TAG, "home screen set: " + ok));
     }
     /** Does something that may fail without stopping the setup. */
     private static void quietly(Runnable r) { try { r.run(); } catch (RuntimeException | LinkageError e) { Log.w(TAG, "skipped", e); } }
@@ -93,7 +87,7 @@ public class Start extends Page {
         if (to == KEYS && page == PRIVACY) to = LOOK;   // going back: the keys are known by now
         if (to == KEYS) { startActivityForResult(new Intent(this, Keys.class), KEYS); return; }
         if (to == STORES) { startActivityForResult(new Intent(SUW).setClass(this, Main.class), STORES); return; }
-        if (to > DONE) { store.edit().clear().commit(); setResult(RESULT_OK); finish(); return; }
+        if (to > DONE) { store.edit().clear().commit(); quietly(() -> Settings.Global.putInt(getContentResolver(), "pony_setup_done", 1)); setResult(RESULT_OK); finish(); return; }
         page = to; store.edit().putInt(PAGE, to).apply(); show(0);
         if (page == DONE) quietly(this::home);   // once more, in case it was refused at the start
     }
@@ -129,7 +123,7 @@ public class Start extends Page {
                 rows.add(new Row(tr(R.string.s_typing), tr(R.string.s_typing_sub), null, () -> go(new Intent(Intent.ACTION_MAIN).setClassName("org.ponydroidos.equestrian", "org.ponydroidos.equestrian.settings.Settings")))); break;
             }
             case LOOK:
-                rows.add(new Row(tr(R.string.s_theme), tr(R.string.s_theme_sub), null, () -> go(new Intent("org.ponydroidos.setup.LOOK").setPackage("org.ponydroidos.setup").putExtra("themes", true))));
+                rows.add(new Row(tr(R.string.s_theme), tr(R.string.s_theme_sub), null, () -> go(new Intent("org.ponydroidos.setup.LOOK").setPackage("org.ponydroidos.setup"))));
                 rows.add(new Row(tr(R.string.s_outer), tr(R.string.s_outer_sub), null, () -> go(new Intent(Intent.ACTION_MAIN).setClassName("org.ponydroidos.outerlab", "org.ponydroidos.outerlab.LabActivity"))));
                 rows.add(new Row(tr(R.string.s_size), tr(R.string.s_size_sub), null, () -> go(new Intent(Settings.ACTION_DISPLAY_SETTINGS))));
                 rows.add(new Row(tr(R.string.s_sound), tr(R.string.s_sound_sub), null, () -> go(new Intent(Settings.ACTION_SOUND_SETTINGS)))); break;
@@ -137,7 +131,7 @@ public class Start extends Page {
                 LocationManager l = getSystemService(LocationManager.class); boolean on = l.isLocationEnabled(), locked = getSystemService(android.app.KeyguardManager.class).isDeviceSecure();
                 rows.add(new Row(tr(R.string.s_lock), tr(locked ? R.string.s_lock_on : R.string.s_lock_sub), null, () -> go(new Intent(android.app.admin.DevicePolicyManager.ACTION_SET_NEW_PASSWORD))));
                 rows.add(new Row(tr(R.string.s_location), tr(R.string.s_location_sub), on, () -> { quietly(() -> l.setLocationEnabledForUser(!on, UserHandle.of(UserHandle.myUserId()))); fill(); }));
-                Intent back = new Intent("com.stevesoltys.seedvault.RESTORE_BACKUP"); if (back.resolveActivity(getPackageManager()) != null) rows.add(new Row(tr(R.string.s_restore), tr(R.string.s_restore_sub), null, () -> go(back))); break;
+                break;
             }
             default:
         }
@@ -187,7 +181,7 @@ public class Start extends Page {
     /** Says at the bottom what the keys do. */
     @Override void keys() {
         if (art == null) return; int i = lv.getSelectedItemPosition(); Row r = i >= 0 && i < rows.size() ? rows.get(i) : null;
-        if (page == WELCOME) bar.set("OK", tr(R.string.s_start), "#", tr(R.string.s_emergency), "*", tr(R.string.s_vision));
+        if (page == WELCOME) bar.set("OK", tr(R.string.s_start), "#", tr(R.string.s_emergency), "✱", tr(R.string.s_vision));
         else if (page == DONE) bar.set("CLR", tr(R.string.back), "OK", tr(R.string.s_finish));
         else if (page == LANGUAGE) bar.set("CLR", tr(R.string.back), "OK", tr(R.string.s_choose));
         else bar.set("CLR", tr(R.string.back), r == null || r.ok == null ? null : "OK", tr(r != null && r.on != null ? r.on ? R.string.s_off : R.string.turn_on : R.string.s_open), "#", tr(R.string.next));
@@ -222,7 +216,7 @@ public class Start extends Page {
             LinearLayout l = (LinearLayout) v;
             if (l == null) {
                 l = new LinearLayout(Start.this); l.setGravity(Gravity.CENTER_VERTICAL); l.setPadding(dp(12), dp(7), dp(12), dp(7)); l.setMinimumHeight(dp(44));
-                LinearLayout m = new LinearLayout(Start.this); m.setOrientation(LinearLayout.VERTICAL); for (int n = 0; n < 2; n++) { TextView x = new TextView(Start.this); x.setTextSize(n == 0 ? 17 : 14); m.addView(x); } l.addView(m, new LinearLayout.LayoutParams(0, -2, 1));
+                LinearLayout m = new LinearLayout(Start.this); m.setOrientation(LinearLayout.VERTICAL); for (int n = 0; n < 2; n++) { TextView x = new TextView(Start.this); x.setTextSize(n == 0 ? 17.5f : 13); if (n == 0) x.setTypeface(android.graphics.Typeface.DEFAULT_BOLD); m.addView(x); } l.addView(m, new LinearLayout.LayoutParams(0, -2, 1));
                 TextView t = new TextView(Start.this); t.setTextSize(22); t.setPadding(dp(8), 0, 0, 0); l.addView(t);
             }
             Row r = rows.get(i); LinearLayout m = (LinearLayout) l.getChildAt(0); TextView a = (TextView) m.getChildAt(0), b = (TextView) m.getChildAt(1), end = (TextView) l.getChildAt(1);
@@ -230,13 +224,13 @@ public class Start extends Page {
         }
     }
 
-    /** The first and the last page: the accent colour, the pony in the grass and a few words. */
+    /** The first and the last page: the colour of the bars over the whole screen and a few words. */
     private final class Art extends View {
-        private Flip.Meadow meadow; private final Flip f = new Flip(k.accent); private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final android.graphics.drawable.Drawable ground = k.titleBar(); private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         Art(Context c) { super(c); setFocusable(true); setDefaultFocusHighlightEnabled(false); p.setTextAlign(Paint.Align.CENTER); }
-        @Override protected void onSizeChanged(int w, int h, int ow, int oh) { meadow = new Flip.Meadow(w, h, k.accent, k.accent, Flip.INK, 9, 250, 500, 0, 470, 60); }
+        @Override protected void onSizeChanged(int w, int h, int ow, int oh) { ground.setBounds(0, 0, w, h); }
         @Override protected void onDraw(Canvas c) {
-            meadow.draw(c); float u = getWidth() / 480f; p.setColor(f.on); p.setTypeface(Flip.bold());
+            ground.draw(c); float u = getWidth() / 480f; p.setColor(k.barText); p.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
             line(c, page == DONE ? tr(R.string.s_ready) : "PonyDroidOS", 58 * u, 86 * u, u); p.setTypeface(android.graphics.Typeface.DEFAULT); line(c, tr(page == DONE ? R.string.s_ready_sub : R.string.s_welcome), 25 * u, 132 * u, u);
         }
         /** One line in the middle, smaller when it would not fit. */

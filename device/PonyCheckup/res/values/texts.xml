@@ -81,7 +81,7 @@
     <!-- 1 = w[1]; 2 = w[2] -->
     <string name="t_for">\"%1$s\" for %2$s</string>
     <string name="outer_screen">Outer screen</string>
-    <string name="outer_lab_power_use_pause_it_with">Outer Lab &gt; Power use: pause it with the lid open, still screens at 1 frame a second</string>
+    <string name="outer_lab_power_use_pause_it_with">Settings &gt; Outer screen: Stealth keeps it off</string>
     <!-- 1 = key -->
     <string name="couldnt_change">Couldn\'t change %1$s</string>
     <string name="android_system">Android system</string>

@@ -1,0 +1,9 @@
+cc_binary {
+    name: "ponysim",
+    vendor: true,
+    compile_multilib: "64",
+    srcs: ["ponysim.c"],
+    cflags: ["-Wall", "-Werror"],
+    shared_libs: ["libcutils"],
+    init_rc: ["ponysim.rc"],
+}

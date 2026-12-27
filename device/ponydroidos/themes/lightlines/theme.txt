@@ -1,0 +1,11 @@
+wall=shinjuku
+name=Light Lines
+light=0
+accent=D860F0
+sel=5A1470
+ink=FFFFFF
+inkOn=FFFFFF
+num=C8A0D4
+lock=F6D0FF
+bar=170A1C
+barText=FFFFFF

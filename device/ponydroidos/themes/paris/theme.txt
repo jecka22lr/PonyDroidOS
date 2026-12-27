@@ -1,0 +1,12 @@
+wall=tower
+name=Blue Paris
+light=1
+accent=2848A0
+sel=D8C8A0
+ink=2A2018
+inkOn=2A2018
+num=7A6848
+lock=FFFFFF
+bar=F0E6D0
+barText=2A2018
+darkMarks=1

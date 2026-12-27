@@ -3,53 +3,51 @@
 package org.ponydroidos.look;
 
 import android.content.Context;
-import android.graphics.Typeface;
-import android.graphics.drawable.GradientDrawable;
-import android.text.TextUtils;
 import android.util.AttributeSet;
-import android.util.TypedValue;
-import android.view.Gravity;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.view.ViewGroup;
+import android.view.WindowManager;
 
-/** The bar at the bottom that says which key does what: up to three keys, each on a plate in the accent colour. */
-public final class KeyBar extends LinearLayout {
-    private final PonyLook k;
-    /** A bar made in code. */
+/** What the keys do on this screen. It shows nothing itself: the names go to the system's key guide in the window's title (PonyKeys in the system reads them there). */
+public final class KeyBar extends View {
+    private CharSequence[] now = {}; private String pointer = "";
+    /** Made in code. */
     public KeyBar(Context c) { this(c, null); }
-    /** The bar with up to three keys. Everything comes from the theme. */
-    public KeyBar(Context c, AttributeSet a) {
-        super(c, a); k = new PonyLook(c);
-        setGravity(Gravity.CENTER_VERTICAL); setMinimumHeight(dp(52)); setPadding(dp(4), dp(6), dp(4), dp(5)); setBackground(k.keyBar());
-        for (int i = 0; i < 3; i++) addView(cell(), new LayoutParams(0, dp(40), 1));
-    }
-    /** Screen pixels for a size that is the same on every screen. */
-    private int dp(float x) { return Math.round(x * k.d); }
+    /** From a layout. */
+    public KeyBar(Context c, AttributeSet a) { super(c, a); setVisibility(GONE); }
+    /** An empty view would take all the room there is. */
+    @Override protected void onMeasure(int w, int h) { setMeasuredDimension(0, 0); }
 
-    /** One key with its meaning beside it. */
-    private LinearLayout cell() {
-        LinearLayout l = new LinearLayout(getContext()); l.setGravity(Gravity.CENTER); l.setPadding(dp(3), 0, dp(3), 0);
-        TextView key = new TextView(getContext()), what = new TextView(getContext());
-        key.setTextSize(17); key.setTypeface(key.getTypeface(), Typeface.BOLD); key.setGravity(Gravity.CENTER); key.setSingleLine(); key.setIncludeFontPadding(false);
-        key.setMinWidth(dp(30)); key.setPadding(dp(6), 0, dp(6), 0);
-        GradientDrawable g = new GradientDrawable(); g.setColor(k.accent); g.setCornerRadius(dp(15) * k.round); key.setBackground(g); key.setTextColor(PonyLook.on(k.accent));
-        if (k.flip != null) { float u = k.d / 1.4f; key.setBackground(new Flip.Plate(k.flip, Flip.CAP, false, 6 * u, u, 3 * u)); key.setTypeface(Flip.bold()); key.setTextColor(k.flip.on); }   // K11a: glossy keys
-        what.setTextColor(k.keyText()); what.setMaxLines(1); what.setEllipsize(TextUtils.TruncateAt.END); what.setGravity(Gravity.CENTER_VERTICAL); what.setIncludeFontPadding(false);
-        what.setAutoSizeTextTypeUniformWithConfiguration(12, 18, 1, TypedValue.COMPLEX_UNIT_SP);
-        l.addView(key, new LayoutParams(-2, dp(30)));
-        LayoutParams p = new LayoutParams(0, dp(30), 1); p.setMarginStart(dp(6)); l.addView(what, p);
-        return l;
+    /** Key and job in turns: "OK", "Play", "#", "Stop". A null key has no job. The menu goes left and back goes right, as on Kyocera's phones. */
+    public void set(CharSequence... s) { now = s; tell(); }
+    /** Whether this screen wants the pointer; without it the system decides. */
+    public void pointer(boolean on) { pointer = on ? "1" : "0"; tell(); }
+    @Override protected void onAttachedToWindow() { super.onAttachedToWindow(); post(this::tell); }
+
+    private void tell() { tell(this, now, pointer); }
+    /** For a screen that is one single view. */
+    public static void name(View v, CharSequence... now) { v.post(() -> tell(v, now, "")); }
+    private static void tell(View v, CharSequence[] now, String pointer) {
+        View root = v.getRootView(); ViewGroup.LayoutParams l = root.getLayoutParams(); if (!v.isAttachedToWindow() || !(l instanceof WindowManager.LayoutParams)) return;
+        WindowManager.LayoutParams p = (WindowManager.LayoutParams) l; String was = p.getTitle().toString(), is = was.split("\t", 2)[0] + names(now, pointer); if (is.equals(was)) return;
+        p.setTitle(is); v.getContext().getSystemService(WindowManager.class).updateViewLayout(root, p);
     }
 
-    /** Key and job in turns: "OK", "Play", "#", "Stop". A null key leaves its place empty. Without any the bar goes away, to leave the room to the keyboard. */
-    public void set(CharSequence... s) {
-        boolean any = false; for (int i = 0; i < s.length; i += 2) any |= s[i] != null;
-        setVisibility(any ? View.VISIBLE : View.GONE);
-        for (int i = 0; i < 3; i++) {
-            LinearLayout l = (LinearLayout) getChildAt(i); CharSequence key = i * 2 + 1 < s.length ? s[i * 2] : null;
-            l.setVisibility(key == null ? View.INVISIBLE : View.VISIBLE); if (key == null) continue;
-            ((TextView) l.getChildAt(0)).setText(key); ((TextView) l.getChildAt(1)).setText(s[i * 2 + 1]);
+    /** "F1" to "F4" are the keys themselves: there the system does the job they have on the standby screen. Upper left, upper right, lower left, lower right, OK, pointer. */
+    private static String names(CharSequence[] now, String pointer) {
+        String[] at = new String[4]; String ok = "";
+        for (int pass = 0; pass < 2; pass++) for (int i = 0; i + 1 < now.length; i += 2) {
+            if (now[i] == null || now[i + 1] == null) continue; String key = now[i].toString(), job = now[i + 1].toString().replace('\t', ' ');
+            if (key.equals("OK")) { ok = job; continue; }
+            int c = code(key), to = key.equals("✱") || key.equals("▶") ? 0 : key.equals("CLR") ? 1 : key.matches("F[1-4]") ? key.charAt(1) - '1' : -1; if (c == 0 || (to < 0) != (pass == 1)) continue;
+            if (to < 0) for (int t : new int[]{1, 3, 0, 2}) if (to < 0 && at[t] == null) to = t;
+            at[to] = c + ":" + job;
         }
+        StringBuilder b = new StringBuilder(); boolean pages = at[3] == null;   // ▲ and ▼ only as a pair
+        for (int i = 0; i < 4; i++) b.append('\t').append(at[i] != null ? at[i] : i == 1 || i > 1 && pages ? "" : "0:");
+        return b.append('\t').append(ok).append('\t').append(pointer).toString();
+    }
+    private static int code(String key) {
+        switch (key) { case "✱": return 17; case "#": return 18; case "CLR": return 4; case "◀": return 21; case "▶": return 22; case "▲": return 19; case "F1": case "F2": case "F3": case "F4": return 130 + key.charAt(1) - '0'; default: return key.length() == 1 && Character.isDigit(key.charAt(0)) ? 7 + key.charAt(0) - '0' : 0; }
     }
 }

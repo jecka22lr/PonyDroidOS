@@ -1,0 +1,12 @@
+wall=sakura
+name=Drape
+light=1
+accent=A8902A
+sel=E3D68A
+ink=6E6E6E
+inkOn=FFFFFF
+num=8A8A8A
+lock=F3E9B0
+darkMarks=1
+bar=F4F1E2
+barText=54470E

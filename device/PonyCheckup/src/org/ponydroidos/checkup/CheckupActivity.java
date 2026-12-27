@@ -23,11 +23,9 @@ import android.os.HandlerThread;
 import android.os.Looper;
 import android.os.SystemClock;
 import android.preference.Preference;
-import android.preference.PreferenceFragment;
 import android.preference.PreferenceScreen;
 import android.provider.MediaStore;
 import android.provider.Settings;
-import android.view.MenuItem;
 import android.widget.Toast;
 
 import java.io.BufferedReader;
@@ -41,10 +39,11 @@ import java.util.List;
 import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.ponydroidos.look.SettingsPage;
 
 /**
  * Pony Checkup: what drains the battery, who keeps the phone awake, and the usual suspects with a one-key fix.
- * Built like Kisekae and Settings: stock preference rows and theme attributes only, so it follows the system look
+ * Built like Settings: stock preference rows and theme attributes only, so it follows the system look
  * (and the era SystemUI themes later). Every row in a list is a real entry, so the d-pad starts at the top.
  * Works only while open: a battery sample every 5 s, no service, nothing scheduled.
  */
@@ -107,13 +106,6 @@ public class CheckupActivity extends Activity {
     /** Opens another page. */
     void push(Fragment f) {
         getFragmentManager().beginTransaction().replace(android.R.id.content, f).addToBackStack(null).commit();
-    }
-
-    /** The arrow in the title bar. */
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        if (item.getItemId() == android.R.id.home) { onBackPressed(); return true; }
-        return super.onOptionsItemSelected(item);
     }
 
     void changed() { ui.post(() -> { if (onData != null) onData.run(); }); }
@@ -251,7 +243,7 @@ public class CheckupActivity extends Activity {
 
     // ================================================================ pages
     /** Shared base: a preference page that redraws when new numbers come in. */
-    public abstract static class Page extends PreferenceFragment {
+    public abstract static class Page extends SettingsPage {
         /** The screen the page is in. */
         CheckupActivity a() { return (CheckupActivity) getActivity(); }
         abstract String title();
@@ -262,7 +254,6 @@ public class CheckupActivity extends Activity {
         public void onResume() {
             super.onResume();
             a().setTitle(title());
-            if (a().getActionBar() != null) a().getActionBar().setDisplayHomeAsUpEnabled(!(this instanceof MainFragment));
             a().onData = this::draw;
             draw();
         }
@@ -278,7 +269,7 @@ public class CheckupActivity extends Activity {
         /** A row; the same key updates in place, so the focused row keeps its focus while numbers change. */
         Preference row(PreferenceScreen s, String key, String title, String summary, Runnable click) {
             Preference p = s.findPreference(key);
-            if (p == null) { p = new Preference(getActivity()); p.setKey(key); p.setOrder(s.getPreferenceCount()); s.addPreference(p); }
+            if (p == null) { p = new Preference(getActivity()); p.setKey(key); p.setLayoutResource(R.layout.pony_row); p.setOrder(s.getPreferenceCount()); s.addPreference(p); }
             p.setTitle(title);
             p.setSummary(summary);
             p.setOnPreferenceClickListener(click == null ? null : x -> { click.run(); return true; });
@@ -407,10 +398,8 @@ public class CheckupActivity extends Activity {
                     a.refresh();
                 });
             }
-            row(s, "outer", tr(R.string.outer_screen), tr(R.string.outer_lab_power_use_pause_it_with), () -> {
-                Intent i = getActivity().getPackageManager().getLaunchIntentForPackage("org.ponydroidos.outerlab");
-                if (i != null) startActivity(i);
-            });
+            row(s, "outer", tr(R.string.outer_screen), tr(R.string.outer_lab_power_use_pause_it_with), () ->
+                    startActivity(new Intent().setClassName("org.ponydroidos.outerlab", "org.ponydroidos.outerlab.LabActivity")));
         }
     }
 

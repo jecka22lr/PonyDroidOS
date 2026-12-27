@@ -48,20 +48,54 @@ index 2968007d819304ebf7034dae473fdb70a08e9eb6..4257b2aa2bbcd2fc11d332b55a8575e9
      }
  
 diff --git a/init/reboot.cpp b/init/reboot.cpp
-index 533e78a479a7f6043f2511b3626502fbd1562600..ab185850815962647789d7f5f19d0282a721364a 100644
+index 533e78a479a7f6043f2511b3626502fbd1562600..587f4ca8097874f221c7a6d3cf32c40b4607e945 100644
 --- a/init/reboot.cpp
 +++ b/init/reboot.cpp
-@@ -684,6 +684,13 @@ static void DoReboot(unsigned int cmd, const std::string& reason, const std::str
+@@ -684,6 +684,8 @@ static void DoReboot(unsigned int cmd, const std::string& reason, const std::str
              boot_anim->Start();
              surface_flinger->SetShutdownCritical();
              boot_anim->SetShutdownCritical();
-+            // K9k: give the chosen shutdown animation time to play before services stop
-+            if (!is_thermal_shutdown) {
-+                std::string sel = android::base::GetProperty("persist.sys.ponydroid.shutdownanim", "ponydroid");
-+                int ms = sel == "handshake" ? 4200 : sel == "kyocera" ? 2000 : 2800;
-+                LOG(INFO) << "PonyDroidOS: shutdown animation " << sel << ", " << ms << " ms";
-+                std::this_thread::sleep_for(std::chrono::milliseconds(ms));
-+            }
++            // K9k: give the shutdown animation time to play before services stop
++            if (!is_thermal_shutdown) std::this_thread::sleep_for(std::chrono::milliseconds(2800));
          }
      }
  
+diff --git a/rootdir/init.rc b/rootdir/init.rc
+index 39f25d8a5eb20117cc4edda40324f39c4a048b52..c54ecb2df4cf75271be1a51bd5b280bc35666741 100644
+--- a/rootdir/init.rc
++++ b/rootdir/init.rc
+@@ -814,21 +814,18 @@ on zygote-start && property:ro.crypto.state=unencrypted
+     exec_start update_verifier_nonencrypted
+     start netd
+     start zygote
+-    start zygote_secondary
+ 
+ on zygote-start && property:ro.crypto.state=unsupported
+     # A/B update verifier that marks a successful boot.
+     exec_start update_verifier_nonencrypted
+     start netd
+     start zygote
+-    start zygote_secondary
+ 
+ on zygote-start && property:ro.crypto.state=encrypted && property:ro.crypto.type=file
+     # A/B update verifier that marks a successful boot.
+     exec_start update_verifier_nonencrypted
+     start netd
+     start zygote
+-    start zygote_secondary
+ 
+ on boot && property:ro.config.low_ram=true
+     # Tweak background writeout
+diff --git a/rootdir/init.zygote64_32.rc b/rootdir/init.zygote64_32.rc
+index fb9e99b691cb0545b62ef8757790218b89c1ad8b..421007669eba6bbf84327e6f64ea9e3c6c8e6359 100644
+--- a/rootdir/init.zygote64_32.rc
++++ b/rootdir/init.zygote64_32.rc
+@@ -16,6 +16,8 @@ service zygote /system/bin/app_process64 -Xzygote /system/bin --zygote --start-s
+ 
+ service zygote_secondary /system/bin/app_process32 -Xzygote /system/bin --zygote --socket-name=zygote_secondary --enable-lazy-preload
+     class main
++    # PonyDroidOS: started by the first 32-bit app (ZygoteProcess)
++    disabled
+     priority -20
+     user root
+     group root readproc reserved_disk

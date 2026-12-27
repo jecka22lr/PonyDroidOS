@@ -4,7 +4,6 @@ package org.ponydroidos.phone;
 
 import static org.ponydroidos.t.Tr.tr;
 
-import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -71,8 +70,6 @@ final class Calls {
     static void delete(Context c, List<Call> l) { StringBuilder b = new StringBuilder(); for (Call x : l) b.append(b.length() == 0 ? "" : ",").append(x.id); if (b.length() > 0) c.getContentResolver().delete(CallLog.Calls.CONTENT_URI, "_id IN (" + b + ")", null); }
     /** Empties the list. */
     static void clear(Context c) { c.getContentResolver().delete(CallLog.Calls.CONTENT_URI, null, null); }
-    /** The number called last, for calling it again. */
-    static String lastDialled(Context c) { List<Call> l = read(c, "type=" + CallLog.Calls.OUTGOING_TYPE, null, 1); return l.isEmpty() ? null : l.get(0).number; }
     /** The missed ones have been looked at. */
     static void seen(Context c) { ContentValues v = new ContentValues(); v.put("new", 0); v.put("is_read", 1); c.getContentResolver().update(CallLog.Calls.CONTENT_URI, v, "type=" + CallLog.Calls.MISSED_TYPE + " AND (new=1 OR is_read=0 OR is_read IS NULL)", null); }
 

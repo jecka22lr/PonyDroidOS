@@ -43,7 +43,7 @@ public class Choose extends Page {
         @Override public long getItemId(int i) { return i; }
         /** Fills a row. */
         @Override public View getView(int i, View o, ViewGroup g) {
-            LinearLayout l = (LinearLayout) o; if (l == null) { l = new LinearLayout(Choose.this); l.setGravity(Gravity.CENTER_VERTICAL); l.setPadding(dp(14), dp(6), dp(14), dp(6)); l.setMinimumHeight(dp(50)); TextView t = new TextView(Choose.this); t.setTextSize(17); t.setSingleLine(); t.setEllipsize(android.text.TextUtils.TruncateAt.END); l.addView(t, new LinearLayout.LayoutParams(0, -2, 1)); l.addView(new Strip(Choose.this), new LinearLayout.LayoutParams(dp(84), dp(26))); }
+            LinearLayout l = (LinearLayout) o; if (l == null) { l = new LinearLayout(Choose.this); l.setGravity(Gravity.CENTER_VERTICAL); l.setPadding(dp(14), dp(6), dp(14), dp(6)); l.setMinimumHeight(dp(50)); TextView t = new TextView(Choose.this); t.setTextSize(17.5f); t.setTypeface(android.graphics.Typeface.DEFAULT_BOLD); t.setSingleLine(); t.setEllipsize(android.text.TextUtils.TruncateAt.END); l.addView(t, new LinearLayout.LayoutParams(0, -2, 1)); l.addView(new Strip(Choose.this), new LinearLayout.LayoutParams(dp(84), dp(26))); }
             TextView t = (TextView) l.getChildAt(0); Strip s = (Strip) l.getChildAt(1); String x = parts(i); t.setTextColor(k.text); t.setText((x.equals(now) ? "✓ " : "") + (i == 0 ? tr(R.string.usual) : list.get(i - 1).name));
             s.setVisibility(i == 0 ? View.GONE : View.VISIBLE); if (i > 0) s.set(x, k.text, k.dim); return l;
         }
@@ -51,7 +51,7 @@ public class Choose extends Page {
     /** The vibration on a row, "" for the usual one. */
     private String parts(int i) { return i > 0 && i <= list.size() ? list.get(i - 1).parts : ""; }
     /** Says at the bottom what the keys do. */
-    @Override void keys() { bar.set("*", tr(R.string.new_short), "OK", tr(R.string.use), lv.getSelectedItemPosition() > 0 ? "#" : null, tr(R.string.play)); }
+    @Override void keys() { bar.set("✱", tr(R.string.new_short), "OK", tr(R.string.use), lv.getSelectedItemPosition() > 0 ? "#" : null, tr(R.string.play)); }
     /** OK gives this one to the asking app. */
     @Override void open(int i) { setResult(RESULT_OK, new Intent().putExtra("pattern", parts(i))); finish(); }
     /** Hash plays it. */

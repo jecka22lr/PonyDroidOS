@@ -1,5 +1,0 @@
-runtime_resource_overlay {
-    name: "PonyControlsA22c",
-    certificate: "platform",
-    product_specific: true,
-}

@@ -13,12 +13,12 @@ import android.os.Bundle;
 import android.preference.ListPreference;
 import android.preference.Preference;
 import android.preference.PreferenceCategory;
-import android.preference.PreferenceFragment;
 import android.preference.PreferenceScreen;
 import android.preference.SwitchPreference;
 
 import org.ponydroidos.clock.engine.Alarm;
 import org.ponydroidos.clock.engine.Prefs;
+import org.ponydroidos.look.SettingsPage;
 
 /** Settings, on Android's own settings screens so they look like the rest of the phone and follow the theme. */
 @SuppressWarnings("deprecation")
@@ -32,7 +32,7 @@ public class Settings extends Activity {
     }
 
     /** The list of settings. */
-    public static class Page extends PreferenceFragment {
+    public static class Page extends SettingsPage {
         private static final int ALARM_SOUND = 1, TIMER_SOUND = 2;
         private Preference alarmSound, timerSound;
 
@@ -69,22 +69,12 @@ public class Settings extends Activity {
             vib.setKey(Prefs.TIMER_VIBRATE); vib.setTitle(tr(R.string.vibrate)); vib.setDefaultValue(false);
             timers.addPreference(vib);
 
-            PreferenceCategory exp = cat(s, R.string.experimental);
-            ListPreference flip = list(exp, Prefs.FLIP, R.string.face_down_setting, "0", new String[]{"0", "1", "2"},
-                    new String[]{tr(R.string.do_nothing), tr(R.string.snooze), tr(R.string.stop)});
-            flip.setSummary(null);
-            flip.setSummary(tr(R.string.face_down_summary, flip.getEntry()));
-            flip.setOnPreferenceChangeListener((p, v) -> {
-                int i = flip.findIndexOfValue((String) v);
-                flip.setSummary(tr(R.string.face_down_summary, flip.getEntries()[i]));
-                return true;
-            });
             sounds();
         }
 
         /** Adds a heading. */
         private PreferenceCategory cat(PreferenceScreen s, int title) {
-            PreferenceCategory c = new PreferenceCategory(getActivity());
+            PreferenceCategory c = new SettingsPage.Band(getActivity());
             c.setTitle(tr(title));
             s.addPreference(c);
             return c;

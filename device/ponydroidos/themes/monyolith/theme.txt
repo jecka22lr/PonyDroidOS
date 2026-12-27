@@ -1,0 +1,12 @@
+wall=tram
+name=Monolith
+light=1
+accent=0090B8
+sel=7FE6FF
+ink=000000
+inkOn=000000
+num=00506A
+lock=FFFFFF
+bar=00B8E6
+barText=000000
+darkMarks=1

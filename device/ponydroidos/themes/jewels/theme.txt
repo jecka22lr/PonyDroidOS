@@ -1,0 +1,12 @@
+wall=nightsakura
+name=Jewels
+light=1
+accent=D83C78
+sel=FFC4DA
+ink=7A1A44
+inkOn=7A1A44
+num=A86080
+lock=7A1A44
+bar=FBE4EC
+barText=7A1A44
+darkMarks=1

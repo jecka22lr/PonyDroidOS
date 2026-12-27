@@ -21,7 +21,5 @@
          have distinct intensity levels -->
     <bool name="config_vibration_supports_multiple_intensities">true</bool>
     <!-- K9r: the one wallpaper picker, in our Gallery -->
-    <string name="config_wallpaper_picker_package" translatable="false">org.ponydroidos.camera</string>
-    <string name="config_wallpaper_picker_class" translatable="false">net.sourceforge.opencamera.PonyWallpapers</string>
     <string name="config_styles_and_wallpaper_picker_class" translatable="false"></string>
 </resources>

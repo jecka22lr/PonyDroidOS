@@ -2,7 +2,6 @@
 // Copyright (C) 2026 PonyDroidOS
 package org.ponydroidos.reader;
 
-import android.graphics.Typeface;
 import android.text.SpannableStringBuilder;
 
 import java.io.IOException;

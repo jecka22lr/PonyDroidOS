@@ -54,7 +54,6 @@ import org.ponydroidos.look.PonyLook;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -103,12 +102,12 @@ public class Files extends Activity implements Work.Watcher {
         super.onCreate(b); requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
         Job.home = getFilesDir(); k = new PonyLook(this); d = getResources().getDisplayMetrics().density; sp = getSharedPreferences("files", 0); org.ponydroidos.files.Root.mayWrite = sp.getBoolean("root", false) && sp.getBoolean("root_write", false);
         LinearLayout l = new LinearLayout(this); l.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout head = new LinearLayout(this); head.setOrientation(LinearLayout.VERTICAL); head.setBackground(k.titleBar()); head.setPadding(dp(12), dp(6), dp(12), dp(7)); head.setMinimumHeight(dp(46)); head.setGravity(Gravity.CENTER_VERTICAL);
-        title = new TextView(this); title.setTextSize(18); title.setTextColor(k.barText); title.setSingleLine(); title.setEllipsize(TextUtils.TruncateAt.MIDDLE); head.addView(title);
+        LinearLayout head = new LinearLayout(this); head.setOrientation(LinearLayout.VERTICAL); head.setBackground(k.titleBar()); head.setPadding(dp(11), dp(3), dp(11), dp(4)); head.setMinimumHeight(dp(34)); head.setGravity(Gravity.CENTER_VERTICAL);
+        title = new TextView(this); title.setTextSize(19); title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD); title.setTextColor(k.barText); title.setSingleLine(); title.setEllipsize(TextUtils.TruncateAt.MIDDLE); head.addView(k.sign(title));
         where = new TextView(this); where.setTextSize(13); where.setTextColor(k.barText); where.setAlpha(.75f); where.setSingleLine(); where.setEllipsize(TextUtils.TruncateAt.START); head.addView(where);
         l.addView(head, new LinearLayout.LayoutParams(-1, -2));
         android.widget.FrameLayout f = new android.widget.FrameLayout(this);
-        lv = new ListView(this); lv.setAdapter(rows); lv.setSelector(k.selector()); lv.setDrawSelectorOnTop(false); lv.setDivider(null); lv.setDefaultFocusHighlightEnabled(false); lv.setFastScrollEnabled(false);
+        lv = new ListView(this); lv.setAdapter(rows); lv.setSelector(k.selector()); lv.setDrawSelectorOnTop(false); lv.setDivider(new android.graphics.drawable.ColorDrawable(k.line())); lv.setDividerHeight(1); lv.setDefaultFocusHighlightEnabled(false); lv.setFastScrollEnabled(false);
         lv.setOnItemClickListener((p, v, i, id) -> open(i));
         lv.setOnItemLongClickListener((p, v, i, id) -> { lv.setSelection(i); menu(); return true; });
         lv.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
@@ -278,14 +277,14 @@ public class Files extends Activity implements Work.Watcher {
         @Override public View getView(int i, View v, ViewGroup g) {
             Row r;
             if (v == null) { r = new Row(); r.v.setTag(r); } else r = (Row) v.getTag();
-            Object o = items.get(i); r.of = o; r.pic.setImageTintList(null);
+            Object o = items.get(i); r.of = o; r.pic.setImageTintList(null); r.no.setText(String.valueOf(i + 1)); r.no.setVisibility(o instanceof Place && i < 9 ? View.VISIBLE : View.GONE);
             if (o instanceof Place) {
                 Place p = (Place) o; r.name.setText(p.title); r.sub.setText(p.sub); r.mark.setVisibility(View.GONE);
-                Drawable a = p.app == null ? null : p.app.loadIcon(getPackageManager()); r.own = a != null; if (a != null) r.pic.setImageDrawable(a); else r.pic.setImageResource(p.icon);
+                Bitmap b = p.app == null ? art(p.icon) : k.picture("l_" + PonyLook.art(p.app.activityInfo.applicationInfo, p.app.activityInfo.name) + ".webp"); Drawable a = b == null ? null : new android.graphics.drawable.BitmapDrawable(getResources(), b); r.own = a != null; if (a != null) r.pic.setImageDrawable(a); else r.pic.setImageResource(p.icon);
             } else {
                 Node n = (Node) o; r.name.setText(n.name); String s = Say.line(Files.this, n); if (found != null && n.parent() != null) s = Place.say(Files.this, n.parent());
                 r.sub.setText(s); r.mark.setVisibility(marked.containsKey(n.path()) ? View.VISIBLE : View.GONE);
-                Bitmap b = thumb(n); r.own = b != null; if (b != null) r.pic.setImageBitmap(b); else r.pic.setImageResource(icon(n));
+                Bitmap b = thumb(n); if (b == null) b = art(icon(n)); r.own = b != null; if (b != null) r.pic.setImageBitmap(b); else r.pic.setImageResource(icon(n));
             }
             r.sub.setVisibility(r.sub.length() == 0 ? View.GONE : View.VISIBLE); r.tint(i == lv.getSelectedItemPosition());
             return r.v;
@@ -295,12 +294,13 @@ public class Files extends Activity implements Work.Watcher {
     }
     /** The parts of one row. */
     private final class Row {
-        final LinearLayout v = new LinearLayout(Files.this); final ImageView pic = new ImageView(Files.this), mark = new ImageView(Files.this); final TextView name = new TextView(Files.this), sub = new TextView(Files.this); boolean own; Object of;
+        final LinearLayout v = new LinearLayout(Files.this); final ImageView pic = new ImageView(Files.this), mark = new ImageView(Files.this); final TextView no = new TextView(Files.this), name = new TextView(Files.this), sub = new TextView(Files.this); boolean own; Object of;
         /** Icon, name with a second line, and the tick for marked files. */
         Row() {
-            v.setGravity(Gravity.CENTER_VERTICAL); v.setPadding(dp(10), dp(6), dp(10), dp(6)); v.setMinimumHeight(dp(52)); pic.setScaleType(ImageView.ScaleType.FIT_CENTER); v.addView(pic, new LinearLayout.LayoutParams(dp(36), dp(36)));
+            v.setGravity(Gravity.CENTER_VERTICAL); v.setPadding(dp(10), dp(6), dp(10), dp(6)); v.setMinimumHeight(dp(52)); pic.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+            no.setTextSize(14); no.setTypeface(android.graphics.Typeface.DEFAULT_BOLD); no.setTextColor(k.text); no.setGravity(Gravity.CENTER); no.setIncludeFontPadding(false); no.setBackground(k.number()); LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(dp(19), dp(19)); q.setMarginEnd(dp(9)); v.addView(no, q); v.addView(pic, new LinearLayout.LayoutParams(dp(36), dp(36)));
             LinearLayout t = new LinearLayout(Files.this); t.setOrientation(LinearLayout.VERTICAL); t.setPadding(dp(10), 0, 0, 0);
-            name.setTextSize(17); name.setTextColor(k.text); name.setMaxLines(2); name.setEllipsize(TextUtils.TruncateAt.MIDDLE); sub.setTextSize(13); sub.setTextColor(k.soft()); sub.setSingleLine(); sub.setEllipsize(TextUtils.TruncateAt.START);
+            name.setTextSize(17.5f); name.setTypeface(android.graphics.Typeface.DEFAULT_BOLD); name.setTextColor(k.text); name.setMaxLines(2); name.setEllipsize(TextUtils.TruncateAt.MIDDLE); sub.setTextSize(13); sub.setTextColor(k.soft()); sub.setSingleLine(); sub.setEllipsize(TextUtils.TruncateAt.START);
             t.addView(name); t.addView(sub); v.addView(t, new LinearLayout.LayoutParams(0, -2, 1)); mark.setImageResource(R.drawable.ic_check); v.addView(mark, new LinearLayout.LayoutParams(dp(26), dp(26)));
         }
         /** Colours for a highlighted or a normal row, from the theme. */
@@ -308,6 +308,13 @@ public class Files extends Activity implements Work.Watcher {
             boolean f = of instanceof Place || of instanceof Node && ((Node) of).dir;
             pic.setImageTintList(own ? null : android.content.res.ColorStateList.valueOf(on ? k.text : f ? k.accent : k.dim)); mark.setImageTintList(android.content.res.ColorStateList.valueOf(on ? k.text : k.accent));
         }
+    }
+    private final android.util.SparseArray<Bitmap> arts = new android.util.SparseArray<>();
+    /** The theme's picture in place of one of our icons, null when it has none. */
+    private Bitmap art(int icon) {
+        if (arts.indexOfKey(icon) < 0) arts.put(icon, k.picture("l_" + (icon == R.drawable.ic_folder ? "folder" : icon == R.drawable.ic_image ? "prints" : icon == R.drawable.ic_video ? "tv" : icon == R.drawable.ic_audio ? "music" : icon == R.drawable.ic_apk || icon == R.drawable.ic_app ? "apps"
+                : icon == R.drawable.ic_archive ? "data" : icon == R.drawable.ic_text ? "note" : icon == R.drawable.ic_phone ? "chip" : icon == R.drawable.ic_card ? "card" : icon == R.drawable.ic_star ? "mark" : icon == R.drawable.ic_download ? "folder" : icon == R.drawable.ic_root ? "chip" : "pages") + ".webp"));
+        return arts.get(icon);
     }
     /** The icon for a kind of file. */
     static int icon(Node n) {
@@ -358,6 +365,7 @@ public class Files extends Activity implements Work.Watcher {
         if (c == KeyEvent.KEYCODE_DPAD_LEFT || c == KeyEvent.KEYCODE_DPAD_RIGHT) { if (down) lv.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, c == KeyEvent.KEYCODE_DPAD_LEFT ? KeyEvent.KEYCODE_PAGE_UP : KeyEvent.KEYCODE_PAGE_DOWN)); return true; }
         if (!digit && c != KeyEvent.KEYCODE_STAR && c != KeyEvent.KEYCODE_POUND) return super.dispatchKeyEvent(e);
         if (down || e.isCanceled()) return true;
+        if (digit && c != KeyEvent.KEYCODE_0 && !items.isEmpty() && items.get(0) instanceof Place) { int i = c - KeyEvent.KEYCODE_1; if (i < items.size()) open(i); return true; }   // the places have their number before them
         if (c == KeyEvent.KEYCODE_STAR) menu(); else if (c == KeyEvent.KEYCODE_POUND) hash(); else if (c == KeyEvent.KEYCODE_1) { if (at != null) ask(); } else if (c == KeyEvent.KEYCODE_0) { if (node() != null) info(node()); } else jump((char) ('0' + c - KeyEvent.KEYCODE_0));
         return true;
     }

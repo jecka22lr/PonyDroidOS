@@ -10,8 +10,8 @@ mb=$(val pony_zram_mb); [ -z "$mb" ] && mb=$(getprop persist.sys.ponydroidos.zra
 case "$mb" in ''|*[!0-9]*) mb=1024 ;; esac
 [ "$mb" -lt 128 ] && mb=128
 [ "$mb" -gt 2048 ] && mb=2048
-wb=$(val pony_zram_wb); [ -z "$wb" ] && wb=1
-case "$wb" in 0|1) ;; *) wb=1 ;; esac
+wb=$(val pony_zram_wb); F=/data/ponyswap/zram_wb   # K10z: init makes the folder
+[ "$wb" = 1 ] || rm -f "$F"   # off unless chosen: 512 MB of storage
 want_size=$((mb * 1024 * 1024))
 cur_size=$(cat "$Z/disksize" 2>/dev/null)
 [ -n "$cur_size" ] || exit 0
@@ -23,7 +23,6 @@ grep -qw "$want" "$Z/comp_algorithm" 2>/dev/null || want=$cur
 cur_bd=$(cat "$Z/backing_dev" 2>/dev/null); [ -z "$cur_bd" ] && cur_bd=none
 want_bd=none
 if [ "$wb" = "1" ] && [ -e "$Z/backing_dev" ]; then
-  F=/data/ponyswap/zram_wb   # K10z: init makes the folder
   [ -s "$F" ] || fallocate -l 512M "$F" 2>/dev/null || dd if=/dev/zero of="$F" bs=1048576 count=512 2>/dev/null
   chmod 600 "$F" 2>/dev/null
   if [ "$cur_bd" != "none" ]; then want_bd=$cur_bd

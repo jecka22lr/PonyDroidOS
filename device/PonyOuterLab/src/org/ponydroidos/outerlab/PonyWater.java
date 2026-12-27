@@ -23,12 +23,10 @@ final class PonyWater {
     static final float HH = 5f, K = 0.3f, KN = 0.6f, RHO0 = 1f, G = 0.10f, VISC = 0.3f;
     static final int CS = 4, GX = W / CS + 2, GY = H / CS + 2;
 
-    /** Gravity on the screen (unit-ish, y down) and shake kicks, fed by OuterService while water shows. */
-    static volatile float gx = 0f, gy = 1f, kickX, kickY;
     /** The last water drawn on the engine thread, so plug-in -> charging -> unplug carry the same water. */
     private static volatile Water last;
 
-    /** Water made of drops that push each other, so it follows the phone when it is tilted. */
+    /** Water made of drops that push each other. */
     static final class Water extends Scenes.Scene {
         final int mode; final long holdMs; final boolean ltr, outline; final Typeface tf;
         final float[] px = new float[MAXN], py = new float[MAXN], vx = new float[MAXN], vy = new float[MAXN],
@@ -170,17 +168,9 @@ final class PonyWater {
             if (n < 0) init();
             long t = ms - start;
             boolean onEngine = Looper.myLooper() != Looper.getMainLooper();
-            if (onEngine) { last = this; PonyFaces.fluidAt = System.currentTimeMillis(); }
+            if (onEngine) { last = this; }
 
-            // gravity: the accelerometer on the engine thread, plain "down" for the gallery tiles
-            float gX = onEngine ? gx : 0f, gY = onEngine ? gy : 1f;
-            float mag = (float) Math.sqrt(gX * gX + gY * gY);
-            if (mag < 0.25f) { gY += 0.25f - mag; }   // lying flat: still settles a little
-            if (onEngine && (kickX != 0 || kickY != 0)) {
-                float kx = kickX, ky = kickY; kickX = 0; kickY = 0;
-                for (int i = 0; i < n; i++) { vx[i] += kx * (0.7f + rnd.nextFloat() * 0.6f); vy[i] += ky * (0.7f + rnd.nextFloat() * 0.6f); }
-            }
-
+            float gX = 0, gY = 1;
             int want = target();
             if (mode == 1) {   // pour in from the top of the fill side
                 float k = Math.min(1f, t / 1200f);

@@ -9,7 +9,6 @@ import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
-import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.TextUtils;
@@ -34,18 +33,18 @@ import java.util.concurrent.Executors;
 
 /** A screen with a title, a list and the key bar. */
 abstract class Page extends Activity {
-    PonyLook k; float d; TextView title, sub, empty; ListView lv; KeyBar bar; LinearLayout all; final Handler main = new Handler(Looper.getMainLooper());
+    PonyLook k; float d; TextView title, sub, empty; ListView lv; KeyBar bar; LinearLayout all, head; final Handler main = new Handler(Looper.getMainLooper());
     final ExecutorService io = Executors.newSingleThreadExecutor();
 
     /** What our lists look like: title, list, key names at the bottom. */
     void build(BaseAdapter rows) {
         requestWindowFeature(android.view.Window.FEATURE_NO_TITLE); k = new PonyLook(this); d = getResources().getDisplayMetrics().density;
         LinearLayout l = all = new LinearLayout(this); l.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout head = new LinearLayout(this); head.setOrientation(LinearLayout.VERTICAL); head.setBackground(k.titleBar()); head.setPadding(dp(12), dp(6), dp(12), dp(7)); head.setMinimumHeight(dp(46)); head.setGravity(Gravity.CENTER_VERTICAL);
-        title = new TextView(this); title.setTextSize(18); title.setTextColor(k.barText); title.setSingleLine(); title.setEllipsize(TextUtils.TruncateAt.END); head.addView(title);
+        LinearLayout head = new LinearLayout(this); head.setOrientation(LinearLayout.VERTICAL); head.setBackground(k.titleBar()); head.setPadding(dp(11), dp(3), dp(11), dp(4)); head.setMinimumHeight(dp(34)); head.setGravity(Gravity.CENTER_VERTICAL);
+        title = new TextView(this); title.setTextSize(19); title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD); title.setTextColor(k.barText); title.setSingleLine(); title.setEllipsize(TextUtils.TruncateAt.END); head.addView(k.sign(title));
         sub = new TextView(this); sub.setTextSize(13); sub.setTextColor(k.barText); sub.setAlpha(.75f); sub.setSingleLine(); sub.setEllipsize(TextUtils.TruncateAt.END); sub.setVisibility(View.GONE); head.addView(sub);
-        l.addView(head, new LinearLayout.LayoutParams(-1, -2)); FrameLayout f = new FrameLayout(this);
-        lv = new ListView(this); lv.setAdapter(rows); lv.setSelector(k.selector()); lv.setDrawSelectorOnTop(false); lv.setDivider(null); lv.setDefaultFocusHighlightEnabled(false);
+        l.addView(head, new LinearLayout.LayoutParams(-1, -2)); this.head = head; FrameLayout f = new FrameLayout(this);
+        lv = new ListView(this); lv.setAdapter(rows); lv.setSelector(k.selector()); lv.setDrawSelectorOnTop(false); lv.setDivider(new android.graphics.drawable.ColorDrawable(k.line())); lv.setDividerHeight(1); lv.setDefaultFocusHighlightEnabled(false);
         lv.setOnItemClickListener((p, v, i, id) -> open(i));
         lv.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             /** The highlight moved: the key names may change. */
@@ -107,16 +106,9 @@ abstract class Page extends Activity {
     /** The picture comes later, the first letter stands in for it. */
     android.graphics.Bitmap face(String name, String pic, Runnable later) {
         int s = dp(36); String c = name.isEmpty() ? "" : name.substring(0, name.offsetByCodePoints(0, 1)); android.graphics.Bitmap b = pic == null ? null : faces.get(pic); if (b != null) return b;
-        b = faces.get("\n" + c); if (b == null) { b = draw(null, c, s); faces.put("\n" + c, b); }
-        if (pic != null && wanted.add(pic)) bg(() -> { try (java.io.InputStream i = getContentResolver().openInputStream(Uri.parse(pic))) { android.graphics.Bitmap p = android.graphics.BitmapFactory.decodeStream(i); if (p != null) { android.graphics.Bitmap f = draw(p, "", s); ui(() -> { faces.put(pic, f); wanted.remove(pic); later.run(); }); } } catch (java.io.IOException | RuntimeException ignored) { } });
+        b = faces.get("\n" + c); if (b == null) { b = org.ponydroidos.look.Face.draw(k, null, c, s); faces.put("\n" + c, b); }
+        if (pic != null && wanted.add(pic)) bg(() -> { try (java.io.InputStream i = getContentResolver().openInputStream(Uri.parse(pic))) { android.graphics.Bitmap p = android.graphics.BitmapFactory.decodeStream(i); if (p != null) { android.graphics.Bitmap f = org.ponydroidos.look.Face.draw(k, p, "", s); ui(() -> { faces.put(pic, f); wanted.remove(pic); later.run(); }); } } catch (java.io.IOException | RuntimeException ignored) { } });
         return b;
-    }
-    /** A round picture, or the first letter when there is none. */
-    private android.graphics.Bitmap draw(android.graphics.Bitmap pic, String letter, int size) {
-        android.graphics.Bitmap b = android.graphics.Bitmap.createBitmap(size, size, android.graphics.Bitmap.Config.ARGB_8888); android.graphics.Canvas c = new android.graphics.Canvas(b); android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG | android.graphics.Paint.FILTER_BITMAP_FLAG); p.setColor(k.accent); float r = size * (k.round > .34f ? .5f : k.round * .5f); c.drawRoundRect(0, 0, size, size, r, r, p);
-        if (pic != null) { p.setXfermode(new android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.SRC_IN)); c.drawBitmap(pic, null, new android.graphics.Rect(0, 0, size, size), p); return b; }
-        p.setColor(PonyLook.on(k.accent)); p.setTextAlign(android.graphics.Paint.Align.CENTER); p.setTextSize(size * .55f); p.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-        if (letter.isEmpty() || !Character.isLetter(letter.codePointAt(0))) { c.drawCircle(size / 2f, size * .38f, size * .17f, p); c.drawRoundRect(size * .22f, size * .62f, size * .78f, size * 1.1f, size * .25f, size * .25f, p); } else c.drawText(letter.toUpperCase(), size / 2f, size / 2f - (p.ascent() + p.descent()) / 2, p); return b;
     }
 
     // ---- going to other apps

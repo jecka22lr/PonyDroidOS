@@ -1,2 +1,0 @@
-# Android 3.2 Honeycomb app names (AOSP)
-org.ponydroidos.recorder=Sound Recorder

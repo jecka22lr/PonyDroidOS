@@ -11,8 +11,8 @@ from xml.sax.saxutils import escape
 C = os.path.expanduser('~/crdroid/'); DEV = C + 'device/kyocera/kyf42/'
 PARTS = {   # name: project, its res folder
     'android': ('frameworks/base', 'core/res/res'), 'systemui': ('frameworks/base', 'packages/SystemUI/res'), 'package-installer': ('frameworks/base', 'packages/PackageInstaller/res'),
-    'settings': ('packages/apps/Settings', 'res'), 'settings-search': ('packages/apps/SettingsIntelligence', 'res'), 'dialer': ('packages/apps/Dialer', 'java/com/android'), 'launcher3': ('packages/apps/Launcher3', 'res'),
-    'setup-wizard': ('packages/apps/SetupWizard', 'res'), 'permissions': ('packages/apps/PermissionController', 'res'), 'crdroid-settings': ('packages/apps/crDroidSettings', 'res')}
+    'settings': ('packages/apps/Settings', 'res'), 'settings-search': ('packages/apps/SettingsIntelligence', 'res'), 'dialer': ('packages/apps/Dialer', 'java/com/android'),
+    'permissions': ('packages/apps/PermissionController', 'res')}
 MINE = 'pony_translated.xml'
 git = lambda d, *a: subprocess.run(['git', '-C', d, *a], capture_output=True, text=True).stdout
 def strings(xml):   # name: raw line(s) as written, so escapes stay as they are
@@ -47,7 +47,7 @@ def write(f, t):
     if os.path.exists(f) and open(f, encoding='utf8').read() == s: return 0
     os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'w', encoding='utf8').write(s); return 1
 def back(repo):
-    """repo is the folder that holds PonyDroidOS, PonyCamera and PonyPointer."""
+    """repo is the folder that holds PonyDroidOS and PonyCamera."""
     n = 0
     for part, (p, res) in PARTS.items():
         o = ours(p, res)
@@ -56,10 +56,10 @@ def back(repo):
             for k, x in t.items():
                 if k in o: by.setdefault(o[k][1], {})[k] = x
             for where, x in by.items(): n += write(f'{where}/{f.split("/")[-2]}/{MINE}', x)
-    for a, b in ((repo + '/PonyDroidOS/device/', DEV), (repo + '/PonyCamera/', os.path.expanduser('~/opencamera/')), (repo + '/PonyPointer/', os.path.expanduser('~/c9/'))):
+    for a, b in ((repo + '/PonyDroidOS/device/', DEV), (repo + '/PonyCamera/', os.path.expanduser('~/opencamera/'))):
         for f in glob.glob(a + '**/res/values-*/*.xml', recursive=True):
             r = f[len(a):]; name = os.path.basename(f)
-            if name not in ('texts.xml', 'strings.xml', 'pony_texts.xml', 'conky.xml'): continue
+            if name not in ('texts.xml', 'strings.xml', 'pony_texts.xml'): continue
             if a != repo + '/PonyDroidOS/device/' and name == 'strings.xml': continue   # upstream's own
             if r.startswith(('ponydroidos/iconpacks', 'ponydroidos/controls')) or not os.path.exists(b + re.sub(r'values-[^/]+', 'values', r)): continue
             s = open(f, encoding='utf8').read(); ET.fromstring(s.encode())

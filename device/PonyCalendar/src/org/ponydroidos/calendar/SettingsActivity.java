@@ -10,10 +10,10 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.preference.ListPreference;
 import android.preference.Preference;
-import android.preference.PreferenceFragment;
 import android.preference.PreferenceScreen;
 import android.preference.SwitchPreference;
 import android.provider.Settings;
+import org.ponydroidos.look.SettingsPage;
 
 /** Settings, as a plain Android settings screen. */
 public class SettingsActivity extends Activity {
@@ -25,7 +25,7 @@ public class SettingsActivity extends Activity {
     }
 
     /** The list of settings. */
-    public static class Prefs extends PreferenceFragment {
+    public static class Prefs extends SettingsPage {
         /** Adds the rows. */
         @Override public void onCreate(Bundle b) {
             super.onCreate(b);

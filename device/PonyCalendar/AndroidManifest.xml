@@ -59,18 +59,5 @@
                 <data android:scheme="content" />
             </intent-filter>
         </receiver>
-        <receiver android:name=".Upcoming" android:label="@string/widget_name" android:exported="true">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="android.intent.action.LOCALE_CHANGED" />
-                <action android:name="android.intent.action.TIME_SET" />
-                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.PROVIDER_CHANGED" />
-                <data android:scheme="content" android:host="com.android.calendar" />
-            </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/upcoming" />
-        </receiver>
     </application>
 </manifest>

@@ -166,7 +166,7 @@ final class AlarmsPage extends Page {
         /** Fills a row. */
         @Override public View getView(int p, View v, ViewGroup parent) {
             if (p == list.size()) {
-                TextView t = v instanceof TextView ? (TextView) v : ui.text(16, ui.text);
+                TextView t = v instanceof TextView ? (TextView) v : ui.name();
                 t.setText("+  " + tr(R.string.new_alarm));
                 t.setPadding(ui.dp(16), ui.dp(14), ui.dp(16), ui.dp(14));
                 return t;
@@ -204,7 +204,7 @@ final class AlarmsPage extends Page {
     /** The parts of one row. */
     private final class Row {
         final LinearLayout root = new LinearLayout(a);
-        final TextView time = ui.text(34, ui.text), ampm = ui.text(14, ui.text), info = ui.text(14, ui.dim);
+        final TextView time = ui.figures(36, ui.text), ampm = ui.text(14, ui.text), info = ui.text(14, ui.dim);
         final Switch on = new Switch(a);
         /** Builds a row. */
         Row() {

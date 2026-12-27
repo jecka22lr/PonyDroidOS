@@ -1,0 +1,11 @@
+wall=torii
+name=Berry Tart
+light=0
+accent=F04858
+sel=8A1420
+ink=FFFFFF
+inkOn=FFFFFF
+num=F8C0B0
+lock=FFFFFF
+bar=2A1612
+barText=FFFFFF

@@ -1,0 +1,12 @@
+wall=snowgate
+name=White
+light=1
+accent=2F7FD8
+sel=BFE0FF
+ink=3C4654
+inkOn=103060
+num=8090A0
+lock=FFFFFF
+bar=E2ECF6
+barText=1C3450
+darkMarks=1

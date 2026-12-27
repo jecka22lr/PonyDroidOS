@@ -13,12 +13,12 @@ import android.os.Bundle;
 import android.preference.EditTextPreference;
 import android.preference.Preference;
 import android.preference.PreferenceCategory;
-import android.preference.PreferenceFragment;
 import android.preference.PreferenceScreen;
 import android.preference.SwitchPreference;
 
 import java.text.DateFormat;
 import java.util.Date;
+import org.ponydroidos.look.SettingsPage;
 
 /** System updates: this build, the latest release, Check now, Download, how to flash, the daily check switch.
  *  A plain Android 11 Settings screen (DeviceDefault, so it follows the phone's theme). */
@@ -31,7 +31,7 @@ public class UpdateActivity extends Activity {
     }
 
     /** The page about updates. */
-    public static class Screen extends PreferenceFragment {
+    public static class Screen extends SettingsPage {
         Preference latest, download, check;
 
         /** Adds the rows. */
@@ -80,14 +80,14 @@ public class UpdateActivity extends Activity {
         }
 
         /** Adds a heading. */
-        PreferenceCategory cat(PreferenceScreen s, String t) { PreferenceCategory c = new PreferenceCategory(getActivity()); c.setTitle(t); s.addPreference(c); return c; }
+        PreferenceCategory cat(PreferenceScreen s, String t) { PreferenceCategory c = new SettingsPage.Band(getActivity()); c.setTitle(t); s.addPreference(c); return c; }
 
         /** Shows what is known: the last build, and when we looked. */
         void refresh(String error) {
             SharedPreferences p = Check.prefs(getActivity());
             String name = p.getString("name", "");
             long checked = p.getLong("checked", 0);
-            String when = checked == 0 ? "never" : DateFormat.getDateTimeInstance().format(new Date(checked));
+            String when = checked == 0 ? tr(R.string.never) : DateFormat.getDateTimeInstance().format(new Date(checked));
             if (name.isEmpty()) latest.setSummary(tr(R.string.last_checked, error != null ? error : tr(R.string.no_release_found_yet), when));
             else latest.setSummary(tr(R.string.last_checked_centre_whats_new, name + (p.getBoolean("newer", false) ? "  " + tr(R.string.newer_than_this_phone) : "  " + tr(R.string.you_have_it)), when));
             download.setEnabled(p.getBoolean("newer", false) && !p.getString("url", "").isEmpty());

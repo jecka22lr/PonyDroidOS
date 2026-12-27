@@ -24,8 +24,8 @@ android {
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     // the look our own apps share (Kisekae themes)
     sourceSets.getByName("main") {
-        java.srcDir("../../../look/core")
-        res.srcDir("../../../look/res")
+        java.srcDir("../../../device/PonyLook/core")
+        res.srcDir("../../../device/PonyLook/res")
     }
     androidResources { noCompress += listOf("zip", "dict") }
     lint { checkReleaseBuilds = false }

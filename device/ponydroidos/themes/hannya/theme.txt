@@ -1,0 +1,11 @@
+wall=towada
+name=Hannya
+light=0
+accent=F06838
+sel=8A2A14
+ink=FFFFFF
+inkOn=FFFFFF
+num=F0C0A0
+lock=FFFFFF
+bar=0A1016
+barText=FFFFFF

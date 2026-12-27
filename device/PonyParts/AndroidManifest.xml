@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.ponydroidos.parts">
+    <overlay android:targetPackage="android" android:isStatic="true" android:priority="50" />
+    <application android:label="Pony Parts" android:hasCode="false" />
+</manifest>

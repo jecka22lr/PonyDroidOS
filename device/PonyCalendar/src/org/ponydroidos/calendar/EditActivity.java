@@ -45,8 +45,7 @@ public class EditActivity extends Activity {
         boolean date = h.equals(tr(R.string.help_date)), time = h.equals(tr(R.string.help_time)), text = h.equals(tr(R.string.help_text));
         hint.setText(h); hint.setVisibility(time || h.equals(tr(R.string.help_calendar_fixed)) ? View.VISIBLE : View.GONE);
         String star = text ? null : "✱", save = tr(R.string.k_menu);
-        if (date || time) keys.set(star, save, "0-9", tr(R.string.k_type), "◀▶", tr(R.string.k_change));
-        else if (text) keys.set(star, save);   // the keyboard has its own bar
+        if (date || time || text) keys.set(star, save);   // digits and ◀▶ need no label, the keyboard has its own bar
         else if (h.equals(tr(R.string.help_calendar_fixed))) keys.set(star, save);
         else keys.set(star, save, "OK", tr(h.equals(tr(R.string.help_toggle)) ? R.string.k_switch : h.equals(tr(R.string.help_save)) ? R.string.save : R.string.k_choose));
     }

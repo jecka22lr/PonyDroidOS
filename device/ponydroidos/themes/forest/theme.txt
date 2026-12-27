@@ -1,0 +1,12 @@
+wall=bamboo
+name=Forest
+light=1
+accent=C8202C
+sel=FFE070
+ink=123C1C
+inkOn=123C1C
+num=2C6A3C
+lock=FFFFFF
+bar=D8F2D0
+barText=123C1C
+darkMarks=1

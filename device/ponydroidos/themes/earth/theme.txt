@@ -1,0 +1,11 @@
+wall=tower
+name=Earth
+light=0
+accent=4C9BE8
+sel=1C4A86
+ink=FFFFFF
+inkOn=FFFFFF
+num=9FB4C8
+lock=CFE6FF
+bar=0A1018
+barText=FFFFFF

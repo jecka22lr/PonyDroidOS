@@ -23,12 +23,12 @@ import android.preference.EditTextPreference;
 import android.preference.ListPreference;
 import android.preference.Preference;
 import android.preference.PreferenceCategory;
-import android.preference.PreferenceFragment;
 import android.preference.PreferenceScreen;
 import android.preference.SwitchPreference;
 import android.text.Html;
 import android.text.InputType;
 import android.widget.CheckBox;
+import org.ponydroidos.look.SettingsPage;
 
 /** PonyDroidOS Tweaks: one list, plain system look. */
 public class Main extends Activity {
@@ -39,7 +39,7 @@ public class Main extends Activity {
     }
 
     /** All of Tweaks: one page with headings. */
-    public static class Page extends PreferenceFragment {
+    public static class Page extends SettingsPage {
         private EditTextPreference mBg;
         private ListPreference mZram, mBoostLevel, mThermLimit;
         private SwitchPreference mBoostNow, mThermWarn, mThermUev;
@@ -49,89 +49,39 @@ public class Main extends Activity {
 
         /** name, label, built-in press label ("" = no press option), built-in hold label */
         private static final String[][] KEYS = {
-            {"f1", tr(R.string.top_left_key), tr(R.string.notifications), tr(R.string.nothing)},
-            {"f2", tr(R.string.top_right_key), tr(R.string.quick_settings), tr(R.string.nothing)},
-            {"f3", tr(R.string.bottom_left_key), tr(R.string.brightness), tr(R.string.nothing)},
-            {"f4", tr(R.string.bottom_right_key), tr(R.string.volume), tr(R.string.nothing)},
-            {"side", tr(R.string.side_key_lid_open), tr(R.string.nothing), tr(R.string.nothing)},
-            {"end", tr(R.string.end), "", tr(R.string.power_menu)},
-            {"back", tr(R.string.back), "", tr(R.string.pointer)},
-            {"home", tr(R.string.home), "", tr(R.string.pointer_grid)},
-            {"recents", tr(R.string.recents), "", tr(R.string.sound_profiles)},   // K8o: Recents hold default
+            {"f1", tr(R.string.top_left_key), tr(R.string.key_contacts), tr(R.string.key_new_contact)},
+            {"f2", tr(R.string.top_right_key), tr(R.string.camera), tr(R.string.key_files)},
+            {"f3", tr(R.string.bottom_left_key), tr(R.string.key_messages), tr(R.string.key_new_message)},
+            {"f4", tr(R.string.bottom_right_key), tr(R.string.key_browser), tr(R.string.key_all_apps)},
+            {"side", tr(R.string.side_key_lid_open), tr(R.string.sound_profiles), tr(R.string.ringer_mode)},
+            {"end", tr(R.string.end), "", tr(R.string.quick_settings)},
+            {"back", tr(R.string.back), "", tr(R.string.recent_apps)},
+            {"home", tr(R.string.home), "", tr(R.string.notifications)},
+            {"recents", tr(R.string.recents), "", tr(R.string.pointer)},   // the three holds are Kyocera's
             {"star", "*", "", tr(R.string.nothing)},
             {"pound", "#", "", tr(R.string.nothing)},
         };
         private static final String[] ACT_LABELS = {tr(R.string.screenshot), tr(R.string.stealth_outer_screen_off), tr(R.string.sunlight_boost),
-            tr(R.string.torch), tr(R.string.notifications), tr(R.string.quick_settings), tr(R.string.brightness), tr(R.string.volume), tr(R.string.recent_apps), tr(R.string.last_app),
-            tr(R.string.close_current_app), tr(R.string.home), tr(R.string.back), tr(R.string.power_menu), tr(R.string.sleep), tr(R.string.camera), tr(R.string.ringer_mode), tr(R.string.sound_profiles),
-            tr(R.string.clear_notifications), /* K10g: Pony Pointer */ tr(R.string.pointer), tr(R.string.pointer_grid), tr(R.string.pointer_scroll_mode), tr(R.string.torch_gesture_chop_chop), /* K10k */ tr(R.string.menu_key), tr(R.string.nothing)};   // K9c
+            tr(R.string.torch), tr(R.string.notifications), tr(R.string.brightness), tr(R.string.volume), tr(R.string.recent_apps), tr(R.string.last_app),
+            tr(R.string.close_current_app), tr(R.string.home), tr(R.string.back), tr(R.string.quick_settings), tr(R.string.sleep), tr(R.string.camera), tr(R.string.ringer_mode), tr(R.string.sound_profiles),
+            tr(R.string.clear_notifications), tr(R.string.pointer), /* K10k */ tr(R.string.menu_key), tr(R.string.nothing)};   // K9c
         private static final String[] ACT_VALUES = {"a:SCREENSHOT", "stealth", "sunlight",
-            "a:TORCH", "a:NOTIFICATIONS", "a:QS_PANEL", "brightness", "a:VOLUME_PANEL", "a:APP_SWITCH", "a:LAST_APP",
+            "a:TORCH", "a:NOTIFICATIONS", "brightness", "a:VOLUME_PANEL", "a:APP_SWITCH", "a:LAST_APP",
             "a:KILL_APP", "home", "back", "power_menu", "a:SLEEP", "a:LAUNCH_CAMERA", "a:RINGER_MODES", "sound_profiles",   // K8m
-            "a:CLEAR_ALL_NOTIFICATIONS", "c9:cursor", "c9:grid", "c9:scroll", "chop_torch", "a:MENU", "none"};
+            "a:CLEAR_ALL_NOTIFICATIONS", "pointer", "a:MENU", "none"};
 
-        /** PonyDroidOS K3a: focus highlight props; the round 1 names are still read as a fallback. */
-        private static String focusProp(String name, String def) {
-            String v = SystemProperties.get("persist.sys.ponydroidos.focus_" + name, "");
-            if (v.isEmpty()) v = SystemProperties.get("persist.sys.ponydroid.focus_" + name, "");
-            return v.isEmpty() ? def : v;
-        }
+        /** The rows of the other sections; Settings opens each section by the name of its alias in the manifest. */
+        private final List<Preference> mOthers = new ArrayList<>();
 
-        /** Changes a setting for the highlight and tells running apps. */
-        private static void setFocusProp(String name, String v) {
-            SystemProperties.set("persist.sys.ponydroidos.focus_" + name, v);
-            SystemProperties.reportSyspropChanged();   // running apps pick it up without a restart
-        }
-
-        /** A row for one of those. */
-        private ListPreference focusChoice(String title, String name, String def, String[] labels, String[] values) {
-            Context c = getActivity();
-            ListPreference l = new ListPreference(c);
-            l.setPersistent(false);
-            l.setTitle(title);
-            l.setEntries(labels);
-            l.setEntryValues(values);
-            Runnable r = () -> {
-                String cur = focusProp(name, def);
-                if ("color".equals(name)) {
-                    cur = cur.startsWith("#") ? cur.substring(1) : cur;
-                    if (cur.length() == 8) cur = cur.substring(2);
-                    cur = cur.toUpperCase();
-                }
-                int i = l.findIndexOfValue(cur);
-                if (i < 0 && "color".equals(name)) {
-                    l.setValue("custom");
-                    l.setSummary("#" + cur);
-                    return;
-                }
-                if (i < 0) i = l.findIndexOfValue(def);
-                l.setValueIndex(i);
-                l.setSummary(labels[i].replace("%", "%%"));
-            };
-            mRefreshers.add(r);
-            l.setOnPreferenceChangeListener((p, v) -> {
-                if ("custom".equals(v)) {
-                    android.widget.EditText et = new android.widget.EditText(c);
-                    et.setHint("RRGGBB, e.g. B3263A");
-                    et.setSingleLine(true);
-                    new AlertDialog.Builder(c).setTitle(tr(R.string.custom_colour)).setView(et)
-                            .setPositiveButton(android.R.string.ok, (d, w) -> {
-                                String s = et.getText().toString().trim().replace("#", "").toUpperCase();
-                                if (s.matches("[0-9A-F]{6}")) setFocusProp("color", s);
-                                refresh();
-                            }).setNegativeButton(android.R.string.cancel, null).show();
-                    return false;
-                }
-                setFocusProp(name, v.toString());
-                r.run();
-                return false;
-            });
-            return l;
+        /** Keeps a row only for its own section. */
+        private <T extends Preference> T only(String section, T p) {
+            if (!getActivity().getIntent().getComponent().getClassName().endsWith("." + section)) mOthers.add(p);
+            return p;
         }
 
         /** Adds a heading. */
-        private PreferenceCategory cat(PreferenceScreen root, String title) {
-            PreferenceCategory c = new PreferenceCategory(getActivity());
+        private PreferenceCategory cat(PreferenceScreen root, String section, String title) {
+            PreferenceCategory c = only(section, new SettingsPage.Band(getActivity()));
             c.setTitle(title);
             root.addPreference(c);
             return c;
@@ -144,38 +94,38 @@ public class Main extends Activity {
             PreferenceScreen root = getPreferenceManager().createPreferenceScreen(c);
             setPreferenceScreen(root);
             // PonyDroidOS K6a: performance mode
-            PreferenceCategory perf = cat(root, tr(R.string.performance));
+            PreferenceCategory perf = cat(root, "Performance", tr(R.string.performance));
             perf.addPreference(ktBox(tr(R.string.install_boost), "pony_install_boost",
                     tr(R.string.while_apps_install_close_background_apps_and), 0));
             perf.addPreference(appListPref(tr(R.string.performance_mode_for), "pony_perf_apps", "",
                     tr(R.string.opening_one_of_these_closes_background_apps)));
 
             // PonyDroidOS K6b: memory and typing
+            perf.addPreference(ktBox(tr(R.string.show_cpu), "show_cpu_overlay", tr(R.string.show_cpu_sum), 0));
             perf.addPreference(choicePref(tr(R.string.swap_size_from_next_boot), "pony_zram_mb", "1024",
                     new String[] {"512 MB", "768 MB", "1 GB", "1.5 GB"}, new String[] {"512", "768", "1024", "1536"}));
             perf.addPreference(ktBox(tr(R.string.swap_to_storage_for_heavy_apps), "pony_zram_wb",
-                    tr(R.string.when_a_performance_mode_app_opens_idle), 1));
-            PreferenceCategory typing = cat(root, tr(R.string.typing));
+                    tr(R.string.when_a_performance_mode_app_opens_idle), 0));
+            PreferenceCategory typing = cat(root, "Typing", tr(R.string.typing));
             typing.addPreference(ktBox(tr(R.string.hide_on_screen_keypads), "pony_hide_keypads",
                     tr(R.string.pin_lock_sim_pin_and_calls_use), 1));
             typing.addPreference(ktBox(tr(R.string.number_fields_without_the_keyboard_app), "pony_direct_digits",
                     tr(R.string.pins_amounts_and_phone_numbers_take_the), 1));
 
             // PonyDroidOS K6h: battery and keypad light
-            PreferenceCategory batt = cat(root, tr(R.string.battery));
-            android.preference.CheckBoxPreference care = ktBox(tr(R.string.battery_care_stop_at_85), "pony_batt_care",
+            PreferenceCategory batt = cat(root, "Battery", tr(R.string.battery));
+            SwitchPreference care = ktBox(tr(R.string.battery_care_stop_at_85), "pony_batt_care",
                     tr(R.string.kyoceras_charge_limit_kinder_to_a_battery), 0);
             mRefreshers.add(() -> care.setChecked(ponySysInt("/sys/class/power_supply/battery/battery_care_mode", 0) == 1));
             care.setOnPreferenceChangeListener((p, v) -> {
                 boolean on = (Boolean) v;
-                Settings.System.putInt(c.getContentResolver(), "pony_batt_care", on ? 1 : 0);
                 SystemProperties.set("persist.vendor.batt_care.mode", on ? "1" : "0");
                 care.setChecked(on);
                 return false;
             });
             batt.addPreference(care);
-            PreferenceCategory kpad = cat(root, tr(R.string.keypad));
-            android.preference.CheckBoxPreference kl = ktBox(tr(R.string.keypad_light), "pony_keylight",
+            PreferenceCategory kpad = cat(root, "Keys", tr(R.string.keypad));
+            SwitchPreference kl = ktBox(tr(R.string.keypad_light), "pony_keylight",
                     tr(R.string.lights_the_keys_while_the_screen_is), 1);
             kl.setOnPreferenceChangeListener((p, v) -> {
                 boolean on = (Boolean) v;
@@ -194,10 +144,10 @@ public class Main extends Activity {
             kpad.addPreference(kl);
 
             // PonyDroidOS K4g: bug report
-            PreferenceCategory help = new PreferenceCategory(c);
+            PreferenceCategory help = new SettingsPage.Band(c);
             help.setTitle(tr(R.string.help));
             help.setOrder(99980);
-            root.addPreference(help);
+            root.addPreference(only("Help", help));
             Preference learn = new Preference(c);   // K11d
             learn.setTitle(tr(R.string.learn_the_keys));
             learn.setSummary(tr(R.string.learn_the_keys_sub));
@@ -252,11 +202,11 @@ public class Main extends Activity {
                 if (++eggTaps[0] >= 7) { eggTaps[0] = 0; startActivity(new Intent(c, Egg.class)); }
                 return true;
             });
-            root.addPreference(egg);
+            root.addPreference(only("Help", egg));
             SharedPreferences sp = Sys.prefs(c);
 
             // ---------------- Memory
-            PreferenceCategory mem = cat(root, tr(R.string.memory));
+            PreferenceCategory mem = cat(root, "Performance", tr(R.string.memory));
             mBg = new EditTextPreference(c);
             mBg.setPersistent(false);
             mBg.setTitle(tr(R.string.background_apps));
@@ -286,7 +236,7 @@ public class Main extends Activity {
             mem.addPreference(mZram);
 
             // ---------------- Display
-            PreferenceCategory disp = cat(root, tr(R.string.display));
+            PreferenceCategory disp = cat(root, "Screen", tr(R.string.display));
             mBoostLevel = new ListPreference(c);
             mBoostLevel.setPersistent(false);
             mBoostLevel.setTitle(tr(R.string.sunlight_boost_level));
@@ -315,33 +265,8 @@ public class Main extends Activity {
             disp.addPreference(mBoostNow);
 
 
-            // PonyDroidOS K3b: focus highlight (on/off and colour; the round 1 look)
-            SwitchPreference fhOn = new SwitchPreference(c);
-            fhOn.setPersistent(false);
-            fhOn.setTitle(tr(R.string.focus_highlight));
-            fhOn.setSummary(tr(R.string.the_coloured_mark_on_whatever_the_d));
-            mRefreshers.add(() -> fhOn.setChecked(!"false".equals(focusProp("highlight", "true"))));
-            fhOn.setOnPreferenceChangeListener((p, v) -> { setFocusProp("highlight", (Boolean) v ? "true" : "false"); refresh(); return false; });
-            disp.addPreference(fhOn);
-            disp.addPreference(focusChoice(tr(R.string.highlight_colour), "color", "B3263A",
-                    new String[] {tr(R.string.pony_red), tr(R.string.blue), tr(R.string.green), tr(R.string.orange), tr(R.string.purple), tr(R.string.yellow), tr(R.string.white), tr(R.string.custom)},
-                    new String[] {"B3263A", "1E88E5", "43A047", "FB8C00", "8E24AA", "FDD835", "FFFFFF", "custom"}));
-
-            // PonyDroidOS K4c: double-tap to sleep (no visible switch in Settings on this phone)
-            SwitchPreference dt2s = new SwitchPreference(c);
-            dt2s.setPersistent(false);
-            dt2s.setTitle(tr(R.string.double_tap_status_bar_to_sleep));
-            dt2s.setSummary(tr(R.string.off_by_default_too_easy_to_hit));
-            mRefreshers.add(() -> dt2s.setChecked(Sys.lineageInt(c, "double_tap_sleep_gesture", 0) == 1));
-            dt2s.setOnPreferenceChangeListener((p, v) -> {
-                Sys.lineagePut(c, "double_tap_sleep_gesture", (Boolean) v ? "1" : "0");
-                refresh();
-                return false;
-            });
-            disp.addPreference(dt2s);
-
             // ---------------- DNS
-            PreferenceCategory dns = cat(root, tr(R.string.dns));
+            PreferenceCategory dns = cat(root, "Dns", tr(R.string.dns));
             ListPreference pdns = new ListPreference(c);
             pdns.setPersistent(false);
             pdns.setTitle(tr(R.string.private_dns));
@@ -397,21 +322,12 @@ public class Main extends Activity {
             dnsNote.setSelectable(false);
             dns.addPreference(dnsNote);
 
+            // ---------------- SIM lock
+            PreferenceCategory sim = cat(root, "Sim", tr(R.string.sim_status));
+            if (getActivity().getIntent().getComponent().getClassName().endsWith(".Sim")) mRefreshers.add(new Sim(getActivity(), sim)::refresh);
+
             // ---------------- Battery & thermals
-            PreferenceCategory bt = cat(root, tr(R.string.battery_thermals));
-            Preference charge = new Preference(c);
-            charge.setTitle(tr(R.string.charge_limit));
-            charge.setSummary(tr(R.string.stop_charging_at_a_level_you_pick));
-            charge.setOnPreferenceClickListener(p -> {
-                try {   // K4a: smart charging page itself
-                    startActivity(new Intent().setClassName("com.android.settings", "com.android.settings.SubSettings")
-                            .putExtra(":settings:show_fragment", "com.crdroid.settings.fragments.misc.SmartCharging"));
-                } catch (Exception e) {
-                    try { startActivity(new Intent(Intent.ACTION_POWER_USAGE_SUMMARY)); } catch (Exception ignored) { }
-                }
-                return true;
-            });
-            bt.addPreference(charge);
+            PreferenceCategory bt = cat(root, "Battery", tr(R.string.battery_thermals));
             mTemps = new Preference(c);
             mTemps.setTitle(tr(R.string.temperatures_now));
             mTemps.setOnPreferenceClickListener(p -> { refresh(); return true; });
@@ -456,7 +372,7 @@ public class Main extends Activity {
             bt.addPreference(mThermUev);
 
             // ---------------- Keys
-            PreferenceCategory keys = cat(root, tr(R.string.keys));
+            PreferenceCategory keys = cat(root, "Keys", tr(R.string.key_jobs));
             Preference shot = new Preference(c);
             shot.setTitle(tr(R.string.screenshot));
             shot.setSummary(tr(R.string.screenshot_hold_the_two_lower_keys_beside));
@@ -468,10 +384,10 @@ public class Main extends Activity {
             }
 
             // ---------------- Sounds
-            PreferenceCategory snd = cat(root, tr(R.string.sounds));
+            PreferenceCategory snd = cat(root, "Sounds", tr(R.string.sounds));
             Preference fxVol = new Preference(c);
             fxVol.setTitle(tr(R.string.sound_effect_volume));
-            mRefreshers.add(() -> fxVol.setSummary(tr(R.string.of_the_stream_below_lid_charger_and, Settings.System.getInt(c.getContentResolver(), "pony_fx_volume", 70))));
+            mRefreshers.add(() -> fxVol.setSummary(tr(R.string.of_the_stream_below_lid_charger_and, Settings.System.getInt(c.getContentResolver(), "pony_fx_volume", 100))));
             fxVol.setOnPreferenceClickListener(p -> { fxVolumeDialog(); return true; });
             snd.addPreference(fxVol);
             snd.addPreference(choicePref(tr(R.string.volume_follows), "pony_fx_stream", "media",
@@ -485,7 +401,7 @@ public class Main extends Activity {
             snd.addPreference(soundPref(tr(R.string.charger_unplugged), "pony_unplug_sound", "unplug"));
             snd.addPreference(sysSoundPref(tr(R.string.unlock), "pony_unlock_sound", "unlock", "unlock_sound"));
             // PonyDroidOS K4b: key tones
-            PreferenceCategory kt = cat(root, tr(R.string.key_tones));
+            PreferenceCategory kt = cat(root, "Sounds", tr(R.string.key_tones));
             kt.addPreference(choicePref(tr(R.string.key_tones), "pony_keytone_mode", "never",
                     new String[] {tr(R.string.never), tr(R.string.only_while_typing), tr(R.string.always)}, new String[] {"never", "typing", "always"}));
             kt.addPreference(keyToneSoundPref());   // K4c
@@ -498,6 +414,7 @@ public class Main extends Activity {
             sndNote.setSelectable(false);
             snd.addPreference(sndNote);
 
+            for (Preference p : mOthers) root.removePreference(p);
             refresh();
         }
 
@@ -564,11 +481,13 @@ public class Main extends Activity {
             ListPreference l = new ListPreference(c);
             l.setPersistent(false);
             l.setTitle(title);
-            l.setEntries(new CharSequence[] {tr(R.string.kyocera), tr(R.string.t_off), tr(R.string.pick_a_sound_file)});
-            l.setEntryValues(new CharSequence[] {"", "off", "file"});
+            boolean kc = new File(Sys.stock("kc_" + fileName + ".mp3")).exists();
+            l.setEntries(kc ? new CharSequence[] {tr(R.string.kyocera), tr(R.string.t_off), tr(R.string.pick_a_sound_file)}
+                    : new CharSequence[] {tr(R.string.t_off), tr(R.string.pick_a_sound_file)});
+            l.setEntryValues(kc ? new CharSequence[] {"", "off", "file"} : new CharSequence[] {"off", "file"});
             Runnable r = () -> {
                 String cur = Settings.System.getString(c.getContentResolver(), key);
-                if (cur == null) cur = "";
+                if (cur == null || cur.isEmpty()) cur = kc ? "" : "off";
                 l.setValue(cur.startsWith("/") ? "file" : cur);
                 l.setSummary(cur.isEmpty() ? tr(R.string.kyocera) : "off".equals(cur) ? tr(R.string.t_off) : tr(R.string.your_sound));
             };
@@ -645,8 +564,10 @@ public class Main extends Activity {
             ListPreference l = new ListPreference(c);
             l.setPersistent(false);
             l.setTitle(title);
-            l.setEntries(new CharSequence[] {tr(R.string.kyocera), tr(R.string.android), tr(R.string.t_off), tr(R.string.pick_a_sound_file)});
-            l.setEntryValues(new CharSequence[] {"kyocera", "android", "off", "file"});
+            boolean kc = new File(Sys.stock("kc_" + fileName + ".ogg")).exists();
+            l.setEntries(kc ? new CharSequence[] {tr(R.string.kyocera), tr(R.string.android), tr(R.string.t_off), tr(R.string.pick_a_sound_file)}
+                    : new CharSequence[] {tr(R.string.android), tr(R.string.t_off), tr(R.string.pick_a_sound_file)});
+            l.setEntryValues(kc ? new CharSequence[] {"kyocera", "android", "off", "file"} : new CharSequence[] {"android", "off", "file"});
             Runnable r = () -> {
                 String cur = Settings.System.getString(c.getContentResolver(), key);
                 if (cur == null) {   // K2 set Android's own setting to the Kyocera file: move that over
@@ -656,6 +577,10 @@ public class Main extends Activity {
                         Settings.System.putString(c.getContentResolver(), key, cur);
                         setGlobalSound(c, globalKey, Fx.SILENT);
                     }
+                }
+                if (!kc && "kyocera".equals(cur)) {
+                    Settings.System.putString(c.getContentResolver(), key, cur = "android");
+                    setGlobalSound(c, globalKey, null);
                 }
                 l.setValue(cur.startsWith("/") ? "file" : cur);
                 l.setSummary(cur.startsWith("/") ? tr(R.string.your_sound) : "kyocera".equals(cur) ? tr(R.string.kyocera)
@@ -682,7 +607,7 @@ public class Main extends Activity {
             Context c = getActivity();
             android.widget.SeekBar sb = new android.widget.SeekBar(c);
             sb.setMax(10);
-            sb.setProgress(Settings.System.getInt(c.getContentResolver(), "pony_fx_volume", 70) / 10);
+            sb.setProgress(Settings.System.getInt(c.getContentResolver(), "pony_fx_volume", 100) / 10);
             sb.setPadding(48, 32, 48, 32);
             sb.setKeyProgressIncrement(1);
             android.widget.TextView tv = new android.widget.TextView(c);
@@ -719,9 +644,9 @@ public class Main extends Activity {
         }
 
         /** A row for one of the key tones. */
-        private android.preference.CheckBoxPreference ktBox(String title, String key, String summary, int def) {
+        private SwitchPreference ktBox(String title, String key, String summary, int def) {
             Context c = getActivity();
-            android.preference.CheckBoxPreference b = new android.preference.CheckBoxPreference(c);
+            SwitchPreference b = new SwitchPreference(c);
             b.setPersistent(false);
             b.setTitle(title);
             b.setSummary(summary);

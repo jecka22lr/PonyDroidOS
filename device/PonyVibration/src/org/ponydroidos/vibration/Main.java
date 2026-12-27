@@ -50,7 +50,7 @@ public class Main extends Page {
         @Override public long getItemId(int i) { return i; }
         /** Fills a row. */
         @Override public View getView(int i, View o, ViewGroup g) {
-            LinearLayout l = (LinearLayout) o; if (l == null) { l = new LinearLayout(Main.this); l.setGravity(Gravity.CENTER_VERTICAL); l.setPadding(dp(14), dp(6), dp(14), dp(6)); l.setMinimumHeight(dp(50)); LinearLayout m = new LinearLayout(Main.this); m.setOrientation(LinearLayout.VERTICAL); for (int n = 0; n < 2; n++) { TextView t = new TextView(Main.this); t.setTextSize(n == 0 ? 17 : 13); t.setSingleLine(); t.setEllipsize(android.text.TextUtils.TruncateAt.END); m.addView(t); } l.addView(m, new LinearLayout.LayoutParams(0, -2, 1)); l.addView(new Strip(Main.this), new LinearLayout.LayoutParams(dp(84), dp(26))); }
+            LinearLayout l = (LinearLayout) o; if (l == null) { l = new LinearLayout(Main.this); l.setGravity(Gravity.CENTER_VERTICAL); l.setPadding(dp(14), dp(6), dp(14), dp(6)); l.setMinimumHeight(dp(50)); LinearLayout m = new LinearLayout(Main.this); m.setOrientation(LinearLayout.VERTICAL); for (int n = 0; n < 2; n++) { TextView t = new TextView(Main.this); t.setTextSize(n == 0 ? 17.5f : 13); if (n == 0) t.setTypeface(android.graphics.Typeface.DEFAULT_BOLD); t.setSingleLine(); t.setEllipsize(android.text.TextUtils.TruncateAt.END); m.addView(t); } l.addView(m, new LinearLayout.LayoutParams(0, -2, 1)); l.addView(new Strip(Main.this), new LinearLayout.LayoutParams(dp(84), dp(26))); }
             LinearLayout m = (LinearLayout) l.getChildAt(0); TextView a = (TextView) m.getChildAt(0), b = (TextView) m.getChildAt(1); Strip s = (Strip) l.getChildAt(1); a.setTextColor(k.text); b.setTextColor(k.dim); s.setVisibility(i < FIRST ? View.GONE : View.VISIBLE); b.setVisibility(i < FIRST ? View.VISIBLE : View.GONE);
             if (i == 0) { a.setText(tr(R.string.strength)); b.setText(v.hasAmplitudeControl() ? strength() + " %" : tr(R.string.not_here)); } else if (i < FIRST) { a.setText(tr(i == 1 ? R.string.calls : R.string.notifications)); b.setText(shown(i == 1 ? PonyVibes.CALLS : PonyVibes.NOTIFICATIONS)); }
             else { Pattern p = list.get(i - FIRST); a.setText(p.name); s.set(p.parts, k.text, k.dim); } return l;
@@ -59,7 +59,7 @@ public class Main extends Page {
     /** The highlighted vibration, or null. */
     private Pattern at() { int i = lv.getSelectedItemPosition() - FIRST; return i >= 0 && i < list.size() ? list.get(i) : null; }
     /** Says at the bottom what the keys do. */
-    @Override void keys() { boolean p = at() != null; bar.set("*", tr(R.string.menu), "OK", tr(p ? R.string.play : R.string.change), "#", tr(R.string.new_short)); }
+    @Override void keys() { boolean p = at() != null; bar.set("✱", tr(R.string.menu), "OK", tr(p ? R.string.play : R.string.change), "#", tr(R.string.new_short)); }
     /** OK changes a setting or plays a vibration. */
     @Override void open(int i) { if (i == 0) strong(); else if (i < FIRST) choose(i == 1 ? PonyVibes.CALLS : PonyVibes.NOTIFICATIONS); else play(list.get(i - FIRST).parts); }
     /** Hash makes a new one. */

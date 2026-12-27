@@ -1,0 +1,12 @@
+wall=kamikochi
+name=Hibiscus
+light=1
+accent=E03048
+sel=FFD060
+ink=0A3A6A
+inkOn=0A3A6A
+num=2A6A9A
+lock=FFFFFF
+bar=CFF0FF
+barText=0A3A6A
+darkMarks=1

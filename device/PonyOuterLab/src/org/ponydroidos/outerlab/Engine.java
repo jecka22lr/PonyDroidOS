@@ -17,7 +17,7 @@ final class Engine {
     private final Canvas mCanvas = new Canvas(frame);
     private final Paint mPaint = new Paint();
     private final ArrayDeque<Scenes.Scene> mQueue = new ArrayDeque<>();
-    private Scenes.Scene mResting = new Scenes.Clock(android.graphics.Typeface.DEFAULT);
+    private Scenes.Scene mResting = PonyFaces.face(null, 0);
     private Scenes.Scene mCurrent;
     private Thread mThread;
     private volatile boolean mRun;
@@ -52,31 +52,22 @@ final class Engine {
     Runnable onSceneChange;
     /** PonyDroidOS K5b: called when a notification or call starts (wake lock check), and after each pushed frame. */
     Runnable onBusy, onFrame;
-    /** PonyDroidOS K5e: screen-change transition (PonyScenes.TRANSITIONS index) and its length. */
-    volatile int trMode = 1, trMs = 250;
-    volatile boolean trCharge;   // K5f: also animate into / out of the charging screen
+    private static final int TR_MS = 250;
     private Scenes.Scene mShown;
     private Bitmap mPrev;
     private long mTrStart;
-    private final int[] mTa = new int[Scenes.W * Scenes.H], mTb = new int[Scenes.W * Scenes.H];
     private void busy() { Runnable r = onBusy; if (r != null) r.run(); }
     private final Object mSleep = new Object();
 
     /** Ends a long sleep early: new scene, notification, call, unpause. */
     void wake() { synchronized (mSleep) { mSleep.notifyAll(); } }
 
-    /** PonyDroidOS K7h: Outer Lab's animation speed, an index into Scenes.SPEEDS. */
-    static volatile int defaultSpeedIdx;
     /** What is shown when nothing else is. */
     synchronized void setResting(Scenes.Scene s) {
-        if (s != null && s.speedIdx == 0 && defaultSpeedIdx > 0 && defaultSpeedIdx < Scenes.SPEEDS.length) {
-            s.speedIdx = defaultSpeedIdx; s.speedMul = Scenes.SPEEDS[defaultSpeedIdx];
-        }
         mResting = s; if (mQueue.isEmpty()) mCurrent = null; wake(); }
     /** Shows something for a while, after whatever is waiting already. */
     synchronized void enqueue(Scenes.Scene s) {
         mQueue.add(s);
-        if (OuterDisplay.stealth && OuterDisplay.stealthNotifs) { OuterDisplay.notifUp = true; display.setPower(true); }   // K5c
         wake();
         busy();
     }
@@ -91,20 +82,16 @@ final class Engine {
     synchronized void dropNotifs() {
         if (mCurrent instanceof Scenes.Notification) mCurrent.finished = true;
         mQueue.removeIf(q -> q instanceof Scenes.Notification);
-        OuterDisplay.notifUp = false;
     }
-    /** Forgets what was waiting. */
-    synchronized void clearQueue() { mQueue.clear(); mCurrent = null; OuterDisplay.notifUp = false; }
     /** How many are waiting. */
     synchronized int queued() { return mQueue.size(); }
     /** Whether one of those is on the screen. */
     synchronized boolean showingQueued() { return mCurrent != null; }
     /** Drawn over everything while set (incoming / ongoing call). */
-    private Scenes.Scene mOverlay;
+    private volatile Scenes.Scene mOverlay;
     /** Shows something over everything else, or takes that away again. */
     synchronized void setOverlay(Scenes.Scene s) {
         mOverlay = s;
-        OuterDisplay.callUp = s != null;   // stealth can let calls through
         if (OuterDisplay.stealth) display.setPower(s != null && !OuterDisplay.hidden());
         wake();
         busy();
@@ -129,6 +116,7 @@ final class Engine {
     synchronized void start() {
         if (mRun) return;
         if (!display.open()) return;
+        display.onPower = this::wake;
         mRun = true;
         mThread = new Thread(() -> {   // K8n: the render loop survives anything a frame throws
             while (mRun) {
@@ -160,17 +148,16 @@ final class Engine {
         synchronized (mSleep) { mSleep.wait(Math.max(1, ms)); }
     }
 
+    /** Stealth, or the panel is off or paused with no call to show. Takes no lock: wake() is called with this object's lock held. */
+    private boolean dark() { return OuterDisplay.hidden() || (paused || !display.powered()) && mOverlay == null; }
+
     /** Draws picture after picture, only as often as what is shown needs. */
     private void loop() {
         while (mRun) {
             applyCores();   // K7e
-            if (OuterDisplay.hidden()) {   // stealth: nothing to draw
-                try { nap(1000); } catch (InterruptedException e) { break; }
-                continue;
-            }
-            if ((paused || !display.powered()) && overlay() == null) {   // K5b: panel off, nothing to draw
+            if (dark()) {   // K5b: nothing to draw until wake()
                 mShown = null; mPrev = null;   // K5e: no transition from a stale frame
-                try { nap(1000); } catch (InterruptedException e) { break; }
+                try { synchronized (mSleep) { if (dark()) mSleep.wait(60_000); } } catch (InterruptedException e) { break; }
                 continue;
             }
             long t0 = System.nanoTime();
@@ -180,14 +167,10 @@ final class Engine {
             synchronized (this) {
                 if (mCurrent != null && mCurrent.finished) { mCurrent = null; changed = true; }
                 if (mCurrent == null && !mQueue.isEmpty()) { mCurrent = mQueue.poll(); changed = true; }
-                if (mCurrent == null && mQueue.isEmpty() && OuterDisplay.notifUp) {   // K5c: stealth notification done
-                    OuterDisplay.notifUp = false;
-                    if (OuterDisplay.stealth) display.setPower(mOverlay != null && !OuterDisplay.hidden());
-                }
                 s = current();
                 if (s != mShown) {   // K5e: a new screen: remember the old picture for the transition
-                    if (mShown != null && trMode > 0 && trMs > 0 && s != mOverlay && mShown != mOverlay
-                            && (trCharge || !(PonyWater.isLiquid(s) || PonyWater.isLiquid(mShown)))   /* K7b */) {   // K5f
+                    if (mShown != null && s != mOverlay && mShown != mOverlay
+                            && !(PonyWater.isLiquid(s) || PonyWater.isLiquid(mShown))   /* K7b */) {   // K5f
                         synchronized (frame) { mPrev = frame.copy(Bitmap.Config.ARGB_8888, false); }
                         mTrStart = ms;
                     } else mPrev = null;
@@ -197,18 +180,17 @@ final class Engine {
                     mCanvas.drawColor(Color.BLACK);
                     if (!blackout || s == mOverlay) {
                         Scenes.curSpeed = s.speedMul;
-                        Scenes.st = Scenes.general;
                         try { s.render(mCanvas, mPaint, ms); }
                         catch (RuntimeException e) { display.lastError = "scene: " + e; }
                     }
                     Hold hb = hold;
                     if (mPrev != null) {
-                        float k = (ms - mTrStart) / (float) Math.max(1, trMs);
+                        float k = (ms - mTrStart) / (float) TR_MS;
                         if (k >= 1f) mPrev = null;
                         else {
                             Bitmap cur = frame.copy(Bitmap.Config.ARGB_8888, false);
-                            try { PonyScenes.transition(trMode, mPrev, cur, k, mCanvas, mTa, mTb); }
-                            catch (RuntimeException e) { mPrev = null; mCanvas.drawBitmap(cur, 0, 0, null); }
+                            mCanvas.drawColor(Color.BLACK);   // the old screen leaves to the left
+                            mCanvas.drawBitmap(mPrev, -k * Scenes.W, 0, null); mCanvas.drawBitmap(cur, Scenes.W - k * Scenes.W, 0, null);
                         }
                     }
                     if (hb != null && s != mOverlay) hb.draw(mCanvas, mPaint, ms);   // K10v

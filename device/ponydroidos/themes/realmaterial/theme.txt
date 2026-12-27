@@ -1,0 +1,11 @@
+wall=maples
+name=Dark Wood
+light=0
+accent=CEB860
+sel=5A4420
+ink=CEB860
+inkOn=F0E29A
+num=A08C48
+lock=E2CE7C
+bar=1C1210
+barText=E2CE7C

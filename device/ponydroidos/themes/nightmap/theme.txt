@@ -1,0 +1,11 @@
+wall=twilight
+name=Night Map
+light=0
+accent=C8C8C8
+sel=4A4A4A
+ink=EBEBEB
+inkOn=FFFFFF
+num=BEBEBE
+lock=EBEBEB
+bar=101010
+barText=FFFFFF

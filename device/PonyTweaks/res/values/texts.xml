@@ -7,7 +7,15 @@
     <string name="notifications">Notifications</string>
     <string name="nothing">Nothing</string>
     <string name="top_right_key">Top-right key</string>
-    <string name="quick_settings">Quick settings</string>
+    <string name="quick_settings">Easy settings</string>
+    <!-- The four keys around the d-pad, as on Kyocera's own KYF42 -->
+    <string name="key_contacts">Contacts</string>
+    <string name="key_new_contact">New contact</string>
+    <string name="key_files">Files</string>
+    <string name="key_messages">Messages</string>
+    <string name="key_new_message">New message</string>
+    <string name="key_browser">Browser</string>
+    <string name="key_all_apps">All apps</string>
     <string name="bottom_left_key">Bottom-left key</string>
     <string name="brightness">Brightness</string>
     <string name="bottom_right_key">Bottom-right key</string>
@@ -18,7 +26,6 @@
     <string name="back">Back</string>
     <string name="pointer">Pointer</string>
     <string name="home">Home</string>
-    <string name="pointer_grid">Pointer grid</string>
     <string name="recents">Recents</string>
     <string name="sound_profiles">Sound profiles</string>
     <string name="screenshot">Screenshot</string>
@@ -32,9 +39,6 @@
     <string name="camera">Camera</string>
     <string name="ringer_mode">Ringer mode</string>
     <string name="clear_notifications">Clear notifications</string>
-    <string name="pointer_scroll_mode">Pointer scroll mode</string>
-    <string name="torch_gesture_chop_chop">Torch gesture (chop chop)</string>
-    <string name="custom_colour">Custom colour</string>
     <string name="performance">Performance</string>
     <string name="install_boost">Install boost</string>
     <string name="while_apps_install_close_background_apps_and">While apps install, close background apps and run the CPU at full speed.</string>
@@ -64,7 +68,7 @@
     <string name="credits">Credits</string>
     <string name="support_creator">Support the creator</string>
     <string name="the_people_and_projects_ponydroidos_builds_on">The people and projects PonyDroidOS builds on</string>
-    <string name="ponydroidos_r_is_built_on_crdroid_and">PonyDroidOS R is built on crDroid and LineageOS, on the Android Open Source Project.\n\nBoot screen silhouette: from character art by Coffixinie.\n\nOuter screen: builds on StarX-2401\'s kyf42-subdisplay, used with permission.\n\nApp and status bar icon packs: icons from the Android Open Source Project (Apache License 2.0). KYF42 pack: Kyocera\'s own menu icons from the phone\'s firmware. Garakei packs, and the KYF42 Music and Files icons, drawn for PonyDroidOS.\n\nSounds, wallpapers and stickers marked Kyocera come from the KYF42\'s own firmware.\n\nWallpaper of the path in the forest: \"Deep in the Swedish forest\" by Mattias Åström, cropped by us, licence CC BY 2.0 (creativecommons.org/licenses/by/2.0). The other photo wallpapers are in the public domain.\n\nFonts: DSEG by keshikan, VT323 by Peter Hull, Silkscreen by Jason Kottke, DotGothic16 by Fontworks (changed by us, called PonyGothic16), Doto by Óliver Lalan (all SIL Open Font License); IPA fonts (IPA Font License); Go Mono by Bigelow &amp; Holmes (BSD licence); Droid Sans and Roboto (Apache License 2.0); the crDroid font collection.\n\nCamera and Gallery: a modified version of Open Camera by Mark Harman (GPL 3.0), changed for PonyDroidOS since December 2026. Not the official app: report problems to PonyDroidOS, not to Open Camera.\n\nRecorder: a modified version of Audio Recorder by Dmytro Ponomarenko (Apache License 2.0), changed for PonyDroidOS since December 2026. Not the official app: report problems to PonyDroidOS.\n\nClock and Calculator: alarm and number engines from the Android Open Source Project (Apache License 2.0), with new screens by PonyDroidOS.\n\nPony Pointer: a modified version of C9 by Austin Auyeung (Apache License 2.0), changed for PonyDroidOS. Not the official app: report problems to PonyDroidOS.\n\nPointer skins: Adwaita by the GNOME Project (CC BY-SA 3.0), Breeze and Oxygen by KDE (licences in /system/media/ponydroidos/pointers), the Android Open Source Project, and the KYF42\'s own firmware.\n\nHome screens from Android 1.6 to 7.1: Android Open Source Project launchers (Apache License 2.0), changed for PonyDroidOS.\n\nEquestrianT9: a modified version of Traditional T9 by Dimo Karaivanov (sspanak) and contributors.</string>
+    <string name="ponydroidos_r_is_built_on_crdroid_and">PonyDroidOS R is built on crDroid and LineageOS, on the Android Open Source Project.\n\nBoot screen silhouette: from character art by Coffixinie.\n\nOuter screen: builds on StarX-2401\'s kyf42-subdisplay, used with permission.\n\nPhotos of Japan, from Wikimedia Commons, cropped by us: 名古屋太郎, ThorstenS, Laitr Keiows, Peter 111, NEXT-EXIT, Urashimataro, KimonBerlin, Shadowgate, Bernard Gagnon, 663highland, Paul Vlaar, Satoshi Nakagawa, Soica2001, Joi Ito, Ocavis Leechroot, lienyuan lee, Ippukucho, tsuda, ito1117, Captain76, Ian Muttoo, Angelo DeSantis. Licences: public domain, CC BY 2.0, 2.5 and 3.0, CC BY-SA 2.0 and 3.0 (creativecommons.org/licenses). The cropped CC BY-SA photos stay under that licence.\n\nFonts: M PLUS Rounded 1c by The Rounded M+ Project Authors, DSEG by keshikan, Silkscreen by Jason Kottke (SIL Open Font License); Roboto (Apache License 2.0). Emoji: Noto Color Emoji by Google (SIL Open Font License), changed, with our own smileys.\n\nSounds: Android Open Source Project (Apache License 2.0), made louder.\n\nCamera and Gallery: a modified version of Open Camera by Mark Harman (GPL 3.0), changed for PonyDroidOS since December 2026. Not the official app: report problems to PonyDroidOS, not to Open Camera.\n\nClock and Calculator: alarm and number engines from the Android Open Source Project (Apache License 2.0), with new screens by PonyDroidOS.\n\nEquestrianT9: a modified version of Traditional T9 by Dimo Karaivanov (sspanak) and contributors (Apache License 2.0). Japanese dictionary: Mozc (BSD licence).</string>
     <string name="ponydroidos_r">PonyDroidOS R</string>
     <string name="kyocera_kyf42">Kyocera KYF42</string>
     <string name="memory">Memory</string>
@@ -80,23 +84,8 @@
     <string name="t_18_ma_about_18_brighter" formatted="false">18 mA (about 18% brighter)</string>
     <string name="t_20_ma_about_32_brighter" formatted="false">20 mA (about 32% brighter)</string>
     <string name="t_20_ma_is_the_usual_rated_current">20 mA is the usual rated current for this kind of backlight LED, so it is fine for a while in sunlight, not as an everyday setting. It turns itself off when the screen goes off. More heat, more battery.</string>
-    <string name="brighter_than_normal_max_until_the_screen">Brighter than normal max until the screen goes off. Also a Quick Settings tile (Sunlight).</string>
-    <string name="focus_highlight">Focus highlight</string>
-    <string name="the_coloured_mark_on_whatever_the_d">The coloured mark on whatever the d-pad is on.</string>
-    <string name="highlight_colour">Highlight colour</string>
-    <string name="pony_red">Pony red</string>
-    <string name="blue">Blue</string>
-    <string name="green">Green</string>
-    <string name="orange">Orange</string>
-    <string name="purple">Purple</string>
-    <string name="yellow">Yellow</string>
-    <string name="white">White</string>
-    <string name="custom">Custom…</string>
-    <string name="double_tap_status_bar_to_sleep">Double-tap status bar to sleep</string>
-    <string name="off_by_default_too_easy_to_hit">Off by default: too easy to hit by accident on a small screen.</string>
+    <string name="brighter_than_normal_max_until_the_screen">Brighter than normal max until the screen goes off.</string>
     <string name="battery_thermals">Battery &amp; thermals</string>
-    <string name="charge_limit">Charge limit</string>
-    <string name="stop_charging_at_a_level_you_pick">Stop charging at a level you pick (opens Smart charging).</string>
     <string name="temperatures_now">Temperatures now</string>
     <string name="warn_me_when_it_runs_hot">Warn me when it runs hot</string>
     <string name="checks_every_15_minutes_at_most_one">Checks every 15 minutes. At most one warning an hour, with that hour\'s peak.</string>
@@ -104,15 +93,15 @@
     <string name="report_every_thermal_reading">Report every thermal reading</string>
     <string name="off_the_kernel_only_announces_trip_crossings">Off: the kernel only announces trip crossings (saves CPU). On: every reading, for monitoring apps that listen for thermal uevents.</string>
     <string name="keys">Keys</string>
-    <string name="screenshot_hold_the_two_lower_keys_beside">Screenshot: hold the two lower keys beside the d-pad together.</string>
+    <string name="screenshot_hold_the_two_lower_keys_beside">Hold the two lower keys beside the d-pad together.</string>
     <!-- 1 = k[1] -->
     <string name="press">%1$s (press)</string>
     <!-- 1 = k[1] -->
     <string name="hold">%1$s (hold)</string>
     <string name="sounds">Sounds</string>
     <string name="sound_effect_volume">Sound effect volume</string>
-    <!-- 1 = Settings.System.getInt(c.getContentResolver(), "pony_fx_volume", 70) -->
-    <string name="of_the_stream_below_lid_charger_and">%1$s%% of the stream below. Lid, charger and unlock sounds, key sounds later.</string>
+    <!-- 1 = Settings.System.getInt(c.getContentResolver(), "pony_fx_volume", 100) -->
+    <string name="of_the_stream_below_lid_charger_and">%1$s%% of the stream below. For lid, charger, unlock and key sounds.</string>
     <string name="volume_follows">Volume follows</string>
     <string name="media_volume">Media volume</string>
     <string name="ringer_volume">Ringer volume</string>
@@ -133,7 +122,7 @@
     <string name="like_old_phones_only_for_the_retro">Like old phones. Only for the Retro beep.</string>
     <string name="no_key_tones_in">No key tones in</string>
     <string name="apps_where_key_tones_never_play_like">Apps where key tones never play, like games.</string>
-    <string name="kyocera_and_picked_sounds_use_the_volume">Kyocera and picked sounds use the volume above. Plug and unplug also follow Settings → Sound → Charging sounds, unlock follows Screen locking sound.</string>
+    <string name="kyocera_and_picked_sounds_use_the_volume">Built-in and picked sounds use the volume above. Plug and unplug also follow Settings → Sound → Charging sounds, unlock follows Screen locking sound.</string>
     <!-- 1 = builtin -->
     <string name="t_default">Default (%1$s)</string>
     <string name="open_an_app">Open an app…</string>
@@ -141,7 +130,7 @@
     <string name="opens">Opens %1$s</string>
     <string name="open_which_app">Open which app?</string>
     <string name="cancel">Cancel</string>
-    <string name="kyocera">Kyocera</string>
+    <string name="kyocera">Built in</string>
     <string name="t_off">Off</string>
     <string name="pick_a_sound_file">Pick a sound file…</string>
     <string name="your_sound">Your sound</string>
@@ -163,9 +152,26 @@
     <string name="t_20_ma_about_32_brighter_2" formatted="false">20 mA (about 32%% brighter)</string>
     <string name="t_18_ma_about_18_brighter_2" formatted="false">18 mA (about 18%% brighter)</string>
     <!-- 1 = fmt(cpu); 2 = fmt(batt); 3 = fmt(board) -->
-    <string name="cpu_battery_board_tap_to_refresh">"CPU %1$s, battery %2$s, board %3$s  (tap to refresh)"</string>
+    <string name="cpu_battery_board_tap_to_refresh">"CPU %1$s, battery %2$s, board %3$s  (OK refreshes)"</string>
     <!-- 1 = lim -->
     <string name="c_the_battery_warning_is_fixed_at">%1$s °C. The battery warning is fixed at 45 °C.</string>
+
+    <!-- The rows in Settings that open a section: name and the small line below it -->
+    <string name="sec_performance">Performance and memory</string>
+    <string name="sec_performance_sum">Boost for heavy apps, swap, background apps</string>
+    <string name="sec_typing">Typing with the keys</string>
+    <string name="sec_typing_sum">Keypads and number fields</string>
+    <string name="sec_battery">Battery care and heat</string>
+    <string name="sec_battery_sum">Charge limit, temperatures, warnings</string>
+    <string name="sec_screen">Sunlight</string>
+    <string name="sec_screen_sum">Brighter for a while</string>
+    <string name="sec_sounds">Phone sounds</string>
+    <string name="sec_sounds_sum">Lid, charger, unlock, key tones</string>
+    <string name="sec_dns_sum">Choose who looks up addresses</string>
+    <string name="sec_help">Help and credits</string>
+    <string name="sec_help_sum">Learn the keys, bug report</string>
+    <string name="show_cpu">Show CPU info</string>
+    <string name="show_cpu_sum">Small figures on top of every screen. Uses some battery.</string>
 
     <!-- SoundProfiles.java -->
     <string name="loud">Loud</string>
@@ -182,7 +188,6 @@
     <!-- 1 = NAMES[to] -->
     <string name="couldnt_switch_to">Couldn\'t switch to %1$s</string>
 
-    <!-- SunlightTile.java -->
     <string name="sunlight">Sunlight</string>
 
     <!-- ThermalJob.java -->
@@ -194,9 +199,6 @@
     <string name="phone_is_running_hot">Phone is running hot</string>
     <!-- 1 = what; 2 = sp.getInt("peak_cpu", cpu); 3 = sp.getInt("peak_batt", batt) -->
     <string name="peak_this_hour_cpu_c_battery_c">%1$s. Peak this hour: CPU %2$s °C, battery %3$s °C.</string>
-
-    <!-- Torch.java -->
-    <string name="press_any_key_to_turn_the_light">Press any key to turn the light off</string>
 
     <!-- DNS settings -->
     <string name="dns">DNS</string>
@@ -216,4 +218,26 @@
     <!-- K11d -->
     <string name="learn_the_keys">Learn the keys</string>
     <string name="learn_the_keys_sub">Try each key once, then see all of them in a list</string>
+    <string name="key_jobs">What they do</string>
+    <string name="sim_status">SIM card status</string>
+    <string name="sim_status_sum">SIM lock, and its release by KDDI</string>
+    <string name="sim_lock">SIM lock</string>
+    <string name="sim_lock_on">On</string>
+    <string name="sim_lock_off">Off</string>
+    <string name="sim_none">No SIM card</string>
+    <string name="sim_allowed">This SIM card can be used</string>
+    <string name="sim_not_allowed">This SIM card is locked out</string>
+    <string name="sim_unknown">Unknown</string>
+    <string name="sim_update">Release the SIM lock</string>
+    <string name="sim_update_sum">Asks KDDI, over Wi-Fi</string>
+    <string name="sim_update_ask">KDDI decides. Have the release approved first, at an au shop or on their site.\n\nThen this sends the number of this phone (IMEI) to KDDI, as the original system does. If they say yes, the lock is taken off and the phone restarts.</string>
+    <string name="sim_update_go">Ask KDDI</string>
+    <string name="sim_update_now">Asking KDDI…</string>
+    <string name="sim_update_done">Released. The phone restarts.</string>
+    <string name="sim_need_wifi">This needs Wi-Fi.</string>
+    <string name="sim_no_imei">The phone has no number (IMEI).</string>
+    <string name="sim_no_server">KDDI did not answer.</string>
+    <string name="sim_refused">KDDI sent no release for this phone.</string>
+    <string name="sim_no_modem">The modem did not take it. Nothing was changed.</string>
+    <string name="sim_card">SIM card</string>
 </resources>

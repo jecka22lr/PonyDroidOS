@@ -14,7 +14,6 @@ import android.os.Looper;
 import android.provider.CalendarContract;
 import android.view.Gravity;
 import android.view.KeyEvent;
-import android.view.View;
 import android.widget.AbsListView;
 import android.widget.FrameLayout;
 import android.widget.ListView;

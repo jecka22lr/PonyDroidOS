@@ -1,9 +1,6 @@
 # files a build needs from the stock firmware; get them from your own dump: python3 tools/get_stock_files.py DUMP
 # in the tree<TAB>in the dump
 configs/powerhint.xml	system/system/etc/powerhint.xml
-gps/etc/flp.conf	vendor/etc/flp.conf
-gps/etc/xtwifi.conf	vendor/etc/xtwifi.conf
-ponydroidos/sensors/sensors.qti	vendor/bin/sensors.qti
 ponydroidos/vmbms/vm_bms	vendor/bin/vm_bms
 prebuilt/km/bin/hw/android.hardware.gatekeeper@1.0-service-qti	vendor/bin/hw/android.hardware.gatekeeper@1.0-service-qti
 prebuilt/km/bin/hw/android.hardware.keymaster@4.0-service-qti	vendor/bin/hw/android.hardware.keymaster@4.0-service-qti

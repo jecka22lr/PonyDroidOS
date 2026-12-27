@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// PonyDroidOS: what Android draws itself (tick boxes, switches, buttons, fields, lists, menus), drawn as on phones of 2009. For every app, ours or not.
+runtime_resource_overlay {
+    name: "PonyParts",
+    certificate: "platform",
+    sdk_version: "current",
+    product_specific: true,
+}

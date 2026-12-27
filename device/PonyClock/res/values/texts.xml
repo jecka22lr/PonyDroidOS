@@ -48,9 +48,7 @@
     <string name="no_sound_picker">No sound picker on this phone</string>
     <string name="vibrate">Vibrate</string>
     <string name="type_time">Type the new time</string>
-    <string name="type_time_short">Type time</string>
     <string name="not_a_time">That is not a time</string>
-    <string name="minute_steps">−1/+1 min</string>
     <string name="change">Change</string>
     <string name="save">Save</string>
     <string name="discard">Discard changes</string>
@@ -59,8 +57,7 @@
     <string name="stop">Stop</string>
     <string name="snooze">Snooze</string>
     <string name="snooze_n">Snooze %1$s min</string>
-    <string name="side_volume">Side or volume key</string>
-    <string name="face_down">Turn face down</string>
+    <string name="side_volume">Side key</string>
     <string name="alarm_stopped">Alarm stopped</string>
     <string name="timer_stopped">Timer stopped</string>
     <string name="snoozed_for">Snoozed for %1$s min</string>
@@ -118,7 +115,6 @@
     <string name="same_time">Same time</string>
     <string name="tomorrow">tomorrow</string>
     <string name="yesterday">yesterday</string>
-    <string name="spell">Spell</string>
     <string name="spell_hint">Spell the city or country with 2 to 9, one press per letter</string>
     <!-- %1$s the keys typed, %2$s how many cities match -->
     <string name="spelled">%1$s  (%2$s found)</string>
@@ -133,18 +129,15 @@
     <string name="crescendo">Gradually louder</string>
     <string name="off">Off</string>
     <string name="default_alarm_sound">Sound for new alarms</string>
-    <string name="side_volume_keys">Side and volume keys</string>
+    <string name="side_volume_keys">Side key</string>
     <string name="do_nothing">Nothing</string>
     <string name="timer_sound">Timer sound</string>
     <string name="timer_sound_own">Timer beeps</string>
-    <string name="experimental">Experimental</string>
-    <string name="face_down_setting">Turn the phone face down</string>
-    <string name="face_down_summary">%1$s. Uses the motion sensor, only while the ringing screen is up.</string>
 
     <!-- Keys help -->
     <string name="help_alarms">Up and down: pick an alarm\nOK: edit it, or make a new one\n#: turn it on or off\n0 to 9: new alarm, the digits are its time</string>
     <string name="help_timer">0 to 9: type a time on New timer, 130 is 1 min 30 s\nOK: start, pause or stop\n#: reset, then delete\nCLR: delete a digit</string>
     <string name="help_stopwatch">OK: start or pause\n#: lap while it runs, reset when paused</string>
     <string name="help_world">OK on Add city: pick a city\n#: remove the city</string>
-    <string name="help_all">Left and right: change the tab\nHold 1 to 4: go to a tab\n*: this menu\nCLR: back\n\nWhen an alarm rings: OK stops it, # or the side and volume keys snooze it.\n\nAlarm engine from Android\'s DeskClock (AOSP, Apache 2.0). Screens by PonyDroidOS.</string>
+    <string name="help_all">Left and right: change the tab\nHold 1 to 4: go to a tab\n*: this menu\nCLR: back\n\nWhen an alarm rings: OK stops it, # or the side key snoozes it.\n\nAlarm engine from Android\'s DeskClock (AOSP, Apache 2.0). Screens by PonyDroidOS.</string>
 </resources>

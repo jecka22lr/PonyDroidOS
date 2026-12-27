@@ -15,7 +15,7 @@ final class Fx {
     /** Plays a short sound at the volume set for effects. */
     static void play(Context c, String path, boolean ignoreMute) {
         ContentResolver cr = c.getContentResolver();
-        int vol = Settings.System.getInt(cr, "pony_fx_volume", 70);
+        int vol = Settings.System.getInt(cr, "pony_fx_volume", 100);
         if (vol <= 0) return;
         AudioManager am = c.getSystemService(AudioManager.class);
         String mute = Settings.System.getString(cr, "pony_fx_mute");

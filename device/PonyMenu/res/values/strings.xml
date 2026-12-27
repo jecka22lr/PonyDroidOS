@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) 2026 PonyDroidOS -->
+<resources>
+    <string name="app_name">Menu</string>
+    <string name="phone">Phone</string>
+    <string name="contacts">Contacts</string>
+    <string name="messages">Messages</string>
+    <string name="browser">Browser</string>
+    <string name="camera">Camera</string>
+    <string name="gallery">Gallery</string>
+    <string name="music">Music</string>
+    <string name="calendar">Calendar</string>
+    <string name="clock">Clock</string>
+    <string name="files">Files</string>
+    <string name="tools">Tools</string>
+    <string name="settings">Settings</string>
+    <!-- Read aloud: name of the app, its key -->
+    <string name="cell_key">%1$s, key %2$s</string>
+    <string name="notifications">Notifications</string>
+    <!-- F1, F2 or F3; then the app that is there now -->
+    <string name="put_on">Put on %1$s (now %2$s)</string>
+    <string name="put_on_empty">Put on %1$s</string>
+    <string name="put_done">%1$s is on %2$s</string>
+    <string name="pick_app">App on %1$s</string>
+    <!-- What OK does in that list, and CLR -->
+    <string name="put_here">Put here</string>
+    <string name="back">Back</string>
+    <!-- What OK does in the menu -->
+    <string name="open">Open</string>
+    <string name="app_info">App info</string>
+    <string name="uninstall">Uninstall</string>
+    <string name="cannot_open">%1$s can\'t be opened</string>
+</resources>

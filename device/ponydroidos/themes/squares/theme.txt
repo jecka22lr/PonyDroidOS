@@ -1,0 +1,12 @@
+wall=temple
+name=Squares
+light=1
+accent=D01010
+sel=FFF21A
+ink=000000
+inkOn=000000
+num=606060
+lock=FFFFFF
+bar=F2F2F2
+barText=000000
+darkMarks=1

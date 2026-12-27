@@ -1,0 +1,11 @@
+wall=kyoto
+name=Lotus Moon
+light=0
+accent=F080C0
+sel=7A2A60
+ink=FFFFFF
+inkOn=FFFFFF
+num=F0B0D8
+lock=FFFFFF
+bar=1C0616
+barText=FFFFFF

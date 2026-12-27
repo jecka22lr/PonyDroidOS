@@ -3,7 +3,6 @@ type debugfs_wlan, debugfs_type, fs_type;
 type fsg_firmware_file, file_type, vendor_file_type, contextmount_type;
 
 # Capsense
-type sysfs_capsense, sysfs_type, fs_type;
 
 # charge_only_mode
 type chargeonly_data_file, file_type, data_file_type;
@@ -21,4 +20,3 @@ type sysfs_show_irq, sysfs_type, fs_type;
 
 # KYF42 / Kyocera
 type dnand_device, dev_type;
-type sysfs_keyptr, sysfs_type, fs_type;

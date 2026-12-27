@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) 2026 PonyDroidOS -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.ponydroidos.menu" android:versionCode="1" android:versionName="1.0">
+    <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="30" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+    <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
+    <!-- Puts an app on F1, F2 or F3 of the standby screen -->
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+    <!-- CLR goes back to the standby screen -->
+    <uses-permission android:name="android.permission.DEVICE_POWER" />
+    <application android:name="org.ponydroidos.look.LookApp" android:label="@string/app_name" android:icon="@drawable/ic_app" android:theme="@style/Menu" android:allowBackup="false" android:supportsRtl="false">
+        <activity android:name=".Menu" android:exported="true" android:launchMode="singleTask" android:clearTaskOnLaunch="true" android:stateNotNeeded="true" android:excludeFromRecents="true"
+            android:resumeWhilePausing="true" android:taskAffinity="" android:screenOrientation="portrait" android:configChanges="keyboard|keyboardHidden|navigation">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".Pick" android:exported="true" android:excludeFromRecents="true" android:noHistory="true" android:taskAffinity="" android:screenOrientation="portrait" android:configChanges="keyboard|keyboardHidden|navigation" />
+    </application>
+</manifest>

@@ -23,7 +23,7 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import org.ponydroidos.look.Flip;
+import org.ponydroidos.look.PonyLook;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -104,11 +104,11 @@ public class Keys extends Page {
 
     /** The words, and below them the keypad of the KYF42 with the wanted key in the accent colour. */
     private final class Art extends View {
-        private final Flip f = new Flip(k.accent); private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG); private final TextPaint t = new TextPaint(Paint.ANTI_ALIAS_FLAG); private Canvas c; private float u; private Path[] signs;
+        private final int hot = PonyLook.on(k.accent); private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG); private final TextPaint t = new TextPaint(Paint.ANTI_ALIAS_FLAG); private Canvas c; private float u; private Path[] signs;
         Art(Context x) { super(x); setFocusable(true); setDefaultFocusHighlightEnabled(false); }
         /** One paragraph in the middle; returns where it ends. */
         private float words(String s, float size, int colour, boolean bold, float y) {
-            t.setTextSize(size); t.setColor(colour); t.setTypeface(bold ? Flip.bold() : Typeface.DEFAULT); int w = getWidth() - dp(24); StaticLayout l = StaticLayout.Builder.obtain(s, 0, s.length(), t, w).setAlignment(Layout.Alignment.ALIGN_CENTER).build();
+            t.setTextSize(size); t.setColor(colour); t.setTypeface(bold ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT); int w = getWidth() - dp(24); StaticLayout l = StaticLayout.Builder.obtain(s, 0, s.length(), t, w).setAlignment(Layout.Alignment.ALIGN_CENTER).build();
             c.save(); c.translate(dp(12), y); l.draw(c); c.restore(); return y + l.getHeight();
         }
         @Override protected void onDraw(Canvas canvas) {
@@ -124,18 +124,18 @@ public class Keys extends Page {
         private boolean lit(int code) { for (int x : steps.get(at).codes) if (x == code) return true; return false; }
         /** One key; the wanted one in the accent colour. */
         private void cap(int code, String s, float x, float y, float w, float h) {
-            boolean on = lit(code); f.key(c, on ? Flip.CAP : Flip.BLACK, x * u, y * u, (x + w) * u, (y + h) * u, 9 * u, u); t.setTypeface(Flip.bold()); t.setTextSize(24 * u); t.setColor(on ? f.on : 0xFFE6E8E7); c.drawText(s, (x + w / 2) * u - t.measureText(s) / 2, (y + h / 2 + 8) * u, t);
+            boolean on = lit(code); android.graphics.drawable.Drawable cap = k.plate(PonyLook.BUTTON, on, false); cap.setBounds(Math.round(x * u), Math.round(y * u), Math.round((x + w) * u), Math.round((y + h) * u)); cap.draw(c); t.setTypeface(Typeface.DEFAULT_BOLD); t.setTextSize(24 * u); t.setColor(on ? hot : 0xFFE6E8E7); c.drawText(s, (x + w / 2) * u - t.measureText(s) / 2, (y + h / 2 + 8) * u, t);
         }
         /** What is printed on the four keys around the d-pad: contacts, camera, mail and apps, as on the phone. */
         private void sign(int i, float x, float y) {
             if (signs == null) { signs = new Path[4]; String[] d = {"M12 6C9 4 5 4 3 5v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-2-1-6-1-9 1zM12 6v13", "M2 7h5l2-3h6l2 3h5v13H2z", "M3 4h18v16H3zM3 5l9 10 9-10", "M12 3v18M3 12h18M5 7h14M5 17h14M12 3C6 8 6 16 12 21M12 3c6 5 6 13 0 18"}; for (int j = 0; j < 4; j++) signs[j] = android.util.PathParser.createPathFromPathData(d[j]); signs[1].addCircle(12, 13, 4, Path.Direction.CW); signs[3].addCircle(12, 12, 9, Path.Direction.CW); }
-            p.setColor(lit(KeyEvent.KEYCODE_F1 + i) ? f.on : 0xFFE6E8E7); p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(1.6f); p.setStrokeJoin(Paint.Join.ROUND);
+            p.setColor(lit(KeyEvent.KEYCODE_F1 + i) ? hot : 0xFFE6E8E7); p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(1.6f); p.setStrokeJoin(Paint.Join.ROUND);
             float z = (i == 3 ? 1.35f : 1.7f) * u; c.save(); c.translate(x * u - 12 * z, (y - (i == 3 ? 9 : 0)) * u - 12 * z); c.scale(z, z); c.drawPath(signs[i], p); c.restore(); p.setStyle(Paint.Style.FILL);
-            if (i == 3) { t.setTypeface(Flip.bold()); t.setTextSize(15 * u); t.setColor(p.getColor()); c.drawText("アプリ", x * u - t.measureText("アプリ") / 2, (y + 27) * u, t); }
+            if (i == 3) { t.setTypeface(Typeface.DEFAULT_BOLD); t.setTextSize(15 * u); t.setColor(p.getColor()); c.drawText("アプリ", x * u - t.measureText("アプリ") / 2, (y + 27) * u, t); }
         }
         /** The four directions on the d-pad. */
         private void arrows(boolean ok) {
-            p.setColor(!ok && lit(KeyEvent.KEYCODE_DPAD_UP) ? f.on : 0xFFE6E8E7);
+            p.setColor(!ok && lit(KeyEvent.KEYCODE_DPAD_UP) ? hot : 0xFFE6E8E7);
             for (int i = 0; i < 4; i++) { c.save(); c.rotate(90 * i, 240 * u, 79 * u); float r = (i % 2 == 0 ? 64 : 73) * u; Path a = new Path(); a.moveTo(240 * u, 79 * u - r - 7 * u); a.lineTo(230 * u, 79 * u - r + 6 * u); a.lineTo(250 * u, 79 * u - r + 6 * u); a.close(); c.drawPath(a, p); c.restore(); }
         }
     }

@@ -1,0 +1,11 @@
+wall=sunset
+name=Gold
+light=0
+accent=D8C878
+sel=6A5A28
+ink=FCF8CD
+inkOn=3C3014
+num=E6DCA0
+lock=FAF5CD
+bar=3A2F14
+barText=FAF5CD

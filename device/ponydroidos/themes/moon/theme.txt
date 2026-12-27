@@ -1,0 +1,11 @@
+wall=twilight
+name=Moon
+light=0
+accent=E8D898
+sel=5A5230
+ink=FFFFFF
+inkOn=FFFFFF
+num=D8CC98
+lock=FFFFFF
+bar=060C14
+barText=FFFFFF

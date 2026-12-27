@@ -1,0 +1,11 @@
+wall=fujisea
+name=Aquarium
+light=0
+accent=3CB8F0
+sel=0A5AA0
+ink=FFFFFF
+inkOn=FFFFFF
+num=B8E4FF
+lock=FFFFFF
+bar=04305C
+barText=FFFFFF

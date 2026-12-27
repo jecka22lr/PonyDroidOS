@@ -64,7 +64,7 @@ public class Make extends Page {
     /** Plays it. */
     private void play() { v.cancel(); VibrationEffect e = android.os.PonyVibes.parse(parts.toString(), false); if (e != null) v.vibrate(e); }
     /** Says at the bottom what the keys do. */
-    @Override void keys() { if (done) bar.set("*", tr(R.string.again), "OK", tr(R.string.play), "#", tr(R.string.save)); else bar.set("CLR", tr(R.string.back), "1 2 3", tr(R.string.tap), began > 0 ? "#" : null, tr(R.string.done)); }
+    @Override void keys() { if (done) bar.set("✱", tr(R.string.again), "OK", tr(R.string.play), "#", tr(R.string.save)); else bar.set("CLR", tr(R.string.back), began > 0 ? "#" : null, tr(R.string.done)); }
     /** Star starts over. */
     @Override void menu() { clear(); }
     /** Hash ends the recording, then asks for a name. */

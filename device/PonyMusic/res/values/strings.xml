@@ -3,6 +3,19 @@
 <resources>
     <string name="app_name">Music</string>
     <string name="menu">Menu</string>
+    <string name="guide">Keys</string>
+    <string name="louder">Louder</string>
+    <string name="quieter">Quieter</string>
+    <string name="rewind">Rewind</string>
+    <string name="forward">Forward</string>
+    <string name="play_pause">Play/Pause</string>
+    <string name="beginning">Beginning</string>
+    <string name="lyrics">Lyrics</string>
+    <string name="repeat">Repeat</string>
+    <string name="mark_shuffle">SHUFFLE</string>
+    <string name="mark_repeat">REPEAT</string>
+    <string name="mark_one">REPEAT 1</string>
+    <string name="mark_sleep">SLEEP</string>
     <string name="open">Open</string>
     <string name="play">Play</string>
     <string name="pause">Pause</string>

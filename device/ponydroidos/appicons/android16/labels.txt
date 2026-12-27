@@ -1,4 +1,0 @@
-# Android 1.6 Donut app names (AOSP)
-org.ponydroidos.clock=Alarm Clock
-org.ponydroidos.phone=Dialer
-org.ponydroidos.recorder=Sound Recorder

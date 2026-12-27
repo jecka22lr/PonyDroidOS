@@ -39,7 +39,7 @@ public class CalendarsActivity extends Activity {
         ad = new ArrayAdapter<Cal.CalInfo>(this, android.R.layout.simple_list_item_multiple_choice, cals) {
             /** Fills a row, with the colour of the calendar in front. */
             @Override public View getView(int p, View v, ViewGroup g) {
-                CheckedTextView t = (CheckedTextView) super.getView(p, v, g);
+                CheckedTextView t = (CheckedTextView) super.getView(p, v, g); t.setTextSize(17.5f); t.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
                 Cal.CalInfo c = getItem(p);
                 GradientDrawable d = new GradientDrawable(); d.setShape(GradientDrawable.OVAL); d.setColor(c.color); d.setSize(Cal.dp(getContext(), 14), Cal.dp(getContext(), 14));
                 t.setCompoundDrawablesRelativeWithIntrinsicBounds(d, null, null, null);
@@ -53,7 +53,7 @@ public class CalendarsActivity extends Activity {
         list.setOnItemClickListener((p, v, i, id) -> {
             Set<String> h = Cal.hidden(this); String k = String.valueOf(cals.get(i).id);
             if (list.isItemChecked(i)) h.remove(k); else h.add(k);
-            Cal.prefs(this).edit().putStringSet("hidden", h).apply(); Upcoming.refresh(this);
+            Cal.prefs(this).edit().putStringSet("hidden", h).apply();
         });
         TextView empty = new TextView(this); empty.setText(tr(R.string.no_calendars)); empty.setGravity(Gravity.CENTER); empty.setTextColor(Cal.secondary(this));
         empty.setPadding(Cal.dp(this, 24), 0, Cal.dp(this, 24), 0);

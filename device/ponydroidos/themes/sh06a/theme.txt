@@ -1,0 +1,13 @@
+wall=fuji
+name=Classic Blue
+light=1
+accent=2F6FD0
+sel=FFCD28
+ink=FFFFFF
+inkOn=000000
+num=FFFFFF
+lock=FFFFFF
+label=4A84D8
+labelOn=FFFFFF
+bar=C7D6F7
+barText=141E3C

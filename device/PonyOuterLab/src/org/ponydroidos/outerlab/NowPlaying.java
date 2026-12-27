@@ -98,46 +98,8 @@ final class NowPlaying {
         @Override public void onExtrasChanged(android.os.Bundle b) { refresh(); }
     };
 
-    private final Runnable mTestEnd = this::endTest;
-
-    /** Ends the pretend song from the settings. */
-    private void endTest() {
-        sTest = false;
-        playing = false;
-        mL.onChanged(true);
-    }
-    private static volatile boolean sTest;
-
-    /** Fake 40 s track with synced lyrics, for trying Now playing / Lyrics without a player. */
-    void startTest() {
-        StringBuilder lrc = new StringBuilder("[ti:not a real track just a test]\n");
-        String[] words = {"♪ intro ♪", "This is not a real track", "it is just a test",
-                "for the outer screen", "line five scrolls on by because it is a rather long line of lyrics",
-                "almost done now", "the end"};
-        for (int i = 0; i < words.length; i++) lrc.append(String.format(java.util.Locale.ROOT, "[00:%02d.00]%s\n", i * 5 + 1, words[i]));
-        title = "not a real track just a test";
-        artist = "PonyDroidOS";
-        album = "Outer Lab";
-        albumArtist = "PonyDroidOS";
-        app = "test";
-        duration = 40_000;
-        lyricsLrc = lrc.toString();
-        lyricsPlain = "";
-        lyricsOffset = 0;
-        sPos = 0;
-        sPosAt = android.os.SystemClock.elapsedRealtime();
-        sSpeed = 1f;
-        sTest = true;
-        boolean was = playing;
-        playing = true;
-        mH.removeCallbacks(mTestEnd);
-        mH.postDelayed(mTestEnd, 40_000);
-        mL.onChanged(!was);
-    }
-
     /** Prefer a playing session; otherwise keep the last known track. */
     private void refresh() {
-        if (sTest) return;   // a test track owns the fields until it ends
         MediaController pick = null;
         for (MediaController c : mControllers) {
             PlaybackState s = c.getPlaybackState();

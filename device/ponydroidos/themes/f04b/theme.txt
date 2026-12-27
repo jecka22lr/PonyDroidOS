@@ -1,0 +1,13 @@
+wall=bay
+name=Black
+light=0
+accent=3CC4F0
+sel=0B4866
+ink=FFFFFF
+inkOn=FFFFFF
+num=B4BCC8
+lock=8FE4FF
+tile=12141A
+edge=2C3038
+bar=0A0C10
+barText=FFFFFF

@@ -110,7 +110,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="carrier_call_composer_supported_bool" value="false"/>
     </carrier_config>
 
-    <!-- PonyDroidOS: from Google's lists, written by fill_carriers.py. Do not edit by hand. -->
+    <!-- PonyDroidOS: from Google's lists -->
     <carrier_config mcc="202" mnc="01"> <!-- telekom_gr -->
         <boolean name="carrier_default_wfc_ims_enabled_bool" value="true" />
         <boolean name="carrier_supports_ss_over_ut_bool" value="true" />

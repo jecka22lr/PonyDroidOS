@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="accent_device_default_light">#7C774A</color>
+    <color name="accent_device_default_dark">#C8C078</color>
+    <color name="ripple_material_light">#4E4C1E</color>
+    <color name="ripple_material_dark">#4E4C1E</color>
+    <color name="pony_bar">#14160C</color>
+    <color name="pony_bar_text">#F0ECC4</color>
+    <color name="pony_sel">#4E4C1E</color>
+</resources>

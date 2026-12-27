@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PonyDroidOS: PonyLook finds these by name. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:shrinkMode="strict" tools:keep="@style/PonyLook*" />

@@ -1,0 +1,12 @@
+wall=road
+name=Savanna
+light=1
+accent=94702A
+sel=E8D08A
+ink=1A160C
+inkOn=000000
+num=6A5C34
+lock=FFFFFF
+bar=E6DDB8
+barText=1A160C
+darkMarks=1

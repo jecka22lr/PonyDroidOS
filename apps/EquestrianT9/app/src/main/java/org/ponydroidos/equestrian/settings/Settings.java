@@ -31,7 +31,6 @@ import org.ponydroidos.equestrian.db.words.WordListUpdate;
 import org.ponydroidos.equestrian.languages.Language;
 import org.ponydroidos.equestrian.languages.LanguageCollection;
 import org.ponydroidos.equestrian.util.SupremeExecutor;
-import org.ponydroidos.look.PonyLook;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,7 +39,6 @@ import java.util.List;
 @SuppressWarnings("deprecation")
 public class Settings extends Activity {
 	@Override protected void onCreate(Bundle b) {
-		PonyLook.install(getApplication());
 		super.onCreate(b);
 		EquestrianT9.prepare(this);
 		new SettingsStore(this).prepareKeys();

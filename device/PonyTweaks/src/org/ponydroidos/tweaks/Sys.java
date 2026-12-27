@@ -2,8 +2,6 @@ package org.ponydroidos.tweaks;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.net.Uri;
-import android.os.Bundle;
 import android.os.SystemProperties;
 import android.provider.DeviceConfig;
 import android.provider.Settings;
@@ -93,9 +91,6 @@ final class Sys {
     /** The kernel applies a new boost level on the next brightness change: nudge it. */
     static void setBoost(Context c, int level) {
         write(BOOST, Integer.toString(level));
-        try {   // K10a: the Sunlight tile is an active tile now: tell it
-            android.service.quicksettings.TileService.requestListeningState(c, new android.content.ComponentName(c, SunlightTile.class));
-        } catch (RuntimeException ignored) { }
         try {
             int b = Settings.System.getInt(c.getContentResolver(), Settings.System.SCREEN_BRIGHTNESS, 255);
             Settings.System.putInt(c.getContentResolver(), Settings.System.SCREEN_BRIGHTNESS, b > 1 ? b - 1 : b + 1);
@@ -106,27 +101,9 @@ final class Sys {
     /** How much brighter than normal the screen is now. */
     static int boostNow() { return readInt(BOOST, 0); }
 
-    /** LineageOS keeps some settings in its own provider (double-tap to sleep and friends). */
-    static int lineageInt(Context c, String name, int def) {
-        try {
-            Bundle b = c.getContentResolver().call(Uri.parse("content://lineagesettings"), "GET_system", name, null);
-            String v = b == null ? null : b.getString("value");
-            return v == null ? def : Integer.parseInt(v);
-        } catch (Exception e) { return def; }
-    }
-
-    /** Stores one of Lineage's own settings. */
-    static void lineagePut(Context c, String name, String v) {
-        try {
-            Bundle e = new Bundle();
-            e.putString("value", v);
-            c.getContentResolver().call(Uri.parse("content://lineagesettings"), "PUT_system", name, e);
-        } catch (Exception ignored) { }
-    }
-
     static final String SND = "/system/media/audio/ui/";
-    /** K10i: a Kyocera sound: the user's import (Kisekae > Kyocera files), else the ROM's. */
-    static String stock(String kc) { String f = "/data/ponystock/ui/" + kc; return new java.io.File(f).exists() ? f : SND + kc; }
+    /** K10i: a Kyocera sound: the user's import, else the ROM's. */
+    static String stock(String kc) { return SND + kc; }
 
     /** Only functions, nothing to make. */
     private Sys() { }

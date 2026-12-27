@@ -10,7 +10,6 @@ import android.app.role.RoleManager;
 import android.content.Intent;
 import android.database.ContentObserver;
 import android.graphics.Typeface;
-import android.net.Uri;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.text.format.DateUtils;
@@ -67,10 +66,10 @@ public class Main extends Page {
         @Override public View getView(int i, View v, ViewGroup g) {
             Row r;
             if (v == null) {
-                r = new Row(); r.v = new LinearLayout(Main.this); r.v.setGravity(Gravity.CENTER_VERTICAL); r.v.setPadding(dp(10), dp(6), dp(10), dp(6)); r.v.setMinimumHeight(dp(54)); r.face = new ImageView(Main.this); r.v.addView(r.face, new LinearLayout.LayoutParams(dp(36), dp(36)));
+                r = new Row(); r.v = new LinearLayout(Main.this); r.v.setGravity(Gravity.CENTER_VERTICAL); r.v.setPadding(dp(10), dp(6), dp(10), dp(6)); r.v.setMinimumHeight(dp(52)); r.face = new ImageView(Main.this); r.v.addView(r.face, new LinearLayout.LayoutParams(dp(36), dp(36)));
                 LinearLayout t = new LinearLayout(Main.this), top = new LinearLayout(Main.this); t.setOrientation(LinearLayout.VERTICAL); t.setPadding(dp(10), 0, 0, 0);
-                r.name = new TextView(Main.this); r.name.setTextSize(17); r.name.setTextColor(k.text); r.name.setSingleLine(); r.name.setEllipsize(TextUtils.TruncateAt.END); r.when = new TextView(Main.this); r.when.setTextSize(12); r.when.setTextColor(k.soft()); r.when.setPadding(dp(6), 0, 0, 0); top.setGravity(Gravity.CENTER_VERTICAL); top.addView(r.name, new LinearLayout.LayoutParams(0, -2, 1)); top.addView(r.when);
-                r.text = new TextView(Main.this); r.text.setTextSize(14); r.text.setTextColor(k.soft()); r.text.setSingleLine(); r.text.setEllipsize(TextUtils.TruncateAt.END); t.addView(top); t.addView(r.text); r.v.addView(t, new LinearLayout.LayoutParams(0, -2, 1)); r.v.setTag(r);
+                r.name = new TextView(Main.this); r.name.setTextSize(17.5f); r.name.setTypeface(android.graphics.Typeface.DEFAULT_BOLD); r.name.setTextColor(k.text); r.name.setSingleLine(); r.name.setEllipsize(TextUtils.TruncateAt.END); r.when = new TextView(Main.this); r.when.setTextSize(12); r.when.setTextColor(k.soft()); r.when.setPadding(dp(6), 0, 0, 0); top.setGravity(Gravity.CENTER_VERTICAL); top.addView(r.name, new LinearLayout.LayoutParams(0, -2, 1)); top.addView(r.when);
+                r.text = new TextView(Main.this); r.text.setTextSize(13); r.text.setTextColor(k.soft()); r.text.setSingleLine(); r.text.setEllipsize(TextUtils.TruncateAt.END); t.addView(top); t.addView(r.text); r.v.addView(t, new LinearLayout.LayoutParams(0, -2, 1)); r.v.setTag(r);
             } else r = (Row) v.getTag();
             Store.Chat c = items.get(i); String n = c.title(); r.name.setText(c.unread ? "● " + n : n); r.name.setTypeface(null, c.unread ? Typeface.BOLD : Typeface.NORMAL); r.text.setTypeface(null, c.unread ? Typeface.BOLD : Typeface.NORMAL); r.when.setText(when(c.date));
             String s = TextUtils.isEmpty(c.snippet) ? c.picture ? tr(R.string.picture) : "" : c.snippet.replace('\n', ' '); r.text.setText(c.draft != null ? tr(R.string.draft, c.draft) : c.failed ? tr(R.string.not_sent) + ": " + s : s);

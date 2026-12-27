@@ -1,554 +1,226 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 PonyDroidOS
 package org.ponydroidos.setup;
 
-import static org.ponydroidos.t.Tr.*;
+import static org.ponydroidos.t.Tr.tr;
 
-
-import android.app.ActionBar;
 import android.app.Activity;
-import android.app.AlertDialog;
-import android.app.Fragment;
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.content.res.ColorStateList;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
+import android.content.Intent;
+import android.database.Cursor;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.net.Uri;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.PowerManager;
-import android.preference.Preference;
-import android.preference.PreferenceCategory;
-import android.preference.PreferenceFragment;
-import android.preference.PreferenceScreen;
-import android.provider.Settings;
+import android.provider.DocumentsContract;
+import android.provider.DocumentsContract.Document;
+import android.text.TextUtils;
 import android.util.Log;
-import android.util.TypedValue;
-import android.view.Gravity;
-import android.view.KeyEvent;
-import android.view.LayoutInflater;
-import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
-import android.widget.Button;
+import android.widget.GridView;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.ListView;
-import android.widget.RadioButton;
-import android.widget.TextView;
 import android.widget.Toast;
 
+import org.ponydroidos.look.PonyFace;
+import org.ponydroidos.look.PonyLook;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipInputStream;
 
-/**
- * PonyDroidOS Kisekae: every look on the phone, in Android 11's own Settings style. Home and pages are framework
- * preference lists; pickers are native single-choice lists with a preview per option. First run walks through mode,
- * accent, font and status bar icons. Fragments keep their place when an accent or dark mode change recreates us.
- */
+/** Settings > Themes, Wallpaper and Lock screen clock, a grid of pictures: OK puts one on, CLR goes back. */
 public class SetupActivity extends Activity {
-    static final String TAG = "Kisekae";
-    static final String DONE = "pony_setup_done";   // Settings.Global
-    static final String[] FIRST_RUN = {tr(R.string.mode), tr(R.string.accent_colour), tr(R.string.system_font), tr(R.string.icon_pack)};
+    /** Says which list; without it, themes. */
+    static final String WALLPAPER = "wallpaper", CLOCK = "clock";
+    private static final String MINE = "/data/ponythemes/", GALLERY = "org.ponydroidos.camera", FOLDER = "pony_theme_folder", FROM = ".from";
+    private static final int PICK = 1, PHOTO = 2, MOST_FILES = 400, MOST_BYTES = 12 << 20;
+    private static boolean sBusy;
 
-    Looks looks;
-    String bootFont;
-    final Handler h = new Handler(Looper.getMainLooper());
+    /** One row. Without an id it is the last one, for people's own. */
+    private static final class Row { final String id, name, sum; Row(String id, String name, String sum) { this.id = id; this.name = name; this.sum = sum; } }
 
-    /** Shows the first page, or the welcome after installing. */
-    @Override
-    protected void onCreate(Bundle b) {
-        try {
-            looks = new Looks(this);
-            bootFont = Sys.prop(Looks.P_FONT, "roboto");
-        } catch (Throwable e) { Log.e(TAG, "model", e); }
-        super.onCreate(b);
-        fitBelowStatusBar();
-        if (looks == null) { finishSetup(); return; }
-        if (b == null) {
-            Fragment f = firstRun() ? PickerFragment.of(-1, FIRST_RUN[0], 0) : getIntent().getBooleanExtra("themes", false)   // K11c: from the first setup
-                    ? PageFragment.of(0) : new HomeFragment();
-            getFragmentManager().beginTransaction().replace(android.R.id.content, f).commit();
+    private final List<Row> rows = new ArrayList<>(); private Photos photos; private PonyLook k; private boolean walls, clocks, photo; private static Runnable sNext; private static String sDoing; private Bitmap behind; private String worn;
+
+    @Override protected void onCreate(Bundle b) {
+        super.onCreate(b); worn = PonyLook.worn(this); walls = getIntent().getBooleanExtra(WALLPAPER, false); clocks = getIntent().getBooleanExtra(CLOCK, false); k = new PonyLook(this); setTitle(heading());
+        load();
+        photos = new Photos(); setContentView(photos); photos.requestFocus();
+        for (int i = 0; i < rows.size(); i++) if (on(rows.get(i))) photos.setSelection(i);
+    }
+    /** The folder with people's own themes is looked through every time this screen comes up. */
+    @Override protected void onStart() { super.onStart(); photo = walls && Look.own(this); photos.invalidateViews(); if (!walls && !clocks) look(); }
+    private String heading() { return tr(clocks ? R.string.clock : walls ? R.string.wallpaper : R.string.themes); }
+
+    private void refresh() { load(); photos.changed(); }
+    private void load() {
+        rows.clear(); photo = walls && Look.own(this);
+        if (clocks) {
+            try { for (String s : Files.readAllLines(new File(PonyFace.PLACE + "names.txt").toPath())) { String[] p = s.split("\t"); if (p.length == 2) rows.add(new Row(p[0], p[1], null)); } } catch (IOException e) { Log.w(Look.TAG, "clocks", e); }
+            rows.add(new Row(PonyFace.PLAIN, tr(R.string.plain), null)); if (new File(PonyFace.FONT).exists()) rows.add(new Row(PonyFace.OWN, tr(R.string.own_font), null)); return;
         }
-        getFragmentManager().addOnBackStackChangedListener(this::upButton);
-        upButton();
+        if (walls) try { for (String s : Files.readAllLines(new File(Look.WALLS + "names.txt").toPath())) { String[] p = s.split("\t"); if (p.length == 3) rows.add(new Row(p[0], p[1], p[2])); } } catch (IOException e) { Log.w(Look.TAG, "names", e); }
+        if (walls) {   // the themes' own pictures, which have no names
+            String[] all = new File(Look.WALLS).list(); if (all != null) { java.util.Arrays.sort(all); for (String f : all) if (f.endsWith(".jpg")) { String id = f.substring(0, f.length() - 4); if (rows.stream().noneMatch(r -> id.equals(r.id))) rows.add(new Row(id, new PonyLook(this, id).word("name"), null)); } }
+        } else for (String s : Look.themes()) { PonyLook t = new PonyLook(this, s); rows.add(new Row(s, t.word("name"), t.word("by"))); }
+        rows.add(walls ? new Row(null, tr(R.string.own_photo), null) : new Row(null, tr(R.string.theme_folder), folderName()));
     }
 
-    /** Always laid out below a visible status bar (K8e), re-checked whenever the bar may have changed (K8h). */
-    void fitBelowStatusBar() {
-        try {
-            android.view.Window w = getWindow();
-            w.clearFlags(android.view.WindowManager.LayoutParams.FLAG_FULLSCREEN
-                    | android.view.WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS
-                    | android.view.WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
-            w.addFlags(android.view.WindowManager.LayoutParams.FLAG_FORCE_NOT_FULLSCREEN);
-            w.setDecorFitsSystemWindows(true);
-            w.getDecorView().setSystemUiVisibility(0);
-            w.getDecorView().requestApplyInsets();
-        } catch (Throwable ignored) { }
+    /** Whether this one is on now. */
+    private boolean on(Row r) { return clocks ? r.id.equals(PonyFace.chosen(this)) : walls ? photo ? r.id == null : r.id != null && r.id.equals(Sys.sysStr(this, "pony_wall")) : r.id != null && r.id.equals(PonyLook.theme(this)); }
+
+    private void choose(Row r) {
+        if (isDestroyed()) return;
+        if (clocks) { if (!on(r)) { Sys.sysStrPut(this, PonyFace.KEY, r.id); photos.changed(); } return; }
+        if (sBusy) { Row later = r; if (r.id == null || !r.id.equals(sDoing)) sNext = () -> choose(later); return; }   // done after what is going on; the same one pressed twice counts once
+        if (r.id == null) {
+            try {
+                if (walls) startActivityForResult(new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*"), PHOTO);
+                else startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), PICK);
+            } catch (RuntimeException e) { Log.w(Look.TAG, "own", e); say(tr(R.string.could_not)); }
+            return;
+        }
+        if (on(r) && walls) return;
+        if (on(r)) { String last = Sys.sysStr(this, "pony_theme_last"), id = Look.OFF.equals(r.id) ? Look.themes().contains(last) ? last : Look.FIRST : Look.OFF; for (Row x : rows) if (id.equals(x.id)) r = x; }   // OK on what is on switches themes off, and on again
+        String id = r.id; sDoing = id; say(Look.OFF.equals(id) ? tr(R.string.switching_off) : tr(R.string.putting_on, r.name));
+        work(() -> { boolean ok = walls ? Look.wallpaper(this, id) : Look.putOn(this, id); return ok ? null : tr(R.string.could_not); });
     }
 
-    /** Back on the screen. */
-    @Override
-    protected void onResume() {
-        super.onResume();
-        fitBelowStatusBar();
-        looks.askPending();   // K9z: a wallpaper question the old screen could not finish
+    /** Away from the screen; gives a text when something went wrong. */
+    private void work(java.util.function.Supplier<String> s) {
+        sBusy = true;
+        new Thread(() -> { String wrong; try { wrong = s.get(); } catch (RuntimeException e) { Log.e(Look.TAG, "work", e); wrong = tr(R.string.could_not); }
+            String t = wrong; runOnUiThread(() -> { sBusy = false; sDoing = null; if (t != null) say(t); if (next() || isDestroyed()) return; if (!walls && !PonyLook.theme(this).isEmpty() && t == null) recreate(); else refresh(); }); }, "themes").start();
+    }
+    /** What was pressed meanwhile; the screen is made again when that is done. */
+    private static boolean next() { Runnable n = sNext; sNext = null; if (n != null) n.run(); return sBusy; }
+    private void say(String s) { Toast.makeText(this, s, Toast.LENGTH_SHORT).show(); }
+
+    // ---- the folder with people's own themes: each is a zip or a folder with theme.txt and pictures
+
+    @Override protected void onActivityResult(int req, int res, Intent i) {
+        super.onActivityResult(req, res, i); if (res != RESULT_OK || i == null || i.getData() == null) return;
+        if (req == PHOTO) try { startActivity(new Intent(Intent.ACTION_ATTACH_DATA).setDataAndType(i.getData(), "image/*").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION).setPackage(GALLERY)); } catch (RuntimeException e) { Log.w(Look.TAG, "photo", e); say(tr(R.string.could_not)); }
+        if (req != PICK) return;
+        Sys.sysStrPut(this, FOLDER, i.getData().toString()); refresh(); look();
+    }
+    private Uri folder() { String s = Sys.sysStr(this, FOLDER); return TextUtils.isEmpty(s) ? Look.folder(this) : Uri.parse(s); }
+    private String folderName() { String s = Sys.sysStr(this, FOLDER); if (TextUtils.isEmpty(s)) return "Themes"; s = DocumentsContract.getTreeDocumentId(Uri.parse(s)); return s.substring(Math.max(s.lastIndexOf('/'), s.lastIndexOf(':')) + 1); }
+
+    /** Something in that folder. */
+    private static final class Doc { String id, name; boolean dir; String stamp; }
+    private List<Doc> inside(Uri tree, String id) throws IOException {
+        List<Doc> l = new ArrayList<>();
+        try (Cursor c = getContentResolver().query(DocumentsContract.buildChildDocumentsUriUsingTree(tree, id), new String[]{Document.COLUMN_DOCUMENT_ID, Document.COLUMN_DISPLAY_NAME, Document.COLUMN_MIME_TYPE, Document.COLUMN_LAST_MODIFIED, Document.COLUMN_SIZE}, null, null, null)) {
+            if (c == null) throw new IOException("can't be read"); while (c.moveToNext()) { Doc d = new Doc(); d.id = c.getString(0); d.name = c.getString(1); d.dir = Document.MIME_TYPE_DIR.equals(c.getString(2)); d.stamp = d.name + c.getLong(3) + "/" + c.getLong(4); l.add(d); }
+        }
+        return l;
     }
 
-    /** The height of the status bar is only known once the window is there. */
-    @Override
-    public void onWindowFocusChanged(boolean hasFocus) {
-        super.onWindowFocusChanged(hasFocus);
-        if (hasFocus) fitBelowStatusBar();
-    }
-
-    /** Whether this is the first start of the phone. */
-    boolean firstRun() { return Settings.Global.getInt(getContentResolver(), DONE, 0) == 0; }
-
-    /** Shows the arrow in the title bar when there is a page to go back to. */
-    void upButton() {
-        ActionBar ab = getActionBar();
-        if (ab != null) ab.setDisplayHomeAsUpEnabled(getFragmentManager().getBackStackEntryCount() > 0);
-    }
-
-    /** Opens another page. */
-    void push(Fragment f) {
-        getFragmentManager().beginTransaction().replace(android.R.id.content, f).addToBackStack(null).commit();
-    }
-
-    /** The arrow in the title bar. */
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        if (item.getItemId() == android.R.id.home) { onBackPressed(); return true; }
-        return super.onOptionsItemSelected(item);
-    }
-
-    /** There is nothing to go back to during the first start. */
-    @Override
-    public boolean onKeyDown(int code, KeyEvent e) {
-        if (code == KeyEvent.KEYCODE_BACK && firstRun() && getFragmentManager().getBackStackEntryCount() == 0) return true;
-        return super.onKeyDown(code, e);
-    }
-
-    /** After a status bar icon change: restart SystemUI once things settle, so the new icons load. */
-    final Runnable sysuiRestart = () -> {
-        Sys.restartSystemUI(this);
-        h.postDelayed(this::fitBelowStatusBar, 1500);   // the bar comes back a moment later
-        h.postDelayed(this::fitBelowStatusBar, 4000);
-    };
-    /** Restarts the status bar a little later, as it has to happen after the overlays were switched. */
-    void restartStatusBarSoon() {
-        h.removeCallbacks(sysuiRestart);
-        h.postDelayed(sysuiRestart, 2000);   // let the overlay switch reach every app first
-        Toast.makeText(this, tr(R.string.restarting_the_status_bar_to_load_the), Toast.LENGTH_SHORT).show();
-    }
-
-    // ---------------------------------------------------------------- K10i: Kyocera files
-    void pickStock() {
-        try {
-            startActivityForResult(new android.content.Intent(android.content.Intent.ACTION_OPEN_DOCUMENT)
-                    .addCategory(android.content.Intent.CATEGORY_OPENABLE).setType("*/*")
-                    .putExtra(android.provider.DocumentsContract.EXTRA_INITIAL_URI,
-                            android.net.Uri.parse("content://com.android.externalstorage.documents/document/primary%3ADownload")), 71);
-        } catch (Throwable e) { Log.e(TAG, "pick", e); }
-    }
-
-    /** The Kyocera file that was picked: reads it away from the screen. */
-    @Override
-    protected void onActivityResult(int req, int res, android.content.Intent data) {
-        super.onActivityResult(req, res, data);
-        if (req != 71 || res != RESULT_OK || data == null || data.getData() == null) return;
-        final android.net.Uri from = data.getData();
-        final AlertDialog box = new AlertDialog.Builder(this).setTitle(tr(R.string.stock_working)).setMessage(tr(R.string.stock_files, 0)).setCancelable(false).create();
-        box.show();
-        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        final int before = getRequestedOrientation();
-        setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LOCKED);
-        final Context app = getApplicationContext();
+    /** Brings in what is new or changed there and takes away what is gone. A folder that can't be read, as when the memory card is out, changes nothing. */
+    private void look() {
+        if (sBusy) return; sBusy = true;
         new Thread(() -> {
-            final long[] last = {0};
-            final Stock s = new Stock(app, n -> {
-                long now = android.os.SystemClock.uptimeMillis();
-                if (now - last[0] < 200) return;
-                last[0] = now;
-                h.post(() -> { if (box.isShowing()) box.setMessage(tr(R.string.stock_files, n)); });
-            });
-            String why = null;
-            try { s.run(from); }
-            catch (Stock.Bad e) { why = tr(e.text); }
-            catch (Throwable e) { Log.e(TAG, "import", e); why = tr(R.string.stock_couldnt_read); }
-            final String bad = why;
-            if (s.icons > 0) Sys.setProp("sys.pony.icons.import", "1");   // ponyicons.sh puts them where the framework looks
-            h.post(() -> {
-                getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-                setRequestedOrientation(before);
-                if (isDestroyed()) return;
-                box.dismiss();
-                StringBuilder t = new StringBuilder();
-                if (bad != null) t.append(bad);
-                else t.append(tr(R.string.stock_result, s.sounds, s.pictures, s.icons, s.stickers));
-                if (s.failed > 0) t.append("\n").append(tr(R.string.stock_failed_some, s.failed));
-                if (bad == null) t.append("\n\n").append(tr(R.string.stock_where));
-                new AlertDialog.Builder(this).setTitle(tr(bad == null ? R.string.stock_done : R.string.stock_failed)).setMessage(t)
-                        .setPositiveButton(android.R.string.ok, null).show();
-            });
-        }, "kisekae-stock").start();
+            Uri tree = folder(); boolean changed = false;
+            try {
+                if (tree == null) throw new IOException("no folder");
+                java.util.Set<String> there = new java.util.HashSet<>();
+                for (Doc d : inside(tree, DocumentsContract.getTreeDocumentId(tree))) {
+                    if (!d.dir && !d.name.toLowerCase(Locale.ROOT).endsWith(".zip")) continue;
+                    try {
+                        List<Doc> all = d.dir ? inside(tree, d.id) : null; if (all != null) { boolean theme = false; StringBuilder s = new StringBuilder(d.name); for (Doc x : all) { theme |= x.name.equals("theme.txt"); s.append(x.stamp); } if (!theme) continue; d.stamp = Integer.toHexString(s.toString().hashCode()) + all.size(); }
+                        String id = "my_" + d.name.toLowerCase(Locale.ROOT).replaceAll("\\.zip$", "").replaceAll("[^a-z0-9]+", "_"); if (!there.add(id)) continue;
+                        File old = new File(MINE + id, FROM); if (old.exists() && new String(Files.readAllBytes(old.toPath()), StandardCharsets.UTF_8).equals(d.stamp)) continue;
+                        bring(tree, d, all, new File(MINE + id)); changed = true;
+                    } catch (IOException | RuntimeException e) { Log.w(Look.TAG, d.name, e); runOnUiThread(() -> say(d.name + ": " + tr(R.string.not_a_theme))); }
+                }
+                String[] mine = new File(MINE).list((x, n) -> n.startsWith("my_"));
+                if (mine != null) for (String id : mine) if (!there.contains(id)) { if (id.equals(PonyLook.theme(this)) && !Look.putOn(this, Look.FIRST)) continue; clear(new File(MINE + id)); changed = true; }
+            } catch (IOException | RuntimeException e) { Log.w(Look.TAG, "folder", e); }
+            boolean c = changed; runOnUiThread(() -> { sBusy = false; if (next() || isDestroyed()) return; if (!PonyLook.worn(this).equals(worn)) recreate(); else if (c) refresh(); });
+        }, "theme folder").start();
     }
 
-    /** Asks, then removes everything that came from the Kyocera file. */
-    void removeStock() {
-        if (!Stock.imported()) { Toast.makeText(this, tr(R.string.stock_none_yet), Toast.LENGTH_SHORT).show(); return; }
-        final Context app = getApplicationContext();
-        new AlertDialog.Builder(this).setMessage(tr(R.string.stock_remove_ask)).setNegativeButton(tr(R.string.cancel), null)
-                .setPositiveButton(tr(R.string.remove), (d, w) -> new Thread(() -> {
-                    Stock.remove(app);
-                    Sys.setProp("sys.pony.icons.import", "1");
-                    h.post(() -> Toast.makeText(app, tr(R.string.stock_removed), Toast.LENGTH_SHORT).show());
-                }, "kisekae-stock").start()).show();
-    }
-
-    /** Whether a new font waits for a restart. */
-    boolean fontPending() { return !Sys.prop(Looks.P_FONT, "roboto").equals(bootFont); }
-
-    /** Ends the first start. */
-    void finishSetup() {
-        try { Settings.Global.putInt(getContentResolver(), DONE, 1); } catch (Throwable e) { Log.w(TAG, "done flag", e); }
-        disableFirstRun(this);
-        finish();
-    }
-
-    /** Switches off the welcome, so it doesn't come again. */
-    static void disableFirstRun(Context c) {
+    /** Copies into a folder beside the real one first, so a broken theme never replaces a good one. */
+    private void bring(Uri tree, Doc d, List<Doc> all, File to) throws IOException {
+        File part = new File(MINE + ".part"); clear(part); if (!part.mkdirs()) throw new IOException("no folder"); open(part, true);
         try {
-            c.getPackageManager().setComponentEnabledSetting(new ComponentName(c, "org.ponydroidos.setup.FirstRun"),
-                    PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
-        } catch (Throwable e) { Log.w(TAG, "disable first run", e); }
+            int[] left = {MOST_FILES, MOST_BYTES};
+            if (all == null) try (InputStream in = getContentResolver().openInputStream(DocumentsContract.buildDocumentUriUsingTree(tree, d.id))) { unpack(in, part, left); }
+            else for (Doc x : all) if (!x.dir) try (InputStream in = getContentResolver().openInputStream(DocumentsContract.buildDocumentUriUsingTree(tree, x.id))) { put(in, x.name, part, left); }
+            java.util.Properties p = new java.util.Properties(); try (java.io.Reader r = new java.io.FileReader(new File(part, "theme.txt"))) { p.load(r); }
+            if (TextUtils.isEmpty(p.getProperty("name"))) throw new IOException("no name");
+            Files.write(new File(part, FROM).toPath(), d.stamp.getBytes(StandardCharsets.UTF_8)); clear(to); if (!part.renameTo(to)) throw new IOException("rename");
+        } finally { clear(part); }
     }
-
-    /** Restarts the phone. */
-    void reboot() {
-        try { ((PowerManager) getSystemService(POWER_SERVICE)).reboot(null); }
-        catch (Throwable e) { Log.e(TAG, "reboot", e); }
+    static void unpack(InputStream from, File to, int[] left) throws IOException {
+        try (ZipInputStream z = new ZipInputStream(from, StandardCharsets.UTF_8)) { for (ZipEntry e; (e = z.getNextEntry()) != null; ) if (!e.isDirectory()) put(z, e.getName().substring(e.getName().lastIndexOf('/') + 1), to, left); }
     }
-
-    /** Asks whether to restart now. */
-    void askRestart() {
-        new AlertDialog.Builder(this)
-                .setTitle(tr(R.string.restart_now))
-                .setMessage(tr(R.string.the_new_system_font_takes_over_after))
-                .setPositiveButton(tr(R.string.restart), (d, w) -> reboot())
-                .setNegativeButton(tr(R.string.later), null)
-                .show();
+    /** Only flat names, only pictures and the text, and never more than a theme needs. */
+    private static void put(InputStream from, String name, File to, int[] left) throws IOException {
+        if (!name.matches("theme\\.txt|[a-z0-9_]+\\.(webp|jpg)")) return; if (--left[0] < 0) throw new IOException("too many files");
+        File f = new File(to, name); byte[] b = new byte[16384]; try (FileOutputStream o = new FileOutputStream(f)) { for (int r; (r = from.read(b)) > 0; ) { if ((left[1] -= r) < 0) throw new IOException("too big"); o.write(b, 0, r); } } open(f, false);
     }
+    /** Every app reads the theme, only we write it. */
+    private static void open(File f, boolean dir) { f.setReadable(true, false); if (dir) f.setExecutable(true, false); }
+    private static void clear(File dir) { File[] l = dir.listFiles(); if (l != null) for (File f : l) f.delete(); dir.delete(); }
 
-    // ================================================================ home
-    public static class HomeFragment extends PreferenceFragment {
-        /** Shows the list of pages. */
-        @Override
-        public void onResume() {
-            super.onResume();
-            SetupActivity a = (SetupActivity) getActivity();
-            a.setTitle(tr(R.string.kisekae));
-            a.looks.refresh();
-            PreferenceScreen s = getPreferenceManager().createPreferenceScreen(a);
-            if (a.fontPending()) {
-                Preference r = new Preference(a);
-                r.setTitle(tr(R.string.restart_to_apply_the_font));
-                String cur = Sys.prop(Looks.P_FONT, "roboto"), name = cur;
-                for (String[] f : Looks.FONTS) if (f[0].equals(cur)) name = f[1];
-                r.setSummary(tr(R.string.takes_over_after_a_restart, name));
-                r.setOnPreferenceClickListener(p -> { a.askRestart(); return true; });
-                s.addPreference(r);
-            }
-            for (int i = 0; i < a.looks.pages.size(); i++) {
-                Looks.Page pg = a.looks.pages.get(i);
-                Preference p = new Preference(a);
-                p.setTitle(pg.title);
-                p.setSummary(pg.desc);
-                final int idx = i;
-                p.setOnPreferenceClickListener(x -> { a.push(PageFragment.of(idx)); return true; });
-                s.addPreference(p);
-            }
-            setPreferenceScreen(s);
+    // ---- the grid
+
+    /** Three beside each other. A theme shows its menu and its name; the title bar tells which one the d-pad is on. The last cell is for people's own. */
+    private final class Photos extends GridView {
+        final int gap = Math.round(3 * getResources().getDisplayMetrics().density);
+        Photos() {
+            super(SetupActivity.this); setNumColumns(clocks ? 1 : 3); setBackgroundColor(k.bg); setSelector(new android.graphics.drawable.ColorDrawable(0)); setOnItemClickListener((p, v, i, id) -> choose(rows.get(i)));
+            setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
+                @Override public void onItemSelected(android.widget.AdapterView<?> p, View v, int i, long id) { Row r = rows.get(i); setTitle(r.id == null ? r.name : heading() + "  " + (i + 1) + "/" + (clocks ? rows.size() : rows.size() - 1)); }
+                @Override public void onNothingSelected(android.widget.AdapterView<?> p) { }
+            });
+            setAdapter(new BaseAdapter() {
+                @Override public int getCount() { return rows.size(); }
+                @Override public Object getItem(int i) { return rows.get(i); }
+                @Override public long getItemId(int i) { return i; }
+                @Override public View getView(int i, View old, ViewGroup p) { Photo v = old == null ? new Photo() : (Photo) old; v.of(rows.get(i)); return v; }
+            });
         }
-    }
-
-    // ================================================================ page
-    public static class PageFragment extends PreferenceFragment {
-        /** A page by its number. */
-        static PageFragment of(int page) {
-            PageFragment f = new PageFragment();
-            Bundle b = new Bundle(); b.putInt("page", page); f.setArguments(b);
-            return f;
-        }
-
-        /** Shows the rows of a page. */
-        @Override
-        public void onResume() {
-            super.onResume();
-            SetupActivity a = (SetupActivity) getActivity();
-            Looks.Page pg = a.looks.pages.get(getArguments().getInt("page"));
-            a.setTitle(pg.title);
-            a.looks.refresh();
-            PreferenceScreen s = getPreferenceManager().createPreferenceScreen(a);
-            PreferenceCategory cat = null;
-            for (Looks.Choice ch : pg.items) {
-                Preference p = new Preference(a);
-                p.setTitle(ch.title);
-                p.setSummary(ch.summary());
-                p.setOnPreferenceClickListener(x -> {
-                    if (ch.action != null) ch.action.run();
-                    else a.push(PickerFragment.of(getArguments().getInt("page"), ch.title, -1));
-                    return true;
-                });
-                s.addPreference(p);
+        void changed() { ((BaseAdapter) getAdapter()).notifyDataSetChanged(); }
+        private final class Photo extends ImageView {
+            private Row r; private boolean set; private int bar, ink; private final android.text.TextPaint tp = new android.text.TextPaint(); private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+            Photo() { super(SetupActivity.this); setScaleType(ScaleType.CENTER_CROP); setCropToPadding(true); setPadding(gap, gap, gap, gap); }
+            void of(Row r) {
+                set = on(r); setContentDescription(r.name); if (r == this.r) { invalidate(); return; } this.r = r;
+                BitmapFactory.Options o = new BitmapFactory.Options(); o.inSampleSize = 2; o.inPreferredConfig = Bitmap.Config.RGB_565; bar = k.section(); ink = k.text;
+                setImageBitmap(r.id == null ? null : clocks ? clock(r.id) : walls ? BitmapFactory.decodeFile(Look.WALLS + r.id + ".jpg", o) : menu(new PonyLook(SetupActivity.this, r.id), o));
             }
-            setPreferenceScreen(s);
-        }
-    }
-
-    // ================================================================ picker
-    public static class PickerFragment extends Fragment {
-        /** A list of choices; step is its place in the first start, if it is part of that. */
-        static PickerFragment of(int page, String choice, int step) {
-            PickerFragment f = new PickerFragment();
-            Bundle b = new Bundle(); b.putInt("page", page); b.putString("choice", choice); b.putInt("step", step); f.setArguments(b);
-            return f;
-        }
-
-        Looks.Choice ch;
-        List<Looks.Opt> opts;
-        int cur;
-        BaseAdapter ad;
-        ListView list;
-
-        /** Builds the list of choices. */
-        @Override
-        public View onCreateView(LayoutInflater inf, ViewGroup parent, Bundle b) {
-            SetupActivity a = (SetupActivity) getActivity();
-            int step = getArguments().getInt("step");
-            ch = a.looks.find(getArguments().getString("choice"));
-            a.setTitle(ch == null ? tr(R.string.kisekae) : ch.title);
-            if (a.getActionBar() != null) a.getActionBar().setSubtitle(step >= 0 ? tr(R.string.step_of, step + 1, FIRST_RUN.length + 1) : null);
-
-            LinearLayout root = new LinearLayout(a);
-            root.setOrientation(LinearLayout.VERTICAL);
-            if (ch == null) return root;
-            if (ch.note != null) {
-                TextView n = new TextView(a);
-                n.setText(ch.note);
-                n.setTextAppearance(attr(a, android.R.attr.textAppearanceSmall));
-                int pad = dimAttr(a, android.R.attr.listPreferredItemPaddingStart, 16);
-                n.setPadding(pad, pad / 2, pad, pad / 2);
-                root.addView(n);
+            /** The wallpaper's lower part with this clock on it, as the lock screen shows it. */
+            private Bitmap clock(String id) {
+                if (behind == null) { behind = Bitmap.createBitmap(480, 192, Bitmap.Config.RGB_565); android.graphics.drawable.Drawable d = null; try { d = android.app.WallpaperManager.getInstance(SetupActivity.this).getDrawable(); } catch (RuntimeException e) { Log.w(Look.TAG, "wallpaper", e); } if (d != null) { d.setBounds(0, -542, 480, 312); d.draw(new Canvas(behind)); } }
+                Bitmap b = behind.copy(Bitmap.Config.RGB_565, true); new PonyFace(SetupActivity.this, id).draw(SetupActivity.this, new Canvas(b), 1.5f, 170, k.colour("lock", 0xFFFFFFFF)); return b;
             }
-            list = new ListView(a);
-            list.setItemsCanFocus(false);
-            opts = ch.opts.get();
-            cur = ch.cur.of(opts);
-            ad = new Adapter(a);
-            list.setAdapter(ad);
-            list.setOnItemClickListener((av, v, pos, id) -> pick(pos));
-            root.addView(list, new LinearLayout.LayoutParams(-1, 0, 1));
-            if (cur >= 0) list.setSelectionFromTop(cur, cur == 0 ? 0 : Math.round(40 * a.getResources().getDisplayMetrics().density));   // K11h: a bit of the row above stays in sight
-
-            if (step >= 0) {   // first run: Back / Next bar
-                LinearLayout bar = new LinearLayout(a);
-                bar.setGravity(Gravity.END);
-                int pad = dimAttr(a, android.R.attr.listPreferredItemPaddingStart, 16);
-                bar.setPadding(pad / 2, 0, pad / 2, pad / 2);
-                if (step > 0) bar.addView(barButton(a, tr(R.string.back), () -> a.onBackPressed()));
-                bar.addView(barButton(a, tr(R.string.next), () -> {
-                    if (step + 1 < FIRST_RUN.length) a.push(PickerFragment.of(-1, FIRST_RUN[step + 1], step + 1));
-                    else a.push(new DoneFragment());
-                }));
-                root.addView(bar);
+            /** Four of a theme's icons on its own background. */
+            private Bitmap menu(PonyLook t, BitmapFactory.Options o) {
+                bar = t.colour("bar", 0xE6EAF0) | 0xFF000000; ink = t.barText; o.inMutable = true; Bitmap b = t.picture("back.jpg", o); if (b == null) { b = Bitmap.createBitmap(240, 427, Bitmap.Config.RGB_565); b.eraseColor(t.bg); }
+                Canvas c = new Canvas(b); int n = 0; for (String s : new String[]{"mail", "phone", "music", "cam"}) { Bitmap i = t.picture(s + ".webp"); if (i != null) c.drawBitmap(i, 18 + n % 2 * 108, b.getHeight() / 2 - 126 + n / 2 * 100, null); n++; } return b;
             }
-            return root;
-        }
-
-        boolean busy;
-
-        /** Overlay switches and preview reloads are slow binder work, so they run off the UI thread. */
-        void pick(int pos) {
-            final SetupActivity a = (SetupActivity) getActivity();
-            if (busy || a == null) return;
-            busy = true;
-            cur = pos;
-            ad.notifyDataSetChanged();
-            final Looks.Opt chosen = opts.get(pos);
-            a.setProgressBarIndeterminateVisibility(true);
-            new Thread(() -> {
-                try { ch.apply.to(chosen); } catch (Throwable e) { Log.e(TAG, "apply " + ch.title, e); }
-                a.looks.refresh();
-                final List<Looks.Opt> fresh = ch.opts.get();
-                a.runOnUiThread(() -> {
-                    busy = false;
-                    if (!isAdded()) return;
-                    opts = fresh;
-                    cur = ch.cur.of(opts);
-                    if (cur < 0) cur = pos;
-                    ad.notifyDataSetChanged();
-                    if (ch.restartsStatusBar) a.restartStatusBarSoon();
-                    if (ch.title.equals(tr(R.string.system_font)) && a.fontPending() && getArguments().getInt("step") < 0) a.askRestart();
-                });
-            }, "kisekae-apply").start();
-        }
-
-        /** Turns the choices into rows. */
-        final class Adapter extends BaseAdapter {
-            final Context cx;
-            /** The rows are drawn with the look of this screen. */
-            Adapter(Context c) { cx = c; }
-            @Override public int getCount() { return opts.size(); }
-            @Override public Object getItem(int i) { return opts.get(i); }
-            @Override public long getItemId(int i) { return i; }
-
-            /** Fills a row: the name and its preview. */
-            @Override
-            public View getView(int i, View old, ViewGroup parent) {
-                Looks.Opt o = opts.get(i);
-                int padS = dimAttr(cx, android.R.attr.listPreferredItemPaddingStart, 16);
-                int padE = dimAttr(cx, android.R.attr.listPreferredItemPaddingEnd, 16);
-                LinearLayout row = new LinearLayout(cx);
-                row.setGravity(Gravity.CENTER_VERTICAL);
-                row.setMinimumHeight(dimAttr(cx, android.R.attr.listPreferredItemHeightSmall, 48));
-                row.setPadding(padS, padS / 2, padE, padS / 2);
-
-                LinearLayout col = new LinearLayout(cx);
-                col.setOrientation(LinearLayout.VERTICAL);
-                if (o.swatch != null) {
-                    LinearLayout line = new LinearLayout(cx);
-                    line.setGravity(Gravity.CENTER_VERTICAL);
-                    View sw = new View(cx);
-                    GradientDrawable g = new GradientDrawable();
-                    g.setShape(GradientDrawable.OVAL);
-                    g.setColor(o.swatch);
-                    g.setStroke(px(cx, 1), 0x33888888);
-                    sw.setBackground(g);
-                    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(px(cx, 24), px(cx, 24));
-                    lp.setMarginEnd(padS);
-                    line.addView(sw, lp);
-                    line.addView(title(cx, o));
-                    col.addView(line);
-                } else col.addView(title(cx, o));
-                if (o.tf != null) {
-                    TextView s = new TextView(cx);
-                    s.setText(tr(R.string.aa_bb_0123_caf_a_o));
-                    s.setTypeface(o.tf);
-                    s.setTextAppearance(attr(cx, android.R.attr.textAppearanceMedium));
-                    col.addView(s);
-                }
-                if (o.icons != null && !o.icons.isEmpty()) {
-                    LinearLayout strip = new LinearLayout(cx);
-                    strip.setGravity(Gravity.CENTER_VERTICAL);
-                    strip.setPadding(0, px(cx, 6), 0, px(cx, 4));
-                    ColorStateList tint = ink(cx, android.R.attr.textColorPrimary);
-                    for (Drawable d : o.icons) {
-                        ImageView iv = new ImageView(cx);
-                        Drawable dd = d.getConstantState() != null ? d.getConstantState().newDrawable().mutate() : d;
-                        if (o.tintIcons) dd.setTintList(tint);
-                        iv.setImageDrawable(dd);
-                        iv.setAdjustViewBounds(true);
-                        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, px(cx, o.tintIcons ? 22 : 36));
-                        lp.setMarginEnd(px(cx, o.tintIcons ? 14 : 6));   // six app icons fit next to the round button
-                        strip.addView(iv, lp);
-                    }
-                    col.addView(strip);
-                }
-                if (o.view != null) { try { col.addView(o.view.make(cx)); } catch (Throwable ignored) { } }
-                if (o.desc != null) {
-                    TextView d = new TextView(cx);
-                    d.setText(o.desc);
-                    d.setTextAppearance(attr(cx, android.R.attr.textAppearanceListItemSecondary));
-                    d.setTextColor(ink(cx, android.R.attr.textColorSecondary));
-                    col.addView(d);
-                }
-                row.addView(col, new LinearLayout.LayoutParams(0, -2, 1));
-
-                RadioButton rb = new RadioButton(cx);
-                rb.setChecked(i == cur);
-                rb.setFocusable(false);
-                rb.setClickable(false);
-                row.addView(rb);
-                return row;
-            }
-
-            /** The name of a choice. */
-            TextView title(Context cx, Looks.Opt o) {
-                TextView t = new TextView(cx);
-                t.setText(o.label);
-                t.setTextAppearance(attr(cx, android.R.attr.textAppearanceListItem));
-                return t;
+            @Override protected void onMeasure(int w, int h) { int x = MeasureSpec.getSize(w); setMeasuredDimension(x, clocks ? x * 2 / 5 : x * 4 / 3); }
+            @Override public void setSelected(boolean s) { super.setSelected(s); invalidate(); }
+            @Override protected void onDraw(Canvas c) {
+                super.onDraw(c); float w = getWidth(), h = getHeight(), g = gap;
+                if (r.id == null) { p.setStyle(Paint.Style.FILL); p.setColor(k.section()); c.drawRect(g, g, w - g, h - g, p); p.setColor(k.text); c.drawRect(w / 2 - 8 * g, h / 2 - g, w / 2 + 8 * g, h / 2 + g, p); c.drawRect(w / 2 - g, h / 2 - 8 * g, w / 2 + g, h / 2 + 8 * g, p); }
+                if (!walls && !clocks && r.name != null) { p.setStyle(Paint.Style.FILL); p.setColor(bar); c.drawRect(g, h - 9 * g, w - g, h - g, p); p.setColor(ink); tp.set(p); tp.setTextSize(6 * g); float room = w - (set ? 13 : 5) * g, is = tp.measureText(r.name); if (is > room) tp.setTextSize(6 * g * room / is); c.drawText(r.name, 2.5f * g, h - 5 * g - (tp.ascent() + tp.descent()) / 2, tp); }
+                if (set) { p.setStyle(Paint.Style.FILL); p.setColor(k.accent); c.drawRect(w - 9 * g, h - 9 * g, w - g, h - g, p); p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(g); p.setColor(PonyLook.on(k.accent)); c.drawLine(w - 7.5f * g, h - 5 * g, w - 5.7f * g, h - 3 * g, p); c.drawLine(w - 5.7f * g, h - 3 * g, w - 2.5f * g, h - 7 * g, p); }
+                if (isSelected()) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2 * g); p.setColor(k.accent); c.drawRect(g, g, w - g, h - g, p); p.setStrokeWidth(g / 2); p.setColor(0xFFFFFFFF); c.drawRect(2 * g, 2 * g, w - 2 * g, h - 2 * g, p); }
             }
         }
     }
-
-    // ================================================================ first run done
-    public static class DoneFragment extends PreferenceFragment {
-        /** Shows the last page of the first start. */
-        @Override
-        public void onResume() {
-            super.onResume();
-            SetupActivity a = (SetupActivity) getActivity();
-            a.setTitle(tr(R.string.all_set));
-            if (a.getActionBar() != null) a.getActionBar().setSubtitle(tr(R.string.step_of, FIRST_RUN.length + 1, FIRST_RUN.length + 1));
-            PreferenceScreen s = getPreferenceManager().createPreferenceScreen(a);
-            Preference info = new Preference(a);
-            info.setSelectable(false);
-            info.setSummary(a.fontPending() ? tr(R.string.the_new_font_takes_over_after_a)
-                    : tr(R.string.kisekae_stays_in_your_apps_for_the));
-            s.addPreference(info);
-            if (a.fontPending()) {
-                Preference r = new Preference(a);
-                r.setTitle(tr(R.string.restart_now_2));
-                r.setOnPreferenceClickListener(p -> { a.finishSetup(); a.reboot(); return true; });
-                s.addPreference(r);
-                Preference l = new Preference(a);
-                l.setTitle(tr(R.string.later));
-                l.setOnPreferenceClickListener(p -> { a.finishSetup(); return true; });
-                s.addPreference(l);
-            } else {
-                Preference f = new Preference(a);
-                f.setTitle(tr(R.string.finish));
-                f.setOnPreferenceClickListener(p -> { a.finishSetup(); return true; });
-                s.addPreference(f);
-            }
-            setPreferenceScreen(s);
-        }
-    }
-
-    // ================================================================ helpers
-    static Button barButton(Context c, String label, Runnable r) {
-        Button b = new Button(c, null, android.R.attr.buttonBarButtonStyle);
-        b.setText(label);
-        b.setOnClickListener(v -> r.run());
-        return b;
-    }
-
-    /** K11a: a text colour of the theme. A look may give it as a plain number (PonyLook does), which has no resource to ask for. */
-    static ColorStateList ink(Context c, int a) {
-        android.content.res.TypedArray t = c.obtainStyledAttributes(new int[]{a});
-        ColorStateList l = t.getColorStateList(0);
-        t.recycle();
-        return l != null ? l : ColorStateList.valueOf(0xFF808080);
-    }
-
-    /** A look of the theme. */
-    static int attr(Context c, int a) {
-        TypedValue tv = new TypedValue();
-        c.getTheme().resolveAttribute(a, tv, true);
-        return tv.resourceId;
-    }
-
-    /** A size of the theme. */
-    static int dimAttr(Context c, int a, int defDp) {
-        TypedValue tv = new TypedValue();
-        if (c.getTheme().resolveAttribute(a, tv, true)) return (int) tv.getDimension(c.getResources().getDisplayMetrics());
-        return px(c, defDp);
-    }
-
-    /** Screen pixels for a size that is the same on every screen. */
-    static int px(Context c, int dp) { return Math.round(dp * c.getResources().getDisplayMetrics().density); }
 }

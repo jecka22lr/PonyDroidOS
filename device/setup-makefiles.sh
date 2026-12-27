@@ -25,4 +25,7 @@ source "${HELPER}"
 setup_vendor "${DEVICE}" "${VENDOR}" "${ANDROID_ROOT}"
 write_headers
 write_makefiles "${MY_DIR}/proprietary-files.txt" true
+# BoardConfig.mk merges these into the manifest; Android refuses them as plain files
+sed -i '/\/etc\/vintf\//d' "$PRODUCTMK"
+
 write_footers

@@ -16,14 +16,13 @@ import java.util.Random;
 /**
  * PonyDroidOS K8q: side-key games on the outer screen. The Games applet is a list (tap = next, hold = play, Back
  * at the end); in a game tap is the action and hold goes back to the list. Best scores are kept. Tap-only games:
- * Floaty, Stacker, Stop at 10.00, Quick draw, Flip, Fishing, Jump rope. K8q also: the 3D tilt games (Road racer,
- * Tube, Ring flyer, Maze): tilt steers, tap is the action, hold is still back. The tilt sensor runs only while one
- * is being played with the lid closed. Cave copter, Lander (hold to thrust) and Beat tap come later.
+ * Floaty, Stacker, Stop at 10.00, Quick draw, Flip, Fishing, Jump rope.
+ * Cave copter, Lander (hold to thrust) and Beat tap come later.
  */
 final class Games {
     static final int W = Scenes.W, H = Scenes.H;
     /** The small font. */
-    static Typeface small() { return Lib.font("Silkscreen.ttf"); }
+    static Typeface small() { return Lib.SMALL; }
 
     /** One game: drawn and played inside the Games scene. */
     abstract static class Game {
@@ -110,8 +109,7 @@ final class Games {
 
         /** Whether sounds are wanted: not in silent or vibrate. */
         static boolean allowed() {
-            return svc.prefs().getBoolean("game_sounds", true)
-                    && (am == null || am.getRingerMode() == android.media.AudioManager.RINGER_MODE_NORMAL);
+            return am == null || am.getRingerMode() == android.media.AudioManager.RINGER_MODE_NORMAL;
         }
 
         /** Starts a looping sound; returns its stream (0 = none). */
@@ -149,9 +147,9 @@ final class Games {
             if (users == 0 && pool != null) { pool.release(); pool = null; }
         }
 
-        /** The launcher's ticks: their own switch (Outer Lab > Launcher > Click sounds). */
+        /** The launcher's ticks. */
         static synchronized void ui(int k) {
-            if (pool == null || ids == null || ids[k] == 0 || !svc.prefs().getBoolean("ln_sounds", true)) return;
+            if (pool == null || ids == null || ids[k] == 0) return;
             if (am != null && am.getRingerMode() != android.media.AudioManager.RINGER_MODE_NORMAL) return;
             pool.play(ids[k], 0.5f, 0.5f, 1, 0, 1f);
         }
@@ -191,11 +189,10 @@ final class Games {
         }
     }
 
-    /** Every game, in list order (the launcher's Games and the Lid Games app). */
+    /** Every game, in list order. */
     static Game[] all() {
-        return new Game[]{new Floaty(), new Stacker(), new Stop10(), new QuickDraw(), new Flip(), new Fishing(), new JumpRope(),
-                new Racer(), new Tube(), new RingFlyer(), new Maze(), new BeatTap(),
-                new CaveCopter(), new Lander()};
+        return new Game[]{new Floaty(), new Stacker(), new Stop10(), new QuickDraw(), new Flip(), new Fishing(), new JumpRope(), new BeatTap(),
+                new CaveCopter()};
     }
 
     /** The games. */
@@ -209,8 +206,7 @@ final class Games {
     static final class GamesScene extends Scenes.Scene implements Applets.HoldAware, Applets.Closer {
         final OuterService svc;
         final Game[] games = all();
-        int idx; Game playing; long last = -1, overAt = -1, tiltAsked;
-        static final android.os.Handler MAIN = new android.os.Handler(android.os.Looper.getMainLooper());
+        int idx; Game playing; long last = -1, overAt = -1;
 
         GamesScene(OuterService svc) { this.svc = svc; Sfx.open(svc); }   // K8r: sounds while Games is open
         @Override public void close() { if (playing != null) playing.quiet(); Sfx.release(); }
@@ -223,11 +219,6 @@ final class Games {
             if (playing == null) { idx = (idx + 1) % (games.length + 1); return; }
             if (playing.over) { if (last - overAt > 600) { playing.reset(); playing.over = false; playing.kept = false; playing.won = false; } return; }   // tap = again
             playing.tap(last);
-        }
-
-        /** Lid Games: straight into one game. */
-        void play(String id) {
-            for (int i = 0; i < games.length; i++) if (games[i].id.equals(id)) { idx = i; playing = games[i]; playing.reset(); playing.over = false; playing.kept = false; playing.won = false; }
         }
 
         @Override public String holdName() { return playing != null || idx == games.length ? null : "PLAY"; }
@@ -246,19 +237,7 @@ final class Games {
             float dt = last < 0 ? 0 : Math.min(0.1f, (ms - last) / 1000f);
             last = ms;
             if (playing == null) { list(c, p); return; }
-            boolean wasOver = playing.over;
-            if (playing instanceof Tilt) {   // K8q: the tilt games keep the sensor on (it stops 3 s after they end)
-                long now = System.currentTimeMillis();
-                PonyFaces.fluidAt = now;
-                // not running yet (or the lid was open): ask again about once a second, on Outer Lab's main thread
-                if (Tilt.off() && now - tiltAsked > 1000) { tiltAsked = now; MAIN.post(svc::tiltOn); }
-            }
             playing.step(c, p, ms, dt);
-            if (playing instanceof Tilt && !playing.over && Tilt.off()) {   // lid open: the sensor stays off
-                Scenes.text(p, small(), 8); p.setColor(Color.BLACK);
-                c.drawRect(0, H - 9, W, H, p); p.setColor(Color.WHITE);
-                c.drawText("CLOSE THE LID TO TILT", 2, H - 1, p);
-            }
             if (playing.over) {
                 // K8r: games that end on a tap (Stacker, Stop at 10.00, Quick draw, Fishing, Maze) were over before
                 // this frame, so "just ended" never fired and their bests were never saved
@@ -390,7 +369,7 @@ final class Games {
             Scenes.text(p, small(), 8);
             String h = "STOP AT 10.00";
             c.drawText(h, (W - p.measureText(h)) / 2f, 8, p);
-            Scenes.text(p, Lib.font("DSEG7-Classic.ttf"), 18);
+            Scenes.text(p, Lib.DIGITS, 18);
             String s = t < 3000 || over ? String.format(Locale.ROOT, "%05.2f", t / 1000f) : "--.--";
             c.drawText(s, (W - p.measureText(s)) / 2f, 31, p);
         }
@@ -534,294 +513,6 @@ final class Games {
         }
     }
 
-    // ================================================================ the 3D tilt games
-    /** A tilt game: steering comes from the accelerometer, -1 (left) .. 1 (right). */
-    abstract static class Tilt extends Game {
-        /** A game that is steered by tilting. */
-        Tilt(String id, String name, boolean lower) { super(id, name, lower); }
-        /** The sensor isn't running (lid open, or not started yet): the values sit at their resting defaults. */
-        static boolean off() { return PonyWater.gx == 0f && PonyWater.gy == 1f; }
-        /** How far the phone is tilted, from -1 to 1. */
-        static float steer() { return Math.max(-1f, Math.min(1f, PonyWater.gx * 1.6f)); }   // ~35 degrees = full lock
-        /** Keeps a value between two others. */
-        static float clamp(float v, float a, float b) { return Math.max(a, Math.min(b, v)); }
-    }
-
-    // ---------------------------------------------------------------- Road racer: tilt to steer, tap to brake
-    static final class Racer extends Tilt {
-        static final int HZ = 12;   // horizon
-        float pos, speed, px, curve, target, nextBend, brakeT, scenery;
-        float[] cz = new float[3], cx = new float[3];
-        int engine; float engineRate = -1;   // K8r: the engine hum's stream and its last pitch
-        /** Road racer: tilt to steer, tap to brake. */
-        Racer() { super("racer", "ROAD RACER", false); }
-        @Override void quiet() { Sfx.stop(engine); engine = 0; engineRate = -1; }
-        @Override void reset() {
-            quiet();
-            pos = 0; speed = 0; px = 0; curve = 0; target = 0; nextBend = 150; brakeT = 0; scenery = 0; score = 0;
-            for (int i = 0; i < 3; i++) { cz[i] = 80 + i * 70; cx[i] = (r.nextFloat() - .5f) * 1.2f; }
-        }
-        @Override void tap(long ms) { if (!over) { brakeT = 0.5f; Sfx.play(Sfx.BRAKE); } }
-        @Override void step(Canvas c, Paint p, long ms, float dt) {
-            if (!over) {
-                boolean off = Math.abs(px) > 1.05f;
-                float top = off ? 30 : 75 + pos / 400f;
-                if (brakeT > 0) { brakeT -= dt; speed = Math.max(0, speed - 90 * dt); }
-                else speed += ((top > speed) ? 22 : -60) * dt;
-                int lapWas = (int) (pos / 2000);
-                pos += speed * dt;
-                if ((int) (pos / 2000) != lapWas) Sfx.play(Sfx.POINT);   // a new lap
-                if (pos > nextBend) { target = (r.nextInt(5) - 2) / 2f; nextBend = pos + 120 + r.nextInt(200); }
-                curve += (target - curve) * Math.min(1, dt * 0.8f);
-                px += steer() * dt * 2.2f - curve * speed / 75f * dt * 1.1f;   // steering against the bend's pull
-                px = clamp(px, -1.6f, 1.6f);
-                scenery += curve * speed * dt * 0.05f;
-                for (int i = 0; i < 3; i++) {
-                    cz[i] -= (speed - 40) * dt;   // the other cars do 40
-                    if (cz[i] < -10 || cz[i] > 260) { cz[i] = 200 + r.nextInt(60); cx[i] = (r.nextFloat() - .5f) * 1.3f; }
-                    if (cz[i] > 2 && cz[i] < 8 && Math.abs(cx[i] - px) < 0.32f) { over = true; result = "DIST " + score + " M"; }
-                }
-                score = (int) (pos / 4);
-                if (engine == 0) { engine = Sfx.loop(Sfx.ENGINE, 0.42f); engineRate = 0.85f; }
-                // calm: a narrow pitch range (0.85 idle .. ~1.1 cruising), eased over ~0.6 s so it settles
-                float goal = 0.85f + speed / 300f, er = engineRate + (goal - engineRate) * Math.min(1, dt / 0.6f);
-                if (Math.abs(er - engineRate) > 0.004f || engineRate < 0) { engineRate = er; Sfx.rate(engine, er); }
-            }
-            if (over && engine != 0) quiet();
-            p.reset(); p.setColor(Color.WHITE);
-            // the mountains on the horizon, sliding with the bends
-            float sh = scenery * 20;
-            for (int x = 0; x < W; x++) {
-                float u = x + sh;
-                int hgt = (int) (3 + 2.5f * Math.sin(u * 0.09f) + 1.8f * Math.sin(u * 0.23f + 1));
-                if (hgt > 0) c.drawRect(x, HZ - hgt, x + 1, HZ - hgt + 1, p);
-            }
-            c.drawRect(0, HZ, W, HZ + 1, p);
-            for (int y = HZ + 1; y < H; y++) {   // the road, a row at a time
-                float k = (y - HZ) / (float) (H - HZ);            // 0 at the horizon, 1 at the bottom
-                float z = 6 / k;                                 // distance of this row
-                float half = 3 + k * 58;
-                float cx0 = W / 2f + curve * (1 - k) * (1 - k) * 46 - px * half;
-                boolean dash = ((pos + z * 4) % 16) < 8;
-                if (dash || k > .9f) { c.drawRect(cx0 - half, y, cx0 - half + 1, y + 1, p); c.drawRect(cx0 + half, y, cx0 + half + 1, y + 1, p); }
-                if (dash && ((pos + z * 4) % 32) < 8) c.drawRect(cx0, y, cx0 + 1, y + 1, p);   // centre line
-            }
-            for (int i = 0; i < 3; i++) {   // the other cars
-                if (cz[i] < 3 || cz[i] > 200) continue;
-                float k = Math.min(1, 6 / cz[i] * 1.2f); int y = (int) (HZ + k * (H - HZ));
-                float half = 3 + k * 58, cx0 = W / 2f + curve * (1 - k) * (1 - k) * 46 - px * half;
-                float x = cx0 + cx[i] * half, w = Math.max(2, 12 * k), h = Math.max(1, 5 * k);
-                p.setStyle(Paint.Style.STROKE); c.drawRect(x - w / 2, y - h, x + w / 2, y, p); p.setStyle(Paint.Style.FILL);
-            }
-            int cxp = W / 2 - 6, cy = H - 6;   // your car
-            c.drawRect(cxp + 3, cy, cxp + 9, cy + 1, p); c.drawRect(cxp, cy + 1, cxp + 12, cy + 4, p);
-            p.setColor(Color.BLACK); c.drawRect(cxp + 4, cy + 1, cxp + 8, cy + 2, p); p.setColor(Color.WHITE);
-            c.drawRect(cxp, cy + 4, cxp + 3, cy + 6, p); c.drawRect(cxp + 9, cy + 4, cxp + 12, cy + 6, p);
-            Scenes.text(p, small(), 8);
-            c.drawText("LAP " + (1 + (int) (pos / 2000)), 1, 7, p);
-            String sc = String.valueOf(score); c.drawText(sc, W - p.measureText(sc) - 1, 7, p);
-        }
-    }
-
-    // ---------------------------------------------------------------- Tube: tilt to roll the tunnel, tap to jump
-    static final class Tube extends Tilt {
-        static final int N = 6;
-        float rot, dist, jumpT = -1, speed;
-        float[] oz = new float[N], oa = new float[N];
-        /** Through the tube: tilt to turn, tap to jump. */
-        Tube() { super("tube", "TUBE", false); }
-        @Override void reset() {
-            rot = 0; dist = 0; jumpT = -1; speed = 6; score = 0;
-            for (int i = 0; i < N; i++) { oz[i] = 4 + i * 2.2f; oa[i] = r.nextFloat() * 6.283f; }
-        }
-        @Override void tap(long ms) { if (!over && jumpT < 0) { jumpT = 0; Sfx.play(Sfx.JUMP); } }
-        @Override void step(Canvas c, Paint p, long ms, float dt) {
-            final float CX = W / 2f, CY = H / 2f;
-            if (!over) {
-                rot += steer() * dt * 3.2f;
-                speed = 6 + dist / 60f;
-                dist += speed * dt;
-                if (jumpT >= 0) { jumpT += dt; if (jumpT > .55f) jumpT = -1; }
-                for (int i = 0; i < N; i++) {
-                    oz[i] -= speed * dt;
-                    if (oz[i] < 0.6f) {
-                        float d = (float) Math.atan2(Math.sin(oa[i] + rot - Math.PI / 2), Math.cos(oa[i] + rot - Math.PI / 2));
-                        if (Math.abs(d) < 0.42f && jumpT < 0) { over = true; result = "DIST " + score; }
-                        oz[i] += N * 2.2f; oa[i] = r.nextFloat() * 6.283f; if (!over) { score++; Sfx.play(Sfx.TICK); }
-                    }
-                }
-            }
-            p.reset(); p.setColor(Color.WHITE); p.setStyle(Paint.Style.STROKE);
-            for (int k = 0; k < 7; k++) {   // the rings of the tunnel, coming at you
-                float z = 0.8f + ((k * 1.4f - dist) % 9.8f + 9.8f) % 9.8f;
-                float rx = 62 / z, ry = 17 / z;
-                c.drawOval(CX - rx, CY - ry, CX + rx, CY + ry, p);
-            }
-            for (int k = 0; k < 8; k++) {   // the seams along it, turning as you roll
-                double a = rot + k * Math.PI / 4;
-                float ca = (float) Math.cos(a), sa = (float) Math.sin(a);
-                c.drawLine(CX + ca * 6, CY + sa * 1.6f, CX + ca * 80, CY + sa * 22, p);
-            }
-            p.setStyle(Paint.Style.FILL);
-            for (int i = 0; i < N; i++) {   // the blocks on the wall
-                if (oz[i] < 0.6f) continue;
-                double a = oa[i] + rot;
-                float x = CX + (float) Math.cos(a) * 62 / oz[i], y = CY + (float) Math.sin(a) * 17 / oz[i], s = Math.max(1, 7 / oz[i]);
-                c.drawRect(x - s, y - s * .6f, x + s, y + s * .6f, p);
-            }
-            float lift = jumpT < 0 ? 0 : (float) Math.sin(jumpT / .55f * Math.PI) * 9;   // you, at the bottom
-            float y = H - 4 - lift;
-            c.drawRect(CX - 3, y - 2, CX + 3, y + 1, p); c.drawRect(CX - 1, y - 4, CX + 1, y - 2, p);
-            Scenes.text(p, small(), 8);
-            c.drawText(String.valueOf(score), 1, 7, p);
-        }
-    }
-
-    // ---------------------------------------------------------------- Ring flyer: tilt to aim, tap to boost, 45 s
-    static final class RingFlyer extends Tilt {
-        static final int N = 4;
-        float ax, ay, gy0, t, boostT, ground;
-        float[] rx = new float[N], ry = new float[N], rz = new float[N];
-        /** Fly through the rings: tilt to steer, tap to go faster. */
-        RingFlyer() { super("rings", "RING FLYER", false); }
-        @Override void reset() {
-            ax = 0; ay = 0; gy0 = Float.NaN; t = 45; boostT = 0; ground = 0; score = 0;
-            for (int i = 0; i < N; i++) place(i, 6 + i * 5);
-        }
-        /** Puts a ring somewhere further on. */
-        void place(int i, float z) { rz[i] = z; rx[i] = (r.nextFloat() - .5f) * 1.6f; ry[i] = (r.nextFloat() - .5f) * 1.0f; }
-        @Override void tap(long ms) { if (!over) { boostT = 1f; Sfx.play(Sfx.BOOST); } }
-        @Override void step(Canvas c, Paint p, long ms, float dt) {
-            if (!over) {
-                if (Float.isNaN(gy0) && !off()) gy0 = PonyWater.gy;   // the way you hold it now = level flight
-                float up = Float.isNaN(gy0) ? 0 : clamp((PonyWater.gy - gy0) * 2.5f, -1, 1);
-                ax += (steer() - ax) * Math.min(1, dt * 4); ay += (up - ay) * Math.min(1, dt * 4);
-                if (boostT > 0) boostT -= dt;
-                float v = boostT > 0 ? 12 : 6;
-                ground += v * dt;
-                t -= dt; if (t <= 0) { t = 0; over = true; result = "RINGS " + score; }
-                for (int i = 0; i < N; i++) {
-                    rz[i] -= v * dt;
-                    if (rz[i] < 0.5f) {
-                        if (Math.abs(rx[i] - ax) < 0.3f && Math.abs(ry[i] - ay) < 0.3f) { score++; Sfx.play(Sfx.POINT); }
-                        place(i, rz[(i + N - 1) % N] + 5);
-                    }
-                }
-            }
-            p.reset(); p.setColor(Color.WHITE);
-            float hz = 22 + ay * 10;   // the horizon dips as you climb
-            c.drawRect(0, hz, W, hz + 1, p);
-            for (int k = 1; k < 6; k++) {   // dots on the ground, rushing past
-                float z = ((k * 1.5f - ground) % 7.5f + 7.5f) % 7.5f + 0.4f;
-                float y = hz + 14 / z;
-                if (y >= H) continue;
-                for (int j = -6; j <= 6; j++) { float x = W / 2f + (j * 0.6f - ax) * 50 / z; c.drawRect(x, y, x + 1, y + 1, p); }
-            }
-            p.setStyle(Paint.Style.STROKE);
-            for (int i = 0; i < N; i++) {   // the rings
-                if (rz[i] < 0.5f || rz[i] > 16) continue;
-                float x = W / 2f + (rx[i] - ax) * 60 / rz[i], y = 16 + (ry[i] - ay) * -30 / rz[i], rr = 9 / rz[i];
-                c.drawOval(x - rr, y - rr, x + rr, y + rr, p);
-            }
-            p.setStyle(Paint.Style.FILL);   // your plane, a little wedge
-            float sx = W / 2f, sy = H - 6;
-            c.drawRect(sx - 7, sy, sx + 7, sy + 1, p); c.drawRect(sx - 2, sy - 2, sx + 2, sy + 2, p); c.drawRect(sx - 1, sy - 4, sx + 1, sy - 2, p);
-            if (boostT > 0 && ((ms / 80) & 1) == 0) c.drawRect(sx - 1, sy + 2, sx + 1, sy + 4, p);
-            Scenes.text(p, small(), 8);
-            c.drawText("RINGS " + score, 1, 7, p);
-            String tt = String.valueOf((int) Math.ceil(t)); c.drawText(tt, W - p.measureText(tt) - 1, 7, p);
-        }
-    }
-
-    // ---------------------------------------------------------------- Maze: tilt to turn, tap to walk, find the star
-    static final class Maze extends Tilt {
-        static final int M = 7;
-        boolean[][] wallE = new boolean[M][M], wallS = new boolean[M][M]; boolean[][] seen = new boolean[M][M];
-        int x, y, dir, sx, sy; float t, bumpT; boolean centred = true;
-        static final int[] DX = {0, 1, 0, -1}, DY = {-1, 0, 1, 0};
-        /** Find the way out: tilt to turn, tap to walk. */
-        Maze() { super("maze", "MAZE", true); }
-        @Override String fmt(int v) { return String.format(Locale.ROOT, "%.1fs", v / 10f); }
-        @Override void reset() {
-            for (int i = 0; i < M; i++) for (int j = 0; j < M; j++) { wallE[i][j] = wallS[i][j] = true; seen[i][j] = false; }
-            boolean[][] vis = new boolean[M][M];
-            java.util.ArrayDeque<int[]> st = new java.util.ArrayDeque<>();   // a random depth-first maze
-            st.push(new int[]{0, 0}); vis[0][0] = true;
-            while (!st.isEmpty()) {
-                int[] c = st.peek(); int[] ord = {0, 1, 2, 3};
-                for (int i = 3; i > 0; i--) { int k = r.nextInt(i + 1), tmp = ord[i]; ord[i] = ord[k]; ord[k] = tmp; }
-                boolean moved = false;
-                for (int d : ord) {
-                    int nx = c[0] + DX[d], ny = c[1] + DY[d];
-                    if (nx < 0 || ny < 0 || nx >= M || ny >= M || vis[nx][ny]) continue;
-                    open(c[0], c[1], d); vis[nx][ny] = true; st.push(new int[]{nx, ny}); moved = true; break;
-                }
-                if (!moved) st.pop();
-            }
-            x = 0; y = 0; dir = 1; t = 0; bumpT = 0; centred = true; score = 0;
-            sx = M - 1; sy = M - 1; seen[0][0] = true;
-        }
-        /** Takes away a wall. */
-        void open(int cx, int cy, int d) {
-            if (d == 0) wallS[cx][cy - 1] = false; else if (d == 2) wallS[cx][cy] = false;
-            else if (d == 1) wallE[cx][cy] = false; else wallE[cx - 1][cy] = false;
-        }
-        /** Whether there is a wall on that side. */
-        boolean wall(int cx, int cy, int d) {
-            int nx = cx + DX[d], ny = cy + DY[d];
-            if (nx < 0 || ny < 0 || nx >= M || ny >= M) return true;
-            return d == 0 ? wallS[cx][cy - 1] : d == 2 ? wallS[cx][cy] : d == 1 ? wallE[cx][cy] : wallE[cx - 1][cy];
-        }
-        @Override void tap(long ms) {
-            if (over) return;
-            if (wall(x, y, dir)) { bumpT = 0.25f; Sfx.play(Sfx.BUMP); return; }
-            x += DX[dir]; y += DY[dir]; seen[x][y] = true;
-            if (!(x == sx && y == sy)) Sfx.play(Sfx.STEP);
-            if (x == sx && y == sy) { over = true; won = true; score = Math.max(1, (int) (t * 10)); result = "FOUND IN " + fmt(score); }
-        }
-        @Override void step(Canvas c, Paint p, long ms, float dt) {
-            if (!over) {
-                t += dt; if (bumpT > 0) bumpT -= dt;
-                float s = steer();   // a firm tilt turns a quarter; level it to turn again
-                if (centred && Math.abs(s) > 0.55f) { dir = (dir + (s > 0 ? 1 : 3)) % 4; centred = false; Sfx.play(Sfx.TURN); }
-                else if (Math.abs(s) < 0.25f) centred = true;
-            }
-            p.reset(); p.setColor(Color.WHITE); p.setStyle(Paint.Style.STROKE);
-            final float CX = 43, CY = H / 2f;   // the corridor view on the left, compass and time, then the map
-            final float[] hw = {43, 28, 17, 10, 5.5f}, hh = {17.5f, 11, 6.5f, 3.8f, 2};
-            int cx = x, cy = y; int L = (dir + 3) % 4, R = (dir + 1) % 4;
-            for (int d = 0; d < 4; d++) {
-                float a = hw[d], b = hh[d], a2 = hw[d + 1], b2 = hh[d + 1];
-                if (wall(cx, cy, L)) { c.drawLine(CX - a, CY - b, CX - a2, CY - b2, p); c.drawLine(CX - a, CY + b, CX - a2, CY + b2, p); }
-                else { c.drawLine(CX - a, CY - b2, CX - a2, CY - b2, p); c.drawLine(CX - a, CY + b2, CX - a2, CY + b2, p); }
-                if (wall(cx, cy, R)) { c.drawLine(CX + a, CY - b, CX + a2, CY - b2, p); c.drawLine(CX + a, CY + b, CX + a2, CY + b2, p); }
-                else { c.drawLine(CX + a, CY - b2, CX + a2, CY - b2, p); c.drawLine(CX + a, CY + b2, CX + a2, CY + b2, p); }
-                c.drawLine(CX - a2, CY - b2, CX - a2, CY + b2, p); c.drawLine(CX + a2, CY - b2, CX + a2, CY + b2, p);
-                if (cx == sx && cy == sy && d > 0) star(c, p, CX, CY + b * .3f, b * .5f, ms);
-                if (wall(cx, cy, dir)) { c.drawLine(CX - a2, CY - b2, CX + a2, CY - b2, p); c.drawLine(CX - a2, CY + b2, CX + a2, CY + b2, p); break; }
-                cx += DX[dir]; cy += DY[dir];
-                if (d == 3 && cx == sx && cy == sy) star(c, p, CX, CY, 2, ms);
-            }
-            if (bumpT > 0) c.drawRect(1, 1, 86, H - 2, p);   // bumped into a wall
-            p.setStyle(Paint.Style.FILL);   // the map: the cells you've walked, you as a blinking dot, the star's corner
-            int mx = W - 4 * M - 3, my = 2;
-            for (int i = 0; i < M; i++) for (int j = 0; j < M; j++) if (seen[i][j]) c.drawRect(mx + i * 4 + 1, my + j * 4 + 1, mx + i * 4 + 3, my + j * 4 + 3, p);
-            p.setStyle(Paint.Style.STROKE); c.drawRect(mx - .5f, my - .5f, mx + 4 * M + .5f, my + 4 * M + .5f, p); p.setStyle(Paint.Style.FILL);
-            if (((ms / 250) & 1) == 0) { p.setColor(Color.BLACK); c.drawRect(mx + x * 4 + 1, my + y * 4 + 1, mx + x * 4 + 3, my + y * 4 + 3, p); p.setColor(Color.WHITE); }
-            c.drawRect(mx + sx * 4 + 1, my + sy * 4 + 1, mx + sx * 4 + 3, my + sy * 4 + 3, p);
-            Scenes.text(p, small(), 8);
-            c.drawText("NESW".substring(dir, dir + 1), 89, 9, p);
-            String ts = String.valueOf((int) t); c.drawText(ts, mx - 2 - p.measureText(ts), H - 2, p);
-        }
-        /** A star. */
-        static void star(Canvas c, Paint p, float x, float y, float r, long ms) {
-            r = Math.max(1.5f, r) * (1 + 0.15f * (float) Math.sin(ms / 150.0));
-            p.setStyle(Paint.Style.STROKE);
-            c.drawLine(x - r, y, x + r, y, p); c.drawLine(x, y - r, x, y + r, p);
-            c.drawLine(x - r * .7f, y - r * .7f, x + r * .7f, y + r * .7f, p); c.drawLine(x - r * .7f, y + r * .7f, x + r * .7f, y - r * .7f, p);
-        }
-    }
-
     // ================================================================ Beat tap: tap as the notes cross the line
     static final class BeatTap extends Game {
         static final int HITX = 18; static final float PXB = 34;   // pixels per beat
@@ -947,76 +638,4 @@ final class Games {
         }
     }
 
-    // ================================================================ Lander: tilt to drift, tap to fire the engine
-    /** K8s: tilt left / right drifts the lander sideways, each tap is a short burn upwards (fuel is limited). Touch
-     *  down on the pad slowly and level to land; each landing makes the pad smaller and the ground rougher. */
-    static final class Lander extends Tilt {
-        float x, y, vx, vy, fuel, burnT, padX, padW; int level; float[] ground = new float[W + 1]; long landedAt;
-        static final float SAFE_VY = 13, SAFE_VX = 12;   // K8t: touchdown limits, shown on screen as SLOW / FAST
-        /** Land softly on the pad: tilt to drift, tap to burn. */
-        Lander() { super("lander", "LANDER", false); }
-        @Override void reset() { level = 0; score = 0; next(); }
-        /** The next level, with a smaller pad. */
-        void next() {
-            vx = 0; vy = 0; fuel = 100; burnT = 0; landedAt = -1; y = 4;
-            padW = Math.max(10, 24 - level * 2); padX = 6 + r.nextInt((int) (W - padW - 12));
-            // K8t: start within reach of the pad (it could start 100 px away with no way to get there)
-            float pc = padX + padW / 2f, off = (20 + r.nextInt(25 + level * 3)) * (r.nextBoolean() ? 1 : -1);
-            if (pc + off < 6 || pc + off > W - 6) off = -off;
-            x = Math.max(6, Math.min(W - 6, pc + off));
-            float g = H - 5;
-            for (int i = 0; i <= W; i++) {
-                if (i >= padX && i <= padX + padW) { ground[i] = H - 4; continue; }
-                g += (r.nextFloat() - .5f) * (1.5f + level * .4f); g = Math.max(H - 14, Math.min(H - 1, g));
-                ground[i] = g;
-            }
-        }
-        @Override void tap(long ms) {
-            if (over || landedAt >= 0) return;
-            if (fuel <= 0) { Sfx.play(Sfx.BUMP); return; }
-            burnT = 0.25f; fuel = Math.max(0, fuel - 8); Sfx.play(Sfx.BRAKE);   // the hiss of the burn
-        }
-        @Override void step(Canvas c, Paint p, long ms, float dt) {
-            if (!over) {
-                if (landedAt >= 0) { if (ms - landedAt > 1200) { level++; next(); } }
-                else {
-                    vx += (steer() * 28 - vx) * Math.min(1, dt * 3f);   // K8t: quicker, wider drift
-                    vy += 6 * dt;                                   // the moon's pull (K8t: gentler)
-                    if (burnT > 0) { burnT -= dt; vy -= 40 * dt; }
-                    x += vx * dt; y += vy * dt;
-                    if (x < 3) { x = 3; vx = 0; } if (x > W - 4) { x = W - 4; vx = 0; }
-                    if (y < 2) { y = 2; vy = Math.max(0, vy); }
-                    float gl = Math.min(ground[(int) Math.max(0, x - 3)], ground[(int) Math.min(W, x + 3)]);
-                    if (y + 4 >= gl) {   // touch down
-                        boolean onPad = x - 3 >= padX && x + 3 <= padX + padW;
-                        if (onPad && vy < SAFE_VY && Math.abs(vx) < SAFE_VX) {   // K8t: fairer (it was nearly impossible)
-                            landedAt = ms; y = gl - 4; score += 100 + (int) fuel; Sfx.play(Sfx.WIN);
-                        } else { over = true; result = "SCORE " + score; }
-                    }
-                }
-            }
-            p.reset(); p.setColor(Color.WHITE);
-            for (int i = 0; i < W; i++) c.drawRect(i, ground[i], i + 1, H, p);   // the ground
-            p.setColor(Color.BLACK); c.drawRect(padX, H - 4, padX + padW + 1, H - 3, p); p.setColor(Color.WHITE);
-            c.drawRect(padX, H - 5, padX + padW + 1, H - 4, p);                  // the pad, a bright strip
-            if (!(over && !won)) {   // the lander: a little dome on legs
-                c.drawRect(x - 2, y, x + 2, y + 2, p); c.drawRect(x - 1, y - 1, x + 1, y, p);
-                c.drawRect(x - 3, y + 2, x - 2, y + 4, p); c.drawRect(x + 2, y + 2, x + 3, y + 4, p);
-                if (burnT > 0 && ((ms / 50) & 1) == 0) c.drawRect(x - 1, y + 2, x + 1, y + 5, p);   // the flame
-            } else {   // wreckage
-                for (int k = 0; k < 6; k++) c.drawRect(x - 5 + k * 2, y + 3 - (k % 2) * 2, x - 4 + k * 2, y + 4 - (k % 2) * 2, p);
-            }
-            Scenes.text(p, small(), 8);
-            c.drawText("FUEL " + (int) fuel, 1, 7, p);
-            String sc = landedAt >= 0 ? "LANDED!" : String.valueOf(score);
-            c.drawText(sc, W - p.measureText(sc) - 1, 7, p);
-            if (!over && landedAt < 0) {   // K8t: is this speed safe to land at?
-                String sp = vy < SAFE_VY && Math.abs(vx) < SAFE_VX ? "SLOW" : "FAST";
-                if (sp.equals("SLOW") || ((ms / 200) & 1) == 0) c.drawText(sp, (W - p.measureText(sp)) / 2f, 7, p);
-                float pc = padX + padW / 2f;   // an arrow towards the pad while it's off to the side
-                if (Math.abs(pc - x) > padW / 2f && ((ms / 300) & 1) == 0)   // beside the lander, not over the readouts
-                    c.drawText(pc < x ? "<" : ">", pc < x ? x - 10 : x + 6, y + 5, p);
-            }
-        }
-    }
 }

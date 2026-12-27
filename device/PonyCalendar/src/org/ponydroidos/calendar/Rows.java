@@ -44,7 +44,7 @@ final class Rows extends BaseAdapter {
         if (o instanceof LocalDate) {
             TextView t = (TextView) v;
             if (t == null) {
-                t = new TextView(c); t.setTextSize(13); t.setTypeface(Typeface.DEFAULT_BOLD); t.setAllCaps(true);
+                t = new TextView(c); t.setTextSize(13); t.setTypeface(Typeface.DEFAULT_BOLD);
                 t.setPadding(Cal.dp(c, 16), Cal.dp(c, 12), Cal.dp(c, 16), Cal.dp(c, 4));
             }
             LocalDate d = (LocalDate) o;
@@ -62,7 +62,7 @@ final class Rows extends BaseAdapter {
             h.time = new TextView(c); h.time.setTextSize(13); h.time.setTextColor(dim); h.time.setPadding(Cal.dp(c, 10), 0, Cal.dp(c, 6), 0);
             l.addView(h.time, new LinearLayout.LayoutParams(Cal.dp(c, 78), -2));
             LinearLayout col = new LinearLayout(c); col.setOrientation(LinearLayout.VERTICAL);
-            h.title = new TextView(c); h.title.setTextSize(17); h.title.setSingleLine(); h.title.setEllipsize(TextUtils.TruncateAt.END);
+            h.title = new TextView(c); h.title.setTextSize(17.5f); h.title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD); h.title.setSingleLine(); h.title.setEllipsize(TextUtils.TruncateAt.END);
             h.title.setTextColor(Cal.primary(c));
             h.sub = new TextView(c); h.sub.setTextSize(13); h.sub.setTextColor(dim); h.sub.setSingleLine(); h.sub.setEllipsize(TextUtils.TruncateAt.END);
             col.addView(h.title); col.addView(h.sub);
@@ -98,7 +98,7 @@ final class Rows extends BaseAdapter {
     /** A list the d-pad can use, with our focus look. */
     static ListView list(Activity a, Rows r) {
         ListView l = new ListView(a); l.setAdapter(r); l.setSelector(Cal.focusBg(a)); l.setDrawSelectorOnTop(false);
-        l.setItemsCanFocus(false); l.setDivider(null);
+        l.setItemsCanFocus(false); l.setDivider(new android.graphics.drawable.ColorDrawable(new org.ponydroidos.look.PonyLook(a).line())); l.setDividerHeight(1);
         l.setOnItemClickListener((p, v, i, id) -> open(a, (Cal.Inst) r.getItem(i)));
         return l;
     }

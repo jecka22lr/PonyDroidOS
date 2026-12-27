@@ -1,0 +1,21 @@
+# Kyocera's SIM lock messages, only while the SIM card page asks for them (Settings, About phone)
+service ponysim_get /vendor/bin/ponysim get
+    user radio
+    group radio system inet
+    disabled
+    oneshot
+
+service ponysim_set /vendor/bin/ponysim set
+    user radio
+    group radio system inet
+    disabled
+    oneshot
+
+on post-fs-data
+    mkdir /data/vendor/ponysim 0750 system system
+
+on property:vendor.ponydroidos.sim=get
+    start ponysim_get
+
+on property:vendor.ponydroidos.sim=set
+    start ponysim_set

@@ -1,0 +1,12 @@
+wall=stream
+name=Dandelion
+light=1
+accent=1E94BC
+sel=FFE670
+ink=12506A
+inkOn=12506A
+num=4A8AA0
+lock=FFFFFF
+bar=BFEAF8
+barText=0E4860
+darkMarks=1

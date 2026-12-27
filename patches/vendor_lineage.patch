@@ -1,18 +1,63 @@
 diff --git a/config/common.mk b/config/common.mk
-index 3ab4e859488b5b76aa1e69bfbf67f3df3b9f89fa..1bfadddd184466aa0af53cb8023b05d05afcc92b 100644
+index 3ab4e859488b5b76aa1e69bfbf67f3df3b9f89fa..2fb8c91e9cdd6a9bd643d6982f411f3d225829b7 100644
 --- a/config/common.mk
 +++ b/config/common.mk
-@@ -16,7 +16,8 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+@@ -16,13 +16,8 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
      ro.com.google.clientidbase=$(PRODUCT_GMS_CLIENTID_BASE)
  endif
  
 -ifneq ($(TARGET_BUILD_VARIANT),user)
-+# K10h: PonyDroidOS public builds ask too
-+ifneq ($(if $(filter true,$(PONY_PUBLIC)),user,$(TARGET_BUILD_VARIANT)),user)
- # Disable ADB authentication
- PRODUCT_SYSTEM_DEFAULT_PROPERTIES += ro.adb.secure=0
- else
-@@ -198,8 +199,10 @@ PRODUCT_VERSION_MINOR = 0
+-# Disable ADB authentication
+-PRODUCT_SYSTEM_DEFAULT_PROPERTIES += ro.adb.secure=0
+-else
+ # Enable ADB authentication
+ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += ro.adb.secure=1
+-endif
+ 
+ ifneq ($(TARGET_BUILD_VARIANT),eng)
+ # Disable extra StrictMode features on all non-engineering builds
+@@ -125,19 +120,13 @@ PRODUCT_PACKAGES += \
+ # Extra tools in Lineage
+ PRODUCT_PACKAGES += \
+     7z \
+-    bash \
+     curl \
+     getcap \
+-    htop \
+     lib7z \
+     libsepol \
+-    nano \
+-    pigz \
+-    powertop \
+     setcap \
+     unrar \
+     unzip \
+-    vim \
+     zip
+ 
+ # Filesystems tools
+@@ -147,20 +136,6 @@ PRODUCT_PACKAGES += \
+     mkfs.ntfs \
+     mount.ntfs
+ 
+-# Openssh
+-PRODUCT_PACKAGES += \
+-    scp \
+-    sftp \
+-    ssh \
+-    sshd \
+-    sshd_config \
+-    ssh-keygen \
+-    start-ssh
+-
+-# rsync
+-PRODUCT_PACKAGES += \
+-    rsync
+-
+ # Storage manager
+ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+     ro.storage_manager.enabled=true
+@@ -198,8 +173,10 @@ PRODUCT_VERSION_MINOR = 0
  # Increase CR Version with each major release.
  CR_VERSION := 7.39
  
@@ -26,7 +71,7 @@ index 3ab4e859488b5b76aa1e69bfbf67f3df3b9f89fa..1bfadddd184466aa0af53cb8023b05d0
  PRODUCT_EXTRA_RECOVERY_KEYS += \
      vendor/lineage/build/target/product/security/lineage
 diff --git a/config/common_mobile.mk b/config/common_mobile.mk
-index d5c9faed079c2a4a053fe37f9dca01975149d6f3..987643bd247341abfcb551cd34ffd750b5833bca 100644
+index d5c9faed079c2a4a053fe37f9dca01975149d6f3..941872283084690ae7f7e34257db0c48c0759c75 100644
 --- a/config/common_mobile.mk
 +++ b/config/common_mobile.mk
 @@ -3,8 +3,8 @@ $(call inherit-product, vendor/lineage/config/common.mk)
@@ -40,18 +85,234 @@ index d5c9faed079c2a4a053fe37f9dca01975149d6f3..987643bd247341abfcb551cd34ffd750
  
  # AOSP packages
  PRODUCT_PACKAGES += \
+@@ -14,7 +14,6 @@ PRODUCT_PACKAGES += \
+ 
+ # Lineage packages
+ PRODUCT_PACKAGES += \
+-    Backgrounds \
+     Eleven \
+     Etar \
+     Jelly \
+@@ -44,10 +43,6 @@ endif
+ PRODUCT_PACKAGES += \
+     charger_res_images
+ 
+-# Customizations
+-PRODUCT_PACKAGES += \
+-    LineageNavigationBarNoHint
+-
+ # Media
+ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+     media.recorder.show_manufacturer_and_model=true
 diff --git a/config/crdroid.mk b/config/crdroid.mk
-index b3a016445f6abe6f3dc09ae5da5c39cff623cf94..af6e5ced7db3ffa2dbae07ecd30167ec65362f96 100644
+index b3a016445f6abe6f3dc09ae5da5c39cff623cf94..4c012ac7b0d5255900936d8de33d3b1ee6a4cf6b 100644
 --- a/config/crdroid.mk
 +++ b/config/crdroid.mk
-@@ -40,7 +40,6 @@ PRODUCT_PACKAGES += \
-     ThemePicker \
-     OmniJaws \
-     OmniStyle \
--    MatLog \
-     QuickAccessWallet \
-     StitchImage
+@@ -33,203 +33,4 @@ PRODUCT_PACKAGES += \
+     charger_res_images \
+     product_charger_res_images
  
+-# Extra packages
+-PRODUCT_PACKAGES += \
+-    crDroidMusic \
+-    crDroidThemesStub \
+-    ThemePicker \
+-    OmniJaws \
+-    OmniStyle \
+-    MatLog \
+-    QuickAccessWallet \
+-    StitchImage
+-
+-# Fonts
+-PRODUCT_PACKAGES += \
+-    fonts_customization.xml \
+-    AccuratistFont \
+-    AclonicaFont \
+-    Amarante \
+-    BariolFont \
+-    CagliostroFont \
+-    CoconFont \
+-    ComfortaaFont \
+-    ComicSansFont \
+-    CoolstoryFont \
+-    ExotwoFont \
+-    Fifa2018Font \
+-    GoogleSansFont \
+-    GrandHotelFont \
+-    LatoFont \
+-    LGSmartGothicFont \
+-    LinotteFont \
+-    NokiaPureFont \
+-    NunitoFont \
+-    OneplusSansFont \
+-    OneplusSlateFont \
+-    OswaldFont \
+-    QuandoFont \
+-    RedressedFont \
+-    ReemKufiFont \
+-    RobotoCondensedFont \
+-    RosemaryFont \
+-    RubikFont \
+-    SamsungOneFont \
+-    SonySketchFont \
+-    StoropiaFont \
+-    SurferFont \
+-    UbuntuFont
+-
+-# Accents
+-PRODUCT_PACKAGES += \
+-    Amber \
+-    Black \
+-    Blue \
+-    BlueGrey \
+-    Brown \
+-    Cyan \
+-    DeepOrange \
+-    DeepPurple \
+-    Green \
+-    Grey \
+-    Indigo \
+-    LightBlue \
+-    LightGreen \
+-    Lime \
+-    Orange \
+-    Pink \
+-    Purple \
+-    Red \
+-    Teal \
+-    UserOne \
+-    UserTwo \
+-    UserThree \
+-    UserFour \
+-    UserFive \
+-    UserSix \
+-    UserSeven \
+-    Yellow
+-
+-# Brand Accents
+-PRODUCT_PACKAGES += \
+-    AospaGreen \
+-    AndroidOneGreen \
+-    CocaColaRed \
+-    DiscordPurple \
+-    FacebookBlue \
+-    InstagramCerise \
+-    JollibeeCrimson \
+-    MonsterEnergyGreen \
+-    NextbitMint \
+-    OneplusRed \
+-    PepsiBlue \
+-    PocophoneYellow \
+-    RazerGreen \
+-    SamsungBlue \
+-    SpotifyGreen \
+-    StarbucksGreen \
+-    TwitchPurple \
+-    TwitterBlue \
+-    XboxGreen \
+-    XiaomiOrange
+-
+-# Dark Styles
+-PRODUCT_PACKAGES += \
+-    SystemAmoledBlack \
+-    SystemCharcoalBlack
+-
+-# Navbar
+-PRODUCT_PACKAGES += \
+-    GesturalNavigationOverlayLong \
+-    GesturalNavigationOverlayMedium \
+-    GesturalNavigationOverlayHidden
+-
+-# Navbar Themes
+-PRODUCT_PACKAGES += \
+-    StockAsusOverlay \
+-    NavbarAsusOverlay \
+-    NavbarOnePlusOverlay \
+-    NavbarOneUiOverlay \
+-    NavbarTecnoCamonOverlay
+-
+-# Notch city
+-PRODUCT_PACKAGES += \
+-    HideCutout \
+-    ImmersiveMode \
+-    NotchKiller \
+-    StatusBarStock \
+-    StatusBarStockSysUI
+-
+-# QS tile styles
+-PRODUCT_PACKAGES += \
+-    QStileDefault \
+-    QStileCircleTrim \
+-    QStileCircleDualTone \
+-    QStileCircleGradient \
+-    QStileCookie \
+-    QStileCosmos \
+-    QStileDividedCircle \
+-    QStileDottedCircle \
+-    QStileDualToneCircle \
+-    QStileInk \
+-    QStileInkdrop \
+-    QStileJustIcons \
+-    QStileMountain \
+-    QStileNeonLike \
+-    QStileNinja \
+-    QStileOreo \
+-    QStileOreoCircleTrim \
+-    QStileOreoSquircleTrim \
+-    QSTileOxygen \
+-    QStilePokesign \
+-    QStileSquaremedo \
+-    QStileSquircle \
+-    QStileSquircleTrim \
+-    QStileTeardrop \
+-    QStileTriangle \
+-    QStileWavey
+-
+-# Switch Themes
+-PRODUCT_PACKAGES += \
+-    ContainedSwitch \
+-    MD2Switch \
+-    NarrowSwitch \
+-    OnePlusSwitch \
+-    RetroSwitch \
+-    StockSwitch \
+-    TelegramSwitch
+-
+-# Rounded Styles
+-PRODUCT_PACKAGES += \
+-    StockRounded \
+-    NoneRounded \
+-    SlightRounded \
+-    MediumRounded \
+-    HighRounded \
+-    ExtremeRounded
+-
+-# Volume Panel styles
+-PRODUCT_PACKAGES += \
+-	AospPanel \
+-	CompactPanel \
+-	OreoPanel \
+-	TiledPanel
+-
+-# Signal / WiFi Icons
+-PRODUCT_PACKAGES += \
+-	BarsSignalOverlay \
+-	BarsWiFiOverlay \
+-	InsideSignalOverlay \
+-	InsideWiFiOverlay \
+-	RoundSignalOverlay \
+-	RoundWiFiOverlay \
+-	SneakySignalOverlay \
+-	SneakyWiFiOverlay \
+-	StrokeSignalOverlay \
+-	StrokeWiFiOverlay \
+-	WavySignalOverlay \
+-	WavyWiFiOverlay \
+-	XperiaSignalOverlay \
+-	XperiaWiFiOverlay \
+-	ZigZagSignalOverlay \
+-	ZigZagWiFiOverlay
++# PonyDroidOS: crDroid's theme overlays, their fonts and its extra apps are left out, there is one look here
 diff --git a/config/telephony.mk b/config/telephony.mk
 index b2c601aa8b11df7da892bcc7aae26d27abde6064..edc26570a7852e54a5311838d3f86ddac68a6d7c 100644
 --- a/config/telephony.mk
@@ -95,7 +356,7 @@ index 317099d3a7aa13e91439a38a0f35510a64843456..bbd0610f1e4026632bc43c8aab505cd2
    <apn carrier="Claro MMS" mcc="748" mnc="10" apn="mms.ctimovil.com.uy" proxy="" port="" mmsc="http://mms.ctimovil.com.uy" user="" password="" type="mms" />
    <apn carrier="Claro UY" mcc="748" mnc="10" apn="gprs.claro.com.uy" user="ctigpr" password="ctigpr999" type="default,supl" />
    <apn carrier="Claro UY MMS" mcc="748" mnc="10" apn="mms.ctimovil.com.uy" user="ctimms" password="ctimms999" mmsc="http://mms.ctimovil.com.uy" mmsproxy="170.051.255.240" mmsport="9201" type="mms" />
-+  <!-- PonyDroidOS: from Google's lists, written by fill_carriers.py. Do not edit by hand. -->
++  <!-- PonyDroidOS: from Google's lists -->
 +  <apn carrier="Cosmote Internet" mcc="202" mnc="01" apn="internet" type="xcap" bearer_bitmask="1|2|3|9|10|11|13|14|15|20" protocol="IPV4V6" />
 +  <apn carrier="hos" mcc="202" mnc="01" apn="hos" type="xcap" mmsc="http://mmsc.cosmote.gr:8002" mmsproxy="10.10.10.20" mmsport="8080" bearer_bitmask="18" protocol="IPV4V6" user_visible="false" />
 +  <apn carrier="hos" mcc="202" mnc="05" apn="hos" type="xcap" protocol="IPV4V6" roaming_protocol="IPV4V6" />

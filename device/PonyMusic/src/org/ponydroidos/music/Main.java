@@ -2,6 +2,7 @@
 // Copyright (C) 2026 PonyDroidOS
 package org.ponydroidos.music;
 
+import org.ponydroidos.look.T9;
 import static org.ponydroidos.t.Tr.tr;
 import static org.ponydroidos.t.Tr.trn;
 
@@ -36,7 +37,7 @@ import java.util.Map;
 public class Main extends Page {
     private static final int READ = 1, WRITE = 2;
     /** One row: a song, a group of songs, or a way to another list. */
-    private static final class Row { String name, sub; int icon; Library.Song cover; List<Library.Song> songs; Library.Song song; String kind, key; long list = -1; }
+    private static final class Row { String name, sub, icon; Library.Song cover; List<Library.Song> songs; Library.Song song; String kind, key; long list = -1; }
     private String kind, key, name; private List<Row> all = new ArrayList<>(), items = new ArrayList<>(); private final StringBuilder typed = new StringBuilder(); private final Rows rows = new Rows(); private volatile int turn; private boolean loaded, moving; private int from; private long saving = -1; private Library.Song lit;
     private final Runnable again = this::load, now = () -> { if (!java.util.Objects.equals(lit, Player.song)) { lit = Player.song; if ("home".equals(kind)) load(); else rows.notifyDataSetChanged(); } else if ("queue".equals(kind) && !moving) load(); else rows.notifyDataSetChanged(); };
     private final ContentObserver watch = new ContentObserver(main) { @Override public void onChange(boolean s) { Library.forget(); main.removeCallbacks(again); main.postDelayed(again, 1500); } };
@@ -59,7 +60,7 @@ public class Main extends Page {
     // ---- what is in it
 
     /** A row that leads to another list. */
-    private Row row(String name, String sub, int icon, String kind) { Row r = new Row(); r.name = name; r.sub = sub; r.icon = icon; r.kind = kind; return r; }
+    private Row row(String name, String sub, String icon, String kind) { Row r = new Row(); r.name = name; r.sub = sub; r.icon = icon; r.kind = kind; return r; }
     /** A row with a song. */
     private static Row row(Library.Song s) { Row r = new Row(); r.song = s; r.cover = s; r.name = s.title; r.sub = s.artist.isEmpty() ? s.album : s.artist; return r; }
     /** "12 songs", in the right plural. */
@@ -69,14 +70,14 @@ public class Main extends Page {
         List<Row> l = new ArrayList<>(); List<Library.Song> s = null;
         switch (kind) {
             case "home": {
-                Library.Song p = Player.song; if (p != null) { Row r = row(p.title, p.artist.isEmpty() ? tr(R.string.now_playing) : p.artist, 0, "now"); r.cover = p; l.add(r); } int n = Library.songs(this).size(); if (n == 0) return l;
-                l.add(row(tr(R.string.shuffle_all), count(n), R.drawable.ic_shuffle, "mix")); l.add(row(tr(R.string.songs), null, R.drawable.ic_note, "songs")); l.add(row(tr(R.string.albums), null, R.drawable.ic_album, "albums")); l.add(row(tr(R.string.artists), null, R.drawable.ic_artist, "artists")); l.add(row(tr(R.string.playlists), null, R.drawable.ic_list, "lists")); l.add(row(tr(R.string.favourites), null, R.drawable.ic_heart, "fav")); l.add(row(tr(R.string.folders), null, R.drawable.ic_folder, "folders")); l.add(row(tr(R.string.recent), null, R.drawable.ic_new, "recent")); l.add(row(tr(R.string.most), null, R.drawable.ic_most, "most")); l.add(row(tr(R.string.last), null, R.drawable.ic_last, "last")); return l;
+                Library.Song p = Player.song; if (p != null) { Row r = row(p.title, p.artist.isEmpty() ? tr(R.string.now_playing) : p.artist, null, "now"); r.cover = p; l.add(r); } int n = Library.songs(this).size(); if (n == 0) return l;
+                l.add(row(tr(R.string.shuffle_all), count(n), "again", "mix")); l.add(row(tr(R.string.songs), null, "sound", "songs")); l.add(row(tr(R.string.albums), null, "music", "albums")); l.add(row(tr(R.string.artists), null, "person", "artists")); l.add(row(tr(R.string.playlists), null, "note", "lists")); l.add(row(tr(R.string.favourites), null, "mark", "fav")); l.add(row(tr(R.string.folders), null, "folder", "folders")); l.add(row(tr(R.string.recent), null, "card", "recent")); l.add(row(tr(R.string.most), null, "eye", "most")); l.add(row(tr(R.string.last), null, "clock", "last")); return l;
             }
             case "songs": s = Library.songs(this); break; case "fav": s = Library.at(this, Library.favourites(this)); break; case "most": s = Library.at(this, Library.most(this)); break; case "last": s = Library.at(this, Library.last(this)); break; case "queue": s = Player.queue; break;
             case "recent": s = new ArrayList<>(Library.songs(this)); s.sort((a, b) -> Long.compare(b.added, a.added)); if (s.size() > 100) s = s.subList(0, 100); break;
-            case "albums": case "artists": case "folders": { int by = kind.equals("albums") ? Library.ALBUM : kind.equals("artists") ? Library.ARTIST : Library.FOLDER; for (Map.Entry<String, List<Library.Song>> e : Library.groups(this, by).entrySet()) { Library.Song f = e.getValue().get(0); String n = Library.name(f, by); Row r = row(n.isEmpty() ? tr(R.string.unknown) : n, by == Library.ALBUM && !f.artist.isEmpty() ? f.artist : count(e.getValue().size()), by == Library.ALBUM ? 0 : by == Library.ARTIST ? R.drawable.ic_artist : R.drawable.ic_folder, "group" + by); if (by == Library.ALBUM) r.cover = f; r.key = e.getKey(); r.songs = e.getValue(); l.add(r); } return l; }
+            case "albums": case "artists": case "folders": { int by = kind.equals("albums") ? Library.ALBUM : kind.equals("artists") ? Library.ARTIST : Library.FOLDER; for (Map.Entry<String, List<Library.Song>> e : Library.groups(this, by).entrySet()) { Library.Song f = e.getValue().get(0); String n = Library.name(f, by); Row r = row(n.isEmpty() ? tr(R.string.unknown) : n, by == Library.ALBUM && !f.artist.isEmpty() ? f.artist : count(e.getValue().size()), by == Library.ALBUM ? null : by == Library.ARTIST ? "person" : "folder", "group" + by); if (by == Library.ALBUM) r.cover = f; r.key = e.getKey(); r.songs = e.getValue(); l.add(r); } return l; }
             case "group0": case "group1": case "group2": s = Library.groups(this, kind.charAt(5) - '0').get(key); break;
-            case "lists": for (Map.Entry<Long, String> e : Library.lists(this).entrySet()) { Row r = row(e.getValue(), null, R.drawable.ic_list, "list"); r.list = e.getKey(); r.key = "" + e.getKey(); r.songs = Library.at(this, Library.listPaths(this, r.list)); r.sub = count(r.songs.size()); l.add(r); } return l;
+            case "lists": for (Map.Entry<Long, String> e : Library.lists(this).entrySet()) { Row r = row(e.getValue(), null, "note", "list"); r.list = e.getKey(); r.key = "" + e.getKey(); r.songs = Library.at(this, Library.listPaths(this, r.list)); r.sub = count(r.songs.size()); l.add(r); } return l;
             case "list": s = Library.at(this, Library.listPaths(this, Long.parseLong(key))); break;
         }
         if (s != null) for (Library.Song x : new ArrayList<>(s)) l.add(row(x)); return l;
@@ -102,10 +103,10 @@ public class Main extends Page {
         @Override public long getItemId(int i) { return i; }
         /** Fills a row. Covers come in later. */
         @Override public View getView(int i, View v, ViewGroup g) {
-            LinearLayout l = (LinearLayout) v; if (l == null) { l = new LinearLayout(Main.this); l.setGravity(Gravity.CENTER_VERTICAL); l.setPadding(dp(10), dp(4), dp(10), dp(4)); l.setMinimumHeight(dp(48)); l.addView(new ImageView(Main.this), new LinearLayout.LayoutParams(dp(38), dp(38))); LinearLayout t = new LinearLayout(Main.this); t.setOrientation(LinearLayout.VERTICAL); t.setPadding(dp(10), 0, 0, 0); for (int n = 0; n < 2; n++) { TextView x = new TextView(Main.this); x.setTextSize(n == 0 ? 17 : 13); x.setSingleLine(); x.setEllipsize(TextUtils.TruncateAt.END); t.addView(x); } l.addView(t, new LinearLayout.LayoutParams(0, -2, 1)); TextView x = new TextView(Main.this); x.setTextSize(12); x.setPadding(dp(6), 0, 0, 0); l.addView(x); }
-            Row r = items.get(i); ImageView p = (ImageView) l.getChildAt(0); LinearLayout t = (LinearLayout) l.getChildAt(1); TextView a = (TextView) t.getChildAt(0), b = (TextView) t.getChildAt(1), e = (TextView) l.getChildAt(2); boolean on = r.song != null && (kind.equals("queue") ? i == Player.index && typed.length() == 0 : r.song.equals(Player.song));
-            if (r.cover != null) { p.setPadding(0, 0, 0, 0); p.setImageTintList(null); p.setImageBitmap(cover(r.cover, dp(38), rows::notifyDataSetChanged)); } else { int q = dp(6); p.setPadding(q, q, q, q); p.setImageResource(r.icon); p.setImageTintList(android.content.res.ColorStateList.valueOf(k.text)); }
-            a.setText((moving && i == lv.getSelectedItemPosition() ? "↕ " : on ? (Player.playing ? "▶ " : "❚❚ ") : "") + r.name); a.setTypeface(null, on ? Typeface.BOLD : Typeface.NORMAL); a.setTextColor(k.text); b.setText(r.sub); b.setTextColor(k.soft()); b.setVisibility(TextUtils.isEmpty(r.sub) ? View.GONE : View.VISIBLE); e.setTextColor(k.soft()); e.setText(r.song != null && r.song.length > 0 ? DateUtils.formatElapsedTime(r.song.length / 1000) : ""); return l;
+            LinearLayout l = (LinearLayout) v; if (l == null) { l = new LinearLayout(Main.this); l.setGravity(Gravity.CENTER_VERTICAL); l.setPadding(dp(10), dp(4), dp(10), dp(4)); l.setMinimumHeight(dp(52)); l.addView(new ImageView(Main.this), new LinearLayout.LayoutParams(dp(36), dp(36))); LinearLayout t = new LinearLayout(Main.this); t.setOrientation(LinearLayout.VERTICAL); t.setPadding(dp(10), 0, 0, 0); for (int n = 0; n < 2; n++) { TextView x = new TextView(Main.this); x.setTextSize(n == 0 ? 17.5f : 13); if (n == 0) x.setTypeface(android.graphics.Typeface.DEFAULT_BOLD); x.setSingleLine(); x.setEllipsize(TextUtils.TruncateAt.END); t.addView(x); } l.addView(t, new LinearLayout.LayoutParams(0, -2, 1)); TextView x = new TextView(Main.this); x.setTextSize(12); x.setPadding(dp(6), 0, 0, 0); l.addView(x); TextView no = new TextView(Main.this); no.setTextSize(14); no.setTypeface(Typeface.DEFAULT_BOLD); no.setTextColor(k.text); no.setGravity(Gravity.CENTER); no.setIncludeFontPadding(false); no.setBackground(k.number()); LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(dp(19), dp(19)); q.setMarginEnd(dp(9)); l.addView(no, 0, q); }
+            Row r = items.get(i); TextView no = (TextView) l.getChildAt(0); ImageView p = (ImageView) l.getChildAt(1); LinearLayout t = (LinearLayout) l.getChildAt(2); int n = number(r); no.setVisibility(n > 0 && n < 10 ? View.VISIBLE : kind.equals("home") ? View.INVISIBLE : View.GONE); no.setText(String.valueOf(n)); TextView a = (TextView) t.getChildAt(0), b = (TextView) t.getChildAt(1), e = (TextView) l.getChildAt(3); boolean on = r.song != null && (kind.equals("queue") ? i == Player.index && typed.length() == 0 : r.song.equals(Player.song));
+            if (r.cover != null) { p.setImageBitmap(cover(r.cover, dp(36), rows::notifyDataSetChanged)); } else { p.setImageBitmap(picture(r.icon)); }
+            a.setText((moving && i == lv.getSelectedItemPosition() ? "↕ " : on ? (Player.playing ? "▶ " : "❚❚ ") : "") + r.name); a.setTextColor(k.text); b.setText(r.sub); b.setTextColor(k.soft()); b.setVisibility(TextUtils.isEmpty(r.sub) ? View.GONE : View.VISIBLE); e.setTextColor(k.soft()); e.setText(r.song != null && r.song.length > 0 ? DateUtils.formatElapsedTime(r.song.length / 1000) : ""); return l;
         }
     }
 
@@ -122,8 +123,12 @@ public class Main extends Page {
             if (c == KeyEvent.KEYCODE_DPAD_CENTER || c == KeyEvent.KEYCODE_ENTER || c == KeyEvent.KEYCODE_BACK) { if (!down) { moving = false; if (kind.equals("queue")) Player.move(this, from, i); else write(items); keys(); rows.notifyDataSetChanged(); } return true; } if (c != KeyEvent.KEYCODE_ENDCALL) return true;
         } return super.dispatchKeyEvent(e);
     }
-    /** Typing searches in this list. */
-    @Override boolean digit(char c) { typed.append(c); show(false); return true; }
+    /** The number that opens a row of the first screen; 0 = none. */
+    private int number(Row r) { return !kind.equals("home") || r.kind.equals("now") ? 0 : items.indexOf(r) + ("now".equals(items.get(0).kind) ? 0 : 1); }
+    private final Map<String, android.graphics.Bitmap> pictures = new java.util.HashMap<>();
+    private android.graphics.Bitmap picture(String n) { return pictures.computeIfAbsent(n, x -> k.picture("l_" + x + ".webp")); }
+    /** Typing searches in this list; on the first screen a number opens its row. */
+    @Override boolean digit(char c) { if (kind.equals("home")) { for (Row r : items) if (number(r) == c - '0' && c > '0') { open(items.indexOf(r)); break; } return true; } typed.append(c); show(false); return true; }
     /** Back takes off the last digit first. */
     @Override public void onBackPressed() { if (typed.length() > 0) { typed.setLength(typed.length() - 1); show(false); } else super.onBackPressed(); }
     /** Hash goes to the player. */

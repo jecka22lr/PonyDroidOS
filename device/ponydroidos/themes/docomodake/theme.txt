@@ -1,0 +1,11 @@
+wall=himeji
+name=Mushroom
+light=0
+accent=E04A30
+sel=7A1E10
+ink=FFFFFF
+inkOn=FFFFFF
+num=F0D8B0
+lock=FFF4DC
+bar=3A2414
+barText=FFF4DC

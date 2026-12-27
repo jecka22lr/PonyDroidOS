@@ -22,3 +22,17 @@ index 3b6443b64a5c1d4c940408141f101e214915264d..d99eb61a0ada6f5099d2a4bba3b22963
    @echo "Target system fs image: $(1)"
    $(call create-system-vendor-symlink)
    $(call create-system-product-symlink)
+diff --git a/core/product_config.mk b/core/product_config.mk
+index a16af05cf4bd5842b7aa6e643fd0023ad9d36316..fd7e99352a3b830fc9bbce918b79db92e470ce69 100644
+--- a/core/product_config.mk
++++ b/core/product_config.mk
+@@ -406,4 +406,9 @@ $(foreach image, \
+ 
+ product-build-image-config :=
+ 
++# PonyDroidOS: of the ringtones only the ones the device names
++ifneq ($(PONY_KEEP_SOUNDS),)
++PRODUCT_COPY_FILES := $(foreach f,$(PRODUCT_COPY_FILES),$(if $(findstring /media/audio/ringtones/,$(f))$(findstring /media/audio/notifications/,$(f))$(findstring /media/audio/alarms/,$(f)),$(if $(filter $(PONY_KEEP_SOUNDS),$(notdir $(f))),$(f)),$(f)))
++endif
++
+ $(call readonly-product-vars)

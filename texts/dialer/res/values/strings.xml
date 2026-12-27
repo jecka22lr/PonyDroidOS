@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts PonyDroidOS adds to this part of Android. A copy for translators, the code itself is in patches/. -->
+<resources>
+    <string name="pony_tones">Tones: %1$s     CLR to stop</string>
+    <string name="pony_tones_type">type digits</string>
+</resources>

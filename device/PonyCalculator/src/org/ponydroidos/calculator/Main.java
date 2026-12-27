@@ -77,6 +77,8 @@ public class Main extends Activity {
         if (Character.isWhitespace(group) || Character.isSpaceChar(group)) group = '\u2009';
         LinearLayout l = new LinearLayout(this); l.setOrientation(LinearLayout.VERTICAL); l.setPadding(dp(12), dp(6), dp(12), dp(6));
         l.setFocusable(true); l.setFocusableInTouchMode(true); l.setDefaultFocusHighlightEnabled(false);
+        LinearLayout keys = l; l = new LinearLayout(this); l.setOrientation(LinearLayout.VERTICAL); l.setPadding(dp(10), dp(6), dp(10), dp(6)); l.setBackground(look.display()); LinearLayout.LayoutParams room = new LinearLayout.LayoutParams(-1, 0, 1); room.bottomMargin = dp(6); keys.addView(l, room);
+        accent = strong = look.barText; dim = look.barText & 0xFFFFFF | 0xB0000000;
         past = text(l, 16, 1); past.setTextColor(dim); past.setGravity(Gravity.BOTTOM | Gravity.END); past.setLineSpacing(dp(4), 1);
         LinearLayout top = new LinearLayout(this); l.addView(top, new LinearLayout.LayoutParams(-1, -2));
         state = text(top, 13, 0); state.setTextColor(accent); state.getLayoutParams().width = -2;
@@ -84,8 +86,8 @@ public class Main extends Activity {
         expr = text(l, 24, 0); expr.setMaxLines(4); expr.setEllipsize(android.text.TextUtils.TruncateAt.START);
         result = text(l, 38, 0); result.setMaxLines(1); result.setAutoSizeTextTypeUniformWithConfiguration(16, 38, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
         result.getLayoutParams().height = dp(56); result.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
-        pad = new LinearLayout(this); pad.setOrientation(LinearLayout.VERTICAL); l.addView(pad, new LinearLayout.LayoutParams(-1, dp(212)));
-        setContentView(l); l.requestFocus();
+        pad = new LinearLayout(this); pad.setOrientation(LinearLayout.VERTICAL); keys.addView(pad, new LinearLayout.LayoutParams(-1, dp(212)));
+        setContentView(keys); keys.requestFocus();
         sp = getSharedPreferences("calculator", 0);
         degrees = sp.getBoolean("degrees", true); ans = Engine.load(sp.getString("ans", null)); mem = Engine.load(sp.getString("mem", null));
         for (String s : sp.getString("history", "").split("\n")) if (!s.isEmpty()) history.add(s);
@@ -149,7 +151,7 @@ public class Main extends Activity {
         Button b = new Button(this); b.setFocusable(false); b.setAllCaps(false); b.setPadding(dp(2), 0, dp(2), 0); b.setMinHeight(0); b.setMinimumHeight(0);
         SpannableStringBuilder s = new SpannableStringBuilder(key).append(" ").append(what);
         s.setSpan(new KeyPlate(look, key.length() > 3 ? 11 : 14, getResources()), 0, key.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-        if (look.era()) { b.setStateListAnimator(null); b.setBackground(new android.graphics.drawable.InsetDrawable(look.plates(PonyLook.BUTTON), dp(2))); b.setTextColor(look.plateText(PonyLook.BUTTON)); }
+        { b.setStateListAnimator(null); b.setBackground(new android.graphics.drawable.InsetDrawable(look.plates(PonyLook.BUTTON), dp(2))); b.setTextColor(look.plateText(PonyLook.BUTTON)); }
         b.setText(s); b.setMaxLines(2); b.setTextSize(what.length() > 8 ? 13 : what.length() > 5 ? 15 : what.length() == 1 ? 26 : 18); b.setOnClickListener(v -> r.run());
         return b;
     }

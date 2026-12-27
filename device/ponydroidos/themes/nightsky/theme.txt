@@ -1,0 +1,11 @@
+wall=towada
+name=Night Sky
+light=0
+accent=6AA8F0
+sel=24488C
+ink=FFFFFF
+inkOn=FFFFFF
+num=A8C0E8
+lock=E4EEFF
+bar=0A1430
+barText=FFFFFF
